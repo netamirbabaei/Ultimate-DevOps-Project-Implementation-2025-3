@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00.560 --> 00:01.440
+Hello everyone.
+
+00:01.880 --> 00:02.640
+Welcome back.
+
+00:03.760 --> 00:11.600
+So before we get started writing the Terraform HCL files for creating S3 bucket and DynamoDB.
+
+00:12.000 --> 00:15.600
+That is for state logging and remote back end.
+
+00:16.240 --> 00:17.600
+Let me tell you one more time.
+
+00:17.880 --> 00:24.920
+So this repository, ultimate DevOps project AWS, which is currently private, will be public once
+
+00:24.920 --> 00:25.920
+you see this course.
+
+00:27.080 --> 00:29.640
+So this repository already has the code.
+
+00:29.840 --> 00:34.880
+If you go to ECS install you can see the back end configuration.
+
+00:35.120 --> 00:42.680
+And in that the Main.tf file already has everything that we are going to write in this video.
+
+00:43.320 --> 00:48.400
+So in case you are stuck you can use this video as your reference.
+
+00:49.440 --> 00:56.720
+So let's go to our Visual Studio Code which we learned how to install and setup.
+
+00:57.560 --> 00:59.240
+And let's open the folder.
+
+00:59.880 --> 01:00.680
+ECS.
+
+01:03.010 --> 01:05.210
+Which we created again in the previous lecture.
+
+01:05.690 --> 01:08.290
+And let's start writing the code.
+
+01:08.650 --> 01:11.370
+Like I told you, you can also create this manually.
+
+01:11.450 --> 01:19.930
+You don't need Terraform to do this because this is not part of VPC and X creation.
+
+01:19.970 --> 01:29.610
+However, just to get more hands on of infrastructure as code or in future in your organizations, multiple
+
+01:29.610 --> 01:33.650
+teams might request creating S3 bucket and DynamoDB as well.
+
+01:33.930 --> 01:38.810
+So it's good to learn how to create back end also using Terraform.
+
+01:39.890 --> 01:43.410
+So first we will create a folder called back end.
+
+01:44.450 --> 01:51.170
+What we will do is we will create a new file and let's call it main.tf.
+
+01:52.810 --> 01:58.770
+There are only four things that you need to remember if you are writing Terraform files.
+
+01:59.490 --> 02:04.410
+That is This start with a provider.
+
+02:06.090 --> 02:10.610
+So provider is to tell Terraform where it is creating resources.
+
+02:11.090 --> 02:19.330
+Is it creating resources on AWS or is it dealing with Azure GCP that you will provide in the provider
+
+02:19.330 --> 02:19.770
+block?
+
+02:20.570 --> 02:24.370
+Then in Terraform you will write resource blocks.
+
+02:25.370 --> 02:29.490
+Resource blocks is basically to tell which resource you want to create.
+
+02:30.050 --> 02:35.610
+So the code for that particular resource block EC2 or S3.
+
+02:35.650 --> 02:39.210
+You can have n number of resource block in single file.
+
+02:40.290 --> 02:48.610
+Then you will create a variables file Variables.tf or Terraform.tf vars.
+
+02:48.650 --> 02:51.050
+Whatever is the naming of it.
+
+02:51.050 --> 02:57.130
+That is to basically pass variables to your resource blocks or your actual Terraform file.
+
+02:58.050 --> 03:01.100
+And then you can define output.tf.
+
+03:01.580 --> 03:09.660
+A new file where in the output.tf file, you will define what is the output that you want to see.
+
+03:09.980 --> 03:21.340
+If the Terraform execution is successful, maybe the EC2 instance IP address or things like that.
+
+03:21.340 --> 03:25.300
+Reason why told to have the AWS documentation handy?
+
+03:25.940 --> 03:37.980
+Because in AWS documentation you can actually go and look out for something called Terraform AWS provider.
+
+03:40.060 --> 03:48.100
+If you search this, you will get the source code, the Terraform HCL file code for any AWS resource
+
+03:48.100 --> 03:49.140
+that you are looking for.
+
+03:50.020 --> 03:55.380
+Let's say you want to start writing Terraform AWS related code.
+
+03:55.380 --> 04:02.110
+It says first start with a provider block so I can just copy and paste it.
+
+04:03.750 --> 04:06.590
+I don't have to define the version, so let me just remove it.
+
+04:06.910 --> 04:10.790
+So here I provided what is the provider.
+
+04:11.270 --> 04:13.310
+Provider is AWS and region.
+
+04:14.270 --> 04:19.110
+Let me choose us West two instead of US East one.
+
+04:19.110 --> 04:20.030
+I'm going with.
+
+04:20.070 --> 04:21.390
+US West two.
+
+04:23.190 --> 04:26.750
+And then as I told you the second thing should be your resource block.
+
+04:27.390 --> 04:29.470
+So I can just say resource.
+
+04:30.350 --> 04:32.110
+What is the resource that I want to create?
+
+04:32.430 --> 04:32.910
+S3.
+
+04:33.710 --> 04:38.670
+So I'll just search here and I find a section for S3 bucket.
+
+04:39.110 --> 04:41.870
+If I scroll down I will find the code as well.
+
+04:42.830 --> 04:45.270
+I can just copy and paste it here.
+
+04:46.390 --> 04:46.990
+Abhishek.
+
+04:47.030 --> 04:49.830
+Instead of copy pasting, is there any other way?
+
+04:50.390 --> 04:58.550
+Definitely have this extension called GitHub Copilot, which will help you write code almost 2 to 3
+
+04:58.550 --> 04:59.390
+times faster.
+
+04:59.790 --> 05:08.910
+For example, if I just write resource C, copilot started thinking and it started helping me out.
+
+05:09.150 --> 05:17.910
+So if I just say AWS underscore S3 underscore bucket and close this, it will give me the code for S3
+
+05:17.910 --> 05:18.470
+bucket.
+
+05:19.190 --> 05:23.750
+So either go with AWS documentation or go with GitHub Copilot.
+
+05:23.790 --> 05:24.830
+Anything is fine.
+
+05:25.870 --> 05:29.670
+As you keep writing, you will get ready for interviews, right?
+
+05:29.710 --> 05:33.430
+Initially, nobody can write this code without looking at documentation.
+
+05:33.630 --> 05:35.790
+It is also foolish if you try to write.
+
+05:36.950 --> 05:39.390
+As you keep doing this, you will get good at it.
+
+05:39.390 --> 05:44.110
+And during your interviews you can explain what goes into the resource block.
+
+05:47.070 --> 05:49.390
+However, I'll change few things here.
+
+05:49.710 --> 05:54.950
+The first one I don't want to have the S3 bucket name.
+
+05:55.150 --> 06:02.760
+As you know, my TF something which is in the AWS documentation.
+
+06:03.080 --> 06:06.040
+I'll put it relevant to our project demo.
+
+06:06.960 --> 06:11.160
+Terraform ECS state bucket.
+
+06:13.200 --> 06:18.200
+And again, I don't even need tags so I'll remove it.
+
+06:19.240 --> 06:22.200
+Just I'll provide the lifecycle of the bucket.
+
+06:23.280 --> 06:23.800
+Right.
+
+06:24.320 --> 06:29.480
+So I'll just say lifecycle and prevent destroy as false.
+
+06:30.440 --> 06:32.760
+But Abhishek how do you know you need life cycle.
+
+06:32.960 --> 06:35.680
+So this comes with practice.
+
+06:36.040 --> 06:42.840
+So before you actually start writing the Terraform things, you should have knowledge of the cloud provider.
+
+06:43.920 --> 06:48.720
+That's why even in our DevOps roadmap, first I explain people to learn cloud.
+
+06:48.840 --> 06:50.880
+And only then come to Terraform.
+
+06:51.080 --> 06:54.840
+Because using Terraform you try to create resources on cloud.
+
+06:55.120 --> 06:57.920
+So you need to know the properties of those resources.
+
+06:58.400 --> 07:01.440
+In S3 bucket you should know there is something called lifecycle.
+
+07:01.760 --> 07:04.560
+In S3 bucket you should know there is something called versioning.
+
+07:06.320 --> 07:11.280
+Similarly, I'll say resource and I'll go back here.
+
+07:11.640 --> 07:13.400
+Search for DynamoDB.
+
+07:16.000 --> 07:16.200
+Okay.
+
+07:16.240 --> 07:16.960
+For DynamoDB.
+
+07:16.960 --> 07:22.480
+Also AWS has sample code, so I'll just copy it and paste it here.
+
+07:25.600 --> 07:29.280
+So in DynamoDB you don't need actually all of these right.
+
+07:29.560 --> 07:31.400
+So I'll get rid of the tags.
+
+07:31.760 --> 07:34.520
+This TTL all that attributes is not needed.
+
+07:34.800 --> 07:37.880
+I just need the attribute of type S.
+
+07:38.800 --> 07:42.480
+That is to mention the locking or the lock ID.
+
+07:45.120 --> 07:48.720
+Again the read capacity write capacity are also optional parameters.
+
+07:48.720 --> 07:51.040
+If you want you can have them.
+
+07:51.040 --> 07:55.280
+What is important is the name of DynamoDB.
+
+07:56.320 --> 08:04.130
+Let's provide the name of DynamoDB as Terraform state.
+
+08:05.210 --> 08:08.010
+Sorry, Terraform ECS state.
+
+08:08.010 --> 08:14.050
+I'm just trying to keep it in sync with S3 bucket and logs.
+
+08:15.850 --> 08:22.410
+One thing that you need to understand this is not the name of your bucket, or this is not name of your
+
+08:22.410 --> 08:23.210
+DynamoDB.
+
+08:23.730 --> 08:24.650
+Name of your bucket.
+
+08:24.690 --> 08:27.050
+Is this name of your DynamoDB?
+
+08:27.090 --> 08:28.450
+Is this.
+
+08:28.450 --> 08:34.290
+This is basically the name of the resource in the next lines of code.
+
+08:34.290 --> 08:39.890
+If you want to call this resource, or if you want to use something from this resource, you will use
+
+08:39.890 --> 08:41.810
+the resource name.
+
+08:41.850 --> 08:48.170
+Otherwise, resource name is not used, but it is only required if you want to call the resource in
+
+08:48.210 --> 08:49.410
+the future lines.
+
+08:50.450 --> 08:53.130
+It is mandatory to put the resource name.
+
+08:53.170 --> 08:56.290
+Okay, so again billing method.
+
+08:56.330 --> 09:04.940
+It's not good to have provision let's say pay per request and hash key.
+
+09:05.380 --> 09:09.100
+Let's use lock ID as the hash key.
+
+09:09.140 --> 09:10.500
+We don't need this as well.
+
+09:11.860 --> 09:12.220
+Cool.
+
+09:12.340 --> 09:20.580
+So this is the code for creating backend configuration both for state management and state locking.
+
+09:21.540 --> 09:27.100
+Let's go to our terminal and make sure we have the files here.
+
+09:31.460 --> 09:31.700
+Okay.
+
+09:31.700 --> 09:33.020
+Let's just go back.
+
+09:33.420 --> 09:36.700
+CD backend LRS.
+
+09:36.900 --> 09:37.540
+Perfect.
+
+09:37.940 --> 09:39.940
+So we have the main.tf here.
+
+09:40.260 --> 09:45.700
+And what I'm going to do is I'm going to run terraform init.
+
+09:47.020 --> 09:53.220
+I can also run this from Visual Studio Code by taking a terminal, but this is much more convenient.
+
+09:56.060 --> 09:57.540
+So what is Terraform init doing?
+
+09:57.740 --> 10:00.460
+First it is getting the getting the latest version of your provider.
+
+10:00.780 --> 10:07.620
+It is trying to see if you have authentication to the provider and if everything looks good.
+
+10:07.900 --> 10:10.100
+The Terraform init will be successful.
+
+10:11.940 --> 10:12.540
+Perfect.
+
+10:12.940 --> 10:14.820
+Now let's go for Terraform.
+
+10:15.580 --> 10:20.820
+Plan to see if both the resources are getting created.
+
+10:22.540 --> 10:28.420
+It's always good to run terraform plan before applying so that you can see the configuration.
+
+10:31.260 --> 10:39.620
+Okay, it says it will create S3 bucket and in DynamoDB it said all attributes must be included.
+
+10:39.980 --> 10:44.620
+Unused attribute user id I think I missed something here.
+
+10:44.820 --> 10:45.460
+Let's see.
+
+10:46.180 --> 10:48.860
+Okay, this should be lock ID.
+
+10:49.500 --> 10:51.940
+The attribute name should match the hash key.
+
+10:54.260 --> 10:55.540
+Let's try it one more time.
+
+10:59.270 --> 11:03.270
+This time it said, okay, it is going to create two resources.
+
+11:04.190 --> 11:06.990
+So we will proceed with Terraform apply.
+
+11:10.670 --> 11:14.270
+So this is where we will see if the resources will get created.
+
+11:15.590 --> 11:19.630
+So it said creating DynamoDB creating S3 bucket.
+
+11:19.950 --> 11:23.830
+Right now we don't have anything on the AWS account.
+
+11:25.950 --> 11:30.230
+So it created the DynamoDB.
+
+11:30.310 --> 11:32.870
+So it said creation complete for DynamoDB.
+
+11:33.270 --> 11:39.910
+Whereas for S3 bucket it said there is already a bucket with same name.
+
+11:39.950 --> 11:44.910
+Okay, this might be created while I was doing previous example.
+
+11:45.150 --> 11:52.350
+So what I'll do is I'll just go to my AWS account, search for S3.
+
+11:54.870 --> 12:01.960
+Probably it is also the case that You know, I did not use a very unique S3 bucket name.
+
+12:02.040 --> 12:02.480
+Yeah.
+
+12:02.840 --> 12:05.040
+So I don't have it in my account.
+
+12:05.040 --> 12:10.160
+But the problem is I should choose a much unique S3 bucket name.
+
+12:10.960 --> 12:18.200
+So I'll say Terraform demo X followed by a state bucket.
+
+12:18.200 --> 12:19.800
+Or let's use.
+
+12:22.720 --> 12:25.640
+State S3 hyphen bucket.
+
+12:26.800 --> 12:27.920
+Let's try this time.
+
+12:29.880 --> 12:31.640
+Terraform apply.
+
+12:37.080 --> 12:44.440
+So again it says it will create one resource, this time only one resource because DynamoDB is already
+
+12:44.440 --> 12:46.280
+created in the previous execution.
+
+12:48.840 --> 12:51.480
+Now it is trying to create the S3 bucket.
+
+12:51.920 --> 12:52.520
+Perfect.
+
+12:52.600 --> 12:57.080
+It created S3 bucket in this execution and DynamoDB in previous.
+
+12:58.120 --> 13:03.520
+So if we look at the AWS console, we can see S3 is created.
+
+13:04.760 --> 13:10.760
+And we can also see the DynamoDB table is created.
+
+13:11.240 --> 13:17.800
+So this is the DynamoDB table that just got created right.
+
+13:17.840 --> 13:18.680
+It's still loading.
+
+13:19.320 --> 13:19.960
+Perfect.
+
+13:20.080 --> 13:25.800
+And the partition key is lock ID which we provided in the Terraform code.
+
+13:27.280 --> 13:36.800
+So this is how we create the S3 bucket for remote backend and DynamoDB for locking using Terraform.
+
+13:37.760 --> 13:46.160
+In next lecture we will learn about modules and we will learn how to write Terraform code for VPC and
+
+13:46.160 --> 13:47.560
+ECS cluster creation.
+
+13:47.800 --> 13:49.560
+In the lecture after that.
+
+13:49.960 --> 13:51.320
+So we will learn about modules.
+
+13:51.320 --> 13:59.240
+And then we will write the actual Terraform code using this S3 bucket and DynamoDB for state management.

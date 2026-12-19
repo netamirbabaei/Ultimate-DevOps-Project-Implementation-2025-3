@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00.200 --> 00:01.040
+Hello everyone.
+
+00:01.360 --> 00:02.120
+Welcome back.
+
+00:02.920 --> 00:07.080
+In the previous lectures, we learned how to explain the project.
+
+00:07.480 --> 00:10.720
+We learned how to explain day to day activities.
+
+00:11.360 --> 00:15.960
+In this lecture, let's learn about one more important question.
+
+00:15.960 --> 00:19.000
+That is how to explain the challenges.
+
+00:20.040 --> 00:23.440
+Again, this is a favorite question of interviewers.
+
+00:23.880 --> 00:27.880
+So in this lecture let's learn how to answer that.
+
+00:28.760 --> 00:35.840
+My explanation will be based on the real time project that we have implemented in this Udemy course,
+
+00:35.840 --> 00:37.880
+so that you can relate more.
+
+00:38.960 --> 00:40.000
+Let's get started.
+
+00:41.080 --> 00:44.880
+Assuming I am in that situation, this is how I would answer.
+
+00:45.920 --> 00:54.000
+So I would say, as I explained you before, I work for multiple development teams and one of the issues
+
+00:54.200 --> 01:00.240
+that was open there, different microservices had different CI CD practices.
+
+01:00.920 --> 01:07.960
+This was because there was no DevOps engineer before I joined, and developers were basically writing
+
+01:08.200 --> 01:10.430
+CI CD to the best of their knowledge.
+
+01:10.990 --> 01:13.390
+And that created a lot of gap.
+
+01:14.350 --> 01:16.350
+Some of the ci CD was incomplete.
+
+01:16.470 --> 01:20.270
+Some of the services lacked a proper CI.
+
+01:20.310 --> 01:25.230
+Some of the services were not being deployed onto the clusters.
+
+01:25.830 --> 01:34.350
+So once I joined, I learned about all the microservices, how they are deployed currently, how CI
+
+01:34.350 --> 01:43.070
+is implemented currently, and I have taken the initiative to implement a robust CI CD process where
+
+01:43.470 --> 01:51.950
+I have used GitHub actions for CI, and I have used Argo CD for CD to convince the management and to
+
+01:51.950 --> 01:53.710
+convince the development team.
+
+01:54.070 --> 02:00.350
+I have taken two weeks of time to go through a microservice, which was a very critical microservice,
+
+02:00.350 --> 02:09.430
+and I implemented GitHub actions, CI and CD using Argo CD to demonstrate zero touch ci CD.
+
+02:10.270 --> 02:16.590
+This was very well appreciated because it was a very big challenge to the development teams and the
+
+02:16.590 --> 02:17.430
+management.
+
+02:18.380 --> 02:24.060
+Later, we took 3 to 4 months to propagate this to all the microservices.
+
+02:24.500 --> 02:31.300
+At this point, all of the microservices are implemented using GitHub actions as well as Argo CD.
+
+02:31.900 --> 02:33.980
+So this is one of the challenge that I faced.
+
+02:33.980 --> 02:38.300
+And I was really happy to solve this problem for my development teams.
+
+02:39.580 --> 02:40.540
+So simple right?
+
+02:40.900 --> 02:45.460
+Just explain what you have done in the project, but put that in the right words.
+
+02:46.300 --> 02:54.540
+Let me explain another scenario so you can explain about state locking and you can explain about remote
+
+02:54.540 --> 02:56.900
+backend in a efficient way.
+
+02:56.940 --> 02:58.100
+Let me show you how.
+
+02:59.740 --> 03:06.940
+When I joined this organization, the development teams were creating infrastructure changes manually.
+
+03:07.340 --> 03:10.780
+Some people were doing it through Terraform CLI.
+
+03:10.820 --> 03:18.500
+Fortunately, there was one particular microservice for which they started creating infrastructure using
+
+03:18.540 --> 03:19.220
+Terraform.
+
+03:19.980 --> 03:28.700
+So what I have done, I have taken up that microservice where Infrastructure was implemented, but it
+
+03:28.700 --> 03:36.500
+was lacking remote back end, and it was also lacking the state locking implementation, because of
+
+03:36.500 --> 03:38.380
+which the developers were confused.
+
+03:38.460 --> 03:44.580
+Sometimes the Terraform state was not updated because they lacked the knowledge of state locking.
+
+03:44.900 --> 03:47.100
+They were facing issues while running Terraform.
+
+03:47.580 --> 03:56.260
+So again, I did a proof of concept to show how to set up remote backend and state locking, and eventually
+
+03:56.300 --> 04:05.380
+I transitioned the entire infrastructure, some of which was in AWS CLI, some of which was in AWS CloudFormation
+
+04:05.380 --> 04:07.580
+templates to terraform.
+
+04:08.380 --> 04:15.620
+Now, all of the projects or all of the microservices infrastructure is created through Terraform.
+
+04:15.620 --> 04:23.180
+And right now I am working on modularization of Terraform because the infrastructure is huge.
+
+04:23.660 --> 04:32.940
+I have already implemented 80% of modularization where VPC module, EC module, all of this is implemented.
+
+04:33.260 --> 04:36.050
+Currently I am working on the rest 20%.
+
+04:36.730 --> 04:41.490
+So this is one of the challenge and how I addressed it for my organization.
+
+04:42.810 --> 04:48.170
+This way you can talk about anything that you have learned during this project.
+
+04:48.170 --> 04:50.530
+We learned about Distroless images.
+
+04:50.730 --> 04:54.890
+We learned about implementing security in the CI CD pipelines.
+
+04:54.890 --> 04:56.490
+We learned about GitOps.
+
+04:56.490 --> 05:03.690
+You can talk about all of these only when you learn and implement these things practically, you get
+
+05:03.690 --> 05:05.410
+the confidence.
+
+05:05.410 --> 05:12.770
+I'm able to speak this confidently because I did this multiple times and I do it day in, day out.
+
+05:12.770 --> 05:18.050
+You will also get this confidence if you do it multiple times, right?
+
+05:18.090 --> 05:25.530
+I hope you enjoyed the Udemy course, and I hope you got good insights on how to present yourself during
+
+05:25.530 --> 05:28.490
+the interviews and also resume preparation.
+
+05:29.250 --> 05:30.770
+See you all on the other side.
+
+05:30.770 --> 05:37.850
+If you have any questions, you can email me with your questions or you can put that in the Udemy.
+
+05:38.690 --> 05:40.810
+Thank you so much for watching the course.
+
+05:40.850 --> 05:42.170
+See you all next time.
+
+05:42.210 --> 05:42.730
+Abhishek.
+
+05:42.930 --> 05:43.570
+Signing off.

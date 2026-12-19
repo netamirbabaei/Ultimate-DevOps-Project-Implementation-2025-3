@@ -1,0 +1,312 @@
+1
+0.00 --> 4.88
+Abhishek, when we were doing Docker practical implementation,
+
+2
+4.88 --> 7.74
+we first learned about Docker lifecycle,
+
+3
+7.74 --> 12.82
+which made writing Docker files or creating containers easier.
+
+4
+12.82 --> 17.26
+In the same way, can we also learn about Terraform lifecycle?
+
+5
+17.26 --> 20.96
+Definitely yes. Just like Docker,
+
+6
+20.96 --> 23.00
+Terraform also has a lifecycle,
+
+7
+23.00 --> 29.32
+where the Terraform lifecycle is categorized into three stages,
+
+8
+29.48 --> 35.52
+where the first one is called as Terraform init,
+
+9
+37.80 --> 45.40
+and the second stage of the lifecycle is Terraform plan.
+
+10
+47.84 --> 54.44
+The final stage of the Terraform lifecycle is Terraform apply.
+
+11
+55.44 --> 62.68
+Of course, all this will kick in once you write the Terraform code,
+
+12
+62.68 --> 68.80
+which is written in HCL, which is HashiCorp language.
+
+13
+68.80 --> 71.60
+Once you write the Terraform files,
+
+14
+71.60 --> 75.64
+let's say in a folder called Terraform or we create a folder
+
+15
+75.64 --> 81.12
+called EKS in our local machine or on our laptop,
+
+16
+81.36 --> 85.64
+and within that EKS, assume you wrote Terraform files,
+
+17
+85.64 --> 88.16
+let's call it as main.tf.
+
+18
+88.16 --> 93.08
+Once you write this, you will first use Terraform init.
+
+19
+94.52 --> 99.06
+So we already downloaded and installed Terraform
+
+20
+99.06 --> 100.76
+on our EC2 instance.
+
+21
+100.76 --> 103.56
+Similarly, we will also do it on our local machine,
+
+22
+104.44 --> 108.48
+and then we will run Terraform init,
+
+23
+109.48 --> 114.20
+where Terraform init will initialize the project.
+
+24
+114.20 --> 118.04
+The name init says initialization of your Terraform project.
+
+25
+119.00 --> 123.28
+That will include, let's say you're connecting to AWS.
+
+26
+123.28 --> 127.40
+So the AWS provider-related information
+
+27
+127.40 --> 129.48
+or the connection-related initialization,
+
+28
+130.36 --> 133.04
+and let's say there is something called backend,
+
+29
+133.04 --> 134.72
+which you will learn.
+
+30
+134.72 --> 137.44
+There is any backend-related configuration
+
+31
+137.48 --> 138.96
+that will be initialized.
+
+32
+138.96 --> 142.84
+So typically just verifying all the initialization things
+
+33
+142.84 --> 145.92
+are correct is done in Terraform init.
+
+34
+147.36 --> 149.92
+Then the next stage,
+
+35
+149.92 --> 153.52
+once you find the initialization is successful
+
+36
+153.52 --> 156.72
+and there are no syntax-related errors
+
+37
+156.72 --> 159.60
+or there are no semantics-related errors
+
+38
+159.60 --> 162.22
+or there is no linting issues,
+
+39
+162.22 --> 165.36
+once all of this is done in the Terraform init,
+
+40
+165.36 --> 168.54
+then you will run Terraform plan,
+
+41
+169.44 --> 174.14
+which is somewhat can be understood as dry run,
+
+42
+174.14 --> 177.12
+because when you run Terraform plan,
+
+43
+177.12 --> 179.80
+it will tell you whatever the code
+
+44
+179.80 --> 181.48
+that you have written in HCL,
+
+45
+181.48 --> 183.32
+the Terraform plan command says,
+
+46
+183.32 --> 186.92
+okay, if you are going to apply this configuration
+
+47
+186.92 --> 189.56
+as part of the next step or next stage,
+
+48
+190.76 --> 192.56
+plan will tell you that, okay,
+
+49
+192.56 --> 194.96
+this is something that is going to happen.
+
+50
+194.96 --> 199.64
+So if you run Terraform apply, it will create a VPC,
+
+51
+199.64 --> 203.52
+it will create components of VPC, it will create EKS.
+
+52
+203.52 --> 206.72
+So you can use plan as just a dry run
+
+53
+206.72 --> 210.08
+to understand if you have written the right
+
+54
+210.08 --> 212.16
+or the expected code.
+
+55
+212.16 --> 214.76
+So that's why it is similar to dry run.
+
+56
+216.38 --> 219.24
+And finally, Terraform apply,
+
+57
+219.24 --> 223.48
+where apply means as the name suggests,
+
+58
+223.64 --> 227.80
+it will, unlike plan, where plan will just inform you
+
+59
+227.80 --> 230.28
+that, okay, these resources will be created,
+
+60
+230.28 --> 234.16
+when you run apply, they will be actually created
+
+61
+234.16 --> 239.04
+or Terraform will make API calls with AWS in this case
+
+62
+239.04 --> 241.92
+and start creating the resources.
+
+63
+242.84 --> 244.80
+End of the day, Terraform uses API calls
+
+64
+244.80 --> 246.00
+with the cloud provider.
+
+65
+246.00 --> 248.48
+So when you run Terraform apply,
+
+66
+248.48 --> 251.68
+it actually creates the resources.
+
+67
+251.68 --> 255.28
+Plan is to understand, that's why it's like a dry run.
+
+68
+256.16 --> 257.64
+Here, it will only inform you
+
+69
+257.64 --> 259.56
+that these resources will be created,
+
+70
+259.56 --> 263.44
+but apply will actually apply the configuration.
+
+71
+263.44 --> 266.48
+So these are the different stages
+
+72
+266.48 --> 270.16
+or life cycle of Terraform.
+
+73
+270.16 --> 272.72
+When we write the HCL files
+
+74
+272.72 --> 276.28
+and when we start creating infrastructure on AWS
+
+75
+276.28 --> 279.80
+for this project, we will also follow the same things.
+
+76
+279.84 --> 283.28
+First stage, second stage, and third stage.
+
+77
+284.28 --> 285.56
+So this is for this lecture.
+
+78
+285.56 --> 287.64
+Let's meet in the next one.
+

@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00.520 --> 00:07.600
+So as you can see, after roughly 20 minutes, the VPC and ECS cluster got created.
+
+00:07.600 --> 00:09.880
+I think it was roughly 15 minutes.
+
+00:10.440 --> 00:14.480
+And this totally depends on network latency and multiple things.
+
+00:15.000 --> 00:20.160
+So during plan it said it is going to create 32 resources.
+
+00:20.160 --> 00:26.040
+So you should verify after apply it created the 32 instances or resources or not.
+
+00:26.440 --> 00:29.240
+And you should also verify these particular things.
+
+00:29.840 --> 00:32.240
+Uh what is changed and what is destroyed.
+
+00:32.880 --> 00:35.920
+Because we are doing it for the first time, there will not be any changes.
+
+00:36.120 --> 00:42.920
+Mostly the resources are just added and this information got printed from the outputs.
+
+00:43.680 --> 00:44.120
+Right.
+
+00:44.280 --> 00:48.720
+So the outputs.tf that we have that we mentioned.
+
+00:48.720 --> 00:54.040
+So we asked for vpc id, we asked for cluster name and we asked for cluster end point.
+
+00:54.720 --> 00:56.360
+So it provided all the details.
+
+00:56.440 --> 00:59.880
+But let's double check by going to
+
+01:03.320 --> 01:05.080
+So this is my AWS.
+
+01:05.280 --> 01:13.040
+I'll just search for ECS and let's see in US West two region if I have a ECS cluster.
+
+01:14.160 --> 01:16.560
+So Oregon US West two.
+
+01:17.000 --> 01:20.520
+And this is the cluster which just got created 12 minutes ago.
+
+01:21.960 --> 01:28.280
+So it was 12 minutes ago because, you know, uh, by the time I checked back, if the cluster got created,
+
+01:28.680 --> 01:31.480
+it was roughly, uh, ten minutes I checked late.
+
+01:33.120 --> 01:33.480
+Cool.
+
+01:33.760 --> 01:38.600
+So the version is 1.3, which we mentioned in the variables.tf.
+
+01:40.400 --> 01:43.240
+If you go to networking, you will also see the VPC.
+
+01:43.520 --> 01:50.040
+So 0889, which is exactly the same thing if you just copy it and search.
+
+01:51.640 --> 01:52.080
+Right.
+
+01:52.200 --> 01:56.040
+So we got the ECS cluster created.
+
+01:56.040 --> 02:01.030
+We got the VPC created and that got created.
+
+02:02.390 --> 02:05.510
+I mean, X cluster got created in the VPC that we mentioned.
+
+02:06.070 --> 02:11.590
+Again, if you go to the VPC, you can find all the things the VPC components which.
+
+02:11.990 --> 02:17.070
+You ask Terraform to create such as private subnet public subnet route tables.
+
+02:18.150 --> 02:23.070
+If you just look at this you will find everything that you asked it to create.
+
+02:23.110 --> 02:23.910
+Subnets.
+
+02:23.950 --> 02:24.790
+Route tables.
+
+02:25.030 --> 02:29.910
+Route table, association, internet gateway and Nat gateway.
+
+02:29.950 --> 02:34.550
+Make sure if you are not proceeding with the next videos today, right?
+
+02:34.550 --> 02:41.550
+If you are going to take time for the next lectures, make sure you run Terraform destroy because EKS
+
+02:41.550 --> 02:43.230
+cluster is going to cost you.
+
+02:43.670 --> 02:51.510
+So make sure you delete the resources like EKS, Nat, internet gateway and everything in the VPC just
+
+02:51.510 --> 02:55.190
+by running this one command Terraform destroy.
+
+02:56.990 --> 02:57.750
+So this is it.
+
+02:57.870 --> 03:06.510
+Now we are done with yet another section which is infrastructure as code using Terraform.
+
+03:07.070 --> 03:12.550
+And this was awesome section because we really learned a lot of things about.
+
+03:12.590 --> 03:13.150
+Terraform.
+
+03:13.830 --> 03:17.390
+If you want to learn more about Terraform like Abhishek I want.
+
+03:17.430 --> 03:19.190
+To learn Terraform from scratch.
+
+03:19.790 --> 03:21.510
+So we have ten videos.
+
+03:21.550 --> 03:23.150
+Terraform zero to hero series.
+
+03:23.310 --> 03:28.510
+I'll put the link in the description where you will learn Terraform right from zero.
+
+03:28.830 --> 03:33.070
+And you will become a hero in Terraform.
+
+03:33.110 --> 03:33.510
+Cool.
+
+03:33.510 --> 03:35.390
+So this is for section eight.
+
+03:35.590 --> 03:42.950
+In the next section we will focus on how to access this EKS cluster, which is going to be a short section
+
+03:42.950 --> 03:50.910
+where I will tell you how to access this EKS cluster from your terminal using eksctl and kubectl.
+
+03:51.830 --> 03:58.950
+Then we will proceed with deployment of this microservice architecture application onto Kubernetes.
+
+03:58.990 --> 04:00.230
+See you all in the next section.
+
+04:00.390 --> 04:01.110
+Bye bye.

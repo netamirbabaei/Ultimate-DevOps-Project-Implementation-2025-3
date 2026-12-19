@@ -1,0 +1,116 @@
+1
+0.00 --> 8.40
+So, after 6 to 7 hours, now when I try to check my laptop or the local machine, not
+
+2
+8.40 --> 10.40
+easy to instance.
+
+3
+10.40 --> 16.32
+I can see that the DNS records are updated, so it took almost 6 to 7 hours.
+
+4
+16.32 --> 28.56
+Now if I run ns lookup www.abhishekviramalla.shop, so you should actually access www. because
+
+5
+28.56 --> 37.60
+we updated route 53 alias in the same way, so I can see the IP addresses.
+
+6
+37.60 --> 43.68
+It's still not updated in easy to instance, but I can see it on my laptop.
+
+7
+43.68 --> 51.22
+We did one simple mistake, that is if we go to the easy to instance, where we have
+
+8
+51.22 --> 59.50
+the kubernetes manifest, what we need to do was in the ultimate DevOps project, followed
+
+9
+59.50 --> 71.42
+by kubernetes, frontend proxy, ingress.yml.
+
+10
+71.42 --> 81.14
+In this file, we should actually update the hostname.
+
+11
+81.14 --> 89.14
+The hostname should actually be updated as www.abhishekviramalla.shop, because we use
+
+12
+89.14 --> 92.26
+the same alias name in the route 53.
+
+13
+92.26 --> 97.86
+So I missed this part when I explained the previous lecture, but that's okay.
+
+14
+97.86 --> 107.18
+We will save this ingress file and we will just run kubectl apply-f ingress.yml and
+
+15
+107.18 --> 113.30
+once you do this, just wait for a couple of minutes for ingress controller to pick
+
+16
+113.30 --> 120.90
+up this configuration and you can go to the browser and this time when you run
+
+17
+120.90 --> 127.86
+the command, www.abhishekviramalla.shop.
+
+18
+127.86 --> 132.10
+In your case, whatever is your domain, if you just run that command, you should
+
+19
+132.10 --> 136.94
+be able to access the hotel demo project.
+
+20
+136.94 --> 141.38
+So make sure you understand it's going to take time.
+
+21
+141.38 --> 144.86
+In my case, it almost took six to seven hours.
+
+22
+144.86 --> 148.82
+In your case, it might take two to three hours as well, or it might take a complete
+
+23
+148.82 --> 150.58
+day also.
+
+24
+150.58 --> 155.30
+And also make sure you correct the ingress.yml file accordingly.
+
+25
+155.30 --> 159.30
+I missed while I was explaining the previous lecture.
+
+26
+159.30 --> 167.14
+It should have been www because we updated the route 53 alias in the same way.
+
+27
+167.14 --> 168.14
+That's it.
+
+28
+168.14 --> 172.98
+So we were able to finally check the project on the custom domain.
+
+29
+172.98 --> 174.70
+See you all in the next section.
+

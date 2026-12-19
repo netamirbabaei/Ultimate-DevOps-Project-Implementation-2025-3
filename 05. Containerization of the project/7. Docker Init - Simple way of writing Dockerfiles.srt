@@ -1,0 +1,168 @@
+1
+0.00 --> 8.42
+Hello everyone. Welcome back. In this lecture, we will learn about Docker in it, which is
+
+2
+8.42 --> 16.08
+a magical way of writing Docker files. So let's say you already learned Docker through
+
+3
+16.08 --> 23.66
+our Docker zero to hero free YouTube course or from other sources and you know how to
+
+4
+23.66 --> 31.78
+containerize a Java application, go application, Python, but you are given a task to containerize
+
+5
+31.78 --> 39.32
+a completely new programming language. Let's say rust. In this example, we have a rust
+
+6
+39.32 --> 45.42
+application as well in the example project, which is shipping service. So let's say
+
+7
+45.42 --> 51.24
+you are given this service and asked to containerize for that you have something
+
+8
+51.24 --> 58.72
+called as Docker in it, which can magically write the Docker files for you. However,
+
+9
+58.72 --> 67.96
+there is one important thing to note that is Docker in it does not work on your easy
+
+10
+67.96 --> 78.36
+to instance because Docker in it only comes with Docker desktop. So you can use Docker
+
+11
+78.36 --> 85.30
+in it, but on your personal machine or you know on your organizational laptop as well.
+
+12
+85.30 --> 90.60
+But only thing is that it should have Docker desktop installed. It doesn't matter
+
+13
+90.60 --> 97.62
+if it's a Linux machine, Windows machine or even a Mac OS. So you can actually
+
+14
+97.62 --> 104.58
+use it with Docker desktop. So on my easy to instance, if I run Docker in it,
+
+15
+104.58 --> 112.94
+it says in it is not a Docker command. So what I can do is I can go to my personal
+
+16
+112.94 --> 122.86
+machine, which is my laptop and I will switch to the directory SRC shipping service.
+
+17
+122.86 --> 132.14
+Here I will write the Docker in it command. So it says hey looks like a Docker file
+
+18
+132.14 --> 136.58
+already exists in the project because in the demo project we already have the Docker files.
+
+19
+136.58 --> 142.74
+I can just say overwrite that. Okay, see how simple is writing Docker files.
+
+20
+142.74 --> 149.58
+Do you want to overwrite them? Yes, let's say. So the first question it asks is what
+
+21
+149.58 --> 156.30
+is the programming language? So it already detected that the programming language is
+
+22
+157.06 --> 165.18
+So it says do you want to select this option? Yes, let me select what version of Rust do you want to use?
+
+23
+165.18 --> 175.90
+So here I can simply search for latest version of Rust. So it says the latest version of Rust is 1.86.
+
+24
+175.90 --> 185.10
+So I can go back and say 1.86.0 or a previous version 1.85.0.
+
+25
+185.10 --> 194.02
+Then it says that, you know, the default one is SRC main.rs file. Okay.
+
+26
+194.02 --> 198.26
+What port do you want to use for your server to listen on?
+
+27
+198.26 --> 204.26
+Just like we provided in the previous examples, let's provide one here 7077.
+
+28
+205.22 --> 210.10
+That's it. Now we have the Docker file created, right?
+
+29
+210.10 --> 215.66
+So this is the Docker file that is created by Docker in it.
+
+30
+215.66 --> 225.10
+If I do WIM Docker file. See it also created a multi-stage Docker file with all the best practices.
+
+31
+225.10 --> 232.26
+We use the port 7077. It picked that up and you know, it says that this is the Docker file.
+
+32
+233.02 --> 244.82
+However, you need to have some prior experience with Docker or writing Docker files because in case you run into any issues while executing this.
+
+33
+245.98 --> 253.02
+We can also try by running Docker build to see if the application gets built.
+
+34
+253.66 --> 259.82
+Cool. So the Docker image is actually getting built with the Docker file that is provided.
+
+35
+259.82 --> 268.42
+Okay, we ran into an error saying the base image, the version that we provided, Rust 1.85-alpine not found.
+
+36
+268.42 --> 274.62
+So what we will do is we will update the Docker file and let's pick up a little older version.
+
+37
+274.82 --> 286.62
+So what I'll do here is I will change the Rust version maybe to 1.76 and we don't need any specific distribution here.
+
+38
+286.62 --> 298.22
+So let's also get rid of Alpine. So instead of directly defining the version, it took an environment variable, better practice and a Docker argument actually.
+
+39
+298.42 --> 300.42
+Okay, let's try it again.
+
+40
+303.42 --> 310.22
+So after making a couple of more changes, the Docker image was actually built successfully.
+
+41
+310.22 --> 319.62
+But the intention is to tell you there is something called Docker in it, which can help you writing the Docker files for programming.
+
+42
+319.62 --> 329.82
+But the intention is to tell you there is something called Docker in it, which can help you writing the Docker files for programming languages it supports.
+

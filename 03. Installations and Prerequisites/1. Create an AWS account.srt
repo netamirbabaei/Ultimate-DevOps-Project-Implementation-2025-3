@@ -1,0 +1,344 @@
+1
+0.00 --> 8.62
+So in this lecture we will learn how to create a new AWS account and also I will address
+
+2
+8.62 --> 14.80
+some of the frequently asked questions about AWS billing.
+
+3
+14.80 --> 22.00
+To start with just search for AWS account and click on the very first link that you
+
+4
+22.00 --> 23.00
+see.
+
+5
+23.00 --> 30.24
+To the top right you will find a button create an AWS account.
+
+6
+30.24 --> 38.36
+Just click on that and we will be on the landing page to create a new AWS account.
+
+7
+38.36 --> 44.08
+The entire process is going to take 10 to 15 minutes and as a prerequisite you need
+
+8
+44.08 --> 48.68
+to have your debit card or credit card.
+
+9
+48.68 --> 55.40
+If it is a debit card it should be international debit card because AWS does not allow some
+
+10
+55.40 --> 62.80
+of the local debit cards and you also need an identity proof.
+
+11
+62.80 --> 67.28
+So we will start with using email address.
+
+12
+67.28 --> 75.06
+So we need to provide email address that we haven't used for any previous AWS accounts.
+
+13
+75.06 --> 82.18
+If this is your first account then you can go with any of your gmail address.
+
+14
+82.18 --> 92.48
+So I will use one of my gmail address here and let me call this AWS account as devops
+
+15
+92.48 --> 95.42
+demo environment.
+
+16
+95.42 --> 102.10
+Verify email address so AWS will send you a verification code.
+
+17
+102.10 --> 107.62
+So you should put the details in this particular field.
+
+18
+107.62 --> 114.06
+So once it's verified it says that ok your email address has been successfully verified.
+
+19
+114.06 --> 117.96
+Now it's time to create a root user password.
+
+20
+117.96 --> 123.20
+So root user password is the owner of this AWS account.
+
+21
+123.20 --> 129.28
+So it will have the complete administrative access to this entire AWS account.
+
+22
+129.28 --> 134.34
+Even if you are working in an organization so this will be the super user and you
+
+23
+134.34 --> 141.62
+are going to create IAM which is nothing but individual user accesses and grant them
+
+24
+141.62 --> 149.74
+permissions using this user or using any other admin user that you are going to create.
+
+25
+149.74 --> 157.04
+So root user password let me put something here ok so I created the root user password
+
+26
+157.04 --> 166.42
+which is step one and now as we go to step two so how do you plan to use this AWS account?
+
+27
+166.42 --> 171.98
+Make sure to select personal if you are using for demo or any personal project purpose
+
+28
+171.98 --> 174.78
+and you should also provide the full name.
+
+29
+174.78 --> 182.38
+In my case I provide the full name as Abhishek Viramalla and also your mobile
+
+30
+182.38 --> 190.42
+number is required so you should submit that.
+
+31
+190.42 --> 198.04
+Select the country and make sure you provide the address related information that was
+
+32
+198.04 --> 199.64
+step two.
+
+33
+199.64 --> 205.48
+Now in step three this is where we provide the billing information and lot of people
+
+34
+205.48 --> 213.44
+have questions about the AWS billing that is Abhishek will I be debited automatically
+
+35
+213.44 --> 220.72
+like let's say I use some resources on AWS will I be billed and charged from my
+
+36
+220.72 --> 222.80
+card automatically?
+
+37
+222.80 --> 230.78
+So you need to understand that you get a free AWS tier and within the free tier
+
+38
+230.78 --> 237.16
+only certain resources to certain amount are accessible for free.
+
+39
+237.16 --> 242.76
+So you can find that information just search for AWS free tier and you will go to this
+
+40
+242.76 --> 250.36
+page where you can see which AWS service is free for what duration and to how much
+
+41
+250.36 --> 258.20
+extent for example Amazon EC2 instance is free for 12 months but you can only
+
+42
+258.20 --> 266.00
+use 750 hours and the condition is you can only use the instance type of T2 micro or
+
+43
+266.00 --> 274.72
+T3 micro similarly S3 bucket, RDS, DynamoDB so there are lot of services that are available
+
+44
+274.72 --> 284.14
+in the AWS free tier but beyond a particular limit those resources are not actually free.
+
+45
+284.14 --> 291.16
+Now so Abhishek what if I cross this extent let's say instead of EC2 instance of type
+
+46
+291.16 --> 296.02
+T2 micro what if I use T2 large?
+
+47
+296.02 --> 302.48
+For sure the project that we are doing right now you cannot use T2 micro so we are going
+
+48
+302.48 --> 310.22
+to use T2 large and you will be billed as per your usage however AWS does not
+
+49
+310.30 --> 320.18
+charge or AWS cannot actually deduct automatically from your card because AWS is not authorized
+
+50
+320.18 --> 329.14
+or it cannot actually deduct money directly from your account you need to pay the billed
+
+51
+329.14 --> 337.90
+amount as per AWS in case you fail to do that your account will be suspended after
+
+52
+337.90 --> 340.66
+multiple reminders.
+
+53
+340.66 --> 350.46
+Abhishek is there any way that you know sometimes I use resources without actual intention of
+
+54
+350.46 --> 357.10
+using it like probably you know I actually wanted to use a T2 micro but I happen to
+
+55
+357.10 --> 362.70
+use T2 medium is there any way I can request AWS for a waiver?
+
+56
+363.50 --> 370.02
+You can actually request AWS for a waiver again just search for AWS support and create a
+
+57
+370.02 --> 377.50
+support ticket with them explain your problem 99% of chances AWS is going to waive off
+
+58
+377.50 --> 382.92
+because they are super friendly in terms of learners if you are actually learning
+
+59
+382.92 --> 389.06
+something practicing something on AWS and if your concern is genuine they actually
+
+60
+389.06 --> 394.82
+waive off your charges in case your charges are not waived off and even after multiple
+
+61
+394.82 --> 401.26
+reminders if you are not paying your account will be suspended but AWS cannot deduct
+
+62
+401.26 --> 409.34
+from your card so once you submit your debit or credit card details so AWS authenticates
+
+63
+409.34 --> 415.94
+your card details so it prompts up a page where you know you need to provide the
+
+64
+415.94 --> 424.94
+OTP and AWS deducts two rupees in Indian currency or it can be one or two dollars in the US
+
+65
+424.94 --> 432.02
+or any equivalent in your currencies once your account is created and once AWS authenticates
+
+66
+432.02 --> 437.78
+you you will get that amount back that is AWS credits back the amount to your
+
+67
+437.78 --> 445.66
+account perfect so the next step is to confirm your identity is it for personal use academic
+
+68
+445.66 --> 451.82
+or research so I'm going to use it for my personal use if you are a student you can also
+
+69
+451.82 --> 462.14
+select academic ownership type is individual and any valid document because I'm in India
+
+70
+462.14 --> 469.90
+so it asked me for valid India document type so I can provide my PAN card as a valid document
+
+71
+469.90 --> 476.30
+and once you are done with your identity verification the previous step the next step
+
+72
+476.30 --> 485.74
+is to confirm your identity through either a text message or voice call and once that done
+
+73
+485.74 --> 492.86
+as the final step you need to select which option you want to go for so basic support which is
+
+74
+492.86 --> 499.70
+free this is about the AWS support plan like in case you need any help from AWS support you
+
+75
+499.70 --> 504.22
+want to create a ticket with them and you know you want to help them with understanding
+
+76
+504.22 --> 510.58
+any of the AWS services so I'll go with the basic support free where you know I can still
+
+77
+510.58 --> 517.66
+create an account or sorry a ticket with AWS but if you need a developer support or
+
+78
+517.66 --> 525.12
+a business support typically which organizations go for so basic support click on it and
+
+79
+525.12 --> 534.82
+complete the sign up let me tell you a fun fact while I just completed my AWS account
+
+80
+535.26 --> 542.98
+sign up AWS has already credited the two rupees Indian currency which got deducted from my
+
+81
+542.98 --> 549.14
+account or debited from my account so AWS is that fast and now you can just click
+
+82
+549.14 --> 557.18
+on go to AWS management console sign into the console and you can sign in with the
+
+83
+557.18 --> 563.62
+root user and password that you used for creating the account so the root user
+
+84
+563.62 --> 570.50
+name will be the Gmail address that you have used and the password will actually be the root
+
+85
+570.50 --> 576.54
+password that you set up during the account creation so this is all about AWS account
+
+86
+576.54 --> 581.74
+creation and I hope your questions about the billing is also clarified
+

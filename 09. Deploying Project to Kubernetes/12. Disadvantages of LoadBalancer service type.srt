@@ -1,0 +1,480 @@
+1
+0.00 --> 3.00
+Hello everyone, welcome back.
+
+2
+3.00 --> 10.04
+In the last lecture we learnt how to deploy the project on EKS and access it from the
+
+3
+10.04 --> 14.68
+browser using load balancer service type.
+
+4
+14.68 --> 21.16
+In this lecture let's understand the cons of taking this approach that is what are
+
+5
+21.16 --> 29.36
+the negative sides of taking this approach and how we can improve that.
+
+6
+29.36 --> 35.28
+This is a one minute overview of what we did in the last lecture.
+
+7
+35.28 --> 45.88
+So we created a service of type load balancer and this instruction was taken by API server.
+
+8
+45.88 --> 57.16
+It passed this information to the cloud control manager CCM and this got in contact with
+
+9
+57.16 --> 66.16
+AWS because our cloud provider is AWS and AWS generated a load balancer and then this
+
+10
+66.16 --> 72.32
+IP address is attached to the service of type load balancer.
+
+11
+72.32 --> 77.32
+Now anybody from the external world can access to this service.
+
+12
+77.32 --> 80.44
+So this is what has happened.
+
+13
+80.44 --> 83.60
+Now there are few downsides.
+
+14
+83.60 --> 92.40
+First one, if you look at this entire thing the load balancer that got created is not
+
+15
+92.40 --> 96.36
+created declaratively.
+
+16
+96.36 --> 103.32
+That means the configuration of the load balancer itself is not declarative.
+
+17
+103.32 --> 107.24
+So assume if you look at the project.
+
+18
+107.24 --> 112.36
+So now this got created with HTTP which is out of the box.
+
+19
+112.36 --> 120.08
+Let's say my manager asked me to make this load balancer HTTPS.
+
+20
+120.08 --> 124.36
+So I will go to ACM I will try to add some certificates and I will try to make
+
+21
+124.36 --> 126.68
+it HTTPS.
+
+22
+126.68 --> 134.36
+So I will modify the load balancer configuration going to the AWS console because I cannot
+
+23
+134.40 --> 138.60
+do that from the Kubernetes service manifest.
+
+24
+138.60 --> 143.48
+Everything that is available in the service manifest is just the service type.
+
+25
+143.48 --> 148.98
+So I can only say the service type has to be the load balancer and AWS is creating
+
+26
+148.98 --> 151.50
+this load balancer for me.
+
+27
+151.50 --> 155.64
+Any configuration change that I make here I might be changing the network mapping,
+
+28
+155.64 --> 158.44
+security, health check, target instances.
+
+29
+158.44 --> 160.80
+I am not doing it declaratively.
+
+30
+160.80 --> 168.22
+That is I am updating it from UI and two days later if someone wants to understand
+
+31
+168.22 --> 172.44
+what I changed they will not have a track.
+
+32
+172.44 --> 177.40
+Because it is created by cloud control manager and I updated it manually.
+
+33
+177.40 --> 182.36
+I cannot update that you know I cannot go to the Kubernetes service manifest
+
+34
+182.36 --> 188.80
+and say hey I want to update the maybe the certificates.
+
+35
+188.80 --> 196.76
+I want to make it HTTPS so I want to update these certificates that is not possible.
+
+36
+196.76 --> 201.80
+Because by default it can only create HTTPS when I do it load balancer service type and
+
+37
+201.80 --> 207.16
+if you want to make it HTTPS just as an example I have to make that change manually
+
+38
+207.16 --> 209.98
+and I have to keep a track of it.
+
+39
+209.98 --> 211.72
+Someone else might not know it.
+
+40
+211.72 --> 216.04
+So that is called lack of declarative approach.
+
+41
+216.04 --> 219.00
+Load balancers are very very powerful.
+
+42
+219.00 --> 227.44
+If you take load balancer like F5 or if you take a simple Nginx even they have thousands
+
+43
+227.44 --> 229.34
+of properties.
+
+44
+229.34 --> 233.32
+That means you can configure thousands of things on load balancer.
+
+45
+233.32 --> 240.88
+It can be the load balancer algorithm like round robin or weighted ratio based or
+
+46
+240.88 --> 247.80
+it can be things like making the load balancer HTTPS by adding TLS.
+
+47
+247.80 --> 253.52
+Nothing of that is supported by Kubernetes service type.
+
+48
+253.52 --> 258.00
+So this is one drawback which is actually a major drawback because you don't have
+
+49
+258.00 --> 263.30
+the control on the load balancer that is created for your service.
+
+50
+263.30 --> 268.66
+Second thing it is also not very cost effective.
+
+51
+268.66 --> 274.72
+In our project we just have one micro service if you see only front end proxy has external
+
+52
+274.72 --> 278.84
+access rest all are within the internal network.
+
+53
+278.84 --> 280.74
+In these cases it's totally fine.
+
+54
+280.74 --> 287.70
+It doesn't matter in terms of cost but assume when there are 10 services that needs
+
+55
+287.70 --> 294.94
+to have external access then you will go to 10 services and for 10 services you
+
+56
+294.94 --> 301.38
+will change the service type to load balancer because of that AWS like this entire process
+
+57
+301.38 --> 308.94
+will create 10 load balancer and they are very costly.
+
+58
+308.94 --> 313.08
+Instead you could have created one load balancer and in the load balancer you can
+
+59
+313.08 --> 317.56
+assign different target groups.
+
+60
+317.56 --> 323.68
+So even that flexibility by default is not available so it's not cost effective.
+
+61
+323.68 --> 330.58
+To some extent it might be there but you know it's not as flexible and it is a very
+
+62
+330.58 --> 334.52
+cost ineffective approach.
+
+63
+334.52 --> 342.60
+So this is the second thing cost ineffectiveness and there is also one more thing when it
+
+64
+342.60 --> 348.68
+comes to using service of type load balancer.
+
+65
+348.68 --> 351.30
+It is tied to CCM.
+
+66
+351.30 --> 358.10
+That means you can only get the ALB, AWS load balancer.
+
+67
+358.10 --> 363.94
+What if I want to use FI load balancer or what if I want to use Nginx load balancer
+
+68
+363.94 --> 367.70
+or what if I want to use traffic, NY.
+
+69
+367.70 --> 372.68
+Why should I go for ALB only with this approach you cannot change that.
+
+70
+372.68 --> 377.10
+You will be tied to the ALB load balancer itself.
+
+71
+377.10 --> 379.82
+So lack of flexibility.
+
+72
+379.82 --> 384.38
+By default CCM can only create ALB load balancer.
+
+73
+384.38 --> 387.46
+This is another downside of it.
+
+74
+387.46 --> 395.58
+Fourth one what if you are doing it on AWS it's totally fine but how about doing it
+
+75
+395.58 --> 402.78
+on a minikube let's say or how about doing it on a cluster that does not have cloud
+
+76
+402.78 --> 406.26
+control manager or CCM component.
+
+77
+406.26 --> 408.86
+Load balancer service type will not work.
+
+78
+408.86 --> 414.78
+So because of all of these reasons make sure you note all of these reasons and also try
+
+79
+414.78 --> 420.18
+to put that in documentation but this is going to greatly help you in terms of your
+
+80
+420.18 --> 421.18
+interviews.
+
+81
+421.18 --> 426.24
+A very commonly asked question what is the difference between load balancer service type
+
+82
+426.24 --> 431.18
+and your service sorry ingress.
+
+83
+431.18 --> 437.26
+So you should be able to explain the downsides of load balancer service type as I explained
+
+84
+437.38 --> 439.90
+in this video.
+
+85
+439.90 --> 447.66
+So because of these downsides using a service type of load balancer although it is solving
+
+86
+447.66 --> 452.46
+the purpose is not a good solution.
+
+87
+452.46 --> 456.66
+I am able to access a website but it's not a good approach.
+
+88
+456.66 --> 463.62
+So the good approach is actually to go for ingress resource.
+
+89
+463.62 --> 473.98
+Ingress is declarative that means it is again a yaml file and you can update the load balancer
+
+90
+473.98 --> 481.58
+configuration you can make your load balancer HTTPS you can use the annotations of ingress
+
+91
+481.58 --> 488.38
+labels of ingress to modify thousands of properties related to your load balancer.
+
+92
+488.38 --> 492.90
+Of course your load balancer has to support it but yeah mostly they do.
+
+93
+492.90 --> 500.22
+So first advantage of using ingress it can be defined in declarative approach because
+
+94
+500.22 --> 506.62
+of that and because of labels and annotations on your ingress the load balancer can be
+
+95
+506.62 --> 513.62
+updated and modified that is declarative using a yaml file.
+
+96
+513.62 --> 521.46
+Second it is cost effective because even if you have 10 microservices or 100 microservices
+
+97
+521.90 --> 530.54
+using path and host you can just create one load balancer and 100 target groups so that
+
+98
+530.54 --> 538.34
+just one load balancer will route request to 10 or 20 or 100 microservices typically
+
+99
+538.34 --> 542.56
+using host based routing or path based routing.
+
+100
+542.56 --> 549.82
+So it is also very cost effective and then as you can see the points here so this
+
+101
+549.82 --> 556.10
+particular thing is flexible if you are going for ingress you can change if you
+
+102
+556.10 --> 561.74
+deploy nginx ingress controller you can actually create nginx load balancer if
+
+103
+561.74 --> 568.34
+you create FI ingress controller you can deploy a FI load balancer right
+
+104
+568.34 --> 574.06
+similarly traffic, NOI lot of things are supported if you are going for
+
+105
+574.06 --> 582.22
+ingress resource and finally this is not at all dependent on CCM whether you are
+
+106
+582.22 --> 588.26
+using minikube whether you are using let's say a cluster which does not
+
+107
+588.26 --> 594.94
+have CCM still your ingress controller can create an external IP address for
+
+108
+594.94 --> 600.82
+you maybe using reverse proxy or maybe by using some mechanism but it is not
+
+109
+600.82 --> 608.02
+dependent on CCM so these are the downsides of load balancer service type and these are the
+
+110
+608.02 --> 616.74
+pro sides of ingress and ingress controller we will also see how to write this ingress file we
+
+111
+616.74 --> 622.14
+will see how to deploy the ingress controller everything in the next lecture but for now just
+
+112
+622.14 --> 629.06
+try to understand the cons and the pros of ingress. Abhishek are there any advantages of
+
+113
+629.22 --> 635.42
+using load balancer service type right if interviewers ask me like okay you explained
+
+114
+635.42 --> 642.18
+this pretty well but can you explain other way around any advantage of using service of load
+
+115
+642.18 --> 649.02
+balancer there is only one advantage that is it is very easy to configure just go to your
+
+116
+649.02 --> 654.54
+service change the type to service type load balancer you don't need ingress another yaml
+
+117
+654.54 --> 661.98
+you don't need ingress controller maybe helm chart all that can be reduced so operations
+
+118
+661.98 --> 667.62
+overhead can be reduced if you go for service type load balancer but it comes with all of
+
+119
+667.62 --> 673.82
+these flaws I hope you found this lecture informative see you all in the next lecture
+
+120
+673.82 --> 678.78
+when we deploy ingress and ingress controller on EKS cluster
+

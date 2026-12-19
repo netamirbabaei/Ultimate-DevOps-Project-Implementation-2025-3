@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00.560 --> 00:04.600
+So in the previous lecture we learned about GitOps and Argo CD.
+
+00:05.040 --> 00:08.920
+In this lecture, let's go ahead and install Argo CD.
+
+00:10.080 --> 00:12.800
+So we will go to our terminal.
+
+00:13.720 --> 00:14.000
+Right.
+
+00:14.040 --> 00:16.280
+That is our EC2 instance.
+
+00:16.280 --> 00:22.320
+And we will run the commands to install Argo CD on the Kubernetes cluster.
+
+00:23.520 --> 00:25.160
+So for that we need steps.
+
+00:25.960 --> 00:28.960
+Just go to Argo CD docs.
+
+00:29.000 --> 00:38.720
+Okay, so in the Argo CD docs you have clear instructions on how to install using a helm chart or how
+
+00:38.720 --> 00:42.400
+to install using plain Kubernetes manifests.
+
+00:42.400 --> 00:46.360
+And there are also steps to install it as Kubernetes operator.
+
+00:47.840 --> 00:53.280
+For now, let's deploy it using the plain manifest.
+
+00:53.360 --> 01:02.000
+First we will create a namespace called Argo CD, and within that namespace we will run this YAML file
+
+01:02.040 --> 01:03.920
+provided by Argo CD.
+
+01:04.920 --> 01:14.120
+So Argo CD is one of the complex controllers out there because there are multiple services within Argo
+
+01:14.120 --> 01:22.400
+CD, one that is keeping state with the git repository, one that keeps the state of all APIs within
+
+01:22.400 --> 01:30.120
+the Kubernetes cluster, one that is hosting the Argo CD UI, and one that is taking care of your oidc.
+
+01:30.480 --> 01:33.600
+So overall, it's a very complex controller.
+
+01:33.600 --> 01:39.800
+That's why you have a lot of resources that are getting deployed as an end user.
+
+01:39.800 --> 01:45.560
+You don't have to worry about it because as an end user, you just have to use Argo CD.
+
+01:45.760 --> 01:48.880
+In that perspective, the user experience is very simple.
+
+01:51.240 --> 01:57.200
+I have also covered all of that in the GitOps and Argo CD playlist.
+
+01:57.240 --> 02:02.920
+Even if you want to learn from a developer point of view or understand the architecture of Argo CD.
+
+02:05.200 --> 02:07.880
+However, that is not very relevant to this lecture.
+
+02:08.320 --> 02:11.640
+Now let's see if Argo CD is installed.
+
+02:11.640 --> 02:18.440
+Stalled kubectl get pods hyphen n Argo CD.
+
+02:20.680 --> 02:25.520
+Just wait for all the pods to be in the running state and also verify.
+
+02:25.560 --> 02:36.600
+Kubectl get svc hyphen n Argo CD where you have different services of argo CD r.
+
+02:36.600 --> 02:39.080
+Primary focus is this one.
+
+02:39.520 --> 02:44.800
+Argo CD server which hosts the user interface of Argo CD.
+
+02:45.880 --> 02:57.280
+Now what we will do is we will just run kubectl edit svc Argo CD server hyphen n argo CD.
+
+02:58.280 --> 03:03.480
+And what we will do is we will just change the type to load balancer.
+
+03:04.960 --> 03:11.760
+Abhishek, can I go ahead and create ingress as what we learned in the previous sections?
+
+03:11.760 --> 03:12.280
+For sure.
+
+03:12.360 --> 03:19.680
+You can also create ingress because we already have Alb controller Installed on this Kubernetes cluster.
+
+03:20.440 --> 03:22.200
+If you are interested, you can do that.
+
+03:22.360 --> 03:27.320
+With interest of time, I am exposing it as load balancer service type.
+
+03:28.400 --> 03:34.480
+So kubectl get svc hyphen n argo CD.
+
+03:37.400 --> 03:40.480
+The load balancer service type is created.
+
+03:40.640 --> 03:44.680
+However, we know it will take some time.
+
+03:44.920 --> 03:48.440
+Initially for the load balancer to come up.
+
+03:49.160 --> 03:51.760
+So we will just wait for 1 to 2 minutes.
+
+03:51.960 --> 03:57.200
+And once Argo CD user interface is accessible.
+
+03:57.800 --> 04:04.160
+We will then proceed with configuring it with our git repository and automatically.
+
+04:04.200 --> 04:06.720
+Deploying the new version to K8's cluster.
+
+04:09.440 --> 04:14.080
+So after two minutes roughly I can see that.
+
+04:14.800 --> 04:21.400
+Now if I go to the advanced section, I am able to access the Argo CD user interface.
+
+04:22.760 --> 04:27.280
+As the As the final step, we will learn how to log into it, right?
+
+04:27.600 --> 04:38.480
+So to log into Argo CD, just go back to your terminal and run cube CTL get secrets hyphen n Argo CD.
+
+04:41.400 --> 04:48.480
+And you should see a secret called Argo CD initial admin secret.
+
+04:48.560 --> 04:55.040
+Just a uh, fun fact, I implemented this feature in Argo CD, right?
+
+04:55.080 --> 05:03.480
+I contributed this back long back to Argo CD, where the initial admin secret was set up.
+
+05:04.240 --> 05:07.040
+So yeah, that was just a fun fact.
+
+05:07.520 --> 05:10.400
+So now let's do cube CTL.
+
+05:13.960 --> 05:15.320
+So we got the secret name.
+
+05:15.440 --> 05:18.680
+So let's just do cube CTL, edit a secret.
+
+05:18.920 --> 05:28.600
+Or you can also do cube CTL describe secret the secret name followed by hyphen n Argo CD.
+
+05:31.520 --> 05:31.880
+Okay.
+
+05:31.920 --> 05:34.040
+Doesn't show up in describe my bad.
+
+05:34.040 --> 05:39.000
+So you just have to do cube ctl uh, edit secret right.
+
+05:40.240 --> 05:44.360
+And here, copy this, this one.
+
+05:44.760 --> 05:49.440
+And you know, secrets are base 64 encoded.
+
+05:49.600 --> 06:00.120
+So you can just run echo hyphen N or echo base 64 hyphen hyphen decode.
+
+06:01.520 --> 06:03.320
+So this is the password.
+
+06:04.160 --> 06:05.320
+Do not copy ubuntu.
+
+06:05.320 --> 06:07.880
+Or you can just provide echo hyphen n.
+
+06:07.880 --> 06:09.240
+But yeah that's okay.
+
+06:09.240 --> 06:12.920
+Just ignore ubuntu here and just copy it till the point.
+
+06:13.960 --> 06:19.880
+Now username is admin and password is this sign in.
+
+06:21.040 --> 06:21.640
+That's it.
+
+06:21.640 --> 06:24.080
+You are logged into the Argo CD.
+
+06:24.840 --> 06:31.760
+One thing that I have to explain you, Argo CD does not have to be on the same cluster, only we are
+
+06:31.760 --> 06:36.560
+creating in the same cluster because, you know, we just have one cluster.
+
+06:36.880 --> 06:43.560
+But in your organization, if you have multiple clusters, you can keep Argo CD in a centralized cluster
+
+06:44.080 --> 06:50.160
+or at a centralized location and deploy that version to multiple other clusters.
+
+06:50.200 --> 06:53.840
+Argo CD is capable of that using one Argo CD.
+
+06:53.880 --> 06:56.760
+You can deploy the change to multiple clusters.
+
+06:57.040 --> 06:59.600
+That's what I explained in this video.
+
+07:00.920 --> 07:04.040
+So and this model is called HubSpot model.
+
+07:05.040 --> 07:12.040
+So now that we have everything ready in the next lecture, that is final lecture of CI CD.
+
+07:12.440 --> 07:18.920
+Let's see how to configure Argo CD to this git repository, the one that we have here.
+
+07:19.480 --> 07:27.400
+And if Argo CD can automatically pick up the new image because we have old image on this Kubernetes
+
+07:27.400 --> 07:31.880
+cluster, the new image that is created is Abhishek F5.
+
+07:31.920 --> 07:37.280
+So let's see if Argo CD can pick up the new image and deploy that to this cluster.
+
+07:38.160 --> 07:40.840
+So that is part of our next lecture.

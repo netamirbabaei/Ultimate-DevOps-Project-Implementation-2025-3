@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00.320 --> 00:01.240
+Hello everyone.
+
+00:01.560 --> 00:02.360
+Welcome back.
+
+00:03.320 --> 00:10.040
+So in the previous lecture we used this back end code to create S3 bucket and DynamoDB.
+
+00:11.480 --> 00:23.520
+Now can we go ahead and just create a new file called Main.tf and start writing the Terraform code for
+
+00:23.560 --> 00:27.440
+ECS cluster creation, as well as VPC creation.
+
+00:27.440 --> 00:33.440
+That is, just write the provider block again, and this time in the provider block.
+
+00:33.760 --> 00:41.160
+We will also define the backend configuration whatever we created, and we will proceed with resource
+
+00:41.160 --> 00:45.400
+creation for ECS and VPC.
+
+00:46.240 --> 00:47.000
+Absolutely.
+
+00:47.200 --> 00:49.120
+We can definitely do that.
+
+00:49.440 --> 01:00.200
+However, that is not a best practice because whenever you are dealing with Terraform in your organization,
+
+01:00.200 --> 01:07.130
+one thing that you have to remember is you should always go for Modular approach.
+
+01:11.410 --> 01:13.610
+So what is modular approach.
+
+01:14.930 --> 01:16.490
+So modular approach.
+
+01:16.890 --> 01:25.050
+It is basically common for all the programming languages and scripting languages where you write your
+
+01:25.050 --> 01:27.170
+code in modules.
+
+01:28.010 --> 01:35.410
+Modules are basically reusable items.
+
+01:35.850 --> 01:42.570
+So if you take our project as example using Terraform we are trying to create VPC.
+
+01:42.730 --> 01:46.010
+And within VPC we are creating ECS.
+
+01:47.330 --> 01:55.770
+Both VPC and Ex are very commonly used resources as DevOps engineer of this project.
+
+01:55.850 --> 02:01.290
+Let's say Abby writes this code for creating VPC on AWS.
+
+02:02.410 --> 02:10.860
+Parallelly, there can be another DevOps engineer or even after ten days Abby might be asked to asked
+
+02:10.860 --> 02:17.260
+to create same VPC for a different development team.
+
+02:18.060 --> 02:22.820
+So now if Abhi writes the same Terraform code again.
+
+02:23.220 --> 02:25.460
+So here Abhi has written the terraform code.
+
+02:25.660 --> 02:28.740
+And if Abhi writes the Terraform code one more time here.
+
+02:29.020 --> 02:31.420
+Now this becomes duplicate code.
+
+02:33.540 --> 02:39.980
+Imagine number of DevOps engineers in organization and everybody writing the same repetitive code.
+
+02:40.180 --> 02:42.860
+It is waste of time.
+
+02:43.780 --> 02:52.380
+To avoid this, every programming language has this concept of modules or functions or reusable code.
+
+02:52.940 --> 02:55.260
+In Terraform the reusable code.
+
+02:55.580 --> 02:57.380
+We call it as modules.
+
+02:59.020 --> 03:07.140
+So what we will do is as DevOps engineers, first we will check if there is any module.
+
+03:08.460 --> 03:11.100
+So now we want to write VPC and ECS right.
+
+03:11.180 --> 03:16.310
+So first I will check in the organizational Terraform code.
+
+03:16.510 --> 03:23.310
+As DevOps engineer, you will have a common place or you will have a sync ups with other DevOps engineers.
+
+03:23.510 --> 03:32.190
+So you will try to check with them if they have a module for VPC, and if they have a module for ECS.
+
+03:33.230 --> 03:37.990
+If they already have, all that you will do is you will invoke the module.
+
+03:39.350 --> 03:46.430
+If they already have VPC, all that you will do is you will invoke the VPC, the same thing in shell
+
+03:46.430 --> 03:49.150
+script or any programming language as well, right?
+
+03:49.190 --> 03:54.310
+Let's say there is a calculator function already and calculator program.
+
+03:54.390 --> 04:01.390
+And as part of that, let's say someone already wrote the code for addition in a new program.
+
+04:01.390 --> 04:08.830
+If you need addition, what you will do, you will invoke that code in your program that you are writing
+
+04:09.190 --> 04:09.470
+right.
+
+04:09.470 --> 04:11.550
+You will invoke the addition function.
+
+04:11.990 --> 04:18.790
+Similarly, even in Terraform, what we will do is first, we will not start writing the code, but
+
+04:18.790 --> 04:22.350
+we will check if someone has the modules for it.
+
+04:23.510 --> 04:29.310
+The common way is that DevOps engineers maintain a git repository, right?
+
+04:29.310 --> 04:32.990
+And in that git repository they will have all the modules.
+
+04:34.030 --> 04:40.950
+So they have the module for ECS VPC, so that any other DevOps engineer within the organization or somebody
+
+04:40.950 --> 04:43.990
+joins new, they will first check the git repository.
+
+04:45.030 --> 04:49.030
+If it exists they will invoke that module.
+
+04:49.190 --> 04:50.750
+I'll show you how to invoke as well.
+
+04:50.750 --> 04:52.070
+It's very simple.
+
+04:52.950 --> 04:58.390
+If it does not exist they will write the module and push that to the git repository.
+
+04:58.990 --> 05:02.550
+So they will help other DevOps engineers.
+
+05:02.550 --> 05:07.510
+In our case let's assume that module does not exist.
+
+05:07.550 --> 05:12.150
+You know it's easy to show me if the module already exists.
+
+05:12.150 --> 05:19.150
+It's easy for me to write the code, but we will assume that module does not exist and we will actually
+
+05:19.150 --> 05:20.350
+create the modules.
+
+05:21.430 --> 05:22.350
+It's very simple.
+
+05:22.750 --> 05:30.000
+Like I told you, either create a new GitHub repository and create a folder called modules and start
+
+05:30.000 --> 05:35.080
+writing your module code there or in your existing project itself.
+
+05:35.360 --> 05:38.400
+Create a folder called modules.
+
+05:40.840 --> 05:43.680
+And within that folder, whatever you are writing.
+
+05:43.920 --> 05:52.360
+In our case we are writing VPC and we are writing code for ECS, right?
+
+05:52.400 --> 05:54.400
+So we will create folders like this.
+
+05:54.920 --> 05:59.960
+And what we will do the VPC related code we will write in the VPC folder.
+
+06:00.400 --> 06:03.600
+ECS related code we will write in ECS folder.
+
+06:04.360 --> 06:11.080
+Now anybody who wants to invoke these modules, once you push this code like I pushed the code to this
+
+06:11.080 --> 06:12.080
+git repo right.
+
+06:13.160 --> 06:15.200
+So I have the code in this git repo.
+
+06:15.760 --> 06:23.000
+Now anybody who has access to this git repo, they can go to the directory of the modules.
+
+06:23.520 --> 06:26.520
+They can go to the directory of this ECS module.
+
+06:26.520 --> 06:30.080
+And they can just source this location.
+
+06:31.050 --> 06:32.850
+If this GitHub repository is public.
+
+06:33.050 --> 06:37.170
+Anybody in the world, they can invoke my X module.
+
+06:38.010 --> 06:38.690
+Very simple.
+
+06:38.690 --> 06:42.850
+Just the source command which I'm going to show you in the next lecture.
+
+06:45.690 --> 06:49.890
+For our demo purpose, what we will do is we will create this folder called modules.
+
+06:50.130 --> 06:56.050
+And we will write the module code and we will invoke it from the same project itself.
+
+06:56.370 --> 07:04.250
+That is we will write a Main.tf and we will invoke the module from the Main.tf.
+
+07:05.170 --> 07:05.610
+Right.
+
+07:06.210 --> 07:13.530
+Basically, to make things simple, I can put this in a GitHub directory and invoke it from there,
+
+07:13.730 --> 07:19.130
+or I can invoke it from the directory that I showed you here from my repo.
+
+07:19.130 --> 07:23.610
+But I want to write the code and show you how it actually works.
+
+07:25.530 --> 07:28.010
+So I hope you understood about Terraform modules.
+
+07:28.210 --> 07:36.450
+In next lecture we will write the code for VPC module and ECS module and we will learn how to invoke
+
+07:36.450 --> 07:36.970
+it.

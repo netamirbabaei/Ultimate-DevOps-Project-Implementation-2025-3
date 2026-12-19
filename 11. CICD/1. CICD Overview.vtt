@@ -1,0 +1,505 @@
+WEBVTT
+
+00:00.360 --> 00:01.280
+Hello everyone.
+
+00:01.640 --> 00:02.440
+Welcome back!
+
+00:03.120 --> 00:06.520
+I hope you really enjoyed the previous sections.
+
+00:07.040 --> 00:10.960
+In this section we will focus on CI CD.
+
+00:12.640 --> 00:21.240
+Before we go ahead and implement ci CD for a microservice, let's first get a quick overview of what
+
+00:21.240 --> 00:23.760
+is ci CD and why ci CD.
+
+00:25.360 --> 00:36.680
+As the name suggests, CI CD is two parts broadly where CI deals with continuous integration and CI
+
+00:36.680 --> 00:39.720
+stands for continuous delivery.
+
+00:41.200 --> 00:50.080
+In layman language or in very rough words, CI operates around the build process and CD operates around
+
+00:50.080 --> 00:51.960
+the deployment process.
+
+00:52.600 --> 00:55.760
+But Abhishek, why do we need CI CD?
+
+00:55.800 --> 01:00.080
+Like what is the use case of it?
+
+01:00.800 --> 01:10.800
+So let's imagine the world before CI CD or it before ci CD, where let's say there is a git repository
+
+01:11.320 --> 01:15.920
+and a lot of developers collaborate on this git repository.
+
+01:17.800 --> 01:21.480
+And assume there is a developer called Ram.
+
+01:23.200 --> 01:31.960
+The usual process that these people have is if Ram or any developer creates a pull request, that is
+
+01:31.960 --> 01:34.000
+an intention to merge a commit.
+
+01:34.440 --> 01:36.360
+Let's say this is calculator application.
+
+01:36.640 --> 01:40.200
+Now Ram has made some changes to the addition functionality.
+
+01:40.760 --> 01:41.760
+So what Ram does.
+
+01:42.240 --> 01:47.440
+Ram creates a pull request to the repository and any other developer.
+
+01:48.080 --> 01:52.720
+One of the colleagues of Ram basically reviews the pull request.
+
+01:52.720 --> 01:55.240
+That is the code changes made by Ram.
+
+01:55.920 --> 02:05.450
+And if this developer let's let's call as X If this developer thinks that ARM code changes are good,
+
+02:06.090 --> 02:11.090
+then the developer merges the code change or the pull request.
+
+02:11.370 --> 02:14.130
+So rams change goes into the repository.
+
+02:14.930 --> 02:22.330
+As I told you, this repository is basically used by multiple other developers in the organization.
+
+02:23.330 --> 02:34.330
+Now, if the pull request created by the Ram is not well tested by the developer X, so X might be reviewing
+
+02:34.330 --> 02:37.410
+multiple other PRS, write multiple other code changes.
+
+02:37.930 --> 02:44.770
+And because Ram is a very good developer, what X thought is okay, let me quickly go through the code
+
+02:44.770 --> 02:46.850
+changes and I feel the code changes.
+
+02:46.850 --> 02:47.530
+Looks good.
+
+02:47.650 --> 02:49.050
+So let me merge it.
+
+02:50.050 --> 02:58.210
+But because this is merged and there is some assume security issue with the code which this x person
+
+02:58.210 --> 03:04.570
+could not identify because there is security issue, or because there is some vulnerability, or because
+
+03:04.570 --> 03:09.810
+Ram was using very old version of the package, or there is compilation issue itself.
+
+03:10.050 --> 03:10.810
+What happens?
+
+03:11.250 --> 03:19.970
+All the other developers are impacted because every day or very often these developers pull the latest
+
+03:19.970 --> 03:26.010
+code changes and once they get these code changes from Ram, all of them are impacted.
+
+03:27.490 --> 03:30.370
+Now you can say, but Abhishek Ram is a good developer.
+
+03:30.530 --> 03:33.170
+So Ram must have verified the changes locally.
+
+03:33.810 --> 03:36.090
+So it is just a possibility.
+
+03:36.730 --> 03:43.770
+Now you cannot actually know if Ram ran the build process locally, right?
+
+03:43.970 --> 03:47.090
+Ram verified if there is any security issue with the code.
+
+03:48.130 --> 03:51.130
+We don't know if Ram actually created a Docker image.
+
+03:51.250 --> 03:56.370
+And you know, try to deploy the Docker image locally and test the code.
+
+03:57.330 --> 04:00.210
+All of these are assumptions because Ram is a good developer.
+
+04:00.370 --> 04:03.500
+But you know, this is not how the process works.
+
+04:05.340 --> 04:09.700
+So that's why what DevOps engineer said is okay.
+
+04:09.900 --> 04:16.580
+We understand there is a lot of manual effort here because one is the manual effort that Ram has to
+
+04:16.580 --> 04:19.980
+do test all of this locally, build it.
+
+04:20.180 --> 04:27.340
+And second is this person here also should do a secondary review because you never know if ROM followed
+
+04:27.340 --> 04:28.420
+this process or not.
+
+04:28.500 --> 04:34.180
+So this person also has to do all of it which is too much of operations effort.
+
+04:35.340 --> 04:43.420
+So because there is a lot of manual effort here, and manual effort is always a very bad practice because
+
+04:43.420 --> 04:51.300
+you can never trust if people will follow a lot of manual steps, and if they don't follow the code
+
+04:51.300 --> 04:54.340
+that is pushed to the repo is impacted.
+
+04:55.140 --> 05:00.620
+So that's why DevOps engineer said, we can help you with this operations effort.
+
+05:00.620 --> 05:08.780
+That is, we can either reduce or totally eliminate the manual effort by introducing something called
+
+05:08.780 --> 05:18.220
+as c I c d, where as I told you, it is broadly two parts in the CI part.
+
+05:18.260 --> 05:27.740
+What DevOps engineers do on every pull request that is created by Ram, or even on every commit that
+
+05:27.740 --> 05:28.820
+is created by Ram.
+
+05:30.500 --> 05:33.900
+DevOps engineers run the CI pipeline.
+
+05:34.700 --> 05:35.260
+Okay.
+
+05:35.300 --> 05:40.140
+I will talk about the tools, but right now focus on what is the process.
+
+05:40.300 --> 05:49.740
+So DevOps engineers run you can assume like an automation where a CI pipeline first automatically checks
+
+05:49.740 --> 05:50.500
+out the code.
+
+05:51.500 --> 05:55.380
+Where this checkout is done on a virtual machine let's say.
+
+05:55.940 --> 05:56.340
+Okay.
+
+05:56.620 --> 06:02.270
+So DevOps engineers, through some automation, checks out code on a new virtual machine, which is
+
+06:02.270 --> 06:04.990
+not Ram's machine or X developer's machine.
+
+06:06.150 --> 06:10.350
+A new virtual machine and this is done automatically.
+
+06:10.350 --> 06:13.550
+For example, there is a CI tool called GitHub actions.
+
+06:14.270 --> 06:20.350
+Okay, it can actually create a virtual machine and check out the code on it or.
+
+06:20.390 --> 06:28.030
+DevOps engineers can keep some standard virtual machines just like how we do in Jenkins irrespective
+
+06:28.030 --> 06:28.590
+of that.
+
+06:28.790 --> 06:32.150
+So first DevOps engineers check out the code.
+
+06:32.870 --> 06:39.030
+Then on the checked out code they run unit tests.
+
+06:41.190 --> 06:43.030
+On the changes from Ram.
+
+06:44.070 --> 06:46.830
+They run static code analysis.
+
+06:48.150 --> 06:48.470
+Okay.
+
+06:48.670 --> 06:50.150
+So what is static code analysis?
+
+06:50.470 --> 06:57.990
+Basically to check if Ram declared any unused variables or if there is any syntax issues, or let's
+
+06:57.990 --> 07:02.110
+say if there is any very outdated version of packages or.
+
+07:03.230 --> 07:06.030
+any any such static code related issues.
+
+07:08.030 --> 07:17.590
+And then this automation or the CI workflow will also run the build that is build the application.
+
+07:18.110 --> 07:22.830
+Then it will also create a Docker image.
+
+07:24.990 --> 07:25.910
+If possible.
+
+07:26.310 --> 07:34.670
+This will also scan the Docker image to just verify if the Docker image or the changes of this person
+
+07:34.790 --> 07:37.430
+introduced any security related issues.
+
+07:38.430 --> 07:50.390
+And finally, push the newly created Docker image and update Kubernetes manifests.
+
+07:50.830 --> 07:58.430
+So within this repository, just like in our repository, if you go to DevOps project demo repository
+
+07:58.710 --> 08:03.950
+where there is source code and there is also Kubernetes manifests.
+
+08:04.350 --> 08:11.470
+The last stage of the CI pipeline does is, as it checks out, runs the unit test static code analysis,
+
+08:11.470 --> 08:17.990
+build docker image, scan the docker image, push the docker image, and also update the new image.
+
+08:18.390 --> 08:20.470
+Let's say the new image tag is version two.
+
+08:21.150 --> 08:26.830
+So this last stage of CI goes to the GitHub repository, right?
+
+08:26.870 --> 08:30.670
+Let's say we are talking about the product catalog service.
+
+08:30.870 --> 08:33.230
+So it goes to the deployment dot YAML file.
+
+08:33.470 --> 08:40.310
+And it will update the image that you see here with the new image okay.
+
+08:40.350 --> 08:42.870
+So these are different stages of CI.
+
+08:43.310 --> 08:48.310
+And there are multiple ways to do this practices.
+
+08:48.310 --> 08:51.270
+But the process is the same.
+
+08:51.310 --> 08:51.750
+Okay.
+
+08:51.750 --> 08:55.390
+So this is the process that is followed as part of CI.
+
+08:55.990 --> 09:04.720
+Now what happens with this entire CI this particular person called EKS X, who is reviewing Rams changes,
+
+09:04.960 --> 09:09.680
+will be very confident if all of these checks are passed.
+
+09:10.080 --> 09:18.640
+Imagine how much time is saved for both Ram as well as the person X, so Ram can create a pull request.
+
+09:19.120 --> 09:26.240
+Wait for all of these checks to pass and once this checks pass, then Ram can say the developer x.
+
+09:26.400 --> 09:28.680
+Hey, CI is passing.
+
+09:28.720 --> 09:30.240
+I am confident about my changes.
+
+09:30.400 --> 09:32.600
+Can you just review the code?
+
+09:32.920 --> 09:33.240
+Right.
+
+09:33.280 --> 09:41.240
+On a high level as a peer, can you just review and say everything looks good so that I can merge the
+
+09:41.240 --> 09:42.280
+code to the git repo?
+
+09:42.720 --> 09:46.040
+So overall it brings a lot of efficiency.
+
+09:46.960 --> 09:53.760
+And also it brings a good quality to your code right.
+
+09:53.800 --> 10:01.120
+Efficiency that is both time efficiency and also the manual effort efficiency reduction of manual effort.
+
+10:02.520 --> 10:04.880
+Okay, Abhishek, this is all good then.
+
+10:05.080 --> 10:07.080
+What is CD then?
+
+10:07.600 --> 10:08.040
+Right.
+
+10:08.360 --> 10:11.080
+So we just discussed about continuous integration.
+
+10:11.400 --> 10:12.240
+What is CD?
+
+10:12.680 --> 10:14.360
+So CD is very simple.
+
+10:15.280 --> 10:20.240
+Once CI is done and once the Kubernetes manifest is updated.
+
+10:20.280 --> 10:27.880
+CD there are tools again just like how CD has CI has GitHub action or other tools.
+
+10:28.360 --> 10:34.040
+CD also has tools like Argo CD or any good GitOps tools.
+
+10:34.360 --> 10:43.400
+And deploy that new image to the Kubernetes cluster so that any test engineer.
+
+10:43.440 --> 10:51.520
+Now this developer wants the team or the test engineers to actually run some integration testing, regression
+
+10:51.520 --> 10:52.040
+testing.
+
+10:52.320 --> 10:59.640
+So if it is deployed to a Kubernetes cluster now, the people or even this developer can run some tests
+
+10:59.800 --> 11:03.850
+on the application deployed on Kubernetes cluster.
+
+11:05.170 --> 11:07.370
+Now this process, right.
+
+11:07.370 --> 11:18.250
+This entire process of CI, CD, CI plus CD is run on every single commit, right?
+
+11:18.610 --> 11:24.330
+Or every single pull request wherever you want to configure it.
+
+11:24.330 --> 11:25.890
+You know, some people also do both.
+
+11:26.450 --> 11:30.770
+Some people configure CI, CD on every pull request and every commit.
+
+11:31.010 --> 11:33.610
+So it's totally up to your organization.
+
+11:33.930 --> 11:41.370
+What I want to tell is you should have the pull request CI, CD for sure.
+
+11:41.370 --> 11:45.530
+So that before merging, right.
+
+11:45.770 --> 11:52.850
+If you have CI CD for the pull request, the advent is that you get is that before you merge your PR,
+
+11:54.170 --> 12:00.850
+you will have all of these checks done and you can ensure the code that goes into the repository is
+
+12:00.970 --> 12:02.090
+perfectly fine.
+
+12:03.330 --> 12:03.890
+So that's why.
+
+12:06.490 --> 12:12.930
+What ci CD does is on every pull request and every commit, it runs all of these checks.
+
+12:13.610 --> 12:17.330
+And it also deploys the new image onto the Kubernetes cluster.
+
+12:18.010 --> 12:21.010
+So because this process is done continuously.
+
+12:21.010 --> 12:26.930
+So this process is called as continuous integration.
+
+12:28.330 --> 12:31.290
+Integration is all of these stages right.
+
+12:31.970 --> 12:35.410
+The code checkout stage the unit testing stage.
+
+12:35.490 --> 12:36.890
+Static code analysis stage.
+
+12:37.250 --> 12:37.970
+Build stage.
+
+12:38.490 --> 12:43.530
+Docker image creation Docker scan push and Kubernetes manifest updation.
+
+12:44.290 --> 12:52.930
+So this is called continuous integration and continuous delivery where you continuously deploy each
+
+12:52.970 --> 12:58.810
+version of your code or every commit onto the Kubernetes cluster.
+
+12:59.650 --> 13:00.170
+And CI.
+
+13:00.170 --> 13:07.460
+CD, as I told you, brings a lot of efficiency for the organization, and it rapidly increases the
+
+13:07.780 --> 13:10.300
+software development life cycles, speed.
+
+13:11.500 --> 13:16.420
+In the next lecture, we will take one of the microservice, right.
+
+13:16.460 --> 13:24.260
+What a lot of people think is you will implement CI CD for all the microservices in your organization.
+
+13:24.620 --> 13:31.380
+No, you will only implement ci CD for the development teams that you are working for.
+
+13:33.340 --> 13:40.020
+At the beginning of this particular project, and in the previous sections, we worked on products catalog,
+
+13:40.060 --> 13:43.940
+microservice, the build and containerization of it.
+
+13:43.940 --> 13:48.380
+We worked on add service and recommendation service.
+
+13:48.380 --> 13:55.140
+We will pick up one of these service, let's say product catalog service and learn how to implement
+
+13:55.180 --> 13:58.300
+CI and how to implement CD.
+
+13:59.260 --> 14:01.180
+It's going to be interesting.
+
+14:01.180 --> 14:03.980
+So make sure you follow the next lectures.

@@ -1,0 +1,445 @@
+WEBVTT
+
+00:00.440 --> 00:08.240
+So in the previous lectures, we learned how to containerize microservices, where we first learned
+
+00:08.320 --> 00:17.960
+how to write the Docker files, and we learned how to build the Docker images or container images to
+
+00:18.000 --> 00:20.600
+be exact, out of these files.
+
+00:21.520 --> 00:30.200
+Then we learned how to run the containers from the images that we created, and we verified the processes
+
+00:30.200 --> 00:32.040
+running inside the container.
+
+00:33.480 --> 00:40.640
+Now the images that we created are local to our EC2 instance, right?
+
+00:41.240 --> 00:48.240
+I'm able to spin the container out of the image because the Docker image is local to my machine.
+
+00:48.840 --> 00:56.120
+Let's say as DevOps engineer you build this Docker image and now you want to share with other people,
+
+00:57.000 --> 00:57.440
+right?
+
+00:57.480 --> 01:06.920
+If a Wiesner wants to execute this Docker container, or a developer wants to execute the shipping microservice
+
+01:07.960 --> 01:10.080
+as a container, right?
+
+01:10.720 --> 01:13.160
+They don't have the Docker image either.
+
+01:13.160 --> 01:18.880
+They have to go to the docker file again and build the image, or you should share that with your QA
+
+01:18.880 --> 01:20.760
+engineers and dev engineers.
+
+01:21.120 --> 01:27.320
+Typically, it's better if you can share with everyone in your organization saying that hey, I built
+
+01:27.880 --> 01:31.600
+v1 tag of the shipping service.
+
+01:32.240 --> 01:33.120
+How do you do that?
+
+01:33.640 --> 01:42.560
+So to push the image from your local to a centralized location, these centralized locations are called
+
+01:42.560 --> 01:47.920
+as registries or artifact factories.
+
+01:48.560 --> 01:51.400
+Typically container factories.
+
+01:53.520 --> 01:58.470
+There are popular examples of these registries so that you might understand better.
+
+01:58.750 --> 02:09.430
+For example, Docker Hub, which is very popular container registry where a lot of images are stored,
+
+02:09.430 --> 02:11.270
+container images are stored.
+
+02:11.750 --> 02:17.910
+But just like Docker Hub, you also have.io which is again open.
+
+02:18.070 --> 02:19.990
+You can push your images for free.
+
+02:21.070 --> 02:26.070
+Then you have Elastic Container Registry of AWS or ECR.
+
+02:26.350 --> 02:28.270
+You have a ECR.
+
+02:28.310 --> 02:32.630
+So there are multiple container registries.
+
+02:33.950 --> 02:39.150
+But the big question is how do we push the images to this container registries.
+
+02:40.230 --> 02:43.950
+First thing is you have to decide upon a container registry.
+
+02:43.990 --> 02:50.190
+Let's say as a DevOps engineer, you join a company and they don't have a container registry, for example.
+
+02:50.750 --> 02:53.430
+So you can evaluate these options.
+
+02:53.510 --> 02:55.550
+Let's say your company is already in AWS.
+
+02:55.870 --> 03:03.190
+Maybe you go for ECR or let's say your company is quite open with the images, so you can go to Docker
+
+03:03.230 --> 03:06.030
+Hub or any open source images of your company.
+
+03:06.190 --> 03:09.550
+You can push to Docker Hub or IO.
+
+03:09.590 --> 03:20.070
+Now let's say your organization decides to push the images to create IO, for example okay or Docker
+
+03:20.110 --> 03:23.030
+hub.io.
+
+03:23.070 --> 03:23.990
+How do we do this?
+
+03:25.110 --> 03:29.830
+So to do it there is a command called Docker push.
+
+03:31.750 --> 03:35.310
+A lot of times people get confused with docker push.
+
+03:35.710 --> 03:42.590
+They assume because we are running docker push using the docker CLI by default.
+
+03:43.150 --> 03:43.430
+Okay.
+
+03:43.470 --> 03:45.670
+That means whether you.
+
+03:50.150 --> 03:52.550
+It only goes to Docker hub.
+
+03:53.190 --> 04:00.820
+No Of course, the default option is Docker Hub, but using the Docker CLI and using the docker push
+
+04:00.820 --> 04:04.820
+command, you can also push your images to video.
+
+04:04.860 --> 04:07.700
+You can also push to ECR or any place.
+
+04:08.100 --> 04:08.980
+How do you do that?
+
+04:09.500 --> 04:15.060
+The very first thing that you have to do is log in to the container registry.
+
+04:16.020 --> 04:18.140
+Let's say you are using Docker Hub.
+
+04:18.460 --> 04:22.260
+So you say docker login docker.io.
+
+04:22.300 --> 04:29.020
+Now this tells Docker login that okay you want to push to the Docker container registry.
+
+04:29.740 --> 04:32.420
+Similarly let's say you want to push to IO.
+
+04:32.460 --> 04:41.620
+You say docker login.io or your organization has Elastic Container Registry, or you are creating one
+
+04:41.620 --> 04:42.900
+by going to AWS.
+
+04:43.500 --> 04:52.140
+Take that URL and just put docker login followed by your ECR location.
+
+04:53.060 --> 04:54.540
+Right or the Arn.
+
+04:54.580 --> 04:58.500
+In AWS you have arn's right resource numbers.
+
+04:58.500 --> 05:03.620
+So you can take that and you can put it in the Docker login command.
+
+05:04.380 --> 05:08.780
+This is how you first authenticate with the container registry.
+
+05:09.500 --> 05:12.100
+Then you can just push the images.
+
+05:12.780 --> 05:16.860
+Um, once you are authenticated you can just use the docker push command.
+
+05:18.700 --> 05:20.780
+Let's try to do it with Docker Hub.
+
+05:21.300 --> 05:22.820
+So docker login.
+
+05:24.140 --> 05:28.700
+Even if I just do docker login by default the option would be.
+
+05:29.300 --> 05:34.820
+You can see it is trying to go to Docker Hub.
+
+05:35.260 --> 05:38.780
+So it says press enter to open your browser.
+
+05:41.540 --> 05:43.420
+What is the activation token.
+
+05:43.420 --> 05:46.340
+So the activation token is this.
+
+05:46.980 --> 05:52.530
+So let's type this out Confirm, right?
+
+05:52.810 --> 05:53.490
+Why is this?
+
+05:53.570 --> 05:56.090
+Because I want to use the Docker Hub.
+
+06:01.130 --> 06:01.610
+Perfect.
+
+06:01.610 --> 06:06.290
+It says login succeeded because I already logged into Docker Hub from my browser.
+
+06:06.570 --> 06:09.330
+If you haven't, you should do that, right?
+
+06:09.370 --> 06:14.210
+Go to Docker Hub and authenticate in your browser so that you run this command.
+
+06:14.250 --> 06:15.890
+Docker login Docker.io.
+
+06:15.930 --> 06:17.410
+You are authenticated.
+
+06:18.770 --> 06:20.450
+Now it's very straightforward.
+
+06:20.610 --> 06:23.810
+Just let me take the image again.
+
+06:25.490 --> 06:27.890
+So I will pick this product catalog.
+
+06:29.250 --> 06:36.250
+So docker push Abhishek F5 product catalog colon.
+
+06:36.250 --> 06:37.330
+Let's push the v2.
+
+06:39.050 --> 06:44.010
+Now this command is exactly same as Docker push.
+
+06:44.610 --> 06:52.570
+docker.io/abhishek F5 product hyphen catalog.
+
+06:53.050 --> 06:54.770
+Now, why am I saying this?
+
+06:55.170 --> 07:03.890
+This is because a lot of people fail to understand what exactly are these three things, which is very
+
+07:03.890 --> 07:04.730
+important.
+
+07:05.210 --> 07:12.530
+So the first part here, whatever you see docker.io is the container registry where you are trying to
+
+07:12.570 --> 07:12.930
+push.
+
+07:13.730 --> 07:16.210
+The second part is your username.
+
+07:16.810 --> 07:20.810
+Third part is the repository within your Docker hub.
+
+07:21.210 --> 07:24.930
+For example, if you go to Docker Hub right.
+
+07:24.970 --> 07:33.170
+So within your Docker Hub, what you are saying is you are pushing or you are creating a new repository
+
+07:33.170 --> 07:34.370
+called Product Catalog.
+
+07:34.570 --> 07:38.890
+If it is already there, a image with version v two is pushed.
+
+07:39.850 --> 07:40.410
+Okay.
+
+07:40.450 --> 07:42.890
+So here are all the images that I have.
+
+07:43.130 --> 07:48.120
+And if I search for repository with name product hyphen Is it?
+
+07:48.160 --> 07:48.560
+Hyphen.
+
+07:48.560 --> 07:49.120
+Yeah.
+
+07:49.160 --> 07:49.680
+Product.
+
+07:49.720 --> 07:50.160
+Hyphen.
+
+07:50.160 --> 07:50.760
+Catalog.
+
+07:51.200 --> 07:52.360
+You will not find anything.
+
+07:53.080 --> 07:56.000
+Now, this command is telling that.
+
+07:56.000 --> 07:59.960
+Okay, within docker.io that is within Docker Hub.
+
+08:01.240 --> 08:04.760
+Within the username called Abhishek F5, which is my user.
+
+08:05.400 --> 08:12.440
+Create a repository called Product Catalog, which I am going to create and keep the tag of the image
+
+08:12.440 --> 08:13.440
+as v2.
+
+08:14.040 --> 08:15.280
+Let's see if that happens.
+
+08:18.160 --> 08:18.400
+Okay.
+
+08:18.440 --> 08:24.240
+It says an image does not exist locally with tag Abhishek F5 Product catalog.
+
+08:24.880 --> 08:26.400
+So there is a typo.
+
+08:26.440 --> 08:27.040
+Catalog.
+
+08:28.240 --> 08:28.600
+Okay.
+
+08:28.960 --> 08:31.520
+So it is saying okay, let me try to push the image.
+
+08:33.480 --> 08:40.240
+This part should be clear because if you want to push to any other container registries, you might
+
+08:40.280 --> 08:46.480
+change this first particular thing because we just ignore docker.io.
+
+08:46.520 --> 08:52.200
+When we are running docker push command because out of the box or the default one is already docker.io.
+
+08:52.240 --> 08:53.440
+People get confused.
+
+08:54.640 --> 09:02.320
+Okay, if I refresh I can see Abhishek F5 product catalog right?
+
+09:02.760 --> 09:05.520
+And the tag version v2.
+
+09:06.520 --> 09:11.440
+Just understand these three things and your concept with docker push will be clear.
+
+09:12.080 --> 09:15.040
+First one is the registry where you are trying to push.
+
+09:15.440 --> 09:17.080
+Second one is the username.
+
+09:17.360 --> 09:23.800
+Third one is the repository name and the colon is basically the tag of the image.
+
+09:24.880 --> 09:25.360
+Right.
+
+09:25.880 --> 09:27.520
+So that's why we have v2.
+
+09:29.080 --> 09:34.720
+So similarly we can also push just like product catalog.
+
+09:35.120 --> 09:37.760
+Let's also push add service.
+
+09:39.800 --> 09:43.680
+And we will also push recommendation service.
+
+09:43.680 --> 09:44.390
+this.
+
+09:44.470 --> 09:45.110
+I'll tell you.
+
+09:45.310 --> 09:46.350
+Why am I doing this?
+
+09:47.070 --> 09:53.590
+Once we push all the images, we will also try to understand how other microservices.
+
+09:53.830 --> 09:58.230
+Because in this project there are 20 plus microservices.
+
+09:58.630 --> 10:02.870
+As a DevOps engineer, you are only creating three microservices.
+
+10:02.870 --> 10:07.270
+Because I said you, we are working for one development team.
+
+10:07.270 --> 10:09.350
+So we have created three container images.
+
+10:09.550 --> 10:12.230
+Now what is the workflow of other images.
+
+10:13.270 --> 10:14.430
+We will talk about it.
+
+10:14.670 --> 10:18.350
+So Docker push recommendation service colon v1.
+
+10:19.230 --> 10:26.710
+Now if I refresh I have all the three container images product catalog ad service recommendation service.
+
+10:27.430 --> 10:29.590
+So this is how you push your images.
+
+10:29.950 --> 10:39.070
+In the next lecture I will tell you how images of all the microservices are put in a one common registry
+
+10:39.270 --> 10:40.950
+and what happens next.

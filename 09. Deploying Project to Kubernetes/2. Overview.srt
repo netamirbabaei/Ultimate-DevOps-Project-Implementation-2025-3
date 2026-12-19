@@ -1,0 +1,392 @@
+1
+0.00 --> 1.56
+Hello, everyone.
+
+2
+1.56 --> 3.12
+Welcome back.
+
+3
+3.12 --> 5.40
+In the previous lecture, we learned
+
+4
+5.40 --> 10.08
+how to connect to an EKS cluster from command line.
+
+5
+10.08 --> 14.12
+At the same time, we also explored kubectl.
+
+6
+14.12 --> 18.16
+In this lecture, we will focus on understanding
+
+7
+18.16 --> 22.68
+the Kubernetes implementation for this project.
+
+8
+22.68 --> 26.48
+That means, what are the Kubernetes-related tasks
+
+9
+26.48 --> 30.84
+that we would perform for this project?
+
+10
+30.84 --> 35.08
+Although this is not a Kubernetes tutorial series
+
+11
+35.08 --> 38.52
+or this is not a Kubernetes Zero to Hero series,
+
+12
+38.52 --> 42.88
+still, I will go ahead and explain
+
+13
+42.88 --> 46.72
+what is a service account in Kubernetes
+
+14
+46.72 --> 49.64
+and why do you need a service account
+
+15
+49.64 --> 53.88
+if you are deploying projects in your organization.
+
+16
+53.92 --> 59.56
+Then I will talk about deployment and service
+
+17
+59.56 --> 63.36
+in Kubernetes to understand about scaling
+
+18
+63.36 --> 67.20
+in Kubernetes and service discovery.
+
+19
+67.20 --> 71.40
+Then we will also understand how
+
+20
+71.40 --> 75.08
+to deploy this project to Kubernetes.
+
+21
+75.08 --> 79.92
+Especially for this step, I made things very easy for you.
+
+22
+79.92 --> 83.00
+If you go to our GitHub repository,
+
+23
+83.00 --> 85.16
+ultimate-devops-project-demo, which
+
+24
+85.16 --> 87.44
+is the source code for this repository,
+
+25
+87.44 --> 91.16
+and if you go to Kubernetes folder,
+
+26
+91.16 --> 94.20
+for all the 20 microservices,
+
+27
+94.20 --> 95.76
+I created folders.
+
+28
+95.76 --> 98.64
+And if you go to any microservice,
+
+29
+98.64 --> 101.44
+so if you go to, let's say, add microservice,
+
+30
+101.44 --> 103.96
+which we learned how to containerize
+
+31
+103.96 --> 107.36
+in previous lectures, so if you go to this add service,
+
+32
+107.36 --> 112.24
+you will find a deployment file as well as service file.
+
+33
+112.24 --> 116.16
+Similarly, you can go to any of these services
+
+34
+116.16 --> 118.76
+and you will find the deployment and service
+
+35
+118.76 --> 121.48
+file that is required.
+
+36
+121.48 --> 123.72
+We will also take a few services
+
+37
+123.72 --> 129.24
+to understand overview of what is written in Kubernetes
+
+38
+129.24 --> 131.60
+deployment resources, what is written
+
+39
+131.60 --> 135.32
+in Kubernetes service resources.
+
+40
+135.32 --> 140.24
+And then we will learn how to expose this project
+
+41
+140.24 --> 145.24
+to the external world using load balancer service type.
+
+42
+145.24 --> 149.00
+Here, I'll also give an overview
+
+43
+149.00 --> 153.44
+of what are different Kubernetes service types.
+
+44
+153.44 --> 156.68
+Then we will understand what is the difference
+
+45
+156.68 --> 161.44
+between load balancer type as well as ingress.
+
+46
+161.44 --> 168.20
+And we will also deploy ingress controller
+
+47
+168.20 --> 171.72
+for this project, and we will try
+
+48
+171.72 --> 175.24
+to access the project from the external world.
+
+49
+175.24 --> 176.88
+So we will do it two times.
+
+50
+176.88 --> 179.00
+One is using load balancer service type,
+
+51
+179.00 --> 181.88
+and one is using ingress.
+
+52
+181.88 --> 185.12
+Also, detailed steps will be provided for ingress
+
+53
+185.12 --> 186.84
+and ingress controller, so you
+
+54
+186.84 --> 189.44
+don't have to worry about it.
+
+55
+189.44 --> 191.88
+Now, once this is done and once we
+
+56
+191.88 --> 197.24
+learn how to access this project from the external world,
+
+57
+197.24 --> 202.48
+this is not done yet because what I am also going to do,
+
+58
+202.48 --> 205.60
+I will show you because when you work in a customer
+
+59
+205.60 --> 210.88
+environment, you typically deal with a domain.
+
+60
+210.88 --> 213.48
+You will not randomly access the applications
+
+61
+213.48 --> 215.96
+with any domain, but your company
+
+62
+215.96 --> 219.80
+will have a domain like amazon.com or flipkart.com.
+
+63
+219.80 --> 224.64
+So we will also learn how to get a custom domain.
+
+64
+224.68 --> 228.32
+We will learn further custom domain,
+
+65
+228.32 --> 233.04
+how to integrate that with ingress using AWS Route 53,
+
+66
+233.04 --> 237.20
+and we will learn how to access the application using
+
+67
+237.20 --> 239.52
+the custom domain.
+
+68
+239.52 --> 242.96
+So this will also be covered in the Kubernetes
+
+69
+242.96 --> 245.68
+implementation part.
+
+70
+245.68 --> 249.12
+Overall, it is going to be end-to-end Kubernetes
+
+71
+249.12 --> 250.52
+implementation.
+
+72
+250.56 --> 254.56
+When we look at CI-CD, there we will also
+
+73
+254.56 --> 258.44
+learn how to deploy the application to Kubernetes
+
+74
+258.44 --> 262.12
+using CD, that is, Argo CD.
+
+75
+262.12 --> 265.76
+So that is another section which we are going to cover,
+
+76
+265.76 --> 269.04
+but outside Kubernetes section because this will
+
+77
+269.04 --> 271.48
+be part of the CI-CD section.
+
+78
+271.48 --> 275.84
+However, task is on Kubernetes.
+
+79
+275.84 --> 280.24
+So we will learn comprehensive end-to-end
+
+80
+280.24 --> 282.76
+so that you can discuss about these things
+
+81
+282.76 --> 285.40
+in your interview.
+
+82
+285.40 --> 288.16
+Again, before I conclude this lecture,
+
+83
+288.16 --> 291.44
+I want to tell you, please, if you
+
+84
+291.44 --> 293.96
+are a beginner in Kubernetes,
+
+85
+293.96 --> 297.96
+we have a very well-explained Kubernetes zero
+
+86
+297.96 --> 301.68
+to hero series where you can learn things even
+
+87
+301.68 --> 303.40
+if you don't know what is Kubernetes,
+
+88
+303.40 --> 306.12
+if you have not heard about it before.
+
+89
+306.12 --> 307.88
+You can start with our Docker series
+
+90
+307.92 --> 310.24
+and then you can go to our Kubernetes series
+
+91
+310.24 --> 314.20
+where I tried to cover Kubernetes services,
+
+92
+314.20 --> 316.52
+then troubleshooting of Kubernetes, projects
+
+93
+316.52 --> 319.68
+on Kubernetes, simple projects, service mesh,
+
+94
+319.68 --> 322.72
+security on Kubernetes, whatever you need.
+
+95
+322.72 --> 325.76
+So if you want to learn Kubernetes comprehensively
+
+96
+325.76 --> 327.92
+outside the scope of this project,
+
+97
+327.92 --> 331.76
+then this is the playlist that you are looking for.
+
+98
+331.76 --> 334.72
+See you all in the next lecture.
+

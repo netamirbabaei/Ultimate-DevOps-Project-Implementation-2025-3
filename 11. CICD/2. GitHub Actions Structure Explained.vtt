@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00.360 --> 00:01.200
+Hello everyone.
+
+00:01.440 --> 00:02.200
+Welcome back.
+
+00:02.600 --> 00:07.240
+In the previous lecture we learned the overview of CI CD.
+
+00:07.880 --> 00:12.520
+In this lecture, let's focus on how to write the CI files.
+
+00:13.760 --> 00:22.560
+One thing that you need to remember as a DevOps engineer, you will not work on CI and CD of all the
+
+00:22.560 --> 00:31.400
+microservices in your organization, but you will focus on those microservices that belong to your development
+
+00:31.440 --> 00:31.840
+team.
+
+00:33.080 --> 00:40.040
+In the previous sections, we assumed we are working for two development teams, which is responsible
+
+00:40.040 --> 00:43.880
+for three microservices of this entire organization.
+
+00:44.520 --> 00:50.840
+That is recommendation microservice, product catalog microservice and adds microservice.
+
+00:51.760 --> 00:59.590
+Now what we will do, we will pick up one of these microservices and we will write CI CD end to end.
+
+01:01.030 --> 01:06.070
+Let's take the goal based microservice, which is product catalog microservice.
+
+01:08.190 --> 01:10.950
+But Abhishek, what do I write in this?
+
+01:11.470 --> 01:12.430
+GitHub workflows.
+
+01:12.430 --> 01:15.350
+And what exactly is this GitHub actions.
+
+01:16.710 --> 01:24.070
+So GitHub actions is basically the CI orchestrator that is provided by GitHub.
+
+01:25.470 --> 01:33.990
+So if you have your source code in a GitHub repository which we have right, we have the source code
+
+01:34.110 --> 01:36.950
+in the git repo in real time.
+
+01:37.030 --> 01:42.990
+You will not have the source code for all of your microservices within a single repository.
+
+01:43.390 --> 01:49.310
+It's very rare people have that in Monorepo style, but it's a rare thing.
+
+01:49.350 --> 01:57.730
+Usually you have the source code of microservices in different repositories because as the As the product
+
+01:57.730 --> 01:58.410
+gets better.
+
+01:58.850 --> 02:07.210
+If you look at Amazon, it will be right tens or 100 times more code than what we have in this repo.
+
+02:07.730 --> 02:13.410
+Now, as the code increases, as developers want to collaborate, they create different repositories.
+
+02:14.250 --> 02:22.290
+So when you have your repo in GitHub, what you need to do is you will create a folder called dot,
+
+02:22.330 --> 02:26.290
+GitHub and workflows.
+
+02:27.130 --> 02:31.490
+Within this folder you need to place a YAML file.
+
+02:31.650 --> 02:34.010
+Let's call it as ci dot YAML.
+
+02:34.730 --> 02:35.770
+The name doesn't matter.
+
+02:36.090 --> 02:44.810
+So you need to place a YAML file which will instruct GitHub actions what to run right?
+
+02:44.850 --> 02:49.170
+So the GitHub actions CI orchestrator is very simple.
+
+02:49.810 --> 02:56.240
+If your repo is in GitHub, you will just place a YAML file within.
+
+02:56.280 --> 02:58.440
+Dot GitHub and workflows folder.
+
+02:59.000 --> 03:03.640
+So this YAML file will provide all the instructions.
+
+03:03.960 --> 03:05.760
+What needs to be run.
+
+03:06.840 --> 03:10.000
+Does that mean we have to write a lot of code?
+
+03:10.600 --> 03:17.840
+Actually no because GitHub already provides something called as actions.
+
+03:18.960 --> 03:28.200
+And these actions are like plugins or the modules where GitHub has an action called checkout for example.
+
+03:29.160 --> 03:36.480
+So this checkout if you use this action in the YAML file, this checkout is responsible for cloning
+
+03:36.480 --> 03:37.360
+the repository.
+
+03:38.760 --> 03:39.120
+Okay.
+
+03:39.320 --> 03:44.680
+So that means you don't have to know the git clone command, or you don't have to write that git clone
+
+03:44.680 --> 03:45.200
+command.
+
+03:46.600 --> 03:53.120
+Similarly, actions also has things like Docker.
+
+03:54.780 --> 04:00.860
+login, where you don't have to actually write the docker login command or docker push command for any
+
+04:00.860 --> 04:03.140
+Docker commands, they already have the actions.
+
+04:03.740 --> 04:06.940
+Similarly, for downloading, go for downloading Java.
+
+04:07.020 --> 04:11.060
+There are thousands of actions that GitHub provides.
+
+04:11.740 --> 04:16.380
+So all that we write in this YAML files is the GitHub actions.
+
+04:16.700 --> 04:24.940
+That's why it is called as GitHub actions CI because GitHub provides these plugins or modules which
+
+04:24.940 --> 04:26.340
+you place in your YAML file.
+
+04:26.460 --> 04:29.260
+It goes by the name GitHub actions.
+
+04:29.260 --> 04:32.940
+But otherwise what we are writing is a workflow.
+
+04:34.540 --> 04:36.940
+Within this workflow we are using actions.
+
+04:38.020 --> 04:44.300
+Let's understand the structure so that in the next lecture when I write that in my Visual Studio Code,
+
+04:44.300 --> 04:46.420
+you will feel more confident.
+
+04:48.420 --> 04:53.250
+So you will always start with the name, just like Kubernetes YAML files.
+
+04:53.330 --> 04:54.810
+This is also very simple.
+
+04:55.490 --> 05:00.330
+You just need to get used to it or write the CI 2 to 3 times.
+
+05:02.050 --> 05:03.690
+So first we will provide a name.
+
+05:03.930 --> 05:07.970
+Let's call it as product catalog service or something okay.
+
+05:08.610 --> 05:18.050
+And then important part of the GitHub workflow is that you should provide the build trigger.
+
+05:18.730 --> 05:26.490
+That is when this GitHub workflow should actually trigger should it trigger when developer creates a
+
+05:26.490 --> 05:30.050
+pull request, or should it create a trigger?
+
+05:30.170 --> 05:35.290
+When developer creates a push or developer pushes a commit?
+
+05:36.410 --> 05:40.170
+It can be both as well, but you need to have this section.
+
+05:40.810 --> 05:46.930
+Without this, it will be difficult for GitHub actions to understand when to trigger this workflow.
+
+05:48.930 --> 05:55.590
+Then you will proceed with a section called jobs where jobs is nothing.
+
+05:55.590 --> 06:03.150
+But in previous explanation, there are multiple steps in this CI, right?
+
+06:03.750 --> 06:12.350
+If you put all of these steps in one cluster or like at one place, then it will be very difficult to
+
+06:12.350 --> 06:12.790
+read.
+
+06:12.910 --> 06:19.710
+It will be very difficult to troubleshoot, and you cannot even do parallel executions to avoid that.
+
+06:20.030 --> 06:28.230
+What GitHub action says is that in the workflow, you can categorize the steps into multiple jobs where
+
+06:28.590 --> 06:37.910
+one of your job can be named as build, and it can run on the runners that is provided by GitHub itself.
+
+06:38.550 --> 06:43.310
+So the good thing is that you don't have to set up any runners unless you need.
+
+06:43.830 --> 06:49.380
+If you want, GitHub allows you to set up your runners or the notes.
+
+06:49.980 --> 06:55.300
+But if you are a public or open source project, it will also provide these runners for free.
+
+06:55.820 --> 06:59.340
+You can just say what is the distribution you want?
+
+07:00.180 --> 07:08.100
+If you say runs on ubuntu latest, it will actually spin up a VM for you and provide ubuntu latest virtual
+
+07:08.100 --> 07:08.620
+machine.
+
+07:10.300 --> 07:14.780
+And within build you can say that I want to add these steps.
+
+07:15.140 --> 07:16.860
+One is the checkout step.
+
+07:18.180 --> 07:21.340
+One is let's say install Golang.
+
+07:22.180 --> 07:25.300
+Let's say to build the project and to.
+
+07:27.980 --> 07:29.540
+Run unit tests.
+
+07:30.620 --> 07:37.460
+Similarly you can create another job let's call it as static code analysis.
+
+07:38.500 --> 07:41.460
+And within this again you can write the steps.
+
+07:43.180 --> 07:46.320
+You can write all the steps inside one job as well.
+
+07:46.560 --> 07:52.640
+But to make it easy for debugging, troubleshooting, and also for parallel execution, you will create
+
+07:52.720 --> 07:58.480
+this kind of thing where all the steps are categorized into multiple jobs.
+
+07:59.040 --> 08:01.240
+So this is one job which has three steps.
+
+08:01.640 --> 08:08.680
+Then in another job you can put two steps like check out the code and run static code analysis.
+
+08:09.160 --> 08:16.880
+You can write another job called Docker and you can categorize all the Docker steps into this job.
+
+08:17.640 --> 08:22.040
+So this way we are making it simple for user to read.
+
+08:22.120 --> 08:26.160
+For other DevOps engineers to read and also during the execution.
+
+08:28.560 --> 08:34.160
+Just to repeat, you can put all of these steps into one particular job as well.
+
+08:34.960 --> 08:43.760
+Now with this understanding, let's go ahead and let's write the CI file for product catalog microservice
+
+08:43.760 --> 08:45.240
+in the next lecture.

@@ -1,0 +1,228 @@
+1
+0.00 --> 8.32
+Well, so I know you are all super excited to start with the infrastructure as code that
+
+2
+8.32 --> 11.88
+is to start writing the hcl files.
+
+3
+11.88 --> 21.92
+But before that you should understand a very important concept of terraform that is state
+
+4
+21.92 --> 24.88
+file management.
+
+5
+24.88 --> 32.80
+For first you need to understand what exactly is state file in terraform and then you need
+
+6
+32.80 --> 37.44
+to understand how to manage the state file.
+
+7
+37.44 --> 43.24
+Before writing any terraform project or before writing any terraform files, you should
+
+8
+43.24 --> 47.96
+have a very clear understanding of state file.
+
+9
+47.96 --> 52.88
+It's a very simple concept in terraform, right?
+
+10
+52.88 --> 59.08
+Let's say you have written some terraform code and let's call this file as main.tf
+
+11
+59.08 --> 64.12
+and assume this is creating s3 bucket in AWS.
+
+12
+64.12 --> 74.28
+So you run the terraform apply, it goes to AWS and it creates the s3 bucket, right?
+
+13
+74.28 --> 80.88
+Now terraform keeps a complete track of this information.
+
+14
+80.88 --> 90.32
+That is terraform's heart or the terraform's memory is a file called state file.
+
+15
+90.32 --> 99.96
+So when you write the terraform code, terraform will remember that it executed s3 bucket
+
+16
+99.96 --> 106.04
+or when you run terraform apply, it creates some resources on AWS, immediately it updates
+
+17
+106.04 --> 113.12
+the state file saying, hey, I created s3 bucket with this particular name on the AWS account.
+
+18
+113.12 --> 116.12
+Now why is this important?
+
+19
+116.12 --> 119.20
+Like why terraform records this information?
+
+20
+119.20 --> 125.08
+Because next time if someone runs the same code, terraform will not go and apply
+
+21
+125.08 --> 131.72
+again because it will look at the state file and understand, oh, I already created this.
+
+22
+131.72 --> 137.60
+So this is just like a record that terraform keeps for its memory to understand what
+
+23
+137.60 --> 148.48
+all it created and also maybe the s3 bucket is created using this main.tf file.
+
+24
+148.48 --> 154.76
+After two days, developer has modified this main.tf and developer added two more lines
+
+25
+154.76 --> 162.08
+to the s3 bucket code, probably disabled versioning or enabled versioning, let's say.
+
+26
+162.08 --> 167.64
+Now when you write terraform apply and when you try to run this, terraform instead
+
+27
+167.64 --> 173.56
+of creating s3 bucket or instead of trying to create s3 bucket one more time, it will
+
+28
+173.56 --> 176.20
+only see what is the difference, right?
+
+29
+176.20 --> 182.28
+By looking at the state file, it understands, oh, I have created s3 bucket, but developer
+
+30
+182.32 --> 189.32
+made a small change, that is developer updated two lines of code to create lifecycle of
+
+31
+189.32 --> 192.88
+s3 bucket or to create versioning of s3 bucket.
+
+32
+192.88 --> 200.44
+So now I will make an API call to just update that lifecycle.
+
+33
+200.44 --> 205.16
+And once it updates that lifecycle, again, it writes two more lines or any number of
+
+34
+205.16 --> 207.96
+lines to the state file.
+
+35
+207.96 --> 217.68
+So just understand this as terraform keeps a record of its execution or the heart and
+
+36
+217.68 --> 223.96
+mind of terraform is state file and within this file called state file, right?
+
+37
+223.96 --> 229.80
+Within this file called state file, terraform has the complete information of what it
+
+38
+229.80 --> 234.60
+created on AWS, Azure or any platform.
+
+39
+234.60 --> 239.88
+If you delete any resources using terraform, again, terraform will remove those entries
+
+40
+239.88 --> 243.20
+from state file.
+
+41
+243.20 --> 246.24
+Initially you created EC2 instance and s3 bucket.
+
+42
+246.24 --> 252.00
+So terraform updated state file for EC2 and s3 bucket that this is the EC2 name.
+
+43
+252.00 --> 253.08
+This is the region.
+
+44
+253.08 --> 254.96
+This is the s3 bucket name.
+
+45
+254.96 --> 257.56
+This is the configuration of s3.
+
+46
+257.76 --> 266.20
+And then you use terraform, that is you removed some files from main.tf or you just removed
+
+47
+266.20 --> 269.84
+one s3 bucket using terraform.
+
+48
+269.84 --> 274.36
+So terraform will remove it and instantly go to state file and remove these lines
+
+49
+274.36 --> 276.48
+as well.
+
+50
+276.48 --> 282.80
+So that is how it keeps track of everything that it created using state file.
+
+51
+282.80 --> 286.12
+So this is about state file.
+
+52
+286.12 --> 290.88
+Now let's try to see how to manage this state file.
+
+53
+290.88 --> 294.64
+You might say, but Abhishek, why do I need to manage the state file?
+
+54
+294.64 --> 296.60
+Terraform created the state file.
+
+55
+296.60 --> 301.16
+It is available on my machine because I'm executing terraform from my machine.
+
+56
+301.16 --> 302.80
+So why do I need to manage that?
+
+57
+302.80 --> 305.64
+We will learn that in next lecture.
+

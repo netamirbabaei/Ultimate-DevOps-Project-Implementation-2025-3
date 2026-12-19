@@ -1,0 +1,496 @@
+1
+0.00 --> 2.92
+Hello everyone, welcome back.
+
+2
+2.92 --> 9.40
+In the previous lectures, we learnt how to access our project using service type load
+
+3
+9.40 --> 17.78
+balancer along with that we also learnt what are the drawbacks of taking that approach.
+
+4
+17.78 --> 25.88
+In this lecture, we will focus on Ingress and Ingress controllers.
+
+5
+25.88 --> 32.92
+In the world of networking, Ingress is a very popular term which is used to refer incoming
+
+6
+32.92 --> 35.66
+traffic.
+
+7
+35.66 --> 43.60
+Just like how Ingress is used to refer outgoing traffic, Ingress is used to refer the traffic
+
+8
+43.60 --> 51.08
+that is coming to your application, service or it can be your cluster as well.
+
+9
+51.08 --> 60.72
+Especially related to Kubernetes, Kubernetes has a resource of kind Ingress just like
+
+10
+60.72 --> 68.28
+how Kubernetes has resource of kind deployment, service, config map, secret, it also has a
+
+11
+68.28 --> 78.28
+resource of kind Ingress where it can help you with defining the routing rules for
+
+12
+78.28 --> 81.72
+your incoming traffic.
+
+13
+81.72 --> 89.04
+That means using Kubernetes kind resource Ingress, you can actually define rules
+
+14
+89.04 --> 93.24
+on your incoming traffic to the cluster.
+
+15
+93.24 --> 100.94
+Let me explain with a very popular example, almost every company does this.
+
+16
+100.94 --> 108.50
+So what we have done is we have taken EKS cluster, I mean we have created the EKS
+
+17
+108.50 --> 115.74
+cluster using Terraform and within this EKS cluster which is in a VPC, we deployed
+
+18
+115.74 --> 119.14
+a front end service.
+
+19
+119.14 --> 125.02
+Commonly front end service directly comes up with cluster IP service type so that
+
+20
+125.02 --> 128.70
+it is only accessible within the cluster.
+
+21
+128.70 --> 136.64
+But we want the service to be accessible from external world for that we expose the
+
+22
+136.64 --> 140.86
+service type to load balancer.
+
+23
+140.86 --> 148.14
+Once we modify this, kube-api server instructs the cloud control manager which creates
+
+24
+148.14 --> 155.82
+a load balancer within the VPC and this load balancer can talk to the front end
+
+25
+156.06 --> 160.06
+using the private subnet.
+
+26
+160.06 --> 166.90
+At the same time, this load balancer is also connected to the public subnet so that people
+
+27
+166.90 --> 174.78
+from external world, they can talk to the load balancer using load balancer DNS name
+
+28
+174.78 --> 179.90
+and their request is sent to the front end.
+
+29
+179.90 --> 186.46
+See what we have done, we access this front end service on a random domain name which
+
+30
+186.46 --> 194.14
+is created by CCM, this was the domain name and if you go to the target instance,
+
+31
+194.14 --> 199.10
+you can see it is sending the request to the front end service.
+
+32
+199.10 --> 206.38
+Now a very common and popular use case or a popular rule that is defined by organizations
+
+33
+206.38 --> 215.02
+is that, you should be able to access my load balancer only on my domain name.
+
+34
+215.02 --> 222.98
+For example, if you want to access Amazon to buy something, you will access Amazon
+
+35
+222.98 --> 226.50
+on amazon.com.
+
+36
+226.50 --> 232.54
+You cannot go to the IP address of Amazon and try to access Amazon website on the
+
+37
+232.54 --> 234.86
+IP address.
+
+38
+234.86 --> 245.26
+Let me quickly show you, if you go to your terminal and if you type nslookup and amazon.com,
+
+39
+245.26 --> 252.06
+you will get the IP address, let's take one of the IP address and if I go to the
+
+40
+252.06 --> 264.34
+browser, type HTTPS followed by this particular address, I am not able to access
+
+41
+264.78 --> 265.78
+Amazon.com.
+
+42
+265.78 --> 271.82
+Now, this is because of multiple security reasons, a common reason is that people
+
+43
+271.82 --> 277.62
+block access on the IP address for security concerns.
+
+44
+277.62 --> 292.34
+In our case, if you go to our load balancer, take the DNS name and if you do nslookup
+
+45
+292.42 --> 299.06
+the domain name, you got this IP address, just copy it, go to the browser, paste it
+
+46
+299.06 --> 305.22
+colon 8080, which is the port and you will be able to access the project.
+
+47
+305.22 --> 307.46
+So this is a very big red flag.
+
+48
+307.46 --> 309.96
+No company wants this to happen.
+
+49
+309.96 --> 313.14
+So they define a routing rule.
+
+50
+313.14 --> 321.86
+In kubernetes, the routing rule can only be defined if you are using ingress resource.
+
+51
+321.86 --> 329.62
+So what you will do is you will define ingress resource, where in the ingress resource, you
+
+52
+329.62 --> 338.38
+will say that create a load balancer and that load balancer should be only accessible
+
+53
+338.38 --> 342.00
+when someone hits amazon.com.
+
+54
+342.00 --> 349.18
+So the same thing happens, just like how your service of type load balancer is asking
+
+55
+349.18 --> 353.62
+CCM to create a load balancer for you.
+
+56
+353.62 --> 357.62
+Service type load balancer is not creating anything, when you create a service of type
+
+57
+357.62 --> 364.54
+load balancer, CCM reads that information and it creates a load balancer.
+
+58
+364.54 --> 374.46
+Similarly, when you create a kubernetes resource of type ingress, nothing happens.
+
+59
+374.46 --> 383.06
+Similarly when this ingress is read by the ingress controller which is a kubernetes controller,
+
+60
+383.06 --> 387.94
+this ingress controller according to the configuration that is provided in the ingress
+
+61
+387.94 --> 395.86
+resource, does ingress resource want to configure rules such as host-based routing, the example
+
+62
+395.86 --> 400.98
+that we have seen or does ingress resource want any additional rules.
+
+63
+400.98 --> 409.28
+This controller reads that yaml file, understands what is the exact requirement and it creates
+
+64
+409.28 --> 412.74
+load balancer accordingly.
+
+65
+412.74 --> 417.98
+Now this load balancer will serve the purpose exactly the same, the load balancer will
+
+66
+417.98 --> 423.04
+be placed within the VPC or sometimes it can be external as well.
+
+67
+423.04 --> 428.34
+People talk to the load balancer and from the load balancer they talk to front end.
+
+68
+428.34 --> 435.82
+This does not change, 99% this does not change, there are few exceptions.
+
+69
+435.82 --> 440.32
+How the load balancer is configured, only that thing changes.
+
+70
+440.32 --> 445.94
+If you are using service type load balancer, CCM is creating the load balancer for you.
+
+71
+445.94 --> 451.66
+Instead if you keep the service type as cluster IP or service type of node port
+
+72
+451.66 --> 461.74
+and if you create ingress resource for that particular service which is front end service,
+
+73
+461.74 --> 466.78
+ingress controller reads that yaml file and according to the rules defined in the ingress
+
+74
+466.78 --> 470.74
+file it creates the load balancer.
+
+75
+470.74 --> 475.62
+If you look at one example you will understand this better, so this is official kubernetes
+
+76
+475.62 --> 483.70
+documentation and if you look at the ingress resource here and if you followed my explanation,
+
+77
+483.70 --> 490.18
+what this ingress resource says is first of all I am configured for this particular
+
+78
+490.18 --> 493.74
+service, in our case front end service.
+
+79
+493.74 --> 500.90
+So the ingress resource tells the ingress controller that hey this is the service
+
+80
+500.90 --> 508.62
+and only forward request to the service if someone is accessing poo.bar.com.
+
+81
+508.62 --> 514.62
+In your case you might change it to amazon.com or you might change it to xyz.com whatever
+
+82
+514.62 --> 520.06
+the domain name that is provided by your company and if you want you can also define
+
+83
+520.06 --> 525.98
+the path that is you know my front end service should only be accessible on amazon.com
+
+84
+526.74 --> 532.58
+xyz you can also do that and this is called as path based routing.
+
+85
+532.58 --> 540.18
+So this way when you want to configure rules for the incoming traffic the kubernetes service
+
+86
+540.18 --> 547.14
+the native kubernetes service it does not allow that because the service spec is you
+
+87
+547.14 --> 553.14
+know quite restricted or quite compact right this is the service resource only thing
+
+88
+553.18 --> 557.94
+that you can do is change the service type to load balancer where will you define further
+
+89
+557.94 --> 564.98
+configuration that's where ingress resource came into picture and you will write a yaml
+
+90
+564.98 --> 571.98
+file as devops engineer ok as a devops engineer you will write the yaml file where within
+
+91
+571.98 --> 581.54
+the yaml file you will mention API version as networking so this API version you should
+
+92
+581.54 --> 587.70
+refer to the docs right because sometimes API versions also change previously it was
+
+93
+587.70 --> 599.86
+extensions v1 beta 1 currently networking.kids.io slash v1 and you will define the kind as
+
+94
+599.86 --> 608.90
+ingress and you can define some metadata where probably you can say that you know
+
+95
+610.02 --> 617.54
+within name just provide the name for this ingress and within the labels probably you
+
+96
+617.54 --> 624.18
+can say that you know this is for the team xyz or anything this is constant for
+
+97
+624.26 --> 632.58
+every kubernetes resource what is significant is the spec so within the spec you will start
+
+98
+632.58 --> 639.62
+configuring the rules for example if we look at this particular use case so we are saying
+
+99
+639.62 --> 646.58
+only support a particular host this is popularly known as host-based routing so you will say
+
+100
+646.58 --> 658.58
+within the spec I want to define some rules and I want to define a host for example amazon.com
+
+101
+660.58 --> 668.10
+and if you want any path you can say because path is at the l7 layer which is
+
+102
+668.18 --> 676.74
+http layer so you will say https and within that you can allow multiple paths where if
+
+103
+676.74 --> 684.34
+you want to say one path just say path slash so only if someone access amazon.com
+
+104
+684.34 --> 691.30
+slash they will be able to access what they should be able to access the backend
+
+105
+691.86 --> 695.22
+within the paths so backend
+
+106
+697.94 --> 705.22
+where you provide the name of the service and the port of the service so this is how
+
+107
+705.94 --> 712.66
+ingress resource allows you to configure rules for your load balancer which in turn
+
+108
+712.66 --> 717.38
+communicates to the service so you should definitely provide the service name in the
+
+109
+717.46 --> 724.34
+ingress because ingress resource is tied to the service basically for your port till now
+
+110
+724.34 --> 730.18
+you were creating the port through the deployment and you were creating a service resource
+
+111
+730.90 --> 738.18
+per service discovery part deployment per auto healing and scaling now you are also creating
+
+112
+738.18 --> 746.02
+ingress resource so that you can customize the incoming traffic to your port so you have
+
+113
+746.02 --> 752.98
+created four resources this resource is only important when you want to expose your
+
+114
+752.98 --> 759.14
+application externally for all the services you will not create ingress resource
+
+115
+760.34 --> 767.22
+in our architecture right only service that needs external access is front end proxy
+
+116
+767.22 --> 773.30
+so only for front end proxy we will be creating the ingress resource for everything
+
+117
+773.30 --> 778.90
+else we don't need the ingress resource you just create a service and deployment for front end
+
+118
+778.90 --> 784.82
+you just create service and deployment for email but for front end proxy we will create
+
+119
+784.82 --> 791.94
+service deployment and ingress as well in real time interviewer might ask you this question
+
+120
+791.94 --> 798.10
+when do you create ingress you need to explain this particular thing now in the next lecture
+
+121
+798.10 --> 804.26
+i will explain what is the scope of ingress controller okay abhishek i understood ingress you
+
+122
+804.26 --> 811.46
+said ingress is read by ingress controller and it creates the load balancer just like how ccm does
+
+123
+811.46 --> 817.70
+it in service type load balancer but can we learn more about it like what exactly it is
+
+124
+818.34 --> 821.30
+definitely we will learn that in the next lecture
+

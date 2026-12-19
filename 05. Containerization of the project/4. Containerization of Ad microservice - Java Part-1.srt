@@ -1,0 +1,532 @@
+1
+0.00 --> 7.10
+So, in the previous lecture, we learnt how to containerize a Go-based microservice which
+
+2
+7.10 --> 10.92
+is products catalog microservice.
+
+3
+10.92 --> 18.50
+In this lecture, we will use a Java microservice that is we will containerize a Java based
+
+4
+18.50 --> 23.54
+microservice which is add microservice.
+
+5
+23.54 --> 29.94
+To start with, just like the previous lecture, we will go back to our terminal and verify
+
+6
+29.94 --> 33.70
+we are in the right directory.
+
+7
+33.70 --> 42.34
+So we are at the root of our parent project or at the root of our project and here there
+
+8
+42.34 --> 49.58
+is SRC directory where the source code for all the microservices is present.
+
+9
+49.58 --> 57.06
+So we will switch to the microservice of our interest that is add and let's verify
+
+10
+57.06 --> 59.46
+if we have all the files here.
+
+11
+59.46 --> 66.78
+If I do ls, perfect, we have all the files related to the microservice.
+
+12
+66.78 --> 71.54
+Now what we need to do is go back.
+
+13
+71.54 --> 77.66
+So we will go back to the repository and look for the instructions that are provided
+
+14
+77.66 --> 80.66
+by the developer.
+
+15
+80.66 --> 85.94
+Again as I told you in the previous lecture, every developer or the development team provides
+
+16
+85.94 --> 93.88
+the instructions on how to run this application locally so that before containerizing the
+
+17
+93.88 --> 95.66
+application.
+
+18
+95.66 --> 105.02
+So the prerequisite for containerization or implementing docker lifecycle is you should
+
+19
+105.02 --> 111.76
+learn how to build the application locally because if you know how to build the application
+
+20
+112.76 --> 117.72
+that will help you greatly to write the docker file.
+
+21
+117.72 --> 121.94
+So do not just jump into writing docker file.
+
+22
+121.94 --> 128.76
+Of course there are utilities like docker innate and you know today you have AI assistance
+
+23
+128.76 --> 131.00
+also which can help you write docker file.
+
+24
+131.00 --> 137.78
+But first thing is learn how to build that program locally.
+
+25
+137.78 --> 145.02
+So if you go back to the repository and quickly go to the folder of the service, you will
+
+26
+145.02 --> 148.82
+find a readme file.
+
+27
+148.82 --> 153.22
+Some organizations might not update the readme file or some development teams might
+
+28
+153.22 --> 158.64
+not update the readme files but they will have the documentation somewhere.
+
+29
+158.64 --> 163.20
+It can be on the confluence pages or it can be on the share point.
+
+30
+163.20 --> 168.94
+So you can check with the development team where the documentation is.
+
+31
+168.94 --> 175.84
+So the first line of the document explains what ad service is which is good.
+
+32
+175.84 --> 182.04
+In the previous microservice we did not have this brief description also.
+
+33
+182.04 --> 187.10
+And then there are the steps on how to build this project locally.
+
+34
+187.10 --> 195.44
+As soon as you see the instruction here you understand that this java microservice
+
+35
+195.44 --> 201.48
+is built using Gradle.
+
+36
+201.48 --> 208.48
+So typically java microservices are either built using maven or they are built using
+
+37
+208.48 --> 210.52
+gradle.
+
+38
+210.52 --> 217.72
+In this case gradle is used as the build language which is very very simple even if
+
+39
+217.72 --> 221.48
+you haven't worked with gradle in the past.
+
+40
+221.48 --> 226.38
+Using this lecture you will learn how to use gradle because it is typically one to
+
+41
+226.38 --> 233.40
+two commands to build the project using gradle and you will also learn the containerization
+
+42
+233.40 --> 236.32
+part.
+
+43
+236.32 --> 242.56
+If you go to the source code you will find bunch of files related to gradle that is if
+
+44
+242.56 --> 251.54
+you go to the add microservice source code add microservice you will see there is this
+
+45
+251.54 --> 255.26
+important file which is the gradle wrapper.
+
+46
+255.26 --> 262.84
+So this is the script which typically starts the gradle team on and this takes care
+
+47
+262.84 --> 270.56
+of downloading the dependencies, this takes care of compiling your program and also building
+
+48
+270.56 --> 272.24
+the application.
+
+49
+272.24 --> 277.32
+So what we need to do is we need to execute this gradle wrapper.
+
+50
+277.32 --> 281.96
+If you are on windows there is an equivalent file which is gradle wrapper dot patch
+
+51
+281.96 --> 283.26
+file.
+
+52
+283.26 --> 288.18
+So on linux or mac machines you can use this on windows machine you can use the
+
+53
+288.18 --> 291.04
+patch file.
+
+54
+291.04 --> 296.36
+There is settings dot gradle file which is to typically update any settings related to
+
+55
+296.36 --> 303.32
+gradle and importantly there is also a folder for gradle where you have the gradle
+
+56
+303.32 --> 305.94
+wrapper dot properties.
+
+57
+305.94 --> 311.48
+Let's say you want to update the gradle home or you want to update anything related
+
+58
+311.48 --> 316.36
+to the distribution network timeout you can change that here.
+
+59
+316.36 --> 321.92
+That's all you need to know about gradle and now we will start with building this
+
+60
+321.92 --> 325.76
+project.
+
+61
+325.76 --> 331.20
+Just like the previous microservice you should also verify if java is installed on
+
+62
+331.20 --> 333.06
+this machine.
+
+63
+333.06 --> 336.88
+In my case I already installed java.
+
+64
+336.88 --> 343.60
+You might not have it so what you can do is you can just run this command open
+
+65
+343.60 --> 352.56
+jdk sudo apt install open jdk 21 jre headless.
+
+66
+352.56 --> 355.40
+Why did I choose open jdk 21?
+
+67
+355.40 --> 360.92
+Again if you go to the product documentation it says at least jdk 17.
+
+68
+360.92 --> 365.56
+So that's why it is very important to read the product documentation.
+
+69
+365.56 --> 369.76
+As devops engineer whatever services you are working on you should go through the
+
+70
+369.76 --> 373.44
+documentation of each service.
+
+71
+373.44 --> 378.84
+So that's why I installed jdk 21.
+
+72
+378.84 --> 384.44
+I think the latest version is above this but you know I prefer to go with the stable
+
+73
+384.44 --> 388.40
+version which is jdk 21.
+
+74
+388.40 --> 392.44
+So let's follow the instructions of the developer.
+
+75
+392.44 --> 400.04
+We will first see if you have permissions to the gradle wrapper.
+
+76
+400.04 --> 404.48
+Here we already have the permissions to the gradle wrapper.
+
+77
+404.48 --> 409.08
+Sometimes because you clone the repository you might not have permissions.
+
+78
+409.08 --> 412.04
+In my case on my local I have permissions.
+
+79
+412.04 --> 421.04
+If you don't have you can just run chmod plus x which is add the permissions to execute
+
+80
+421.04 --> 424.32
+on the gradle wrapper.
+
+81
+424.32 --> 431.68
+So you can just run this command chmod plus x which is to add the execute permissions
+
+82
+431.68 --> 433.60
+to the gradle wrapper.
+
+83
+433.60 --> 435.04
+Perfect.
+
+84
+435.04 --> 442.30
+Now the next step is to run this command which will do multiple things.
+
+85
+442.30 --> 444.44
+So what is this command going to do?
+
+86
+444.44 --> 446.64
+Let's write down the steps.
+
+87
+446.64 --> 458.32
+So this command here is going to start the gradle daemon which is like a server and it
+
+88
+458.32 --> 471.72
+is going to install the dependencies then it is going to perform the compilation.
+
+89
+471.72 --> 480.72
+So it is going to build the application and the build application is saved in a particular
+
+90
+480.72 --> 486.72
+directory which is also provided by the developer.
+
+91
+486.72 --> 493.92
+So in previous lecture when we ran go build we passed an argument called hyphen o which
+
+92
+493.92 --> 496.88
+defines the destination.
+
+93
+496.88 --> 503.92
+Similarly when you run the gradle install dist even it is stored in a particular directory
+
+94
+503.92 --> 507.32
+which you can mention in the gradle configuration.
+
+95
+507.32 --> 513.64
+Luckily for us developer also provided us the location which is build install open
+
+96
+513.64 --> 517.64
+telemetry demo bin add.
+
+97
+517.64 --> 524.08
+Before we go there just let's run this command.
+
+98
+524.08 --> 528.24
+Here I am repeating why do we need to do all of these things.
+
+99
+528.24 --> 532.24
+Abhishek can I directly go ahead and write the docker file?
+
+100
+532.24 --> 537.60
+You can definitely do it but to reach that point you should know what are the steps
+
+101
+537.60 --> 539.48
+that you need to execute.
+
+102
+539.48 --> 544.28
+Note down these steps and then perform the same steps within the docker file.
+
+103
+544.28 --> 547.24
+Okay it says build is successful.
+
+104
+547.24 --> 549.06
+It downloaded all the dependencies.
+
+105
+549.06 --> 552.20
+It started the gradle server which is perfect.
+
+106
+553.20 --> 558.40
+Now let's see if it also created a build directory.
+
+107
+558.40 --> 567.60
+If I do ls hyphen ltr yes it created a build directory and within the build directory
+
+108
+567.60 --> 576.92
+if I just copy this to see if the executable is created.
+
+109
+577.32 --> 585.80
+I have this executable and if I just ls on the bin directory you will also see add.bat
+
+110
+585.80 --> 591.32
+which is the batch file or the batch executable if you are on the windows machine.
+
+111
+591.32 --> 598.44
+We also have the jar file and we have this executable as well.
+
+112
+598.44 --> 601.90
+So now what we are going to do?
+
+113
+601.90 --> 606.48
+So what we are going to do is follow the steps.
+
+114
+606.48 --> 618.20
+Just export the port so add underscore port we will use 9099 this time and this is optional
+
+115
+618.20 --> 625.60
+if you want to deal with feature flags it's totally fine and then let's just run dot
+
+116
+625.60 --> 631.56
+slash add because we are in the linux environment.
+
+117
+631.56 --> 638.88
+Okay I did not copy the entire thing which I should.
+
+118
+638.88 --> 643.00
+Looks like the add service is running.
+
+119
+643.00 --> 648.04
+This add here is not the service this is just the executable.
+
+120
+648.04 --> 652.36
+If you looked at that bin folder there is also a jar file.
+
+121
+652.36 --> 657.88
+So this executable is actually running the program for us.
+
+122
+657.88 --> 666.40
+Here we see that there are logs from the add microservice or the jar file so that means
+
+123
+666.40 --> 669.80
+the build is created successfully.
+
+124
+669.80 --> 671.48
+So what gradle did for us?
+
+125
+671.48 --> 674.24
+It did multiple steps.
+
+126
+674.24 --> 679.12
+If you understand it started the gradle demo, it installed the dependencies which
+
+127
+679.12 --> 684.64
+are provided in the gradle configuration by the developer, it compiled the application
+
+128
+684.64 --> 690.48
+for us, it built the application and created a build directory.
+
+129
+690.48 --> 694.92
+Within the build directory there is a bin directory where the executable and the jar
+
+130
+694.92 --> 699.24
+file are put.
+
+131
+699.24 --> 704.56
+Now that we understand how to build this application locally let's take the same
+
+132
+704.56 --> 711.40
+steps into the docker file and create a multistage docker file we will see that
+
+133
+711.40 --> 712.92
+in the next lecture.
+

@@ -1,0 +1,754 @@
+WEBVTT
+
+00:00.440 --> 00:07.680
+So in the previous lecture we learnt how to build the go based product catalog locally.
+
+00:08.560 --> 00:14.320
+Now let's go ahead and start writing the Docker file for this service.
+
+00:15.760 --> 00:23.640
+Let's go back to our terminal for this and make sure you are in the directory where the source code
+
+00:23.640 --> 00:27.400
+for product catalog is available, right.
+
+00:27.440 --> 00:33.400
+If you go back this is the location where you have source code for all the microservices.
+
+00:33.400 --> 00:43.040
+Just make sure that you go to the product catalog microservice by doing LZ.
+
+00:44.520 --> 00:48.800
+Obviously this repository already has the Docker file.
+
+00:49.400 --> 00:59.360
+So what we will do is we will just remove this docker file for now rm hyphen rf docker file.
+
+01:00.280 --> 01:00.880
+Right.
+
+01:00.920 --> 01:05.830
+Because we will write the docker file instead of just executing it.
+
+01:06.710 --> 01:11.310
+You already have the docker file, so you can just proceed with the next stage that is Docker image.
+
+01:11.630 --> 01:17.710
+But I also want to explain how to write the docker file if we do git diff.
+
+01:18.590 --> 01:22.590
+You should see that or just do git status.
+
+01:23.310 --> 01:26.910
+You should see that this particular file is deleted.
+
+01:28.150 --> 01:33.950
+You can also delete the binary that you have created in the previous stage or you can keep it.
+
+01:33.990 --> 01:35.390
+It really doesn't matter.
+
+01:36.710 --> 01:41.950
+Okay, now let's create this file called Docker file.
+
+01:43.110 --> 01:48.070
+And let's start writing the very first thing.
+
+01:48.390 --> 01:50.150
+Because this is a go application.
+
+01:50.510 --> 01:55.190
+You need a base image that is of Golang.
+
+01:56.030 --> 01:58.590
+So the popular base image is Golang.
+
+01:59.150 --> 02:01.310
+We are using version 1.22.
+
+02:01.310 --> 02:03.220
+Two hyphen.
+
+02:03.500 --> 02:04.100
+Alpine.
+
+02:06.220 --> 02:09.540
+We will try to write a multistage docker build.
+
+02:09.700 --> 02:12.660
+So let's call the first stage as builder.
+
+02:14.220 --> 02:18.620
+So if you just want to write it as a single stage, you don't need this right.
+
+02:18.620 --> 02:25.700
+You can execute this in a single stage, but it's a better practice, even a DevSecOps practice, to
+
+02:26.100 --> 02:31.780
+create a multi-stage Docker build and only copy the binary onto the second stage.
+
+02:32.700 --> 02:37.700
+If you don't know what is multi-stage Docker build, or if you're completely new to Docker, you don't
+
+02:37.700 --> 02:38.980
+have to worry.
+
+02:38.980 --> 02:46.740
+We have a complete Docker playlist on the channel where I have covered every important thing like docker
+
+02:46.740 --> 02:52.860
+init, docker compose, multi-arch builds, and even the basics of Docker, right?
+
+02:53.020 --> 02:55.660
+So you have everything available on the channel.
+
+02:55.660 --> 02:59.260
+You can check it out.
+
+02:59.300 --> 02:59.860
+Going back.
+
+03:01.980 --> 03:03.160
+To our terminal.
+
+03:03.400 --> 03:06.200
+So we are using this base image Golang.
+
+03:06.880 --> 03:11.480
+If you're not sure how to find it, just go to Docker Hub and search for Golang.
+
+03:11.520 --> 03:13.600
+You will find this official image.
+
+03:15.760 --> 03:18.800
+Then we should always choose a work directory.
+
+03:19.200 --> 03:22.560
+It's a good practice, but it's not mandatory as well.
+
+03:24.560 --> 03:31.160
+But it's a very good practice to select a work directory so that you know where your commands are being
+
+03:31.160 --> 03:31.880
+executed.
+
+03:32.320 --> 03:38.360
+It's just like a directory for the docker file or the docker commands execution.
+
+03:40.680 --> 03:45.440
+Then when we try to build this right, what were the steps we followed?
+
+03:45.960 --> 03:47.760
+We just followed two steps.
+
+03:48.480 --> 03:54.200
+One we downloaded the binaries right.
+
+03:54.760 --> 03:57.440
+So download happened with go build itself.
+
+03:57.640 --> 04:01.840
+But as I told you in go there is a file called Go.mod.
+
+04:02.320 --> 04:11.990
+You can explicitly download the binaries from Go.mod by running this command called go mod download.
+
+04:13.190 --> 04:16.230
+Okay, so this will be our first step.
+
+04:16.870 --> 04:17.910
+Go mod download.
+
+04:18.310 --> 04:24.310
+And as the second step we will just run go build.
+
+04:26.470 --> 04:33.270
+Hyphen or whatever is the name that we want to provide followed by the source code right.
+
+04:33.310 --> 04:38.390
+Even if you don't provide dot, it's okay because source code is already available in the same directory.
+
+04:38.950 --> 04:47.230
+So what you need to do in docker file, you just need to place these commands run, go, mod, download
+
+04:48.550 --> 04:58.030
+and then run go build hyphen o instead of putting it in the same directory.
+
+04:58.150 --> 05:04.140
+Let's just put that in a standard directory, something like go bin.
+
+05:04.180 --> 05:08.740
+Go bin is the location where the go binaries are usually put.
+
+05:10.380 --> 05:13.100
+You can also put it in any directory you want.
+
+05:13.140 --> 05:21.380
+Just for the standardization, we will use go bin followed by product catalog and dot slash to say that
+
+05:21.460 --> 05:25.980
+the code is basically available in this directory.
+
+05:27.500 --> 05:28.020
+Right.
+
+05:28.980 --> 05:29.380
+Okay.
+
+05:29.580 --> 05:35.020
+But this won't work because we are executing go mod download.
+
+05:35.020 --> 05:37.860
+We are also running go build command.
+
+05:37.900 --> 05:40.340
+But where did we copy the source code.
+
+05:40.660 --> 05:41.180
+Right.
+
+05:41.420 --> 05:46.340
+The very first thing that we should do is we should copy the source code.
+
+05:46.900 --> 05:51.940
+For that I will just provide copy dot dot.
+
+05:52.420 --> 05:53.660
+So what does this command do.
+
+05:54.180 --> 05:56.740
+Basically this is the location of the Dockerfile.
+
+05:57.420 --> 06:01.900
+And we have all the files here right.
+
+06:02.140 --> 06:06.610
+The products Where you have the product dot JSON.
+
+06:06.850 --> 06:09.330
+For example, if you do LZ products.
+
+06:09.850 --> 06:13.130
+So this is the file which feeds the information to the product service.
+
+06:13.330 --> 06:14.330
+You have main dot go.
+
+06:14.370 --> 06:17.210
+You have go dot mode without this code.
+
+06:18.370 --> 06:21.930
+What will you execute like when you run go mod download.
+
+06:22.050 --> 06:25.250
+It will not find go dot mod file and it will fail.
+
+06:25.330 --> 06:30.570
+That's why we should first copy the source code and then we should run this commands.
+
+06:33.010 --> 06:36.050
+Now this will create the binary.
+
+06:36.690 --> 06:37.130
+Right.
+
+06:37.130 --> 06:46.410
+What we can do is we can actually stop the Docker file here by saying cmd, or by using the entry point
+
+06:46.890 --> 06:50.690
+and running this command at the entry point.
+
+06:50.730 --> 06:50.930
+Right.
+
+06:50.930 --> 06:53.850
+We can just run this binary at the entry point.
+
+06:53.850 --> 07:01.090
+Or we can also use cmd and just say within the cmd to execute this binary.
+
+07:01.930 --> 07:10.230
+But what we wanted to do we want to follow the DevSecOps approach, and we want to use multi-stage Docker
+
+07:10.230 --> 07:18.790
+build, where in multi-stage Docker build, what we will do is we will create a new stage, right.
+
+07:18.830 --> 07:26.390
+Just to explain the approach on a very high level in multi-stage Docker build, we have a very good
+
+07:26.390 --> 07:34.750
+project on multi-stage Docker build, a 30 minute video where I have shown how to reduce Docker image
+
+07:34.750 --> 07:38.590
+size by 800% using Distroless images.
+
+07:39.190 --> 07:43.710
+So if you really want to learn about multi-stage Docker builds, this is the video.
+
+07:44.510 --> 07:53.430
+However, for a simple overview, what you will do is you will use the first stage.
+
+07:54.830 --> 07:56.470
+It doesn't matter about the number of stages.
+
+07:56.470 --> 08:05.580
+You can have ten stages as well, but in the initial stages you will create the binary right by downloading
+
+08:05.580 --> 08:06.340
+all the files.
+
+08:06.340 --> 08:08.340
+By downloading all the dependencies.
+
+08:08.580 --> 08:10.620
+You might also use the root user here.
+
+08:10.980 --> 08:15.100
+Anything that you want to do in the final stage.
+
+08:15.380 --> 08:22.100
+In the last stage of your multi-stage Docker build, you will use a distroless image or a scratch image
+
+08:22.620 --> 08:25.460
+which has very less number of binaries.
+
+08:26.060 --> 08:34.340
+So this image is a very lightweight image and it has almost zero unwanted binaries.
+
+08:35.500 --> 08:42.260
+In Linux, when you reduce unwanted binaries, when you reduce shared libraries, the chance of vulnerabilities
+
+08:42.260 --> 08:43.780
+will significantly go down.
+
+08:44.220 --> 08:51.020
+That's why in the last stage of your multi-stage Docker build, you will use a very lightweight image
+
+08:52.260 --> 08:59.260
+which just has the basic system dependencies, no application dependencies, and you will copy the binary
+
+08:59.260 --> 09:03.620
+that you have created and you will just execute that binary, right?
+
+09:03.620 --> 09:09.010
+You will not perform any build In this stage, you will just copy the binary that you have created in
+
+09:09.010 --> 09:12.570
+the previous stage and put that in the final stage.
+
+09:13.010 --> 09:19.690
+Now this is the stage which is executed as the container.
+
+09:20.410 --> 09:23.970
+So everything that you have here will be just removed.
+
+09:23.970 --> 09:28.050
+This will be one layer and this will be your final layer.
+
+09:29.450 --> 09:34.810
+So that's why I'm using Alpine image which is a very lightweight image.
+
+09:35.450 --> 09:38.250
+Again let me choose work directory.
+
+09:39.410 --> 09:42.130
+Always a best practice to choose the work directory.
+
+09:45.290 --> 09:47.330
+We just need to copy.
+
+09:47.970 --> 09:52.170
+So use the copy command just like regular copy command.
+
+09:52.170 --> 09:53.810
+But you will say hyphen.
+
+09:53.810 --> 09:58.330
+Hyphen from is equals to builder.
+
+09:58.730 --> 10:02.610
+That means you are saying to copy from the builder image.
+
+10:03.370 --> 10:04.290
+What will you copy?
+
+10:04.610 --> 10:10.120
+You will copy this particular thing right from the builder image.
+
+10:10.320 --> 10:21.000
+Just copy the file in this location and put it in this location and you will say expose, right?
+
+10:21.280 --> 10:31.160
+If you remember, when we try to build this application locally, we exported a port called Product
+
+10:31.200 --> 10:33.920
+Catalog port.
+
+10:34.440 --> 10:37.280
+So we should also expose it in the container.
+
+10:37.520 --> 10:43.480
+And finally in the entry point just say.
+
+10:46.080 --> 10:56.880
+Dot slash product hyphen catalog which is we are just asking to execute the binary.
+
+10:57.480 --> 11:03.560
+That's why I said it really doesn't matter what location you put this binary in the previous stage.
+
+11:03.720 --> 11:09.700
+That is in this stage because we are just copying this binary onto the next stage.
+
+11:10.260 --> 11:10.460
+Right.
+
+11:10.460 --> 11:15.660
+We are just copying the binary that we created in the first stage to the second stage.
+
+11:15.700 --> 11:16.500
+Second stage.
+
+11:18.260 --> 11:26.740
+Now one important thing here this will fail because the product catalog binary.
+
+11:27.780 --> 11:32.260
+If you look at the source code or even if you look at the instructions, right.
+
+11:32.300 --> 11:41.060
+If we go back and go to the product catalog service, there is the binary.
+
+11:41.060 --> 11:46.180
+Once it is created, it is reading products from the product dot JSON file.
+
+11:46.820 --> 11:47.300
+Right?
+
+11:48.180 --> 11:50.460
+In the Readme file also developer provided.
+
+11:50.460 --> 11:55.700
+Once the binary is started, it should say loaded ten products from where is it loading?
+
+11:56.060 --> 12:02.340
+It is loading from the product configuration that is from this particular JSON file.
+
+12:03.140 --> 12:09.130
+So that's why what we will do is we will just copy that file as well.
+
+12:09.890 --> 12:14.730
+Copy dot slash products two.
+
+12:15.570 --> 12:16.050
+Which folder?
+
+12:16.050 --> 12:17.890
+We would like to copy the same thing.
+
+12:17.890 --> 12:18.370
+Right.
+
+12:18.410 --> 12:20.090
+Dot slash products.
+
+12:20.650 --> 12:25.650
+So basically I am copying this particular folder.
+
+12:26.970 --> 12:30.730
+Dot slash products into the Docker image.
+
+12:31.210 --> 12:33.730
+So that's why copy dot slash products.
+
+12:34.010 --> 12:37.770
+Just like how we copied the source code in the previous stage.
+
+12:38.130 --> 12:42.850
+I am just copying dot slash products to the dot slash products directory.
+
+12:44.530 --> 12:46.410
+Now let's try to run this and see.
+
+12:46.770 --> 12:51.330
+In case we run into any issue we will try to fix the docker file.
+
+12:52.930 --> 12:57.690
+So for that we will just run the docker build command.
+
+12:58.250 --> 13:01.290
+So just say docker build.
+
+13:04.010 --> 13:06.250
+Let's provide a tag.
+
+13:06.610 --> 13:13.640
+Let's just call it as this is my Docker Hub user, right?
+
+13:13.960 --> 13:22.480
+And I'll just provide the repository name as hotel demo colon.
+
+13:24.160 --> 13:26.400
+Or we can just say product catalog.
+
+13:27.120 --> 13:27.560
+Right.
+
+13:27.680 --> 13:35.800
+The service that we are dealing with colon v1, let's just say product catalog colon v1.
+
+13:35.800 --> 13:38.680
+And this is the location of the Docker file.
+
+13:41.480 --> 13:43.440
+So let's see if it will pass.
+
+13:45.160 --> 13:48.000
+So initially it copied okay.
+
+13:48.440 --> 13:51.200
+It also copied the dot slash products.
+
+13:55.360 --> 13:55.600
+Okay.
+
+13:55.600 --> 14:01.800
+It is trying to run this command copy dot slash products to dot slash product.
+
+14:06.920 --> 14:09.710
+If it creates the Docker image.
+
+14:10.070 --> 14:16.550
+We will try to run the docker image as well because this step we wrote the docker file.
+
+14:17.670 --> 14:19.430
+This one right?
+
+14:19.470 --> 14:26.510
+As per our Docker lifecycle, we wrote the docker file to verify if it is successful.
+
+14:26.950 --> 14:32.470
+We are running the docker build command and if it is successful it will create the docker image.
+
+14:33.270 --> 14:37.950
+We will validate docker image by just using the docker run command.
+
+14:40.430 --> 14:41.990
+Okay, it is still extracting.
+
+14:42.230 --> 14:44.670
+Now it is running go mod download.
+
+14:46.990 --> 14:53.710
+Every instruction in the docker file is executed step by step and anything fails.
+
+14:54.110 --> 14:58.350
+We will go back and we will try to fix that particular instruction.
+
+15:01.510 --> 15:05.830
+So it is taking a lot of time to push to slash go bin.
+
+15:06.590 --> 15:16.650
+What we will do Is, you know, just go back to the Docker file and change this location because we
+
+15:17.450 --> 15:22.410
+installed go through the uh, app packages.
+
+15:22.690 --> 15:25.450
+I think this folder does not exist.
+
+15:25.450 --> 15:26.970
+That's why it's taking a lot of time.
+
+15:27.610 --> 15:33.330
+What I'll do is I'll just say product catalog, just like how we built it locally.
+
+15:33.330 --> 15:36.730
+So go build hyphen o product catalog.
+
+15:37.450 --> 15:43.250
+And also here I'll just say copy.
+
+15:45.890 --> 15:48.210
+Product catalog from which location.
+
+15:49.210 --> 15:52.650
+You should make sure that you provide the complete location.
+
+15:52.650 --> 15:59.050
+Because for this image the work directory is slash user slash src slash app.
+
+15:59.650 --> 16:07.290
+That means the product product catalog that you created using this command will also be in the slash
+
+16:07.330 --> 16:09.720
+user src app directory.
+
+16:10.040 --> 16:16.280
+So that's why when I copy, what I'll do is I'll just paste it here.
+
+16:17.520 --> 16:17.960
+Right.
+
+16:18.120 --> 16:20.680
+So from the builder image that is this image.
+
+16:21.240 --> 16:28.520
+From this folder copy the product catalog to this location and we will just execute that as part of
+
+16:28.520 --> 16:29.880
+the entry point.
+
+16:31.400 --> 16:31.840
+Okay.
+
+16:32.600 --> 16:35.120
+Let me try it all over again.
+
+16:38.960 --> 16:42.000
+So I believe that was the reason why it was taking a lot of time.
+
+16:42.280 --> 16:43.240
+Let's see now.
+
+16:44.200 --> 16:51.120
+So after taking a fair amount of time our Docker image is built successfully.
+
+16:51.800 --> 16:55.600
+We can see that if we run Docker images.
+
+16:57.160 --> 16:57.760
+Okay.
+
+16:58.640 --> 17:04.520
+Uh let me say docker images pipe grep Abhishek.
+
+17:05.960 --> 17:12.870
+So this is the one that we just built Right now if we try to execute this.
+
+17:13.110 --> 17:15.190
+So we have written the Docker file.
+
+17:15.470 --> 17:17.350
+We have created the Docker image.
+
+17:18.350 --> 17:26.750
+Now we will validate if the created Docker image is right by running the docker run command.
+
+17:27.710 --> 17:34.750
+And what should be the output developer already shared that with us that the expected output should
+
+17:34.750 --> 17:35.870
+be this.
+
+17:37.310 --> 17:37.870
+Let's see.
+
+17:38.310 --> 17:43.070
+So we will do docker run.
+
+17:45.430 --> 17:48.110
+And we will just say the.
+
+17:51.430 --> 17:53.430
+Colon v one.
+
+17:56.310 --> 17:56.830
+Right.
+
+18:01.710 --> 18:02.070
+Okay.
+
+18:02.150 --> 18:05.350
+It says loaded ten products.
+
+18:05.550 --> 18:10.540
+But then there is a error which says environment variable is not set.
+
+18:11.500 --> 18:13.500
+We know why, right?
+
+18:14.260 --> 18:15.140
+You can also guess.
+
+18:15.140 --> 18:20.660
+Probably you can pause the video and try to guess why there is a issue with environment variable.
+
+18:21.220 --> 18:24.260
+That is because in our Docker file.
+
+18:25.100 --> 18:32.380
+So environment variable let's say product catalog port.
+
+18:32.740 --> 18:37.940
+And we should set this to any value like it doesn't matter.
+
+18:38.260 --> 18:48.660
+Uh you can either put it 8088 which we used previously, or we can also set that to any new port.
+
+18:49.100 --> 18:49.540
+Right.
+
+18:49.740 --> 18:53.140
+So what I'm going to do is I will use the same port.
+
+18:53.180 --> 18:54.620
+8088.
+
+18:55.940 --> 18:56.100
+Okay.
+
+18:56.100 --> 18:57.380
+Let's try to save this.
+
+18:58.860 --> 19:04.540
+And, uh, now what we will do is we will just change the image.
+
+19:08.260 --> 19:11.720
+So instead of v1, let's call it as v two.
+
+19:15.040 --> 19:16.600
+We can also use v one.
+
+19:16.760 --> 19:21.480
+Uh, that's that should be okay because uh, Docker would override that.
+
+19:21.480 --> 19:26.040
+But just to make sure nothing is cached you can just use v two.
+
+19:29.600 --> 19:29.960
+Okay.
+
+19:30.240 --> 19:31.400
+Now let's try.
+
+19:34.400 --> 19:36.120
+Docker run.
+
+19:36.960 --> 19:40.120
+And this time we will run the version two.
+
+19:42.360 --> 19:44.600
+Let's see if we have.
+
+19:45.040 --> 19:45.520
+Yeah.
+
+19:45.560 --> 19:46.200
+Perfect.
+
+19:46.600 --> 19:54.200
+So loaded ten products and product catalog gRPC server started on port 8088.
+
+19:55.040 --> 19:57.760
+That is exactly what is mentioned in the documentation.
+
+19:57.760 --> 19:58.800
+We should see that.
+
+19:58.920 --> 20:06.120
+So that means we have successfully completed life cycle for one of the microservice.
+
+20:06.720 --> 20:08.120
+So we created the Docker file.
+
+20:08.240 --> 20:11.760
+We build the Docker image and we executed the container.

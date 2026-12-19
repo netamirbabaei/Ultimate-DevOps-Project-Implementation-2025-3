@@ -1,0 +1,244 @@
+1
+0.00 --> 2.50
+Hello everyone, welcome back.
+
+2
+2.50 --> 6.00
+I really hope you all enjoyed the course till now
+
+3
+6.00 --> 10.00
+and you also watched the resume building videos.
+
+4
+10.00 --> 14.00
+Now it's time to talk about interviews.
+
+5
+14.00 --> 17.50
+One of the tough questions people face during the interviews
+
+6
+17.50 --> 20.30
+is tell me about your project.
+
+7
+20.30 --> 23.70
+Especially people who are from non-IT background
+
+8
+23.70 --> 27.20
+or people who want to transition into DevOps
+
+9
+27.20 --> 30.20
+find this question really tricky.
+
+10
+30.20 --> 34.20
+Now that we have learnt a real-time DevOps project
+
+11
+34.20 --> 39.50
+and we have implemented DevOps on the real-time project.
+
+12
+39.50 --> 45.00
+It's time to understand how to explain this during the interviews.
+
+13
+45.00 --> 47.80
+Assuming I am in that situation.
+
+14
+47.80 --> 51.00
+This is how I would answer.
+
+15
+51.00 --> 53.30
+Hi, my name is Abhishek.
+
+16
+53.30 --> 56.20
+I have X years of experience.
+
+17
+56.20 --> 60.00
+I am currently working in XYZ organization
+
+18
+60.00 --> 65.70
+where the organization has a e-commerce application
+
+19
+65.70 --> 68.20
+and this e-commerce application
+
+20
+68.20 --> 72.30
+is a multi micro service architecture.
+
+21
+72.30 --> 76.20
+Because there are more than 100 micro services
+
+22
+76.20 --> 79.40
+there are multiple development teams
+
+23
+79.40 --> 82.20
+and each development team is responsible
+
+24
+82.20 --> 84.40
+for certain micro services.
+
+25
+84.40 --> 87.60
+You can probably say four to five micro services.
+
+26
+87.60 --> 91.80
+As a DevOps engineer my role is to work closely
+
+27
+91.80 --> 94.40
+with two development teams.
+
+28
+94.40 --> 97.70
+So my project is basically to work for both
+
+29
+97.70 --> 101.30
+of those development teams and implement DevOps
+
+30
+101.30 --> 104.50
+or constantly improve the DevOps practices
+
+31
+104.50 --> 107.10
+for those development teams.
+
+32
+107.10 --> 111.30
+And as part of that I work on CICD for that projects.
+
+33
+111.30 --> 116.00
+I work on writing Terraform or infrastructure as code for them
+
+34
+116.00 --> 118.90
+or I work on Kubernetes implementation
+
+35
+118.90 --> 123.00
+constantly improving the existing scripts.
+
+36
+123.00 --> 124.90
+So this is my project
+
+37
+124.90 --> 129.10
+where I work for the development teams.
+
+38
+129.10 --> 132.10
+This is how you need to explain the project
+
+39
+132.10 --> 134.40
+because as a DevOps engineer
+
+40
+134.40 --> 137.30
+you are not tied to a single project.
+
+41
+137.30 --> 139.10
+Most of the times you will work
+
+42
+139.10 --> 141.40
+with two to three development teams.
+
+43
+141.40 --> 144.90
+Even if you work for a single development team
+
+44
+144.90 --> 148.20
+you can say I work for payments development team.
+
+45
+148.20 --> 152.70
+Let's say and they have multiple micro services.
+
+46
+152.70 --> 156.20
+I am responsible for DevOps implementation
+
+47
+156.20 --> 158.80
+of those micro services.
+
+48
+158.80 --> 161.30
+And if they ask you more about your organization
+
+49
+161.30 --> 164.70
+you can talk about like the flow of the organization.
+
+50
+164.70 --> 167.60
+You can explain how many development teams they have.
+
+51
+167.60 --> 170.30
+You can say that, you know
+
+52
+170.30 --> 173.10
+the organization is e-commerce application.
+
+53
+173.10 --> 176.60
+For example, in this case which sells astronomy
+
+54
+176.60 --> 178.80
+or you can say which sells clothing
+
+55
+178.80 --> 182.60
+which sells pharma anything that you like right
+
+56
+182.60 --> 185.90
+or anything that you have prepared for.
+
+57
+185.90 --> 188.10
+So this is how you have to explain
+
+58
+188.10 --> 191.90
+when somebody asks you tell me about your project
+
+59
+191.90 --> 193.10
+in the next lecture.
+
+60
+193.10 --> 197.30
+Let's learn how to explain day-to-day tasks.
+
+61
+197.30 --> 199.30
+See you all in the next lecture.
+

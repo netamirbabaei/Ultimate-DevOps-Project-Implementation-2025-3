@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00.400 --> 00:05.960
+So in this lecture we will learn how to create a new AWS account.
+
+00:06.440 --> 00:13.440
+And also I will address some of the frequently asked questions about AWS billing.
+
+00:14.720 --> 00:24.840
+To start with, just search for AWS account and click on the very first link that you see to the top
+
+00:24.840 --> 00:25.240
+right.
+
+00:25.960 --> 00:30.000
+You will find a button, create an AWS account.
+
+00:30.000 --> 00:37.880
+Just click on that and we will be on the landing page to create a new AWS account.
+
+00:38.280 --> 00:46.880
+The entire process is going to take 10 to 15 minutes, and as a prerequisite you need to have your debit
+
+00:46.880 --> 00:48.160
+card or credit card.
+
+00:48.560 --> 00:55.640
+If it is a debit card, it should be international debit card because AWS does not allow some of the
+
+00:55.640 --> 01:00.810
+local debit cards and you also need a identity proof.
+
+01:02.730 --> 01:06.530
+So we will start with using email address.
+
+01:07.210 --> 01:14.730
+So we need to provide email address that we haven't used for any previous AWS accounts.
+
+01:14.890 --> 01:21.050
+If this is your first account then yeah you can go with any of your Gmail address.
+
+01:22.090 --> 01:25.530
+So I'll use one of my Gmail address here.
+
+01:27.330 --> 01:33.690
+And let me call this AWS account as DevOps Demo environment.
+
+01:35.050 --> 01:36.570
+Verify email address.
+
+01:36.810 --> 01:41.530
+So AWS will send you a verification code.
+
+01:42.010 --> 01:47.090
+So you should put the details in this particular field.
+
+01:47.490 --> 01:53.690
+So once it's verified it says that okay your email address has been successfully verified.
+
+01:53.930 --> 01:57.350
+Now it's time to create a root user password.
+
+01:57.910 --> 02:02.990
+So root user password is the owner of this AWS account.
+
+02:03.110 --> 02:08.270
+So it will have the complete administrative access to this entire AWS account.
+
+02:08.870 --> 02:11.390
+Imagine if you're working in an organization.
+
+02:11.390 --> 02:13.510
+So this will be the super user.
+
+02:13.630 --> 02:22.310
+And you are going to create IAM which is nothing but individual user accesses and grant them permissions
+
+02:22.470 --> 02:28.030
+using this user or using any other admin user that you are going to create.
+
+02:29.670 --> 02:31.950
+So root user password.
+
+02:31.950 --> 02:33.310
+Let me put something here.
+
+02:33.350 --> 02:38.230
+Okay so I created the root user password which is step one.
+
+02:38.790 --> 02:41.270
+And now as we go to step two.
+
+02:41.830 --> 02:44.910
+So how do you plan to use this AWS account.
+
+02:46.230 --> 02:51.910
+Make sure to select personal if you're using for demo or any personal project purpose.
+
+02:51.910 --> 02:53.910
+And you should also provide the full name.
+
+02:54.670 --> 03:05.320
+In my case, I provide the full name as Abhishek Nirmala and also your mobile number is required.
+
+03:05.440 --> 03:06.840
+So you should submit that.
+
+03:10.160 --> 03:17.080
+Select the country and make sure you provide the address related information.
+
+03:17.280 --> 03:18.800
+That was step two.
+
+03:19.560 --> 03:24.160
+Now in step three, this is where we provide the billing information.
+
+03:24.160 --> 03:27.840
+And a lot of people have questions about the AWS billing.
+
+03:28.240 --> 03:29.680
+That is Abhishek.
+
+03:29.880 --> 03:33.440
+Will I be debited automatically.
+
+03:33.440 --> 03:37.080
+Like let's say I use some resources on AWS.
+
+03:37.080 --> 03:42.000
+Will I be billed and charged from my card automatically?
+
+03:42.640 --> 03:52.960
+So you need to understand that you get a free AWS tire and within the free tire, only certain resources
+
+03:52.960 --> 03:58.380
+to certain amount are accessible for free so you can find that information.
+
+03:58.380 --> 04:07.140
+Just search for AWS free tier and you will go to this page where you can see which AWS service is free,
+
+04:07.780 --> 04:11.140
+for what duration and to how much extent.
+
+04:11.820 --> 04:21.620
+For example, Amazon EC2 instance is free for 12 months, but you can only use seven 50 hours and the
+
+04:21.620 --> 04:27.380
+condition is you can only use the instance type of T2 micro or T3 micro.
+
+04:28.140 --> 04:31.820
+Similarly S3 bucket RDS DynamoDB.
+
+04:32.220 --> 04:39.620
+So there are a lot of services that are available in the AWS free tier, but beyond a particular limit,
+
+04:39.740 --> 04:44.620
+those resources are not actually free now.
+
+04:44.660 --> 04:52.070
+So Abhishek, what if I cross this extent, let's say instead of EC2 instance of type T to micro.
+
+04:53.190 --> 04:54.950
+What if I use T too large?
+
+04:55.950 --> 04:56.510
+For sure.
+
+04:56.910 --> 05:00.710
+The project that we are doing right now, you cannot use T to micro.
+
+05:00.910 --> 05:07.030
+So we are going to use T too large and you will be billed as per your usage.
+
+05:07.830 --> 05:16.750
+However, AWS does not charge or AWS cannot actually deduct automatically from your card.
+
+05:17.470 --> 05:23.990
+Because AWS is not authorized or it cannot actually deduct money directly from your account.
+
+05:24.510 --> 05:31.070
+You need to pay the amount or you need to pay the billed amount as per AWS.
+
+05:31.590 --> 05:37.790
+In case in case you fail to do that, your account will be suspended after.
+
+05:37.950 --> 05:40.590
+Multiple reminders.
+
+05:40.630 --> 05:50.960
+Abhishek, is there any way that you know, sometimes I use resources without actual intention of using
+
+05:50.960 --> 05:57.720
+it, like, probably, uh, you know, I actually wanted to use a T2 micro, but I happen to use T2
+
+05:57.760 --> 05:58.240
+medium.
+
+05:58.520 --> 06:02.480
+Is there any way I can request for a waiver?
+
+06:02.520 --> 06:03.000
+Yes.
+
+06:03.360 --> 06:06.680
+You can actually request for a waiver.
+
+06:06.720 --> 06:11.560
+Again, just search for AWS support and create a support ticket with them.
+
+06:11.560 --> 06:12.760
+Explain your problem.
+
+06:13.240 --> 06:21.160
+99% of chances AWS is going to waive off because they are super friendly in terms of learners.
+
+06:21.640 --> 06:28.200
+If you are actually learning something, practicing something on AWS, and if your concern is genuine,
+
+06:28.200 --> 06:33.360
+they actually waive off your charges in case your charges are not waived off.
+
+06:33.440 --> 06:38.720
+And even after multiple reminders, if you are not paying, your account will be suspended.
+
+06:38.720 --> 06:42.480
+But AWS cannot deduct from your card.
+
+06:42.960 --> 06:47.200
+So once you submit your debit or credit card details.
+
+06:47.260 --> 06:56.700
+So AWS authenticates your card details so it pops up a page where you know you need to provide the OTP,
+
+06:56.700 --> 07:00.660
+and AWS deducts ₹2 in Indian currency.
+
+07:01.100 --> 07:08.020
+Or it can be 1 or $2 in the US or any equivalent in your currencies.
+
+07:08.740 --> 07:14.380
+Once your account is created and once AWS authenticates you, you will get that amount back.
+
+07:14.540 --> 07:19.580
+That is, AWS credits back the amount to your account.
+
+07:19.620 --> 07:20.220
+Perfect.
+
+07:20.340 --> 07:23.500
+So the next step is to confirm your identity.
+
+07:23.900 --> 07:27.180
+Is it for personal use academic or research?
+
+07:27.620 --> 07:30.100
+So I'm going to use it for my personal use.
+
+07:30.500 --> 07:34.820
+If you are a student you can also select academic ownership.
+
+07:34.860 --> 07:42.420
+Type is individual and any valid document because I'm in India.
+
+07:42.420 --> 07:45.750
+So it asked me for valid India document type.
+
+07:46.270 --> 07:50.230
+So I can provide my Pan card as a valid document.
+
+07:50.550 --> 07:58.190
+And once you are done with your identity verification the previous step, the next step is to confirm
+
+07:58.190 --> 08:01.710
+your identity through either a text message or voice call.
+
+08:04.950 --> 08:11.030
+And once that's done as the final step, you need to select which option you want to go for.
+
+08:11.350 --> 08:13.310
+So basic support which is free.
+
+08:13.710 --> 08:15.910
+This is about the AWS support plan.
+
+08:16.070 --> 08:22.310
+Like in case you need any help from AWS support, you want to create a ticket with them and you know
+
+08:22.310 --> 08:26.110
+you want to help them with understanding any of the AWS services.
+
+08:26.830 --> 08:32.790
+So I'll go with the basic support free where, you know I can still create an account or sorry, a ticket
+
+08:32.790 --> 08:35.070
+with AWS.
+
+08:35.070 --> 08:40.750
+But if you need a developer support or a business support, typically which organizations go for.
+
+08:42.910 --> 08:44.130
+So basic support.
+
+08:44.130 --> 08:46.810
+Click on it and complete the sign up.
+
+08:48.890 --> 08:55.650
+Let me tell you a fun fact while I just completed my AWS account sign up.
+
+08:56.650 --> 09:04.290
+AWS has already credited the ₹2 Indian currency, which got deducted from my account or debited from
+
+09:04.290 --> 09:05.090
+my account.
+
+09:05.290 --> 09:07.170
+So AWS is that fast?
+
+09:07.890 --> 09:16.010
+And now you can just click on go to AWS Management Console, sign in to the console, and you can sign
+
+09:16.010 --> 09:22.250
+in with the root, user and password that you used for creating the account.
+
+09:22.970 --> 09:26.490
+So the root username will be the email address that you have used.
+
+09:26.730 --> 09:33.810
+And the password will actually be the root password that you set up during the account creation.
+
+09:34.810 --> 09:37.130
+So this is all about AWS account creation.
+
+09:37.130 --> 09:42.090
+And I hope your questions about the billing is also clarified.

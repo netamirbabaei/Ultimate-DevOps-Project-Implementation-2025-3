@@ -1,0 +1,2196 @@
+1
+0.00 --> 5.00
+So now that we understand the structure of GitHub workflows,
+
+2
+5.00 --> 12.00
+let's go ahead and write the GitHub workflow for our products catalog microservice.
+
+3
+12.00 --> 18.00
+You can either go to your GitHub repository and click on dot.
+
+4
+18.00 --> 24.00
+GitHub will provide you an integrated visual studio environment.
+
+5
+24.00 --> 30.00
+You can also get this by just changing the github.com in your URL to github.dev.
+
+6
+30.00 --> 37.00
+But what I would personally recommend is using visual studio code on your machine
+
+7
+37.00 --> 42.00
+so that you can have the cool extensions.
+
+8
+42.00 --> 47.00
+And of course, you can install the extensions on integrated environment as well.
+
+9
+47.00 --> 54.00
+But this feels more comfortable where I would recommend some plugins.
+
+10
+54.00 --> 60.00
+The first one is to have the yaml plugin or the extension provided by Red Hat
+
+11
+60.00 --> 64.00
+because GitHub actions is written in yaml.
+
+12
+64.00 --> 69.00
+And then I would recommend to have GitHub Copilot
+
+13
+69.00 --> 77.00
+which will increase the pace or your learning experience two times, three times.
+
+14
+77.00 --> 82.00
+Personally, if you're learning alone, I would definitely recommend this plugin.
+
+15
+82.00 --> 89.00
+And finally, to have the plugin provided by GitHub actions itself.
+
+16
+89.00 --> 93.00
+This is very powerful if you're learning GitHub actions
+
+17
+93.00 --> 99.00
+because it comes with auto suggestion, recommendation and auto correction as well.
+
+18
+99.00 --> 102.00
+So these are the three plugins that you should have.
+
+19
+102.00 --> 108.00
+Now that you have it, just clone the repository to your local machine, to your laptop
+
+20
+108.00 --> 113.00
+and open that in your BS code, which I did.
+
+21
+113.00 --> 121.00
+And first thing that you do as per what we learnt in theory, create a dot GitHub folder.
+
+22
+121.00 --> 127.00
+Within that dot GitHub, create a folder called workflows.
+
+23
+127.00 --> 133.00
+And once you create this folder, just place a yaml file in it.
+
+24
+133.00 --> 139.00
+You can call it anything. I will call it as ci.yaml.
+
+25
+139.00 --> 144.00
+But Abhishek, there are so many microservices which ci does it refer to.
+
+26
+144.00 --> 150.00
+If you have that thing, like you can also call it as products catalog ci.yaml.
+
+27
+150.00 --> 159.00
+But as I mentioned multiple times in your real time, you might not have all of these microservices within the same repository.
+
+28
+159.00 --> 162.00
+So that's why it will be less confusing.
+
+29
+162.00 --> 174.00
+OK, we will start with adding a comment that ci file ci for product catalog service.
+
+30
+174.00 --> 180.00
+This is just a comment, but the first thing that you provide is the name.
+
+31
+180.00 --> 185.00
+Let's call it as product catalog ci.
+
+32
+185.00 --> 188.00
+And what is the build trigger?
+
+33
+188.00 --> 200.00
+So I want this project to run on pull request specially so that I can show you how the checks are the checks working fine, are they failing, all that thing.
+
+34
+200.00 --> 204.00
+Right, so pull request.
+
+35
+204.00 --> 210.00
+And on the main branch, obviously, but if you want more branches, you can also select that.
+
+36
+210.00 --> 213.00
+Then comes the jobs.
+
+37
+213.00 --> 216.00
+OK, so what are the jobs?
+
+38
+216.00 --> 222.00
+Just to segregate the steps, we will create simple jobs and place steps in it.
+
+39
+222.00 --> 226.00
+The first job as what we learned in theory.
+
+40
+226.00 --> 236.00
+This is totally your choice. You can just say within the jobs, you can just say build and you can run all of the steps in one job also.
+
+41
+236.00 --> 244.00
+Right, whatever we see here, everything can be placed into one single job as well.
+
+42
+244.00 --> 249.00
+So I'll create a build job and I will first say.
+
+43
+249.00 --> 253.00
+Which runner it has to run on.
+
+44
+253.00 --> 264.00
+I will choose Ubuntu, that is, I'm requesting GitHub actions to provide a Ubuntu runner so that all the steps can be executed.
+
+45
+264.00 --> 270.00
+If you have your own runner, which is called self hosted runner, you can also configure it.
+
+46
+270.00 --> 278.00
+But for public open source projects, the GitHub provider runner is free, so we will use it.
+
+47
+278.00 --> 283.00
+OK, and coming to the steps.
+
+48
+283.00 --> 285.00
+What are the steps?
+
+49
+285.00 --> 289.00
+First step that we will have is to check out the code.
+
+50
+289.00 --> 297.00
+So to check out code, will we write the code? No, we will use the GitHub actions and the.
+
+51
+297.00 --> 306.00
+Name for it. Let me provide name for the step called checkout code and let me use the action.
+
+52
+306.00 --> 318.00
+So to refer any action, you will provide the field or the key name as users and the value as actions followed by whatever action you want to select.
+
+53
+318.00 --> 328.00
+So we will select the action provided by GitHub, that is, checkout and the version of checkout action is before.
+
+54
+328.00 --> 335.00
+So Abhishek, how will I know what is the action for checking out code? What is the action for Docker?
+
+55
+335.00 --> 343.00
+It's very simple. If you go to GitHub actions documentation, you will find all the actions they support, just like Terraform.
+
+56
+343.00 --> 348.00
+How in Terraform you will find resource block for every resource they support.
+
+57
+348.00 --> 350.00
+Similarly, the same thing.
+
+58
+350.00 --> 353.00
+But personally, I'll tell you this comes with experience.
+
+59
+353.00 --> 359.00
+As you keep writing more CI files, you will already know what actions you want to use.
+
+60
+359.00 --> 364.00
+OK, now the checkout is done. What is the next step?
+
+61
+364.00 --> 372.00
+So GitHub Copilot is asking, should I set up Java? No, I want you to set up.
+
+62
+372.00 --> 376.00
+Go and with a specific version that is 1.22.
+
+63
+376.00 --> 379.00
+So it already told that OK, then this is the code.
+
+64
+379.00 --> 384.00
+And we want to use the action set up go itself.
+
+65
+384.00 --> 388.00
+So I'm fine with this particular block.
+
+66
+388.00 --> 390.00
+So this is how you use GitHub Copilot.
+
+67
+390.00 --> 398.00
+It will suggest you some code. If you like it, keep it or if you need suggestion from it, take it or update the code.
+
+68
+398.00 --> 406.00
+So this is called AI pair programming. You are actually working with AI as your peer.
+
+69
+406.00 --> 410.00
+Then I want you to build the project.
+
+70
+410.00 --> 415.00
+So I will not use the command.
+
+71
+415.00 --> 419.00
+So GitHub is asking like you want this command.
+
+72
+419.00 --> 428.00
+Yes, but slightly different because my particular source code go build hyphen O.
+
+73
+428.00 --> 431.00
+I will provide the name as product catalog service.
+
+74
+431.00 --> 438.00
+Yes, but in my case the source code is in SRC.
+
+75
+438.00 --> 442.00
+Product catalog folder, right?
+
+76
+442.00 --> 450.00
+Where is it? If you go to SRC within SRC, it is in product hyphen catalog and there we have the main dot go file.
+
+77
+450.00 --> 459.00
+So that's why I'll say SRC product hyphen catalog slash main dot go.
+
+78
+459.00 --> 462.00
+And then.
+
+79
+462.00 --> 466.00
+Run some unit tests.
+
+80
+466.00 --> 468.00
+Unit.
+
+81
+468.00 --> 472.00
+Test.
+
+82
+472.00 --> 484.00
+And where do we run the unit is just say run go test again SRC product catalog and this is the location.
+
+83
+484.00 --> 490.00
+So these are the different steps that I wanted to have in the build job.
+
+84
+490.00 --> 493.00
+Now let's go for the other job.
+
+85
+493.00 --> 495.00
+OK.
+
+86
+495.00 --> 503.00
+So I will call the name of this job as code quality, for example.
+
+87
+503.00 --> 506.00
+Where again we will use the runner without runner.
+
+88
+506.00 --> 513.00
+You cannot run the jobs, so you always need a virtual machine that is provided by GitHub.
+
+89
+513.00 --> 519.00
+Let's use Ubuntu latest itself.
+
+90
+519.00 --> 522.00
+And let's provide the steps.
+
+91
+522.00 --> 528.00
+What do we need first? First we need to check out the code quite obviously, right?
+
+92
+528.00 --> 535.00
+So to check out the code, I will say name the same action which we used before.
+
+93
+535.00 --> 537.00
+Abhishek, why are we checking out code again?
+
+94
+537.00 --> 544.00
+Because this block is running on a different virtual machine and this block is running on a different virtual machine.
+
+95
+544.00 --> 549.00
+Do we need Golang to be set up? No, I don't need it.
+
+96
+549.00 --> 555.00
+But what I need is you to run.
+
+97
+555.00 --> 557.00
+Golang CI lint.
+
+98
+557.00 --> 565.00
+So Golang CI lint is a tool in Go to run the linting in Go.
+
+99
+565.00 --> 569.00
+So that's why it is asking OK, I can do that.
+
+100
+569.00 --> 574.00
+So for that you need to run these steps.
+
+101
+574.00 --> 576.00
+Which is totally fine.
+
+102
+576.00 --> 582.00
+So what I am doing is.
+
+103
+582.00 --> 588.00
+So we will use this run command and.
+
+104
+588.00 --> 592.00
+Just let me fix the indentation here right now.
+
+105
+592.00 --> 598.00
+This looks good, so we will use the run command to install.
+
+106
+598.00 --> 605.00
+The version of Golang CI and run this command so that it will execute the static code.
+
+107
+605.00 --> 613.00
+Basically, it will check if there are any unused variables or if there is any outdated packages, all that things.
+
+108
+613.00 --> 618.00
+And let's not use a very old version of it.
+
+109
+618.00 --> 622.00
+56.2 is the latest version or the most used version.
+
+110
+622.00 --> 629.00
+How do I know? Because I have containerized and executed CI CD on multiple Golang applications.
+
+111
+629.00 --> 633.00
+Otherwise, I'll just go to Internet and check for the latest version of it.
+
+112
+633.00 --> 637.00
+That's it. There is no rocket science in it.
+
+113
+637.00 --> 640.00
+OK, this is good.
+
+114
+640.00 --> 643.00
+Then we'll go with the next job.
+
+115
+643.00 --> 647.00
+OK, so the next job in my case is the Docker job.
+
+116
+647.00 --> 649.00
+They're in the Docker job.
+
+117
+649.00 --> 651.00
+Again, you need a runner.
+
+118
+651.00 --> 653.00
+Every time you create a job, you need a runner.
+
+119
+653.00 --> 658.00
+Without that, GitHub cannot execute the steps.
+
+120
+658.00 --> 663.00
+And this Docker job has a dependency, right?
+
+121
+663.00 --> 666.00
+It depends on the build process or the code quality process.
+
+122
+666.00 --> 668.00
+Only then you should proceed with that step.
+
+123
+668.00 --> 672.00
+So you can say needs build.
+
+124
+672.00 --> 682.00
+This is exactly like depends on block in Docker Compose or in Terraform where you can define the dependencies.
+
+125
+682.00 --> 687.00
+OK, then let's start with the steps as usual.
+
+126
+687.00 --> 693.00
+The first step, by now you know what is the first step to check out the code.
+
+127
+693.00 --> 696.00
+Without checking out the code, you cannot create the Docker image.
+
+128
+696.00 --> 699.00
+You cannot run static code analysis or you cannot run the build process.
+
+129
+699.00 --> 702.00
+That's why the checkout stage is common.
+
+130
+702.00 --> 708.00
+That step is common across all the jobs of your workflow.
+
+131
+708.00 --> 714.00
+Now, this virtual machine provided by GitHub or the runner provided by GitHub.
+
+132
+714.00 --> 718.00
+Quite obviously, it will not have Docker installed.
+
+133
+718.00 --> 728.00
+So, hyphen name, install Docker.
+
+134
+728.00 --> 734.00
+OK, for installing Docker, what we will do is we will use a native action.
+
+135
+734.00 --> 740.00
+That is an action that is already provided by Docker.
+
+136
+740.00 --> 745.00
+Docker slash build X action V1.
+
+137
+745.00 --> 749.00
+So this action will install Docker for you.
+
+138
+749.00 --> 754.00
+Anytime everywhere you want to install, you can just use this action.
+
+139
+754.00 --> 757.00
+Then we need to log into Docker.
+
+140
+757.00 --> 759.00
+See, you just need to know the steps.
+
+141
+759.00 --> 762.00
+Rest, you can simply write the workflows.
+
+142
+762.00 --> 769.00
+And if you write these workflows for two to three times, you know from next time what exactly to have in the CI file.
+
+143
+769.00 --> 773.00
+And with some documentation help, you can write the workflow.
+
+144
+773.00 --> 784.00
+Nobody in interview will worry if there is any syntax issue here or they will not worry if there is any typo in the action or if you don't remember the action name.
+
+145
+784.00 --> 789.00
+What they want to understand is do you know the structure or not?
+
+146
+789.00 --> 797.00
+So for Docker login, we will use a login action that is provided by Docker.
+
+147
+797.00 --> 803.00
+So GitHub actions has this mechanism where, let's say.
+
+148
+803.00 --> 805.00
+You don't.
+
+149
+805.00 --> 812.00
+I mean, GitHub does not provide the action, then it will also allow the companies to develop their own custom action.
+
+150
+812.00 --> 818.00
+As an open source developer, you can also develop some GitHub action and contribute back.
+
+151
+818.00 --> 820.00
+So what do we need for Docker login?
+
+152
+820.00 --> 828.00
+You all know we need Docker username and not password actually, but you need Docker token.
+
+153
+828.00 --> 834.00
+I can place them here, but the problem is that you all can see it.
+
+154
+834.00 --> 842.00
+And the other problem is that anybody who reads this YAML file, they will know my Docker credentials, which is a big red flag.
+
+155
+842.00 --> 844.00
+And this is called DevSecOps, right?
+
+156
+844.00 --> 848.00
+Where you are securing your credentials.
+
+157
+848.00 --> 854.00
+For that, what you will use is the secrets in GitHub.
+
+158
+854.00 --> 860.00
+Very simple. You just need to go to your GitHub repo and just go to this repo.
+
+159
+860.00 --> 862.00
+In your case, your repo.
+
+160
+862.00 --> 866.00
+Probably you might have forked it or anything.
+
+161
+866.00 --> 869.00
+Go to the settings of it.
+
+162
+869.00 --> 873.00
+And if you scroll down, you will find secrets and variables.
+
+163
+873.00 --> 876.00
+Click on actions.
+
+164
+876.00 --> 881.00
+And here you can create the repository secrets.
+
+165
+881.00 --> 883.00
+Abhishek, how will I get my?
+
+166
+883.00 --> 885.00
+I know my Docker username, right?
+
+167
+885.00 --> 889.00
+So I can just place my Docker username.
+
+168
+889.00 --> 891.00
+In my case, it's AbhishekFI.
+
+169
+891.00 --> 901.00
+Abhishek, I know this, but how do I actually put my another secret, which is Docker token?
+
+170
+901.00 --> 905.00
+Because Abhishek, I don't know what is the Docker token.
+
+171
+905.00 --> 907.00
+It's very simple.
+
+172
+907.00 --> 910.00
+Just go to Docker Hub.
+
+173
+910.00 --> 915.00
+Sign into Docker Hub with your user and click on this.
+
+174
+915.00 --> 924.00
+Click on the account settings and within your account settings, you need to go for personal access tokens.
+
+175
+924.00 --> 934.00
+And from here you will generate the personal access token and place that personal access token within the secrets value.
+
+176
+934.00 --> 938.00
+It will be something like this, which you will place it here.
+
+177
+938.00 --> 946.00
+Right now I put some random value, but I am going to update it when I run the workflow by pausing the video.
+
+178
+946.00 --> 956.00
+OK, so you have the Docker username and Docker token passed using the GitHub secrets, which is a DevSecOps approach.
+
+179
+956.00 --> 960.00
+Finally, we will push this Docker image.
+
+180
+960.00 --> 966.00
+Again, for that, by now you might have understood just like other things.
+
+181
+966.00 --> 971.00
+Even for Docker push.
+
+182
+971.00 --> 975.00
+There will be a actions that is provided by Docker.
+
+183
+975.00 --> 981.00
+So push action and the latest version is version six.
+
+184
+981.00 --> 988.00
+If you just search for this in the Internet also, you will find the latest version of it.
+
+185
+988.00 --> 991.00
+Now the big thing is for it to push.
+
+186
+991.00 --> 996.00
+OK, so you said Docker login and now you're asking to Docker push.
+
+187
+996.00 --> 1004.00
+But to push, first it needs to build so it can perform build and push within the same action.
+
+188
+1004.00 --> 1011.00
+All that you need to do is first you should provide the context, right?
+
+189
+1011.00 --> 1013.00
+Context is nothing but the folder.
+
+190
+1013.00 --> 1019.00
+So in my case, the folder is SRC slash product catalog.
+
+191
+1019.00 --> 1023.00
+Then what is the name of the file?
+
+192
+1023.00 --> 1026.00
+In my case, the name of the file is Docker file.
+
+193
+1026.00 --> 1030.00
+So within product catalog, we have this file called Docker file.
+
+194
+1030.00 --> 1032.00
+Perfect.
+
+195
+1032.00 --> 1041.00
+And push is true where you are saying once the image is built, just push that to the Docker hub.
+
+196
+1041.00 --> 1043.00
+What should be the tag?
+
+197
+1043.00 --> 1051.00
+Abhishek, if I remember or if we remember from previous lectures, we already have it Abhishek F5 product catalog.
+
+198
+1051.00 --> 1054.00
+So now how can we push with a different tag?
+
+199
+1054.00 --> 1057.00
+Very simple and very common approach is that.
+
+200
+1057.00 --> 1062.00
+What you will do is you will create a tag with.
+
+201
+1062.00 --> 1069.00
+Your Docker username that is Abhishek F5 slash.
+
+202
+1069.00 --> 1079.00
+Product catalog service and instead of latest, let's just use the build number or the GitHub run ID.
+
+203
+1079.00 --> 1090.00
+So basically I'm creating a tag with Abhishek F5 product catalog service and my GitHub run ID and that will be pushed to this Docker hub.
+
+204
+1090.00 --> 1093.00
+Cool. So we are only left with one final stage.
+
+205
+1093.00 --> 1098.00
+That is, if all of the above stages are successful.
+
+206
+1098.00 --> 1100.00
+Then.
+
+207
+1100.00 --> 1101.00
+Name.
+
+208
+1101.00 --> 1105.00
+Update.
+
+209
+1105.00 --> 1108.00
+K8s.
+
+210
+1108.00 --> 1110.00
+Deployment.
+
+211
+1110.00 --> 1112.00
+Manifest.
+
+212
+1112.00 --> 1114.00
+Which is in the.
+
+213
+1114.00 --> 1116.00
+Kubernetes folder.
+
+214
+1116.00 --> 1118.00
+So here I have the Kubernetes folder.
+
+215
+1118.00 --> 1121.00
+Within this I have products catalog.
+
+216
+1121.00 --> 1124.00
+So I'm just asking to update it.
+
+217
+1124.00 --> 1126.00
+How can.
+
+218
+1126.00 --> 1128.00
+Do it first.
+
+219
+1128.00 --> 1138.00
+Anytime you do anything first always start with trans because even this thing has to run on a GitHub runner.
+
+220
+1138.00 --> 1140.00
+And then.
+
+221
+1140.00 --> 1142.00
+Oh my bad.
+
+222
+1142.00 --> 1144.00
+Here.
+
+223
+1144.00 --> 1147.00
+I did not first.
+
+224
+1147.00 --> 1149.00
+Select a.
+
+225
+1149.00 --> 1150.00
+Job right.
+
+226
+1150.00 --> 1153.00
+I should actually start with a job where.
+
+227
+1153.00 --> 1155.00
+I can say.
+
+228
+1155.00 --> 1157.00
+Update.
+
+229
+1157.00 --> 1159.00
+K8s.
+
+230
+1159.00 --> 1168.00
+This is the job name and within that I have to define the runs on.
+
+231
+1168.00 --> 1172.00
+Ubuntu.
+
+232
+1172.00 --> 1174.00
+Hi from latest.
+
+233
+1174.00 --> 1175.00
+Okay.
+
+234
+1175.00 --> 1176.00
+So within this.
+
+235
+1176.00 --> 1178.00
+I will say if there is any dependencies.
+
+236
+1178.00 --> 1179.00
+Yes.
+
+237
+1179.00 --> 1181.00
+First the image has to be pushed.
+
+238
+1181.00 --> 1188.00
+So this job is dependent on this job.
+
+239
+1188.00 --> 1190.00
+Context access.
+
+240
+1190.00 --> 1191.00
+Might be invalid.
+
+241
+1191.00 --> 1192.00
+Docker username.
+
+242
+1192.00 --> 1194.00
+So because it does not know.
+
+243
+1194.00 --> 1196.00
+Which user names that I have.
+
+244
+1196.00 --> 1198.00
+Which variables that I have and all.
+
+245
+1198.00 --> 1199.00
+So that's why.
+
+246
+1199.00 --> 1201.00
+It is just throwing a warning.
+
+247
+1201.00 --> 1203.00
+Which is totally fine.
+
+248
+1203.00 --> 1205.00
+Okay.
+
+249
+1205.00 --> 1207.00
+So needs is good.
+
+250
+1207.00 --> 1209.00
+Then we will start writing the steps.
+
+251
+1209.00 --> 1211.00
+Where in the step.
+
+252
+1211.00 --> 1213.00
+You already know what is the first step.
+
+253
+1213.00 --> 1214.00
+Right.
+
+254
+1214.00 --> 1216.00
+Always check out the code.
+
+255
+1216.00 --> 1219.00
+And this time we will check out the code.
+
+256
+1219.00 --> 1222.00
+But to update the manifest.
+
+257
+1222.00 --> 1224.00
+Till now we were only pulling the code right.
+
+258
+1224.00 --> 1227.00
+We were only checking out the code.
+
+259
+1227.00 --> 1228.00
+Which is totally fine.
+
+260
+1228.00 --> 1230.00
+You don't need access to the repo.
+
+261
+1230.00 --> 1231.00
+To check out the code.
+
+262
+1231.00 --> 1232.00
+For example.
+
+263
+1232.00 --> 1234.00
+You can go to kubernetes repo.
+
+264
+1234.00 --> 1236.00
+And you can clone the kubernetes code.
+
+265
+1236.00 --> 1239.00
+But if you want to push the code.
+
+266
+1239.00 --> 1241.00
+You need access to that repo.
+
+267
+1241.00 --> 1242.00
+Right.
+
+268
+1242.00 --> 1243.00
+That's why.
+
+269
+1243.00 --> 1244.00
+What we will do.
+
+270
+1244.00 --> 1245.00
+Is this time.
+
+271
+1245.00 --> 1247.00
+When we check out the code.
+
+272
+1247.00 --> 1249.00
+We will also.
+
+273
+1249.00 --> 1251.00
+Grant the permissions to it.
+
+274
+1251.00 --> 1253.00
+Token.
+
+275
+1253.00 --> 1255.00
+Secret.
+
+276
+1255.00 --> 1256.00
+Secrets.
+
+277
+1256.00 --> 1259.00
+Github underscore token.
+
+278
+1259.00 --> 1260.00
+Abhishek.
+
+279
+1260.00 --> 1262.00
+What exactly is this.
+
+280
+1262.00 --> 1263.00
+It's very simple.
+
+281
+1263.00 --> 1264.00
+It's basically.
+
+282
+1264.00 --> 1267.00
+Your personal access token.
+
+283
+1267.00 --> 1270.00
+Go to the github.
+
+284
+1270.00 --> 1271.00
+Right.
+
+285
+1271.00 --> 1273.00
+Click on your user.
+
+286
+1273.00 --> 1276.00
+Click on settings.
+
+287
+1276.00 --> 1279.00
+Click on developer settings.
+
+288
+1279.00 --> 1281.00
+Personal access token.
+
+289
+1281.00 --> 1283.00
+Token's classic.
+
+290
+1283.00 --> 1284.00
+And.
+
+291
+1284.00 --> 1285.00
+Just.
+
+292
+1285.00 --> 1286.00
+Create.
+
+293
+1286.00 --> 1287.00
+A new token.
+
+294
+1287.00 --> 1289.00
+Generate new token.
+
+295
+1289.00 --> 1290.00
+Classic.
+
+296
+1290.00 --> 1291.00
+Okay.
+
+297
+1291.00 --> 1293.00
+If you have two factor authentication.
+
+298
+1293.00 --> 1294.00
+You also need to.
+
+299
+1294.00 --> 1306.00
+Provide that.
+
+300
+1306.00 --> 1307.00
+Just provide a name.
+
+301
+1307.00 --> 1308.00
+In this case.
+
+302
+1308.00 --> 1309.00
+We will.
+
+303
+1309.00 --> 1312.00
+Just call it as.
+
+304
+1312.00 --> 1313.00
+What was the name that we put.
+
+305
+1313.00 --> 1315.00
+We put the name as.
+
+306
+1315.00 --> 1316.00
+Token.
+
+307
+1316.00 --> 1317.00
+Right.
+
+308
+1317.00 --> 1318.00
+So the name was just.
+
+309
+1318.00 --> 1319.00
+Token.
+
+310
+1319.00 --> 1321.00
+So I will keep it the same way.
+
+311
+1321.00 --> 1324.00
+We will create this secret access token.
+
+312
+1324.00 --> 1326.00
+And we will actually put this in the.
+
+313
+1326.00 --> 1327.00
+Secrets.
+
+314
+1327.00 --> 1328.00
+So.
+
+315
+1328.00 --> 1329.00
+Let me call this as token.
+
+316
+1329.00 --> 1330.00
+Expiry.
+
+317
+1330.00 --> 1332.00
+As per the time you want.
+
+318
+1332.00 --> 1334.00
+And grant permissions to the repo.
+
+319
+1334.00 --> 1336.00
+Which should be good enough.
+
+320
+1336.00 --> 1338.00
+But you can also grant all permissions.
+
+321
+1338.00 --> 1339.00
+And delete that token.
+
+322
+1339.00 --> 1341.00
+As soon as you are done with the project.
+
+323
+1341.00 --> 1342.00
+Okay.
+
+324
+1342.00 --> 1344.00
+Once you grant all permissions.
+
+325
+1344.00 --> 1345.00
+Create on.
+
+326
+1345.00 --> 1346.00
+Click on.
+
+327
+1346.00 --> 1348.00
+Generate token.
+
+328
+1348.00 --> 1349.00
+Copy that token.
+
+329
+1349.00 --> 1350.00
+And.
+
+330
+1350.00 --> 1352.00
+Go back to the repo.
+
+331
+1352.00 --> 1355.00
+Which you are working on.
+
+332
+1355.00 --> 1356.00
+Right.
+
+333
+1356.00 --> 1357.00
+So.
+
+334
+1357.00 --> 1358.00
+This is the repository.
+
+335
+1358.00 --> 1359.00
+And.
+
+336
+1359.00 --> 1360.00
+In this repository.
+
+337
+1360.00 --> 1363.00
+Again go to the settings.
+
+338
+1363.00 --> 1364.00
+Right.
+
+339
+1364.00 --> 1367.00
+Just go to secrets and variables.
+
+340
+1367.00 --> 1369.00
+Actions.
+
+341
+1369.00 --> 1370.00
+Repository secrets.
+
+342
+1370.00 --> 1373.00
+And create a new secret this time.
+
+343
+1373.00 --> 1376.00
+And this is with the name token.
+
+344
+1376.00 --> 1377.00
+Right.
+
+345
+1377.00 --> 1380.00
+And copy the github token that you have created.
+
+346
+1380.00 --> 1383.00
+I will update this later.
+
+347
+1383.00 --> 1387.00
+So overall we have three tokens or three secrets.
+
+348
+1387.00 --> 1389.00
+One is.
+
+349
+1389.00 --> 1391.00
+The docker username.
+
+350
+1391.00 --> 1393.00
+One is the docker password.
+
+351
+1393.00 --> 1395.00
+And other is basically.
+
+352
+1395.00 --> 1398.00
+The token which is your github.
+
+353
+1398.00 --> 1399.00
+Credentials.
+
+354
+1399.00 --> 1402.00
+Or your git credentials.
+
+355
+1402.00 --> 1403.00
+Cool.
+
+356
+1403.00 --> 1404.00
+Let's go back.
+
+357
+1404.00 --> 1406.00
+We have checked out.
+
+358
+1406.00 --> 1408.00
+Only reason why we are using.
+
+359
+1408.00 --> 1410.00
+The github token this time.
+
+360
+1410.00 --> 1412.00
+Unlike the previous stages.
+
+361
+1412.00 --> 1414.00
+Where we were only pulling the code.
+
+362
+1414.00 --> 1415.00
+Here in this job.
+
+363
+1415.00 --> 1417.00
+We will also.
+
+364
+1417.00 --> 1419.00
+Push the changes.
+
+365
+1419.00 --> 1420.00
+To update.
+
+366
+1420.00 --> 1422.00
+The kubernetes manifest for.
+
+367
+1422.00 --> 1425.00
+Product catalog.
+
+368
+1425.00 --> 1426.00
+Okay.
+
+369
+1426.00 --> 1428.00
+Checkout is done.
+
+370
+1428.00 --> 1429.00
+Then.
+
+371
+1429.00 --> 1431.00
+Simply.
+
+372
+1431.00 --> 1433.00
+Update.
+
+373
+1433.00 --> 1435.00
+Tag in.
+
+374
+1435.00 --> 1437.00
+Kubernetes.
+
+375
+1437.00 --> 1439.00
+Deployment manifest.
+
+376
+1439.00 --> 1441.00
+Where to do this.
+
+377
+1441.00 --> 1443.00
+We will run a.
+
+378
+1443.00 --> 1445.00
+SCD command.
+
+379
+1445.00 --> 1447.00
+Abhishek where can I get this.
+
+380
+1447.00 --> 1449.00
+Command if I want to do this by myself.
+
+381
+1449.00 --> 1451.00
+Don't worry.
+
+382
+1451.00 --> 1453.00
+By the time the video is uploaded.
+
+383
+1453.00 --> 1455.00
+You will also.
+
+384
+1455.00 --> 1457.00
+See this in this github repository.
+
+385
+1458.00 --> 1460.00
+Right.
+
+386
+1460.00 --> 1462.00
+Ultimate devops project demo.
+
+387
+1462.00 --> 1464.00
+This is where we have the source code.
+
+388
+1464.00 --> 1466.00
+And once this passes.
+
+389
+1466.00 --> 1468.00
+I will also push this github.
+
+390
+1468.00 --> 1469.00
+CI.
+
+391
+1469.00 --> 1471.00
+GitHub action CI.
+
+392
+1471.00 --> 1473.00
+The dot github folder completely.
+
+393
+1473.00 --> 1475.00
+To this repository.
+
+394
+1475.00 --> 1477.00
+So when you see this repository.
+
+395
+1477.00 --> 1479.00
+You will find dot github folder.
+
+396
+1479.00 --> 1481.00
+And you will find the complete code here.
+
+397
+1481.00 --> 1482.00
+Okay.
+
+398
+1482.00 --> 1484.00
+So what we need to update.
+
+399
+1484.00 --> 1486.00
+We will update the run ID.
+
+400
+1487.00 --> 1489.00
+Okay.
+
+401
+1489.00 --> 1491.00
+So this is the SCD command.
+
+402
+1491.00 --> 1493.00
+Where I am saying.
+
+403
+1493.00 --> 1495.00
+Replace the tag.
+
+404
+1495.00 --> 1497.00
+With the run ID.
+
+405
+1497.00 --> 1499.00
+And in which file.
+
+406
+1499.00 --> 1501.00
+So that is basically in the file.
+
+407
+1501.00 --> 1503.00
+K8.
+
+408
+1503.00 --> 1505.00
+Kubernetes.
+
+409
+1505.00 --> 1507.00
+slash.
+
+410
+1507.00 --> 1509.00
+Product hyphen.
+
+411
+1509.00 --> 1511.00
+Catalog.
+
+412
+1511.00 --> 1513.00
+Slash.
+
+413
+1513.00 --> 1515.00
+So there is no slash my bad.
+
+414
+1516.00 --> 1518.00
+Slash.
+
+415
+1518.00 --> 1520.00
+Deploy.
+
+416
+1520.00 --> 1522.00
+Dot.
+
+417
+1522.00 --> 1524.00
+Yamel.
+
+418
+1524.00 --> 1526.00
+So using SCD.
+
+419
+1526.00 --> 1528.00
+We are basically updating.
+
+420
+1528.00 --> 1530.00
+Product catalog slash.
+
+421
+1530.00 --> 1532.00
+Deploy dot Yamel.
+
+422
+1532.00 --> 1534.00
+And what we are updating in it.
+
+423
+1534.00 --> 1536.00
+If you open the deploy file.
+
+424
+1536.00 --> 1538.00
+We should be updating this particular.
+
+425
+1538.00 --> 1539.00
+Tag.
+
+426
+1539.00 --> 1541.00
+Or we can update the complete.
+
+427
+1541.00 --> 1543.00
+Image itself.
+
+428
+1543.00 --> 1545.00
+Let's say.
+
+429
+1549.00 --> 1551.00
+Right image colon slash dot star.
+
+430
+1551.00 --> 1553.00
+So it will just search for.
+
+431
+1553.00 --> 1555.00
+Image line.
+
+432
+1555.00 --> 1557.00
+In this entire file there will be only one.
+
+433
+1557.00 --> 1559.00
+Image line.
+
+434
+1559.00 --> 1561.00
+So image colon dot slash.
+
+435
+1561.00 --> 1563.00
+That's what I mentioned.
+
+436
+1563.00 --> 1565.00
+So it will only find this one line.
+
+437
+1565.00 --> 1567.00
+If you search for image colon.
+
+438
+1567.00 --> 1569.00
+There is only one line.
+
+439
+1569.00 --> 1571.00
+So SCD will replace this.
+
+440
+1571.00 --> 1573.00
+Entire line.
+
+441
+1573.00 --> 1575.00
+Because I provided dot star.
+
+442
+1575.00 --> 1577.00
+So replace this entire line.
+
+443
+1577.00 --> 1579.00
+With.
+
+444
+1579.00 --> 1581.00
+Image colon.
+
+445
+1581.00 --> 1583.00
+Right.
+
+446
+1583.00 --> 1585.00
+Whatever the tag that we are going to.
+
+447
+1585.00 --> 1587.00
+Create.
+
+448
+1587.00 --> 1589.00
+So for that I need to mention.
+
+449
+1589.00 --> 1591.00
+Right I just need to modify this accordingly.
+
+450
+1591.00 --> 1593.00
+Where I will say.
+
+451
+1593.00 --> 1595.00
+Right.
+
+452
+1595.00 --> 1597.00
+I think this should be good.
+
+453
+1597.00 --> 1599.00
+Because in the.
+
+454
+1599.00 --> 1601.00
+GitHub run ID.
+
+455
+1601.00 --> 1603.00
+We have.
+
+456
+1603.00 --> 1605.00
+Oh my bad.
+
+457
+1605.00 --> 1607.00
+It should be.
+
+458
+1607.00 --> 1609.00
+Abhishek F5.
+
+459
+1609.00 --> 1611.00
+Slash.
+
+460
+1611.00 --> 1613.00
+What is it here.
+
+461
+1613.00 --> 1615.00
+Product catalog.
+
+462
+1617.00 --> 1619.00
+In your case.
+
+463
+1619.00 --> 1621.00
+Make sure you are providing the right one.
+
+464
+1621.00 --> 1623.00
+Right.
+
+465
+1623.00 --> 1625.00
+I think.
+
+466
+1625.00 --> 1627.00
+You can get this information.
+
+467
+1627.00 --> 1629.00
+From the push as well.
+
+468
+1629.00 --> 1631.00
+See this is Abhishek F5.
+
+469
+1631.00 --> 1633.00
+This is product catalog.
+
+470
+1633.00 --> 1635.00
+Service.
+
+471
+1635.00 --> 1637.00
+Let's actually push this to product catalog itself.
+
+472
+1637.00 --> 1639.00
+Right.
+
+473
+1639.00 --> 1641.00
+Abhishek F5 product catalog.
+
+474
+1641.00 --> 1643.00
+Colon.
+
+475
+1643.00 --> 1645.00
+GitHub dollar run ID.
+
+476
+1645.00 --> 1647.00
+Exactly the same.
+
+477
+1647.00 --> 1649.00
+So whatever the tag that we created.
+
+478
+1649.00 --> 1651.00
+Same tag I am updating.
+
+479
+1651.00 --> 1653.00
+Here also.
+
+480
+1653.00 --> 1655.00
+Abhishek F5 product hyphen catalog.
+
+481
+1655.00 --> 1657.00
+Just double check.
+
+482
+1657.00 --> 1659.00
+Right.
+
+483
+1659.00 --> 1661.00
+I don't need double quote as well.
+
+484
+1661.00 --> 1663.00
+I guess.
+
+485
+1663.00 --> 1665.00
+So just dollar.
+
+486
+1665.00 --> 1667.00
+GitHub run underscore ID.
+
+487
+1667.00 --> 1669.00
+If you don't want to hard code Abhishek.
+
+488
+1669.00 --> 1671.00
+You can just copy this one from here.
+
+489
+1671.00 --> 1673.00
+And place it here.
+
+490
+1673.00 --> 1675.00
+Okay.
+
+491
+1675.00 --> 1677.00
+So now we are perfectly.
+
+492
+1677.00 --> 1679.00
+Good.
+
+493
+1679.00 --> 1681.00
+And this should actually update.
+
+494
+1681.00 --> 1683.00
+Once it is updated.
+
+495
+1683.00 --> 1685.00
+What we need to do.
+
+496
+1685.00 --> 1687.00
+We should also push those changes.
+
+497
+1687.00 --> 1689.00
+We need to run git push.
+
+498
+1689.00 --> 1691.00
+For that.
+
+499
+1693.00 --> 1695.00
+Commit.
+
+500
+1695.00 --> 1697.00
+And push changes.
+
+501
+1697.00 --> 1699.00
+Okay.
+
+502
+1699.00 --> 1701.00
+How do we commit and push changes?
+
+503
+1701.00 --> 1703.00
+Run.
+
+504
+1703.00 --> 1705.00
+There are sequence of steps that we need to do.
+
+505
+1705.00 --> 1707.00
+That is first run.
+
+506
+1707.00 --> 1709.00
+The git config.
+
+507
+1709.00 --> 1711.00
+Just update it.
+
+508
+1711.00 --> 1713.00
+Okay. Your username.
+
+509
+1713.00 --> 1715.00
+And the email address.
+
+510
+1715.00 --> 1717.00
+I updated the email address.
+
+511
+1717.00 --> 1719.00
+Now the user ID.
+
+512
+1719.00 --> 1721.00
+Same things which you have to do.
+
+513
+1721.00 --> 1723.00
+When you actually run this thing locally.
+
+514
+1723.00 --> 1725.00
+So I am saying git add.
+
+515
+1725.00 --> 1727.00
+Kubernetes slash product catalog slash.
+
+516
+1727.00 --> 1729.00
+Deploy dot yaml.
+
+517
+1729.00 --> 1731.00
+I hope it's right.
+
+518
+1731.00 --> 1733.00
+Kubernetes.
+
+519
+1733.00 --> 1735.00
+Product catalog.
+
+520
+1735.00 --> 1737.00
+Deploy dot yaml.
+
+521
+1737.00 --> 1739.00
+And we can just provide a comment.
+
+522
+1739.00 --> 1741.00
+Update product catalog.
+
+523
+1741.00 --> 1743.00
+Image tag.
+
+524
+1743.00 --> 1745.00
+And you can also.
+
+525
+1745.00 --> 1747.00
+Just say.
+
+526
+1747.00 --> 1749.00
+Just to make sure people understand.
+
+527
+1749.00 --> 1751.00
+This is done automatically.
+
+528
+1751.00 --> 1753.00
+So you can say.
+
+529
+1753.00 --> 1755.00
+CI.
+
+530
+1755.00 --> 1757.00
+CI is doing it.
+
+531
+1757.00 --> 1759.00
+And then finally git push.
+
+532
+1759.00 --> 1761.00
+That's it.
+
+533
+1761.00 --> 1763.00
+So this is the first step of actions workflow.
+
+534
+1763.00 --> 1765.00
+That we have written.
+
+535
+1765.00 --> 1767.00
+To accomplish all the.
+
+536
+1767.00 --> 1769.00
+Stages that we discussed.
+
+537
+1769.00 --> 1771.00
+In the theory part.
+
+538
+1771.00 --> 1773.00
+First time you might have.
+
+539
+1773.00 --> 1775.00
+Felt overwhelming.
+
+540
+1775.00 --> 1777.00
+If you watch my previous.
+
+541
+1777.00 --> 1779.00
+Videos on the YouTube channel.
+
+542
+1779.00 --> 1781.00
+You might have found it very easy.
+
+543
+1781.00 --> 1783.00
+Overall the only difference is that.
+
+544
+1783.00 --> 1785.00
+As you keep practicing this.
+
+545
+1785.00 --> 1787.00
+Make sure you use git hub copilot.
+
+546
+1787.00 --> 1789.00
+You will find things much simple.
+
+547
+1789.00 --> 1791.00
+In the next lecture.
+
+548
+1791.00 --> 1793.00
+We will run this.
+
+549
+1793.00 --> 1795.00
+And see if it actually works.
+

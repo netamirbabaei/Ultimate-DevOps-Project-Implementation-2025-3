@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00.400 --> 00:01.280
+Hello everyone.
+
+00:01.600 --> 00:02.400
+Welcome back.
+
+00:03.120 --> 00:08.680
+In the previous section, we learned about Kubernetes implementation for this project.
+
+00:09.120 --> 00:18.600
+And towards the end of the section we learned how to access this project from external world using Kubernetes
+
+00:18.640 --> 00:19.200
+ingress.
+
+00:20.400 --> 00:27.880
+So the ingress controller created a load balancer, and we used a dummy domain called example.com and
+
+00:28.120 --> 00:33.680
+mapped the domain with this DNS name or the IP address of the load balancer.
+
+00:34.520 --> 00:43.240
+However, I mentioned in real time we would use a real domain instead of dummy domains like example.com.
+
+00:44.240 --> 00:47.880
+Now how do you use this real domain?
+
+00:48.120 --> 00:49.880
+How do you create a domain.
+
+00:49.960 --> 00:52.600
+How do you connect that domain to the DNS.
+
+00:52.960 --> 00:54.960
+And how can you access the project?
+
+00:54.960 --> 00:58.960
+Using that domain is what we will cover in this section.
+
+01:00.080 --> 01:01.200
+As the first step.
+
+01:02.120 --> 01:03.040
+Let's learn.
+
+01:03.040 --> 01:04.840
+How do we get a domain?
+
+01:05.680 --> 01:13.720
+Although this is not done by DevOps engineers because usually your organization or some particular team
+
+01:13.760 --> 01:16.840
+of org, they take care of buying the domain.
+
+01:16.960 --> 01:19.840
+But it's always good to understand how this process works.
+
+01:21.000 --> 01:23.080
+So there are a lot of domain providers.
+
+01:23.840 --> 01:25.400
+GoDaddy Hostinger.
+
+01:26.680 --> 01:30.680
+You have a lot of them in the market and there is no personal choice.
+
+01:30.680 --> 01:34.840
+You can go with anyone wherever you get a domain for discounted price.
+
+01:36.400 --> 01:39.440
+So you can just search for the domain that you want.
+
+01:40.000 --> 01:47.240
+My tip for you if you are practicing, buy a domain that is of less cost.
+
+01:47.320 --> 01:51.400
+For example, you can look for domains like.
+
+01:53.480 --> 02:02.160
+DevOps experiment or let's say DevOps by Abi.
+
+02:02.680 --> 02:08.880
+And when you go for domains like.com, they are definitely expensive.
+
+02:09.720 --> 02:13.960
+If I just try make it yours, you will see the complete charges.
+
+02:13.960 --> 02:16.640
+And you know this goes to a very good price.
+
+02:17.080 --> 02:24.560
+Instead, if I go for domains like DevOps by Abi dot online or DevOps by Abi.
+
+02:24.600 --> 02:25.280
+Dot shop.
+
+02:25.760 --> 02:30.360
+You know, these are the domains where I can get really discounted price.
+
+02:30.960 --> 02:41.920
+If you look at my products, I bought this domain sometime back and because the domain is Abhishek Dot
+
+02:41.960 --> 02:45.680
+shop, as I told you, you will get these domains for less price.
+
+02:46.040 --> 02:49.000
+I got it for ₹129 per year.
+
+02:49.960 --> 02:52.840
+Of course you can search for free domains on internet.
+
+02:52.880 --> 02:58.710
+I wouldn't recommend them because you know you have to provide a lot of details And end of the day,
+
+02:58.710 --> 03:00.710
+you might or you might not get the free domain.
+
+03:01.110 --> 03:03.550
+There are some websites which promise you free domain.
+
+03:03.950 --> 03:05.870
+You can try it at your own risk.
+
+03:06.190 --> 03:14.190
+But what I would recommend is if you really want to do a custom domain thing and experiment on the project,
+
+03:14.350 --> 03:22.150
+you can buy domains like dot shop for ₹100 per year, or you can just watch this and understand how
+
+03:22.150 --> 03:23.270
+this is done.
+
+03:23.310 --> 03:26.430
+Maybe you don't even need to buy and just watch this section.
+
+03:26.950 --> 03:29.710
+Understand how things are done in real time.
+
+03:30.550 --> 03:31.550
+Option is yours.
+
+03:32.470 --> 03:38.830
+So this is how you can pick up a domain from any popular domain providers just for practice.
+
+03:38.830 --> 03:44.390
+You don't have to take any extended service or you don't have to take email domain.
+
+03:44.390 --> 03:49.110
+Just proceed with buying a simple domain like DevOps.
+
+03:49.110 --> 03:50.830
+Buy a shop.
+
+03:53.630 --> 03:54.510
+Find the domain.
+
+03:54.870 --> 03:57.910
+If you have the domain, Just try to make it yours.
+
+03:58.150 --> 04:01.670
+And in the checkout, just select one year.
+
+04:03.390 --> 04:03.750
+Right.
+
+04:03.790 --> 04:04.270
+And.
+
+04:06.550 --> 04:11.070
+Just this one I don't need DevOps by abi.com.
+
+04:11.230 --> 04:13.910
+So I'll continue to cart and.
+
+04:17.310 --> 04:21.670
+No domain production is also fine because I'm just doing it for a trial purpose.
+
+04:21.990 --> 04:23.070
+Continue to cart.
+
+04:24.670 --> 04:30.390
+If you are taking this domain for your organization you take up all the security related things.
+
+04:30.590 --> 04:36.590
+So I'll just get rid of this and so I can just get it for $1.49.
+
+04:36.790 --> 04:44.110
+If I go for DevOps by Abi dot online, it says that I can even get it for $1 price.
+
+04:44.550 --> 04:48.750
+So yeah, this is how as a first step, you can buy the domain.
+
+04:48.950 --> 04:51.470
+In the next steps let's understand.
+
+04:51.470 --> 04:55.790
+Once you bought the domain how can you connect this to your load balancer.

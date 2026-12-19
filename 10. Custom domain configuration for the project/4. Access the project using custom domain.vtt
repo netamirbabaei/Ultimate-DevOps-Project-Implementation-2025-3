@@ -1,0 +1,301 @@
+WEBVTT
+
+00:00.520 --> 00:02.680
+Okay, so we bought the domain.
+
+00:03.040 --> 00:05.840
+We created route 53 hosted zone.
+
+00:06.160 --> 00:09.880
+We updated route 53 name servers in GoDaddy.
+
+00:10.520 --> 00:22.240
+So if you immediately try to access Abhishek shop right, which is our record, you will still see that
+
+00:22.240 --> 00:26.200
+you can't access the website.
+
+00:26.240 --> 00:30.720
+Now the reason for that is DNS takes time to propagate.
+
+00:31.400 --> 00:38.080
+You can verify if you have done things right or wrong by following the steps that I'm going to share.
+
+00:38.600 --> 00:44.280
+Usually it might also take two hours, or sometimes it might also take 48 hours.
+
+00:44.720 --> 00:49.520
+So if you are not able to access, don't think that you have done something wrong.
+
+00:49.840 --> 00:52.920
+DNS changes sometimes take a lot of time to propagate.
+
+00:53.040 --> 00:55.640
+It depends on your internet service provider.
+
+00:55.920 --> 00:57.760
+It depends on your router.
+
+00:57.840 --> 00:59.480
+It depends on your DNS cache.
+
+00:59.960 --> 01:05.840
+So I'm going to show you some steps with which you can verify if you if you have done things right.
+
+01:06.160 --> 01:13.400
+Later, maybe after few hours, you can check if the configuration is working fine or not.
+
+01:13.400 --> 01:17.000
+That is, you can access your website or not.
+
+01:17.720 --> 01:24.680
+So first thing that you can do is there is a very good website called what's my DNS.
+
+01:25.040 --> 01:27.520
+So this is DNS propagation checker.
+
+01:28.240 --> 01:36.440
+Just go to Abhishek Dot shop enter and you should see.
+
+01:37.240 --> 01:40.680
+So 35 .82.250. 1 or 2.
+
+01:40.720 --> 01:47.280
+So it says okay, in this particular area of United States, uh, there is you know, you don't have
+
+01:47.280 --> 01:49.200
+the DNS propagation done.
+
+01:49.240 --> 01:55.160
+Whereas for Dallas, Texas, the DNS propagation is done because it has to update in different parts.
+
+01:55.360 --> 01:55.840
+Right.
+
+01:56.080 --> 01:57.720
+And what are these IPS?
+
+01:57.720 --> 02:03.480
+So it says Abhishek shop is mapped to 35.82 .25.1.2.
+
+02:04.200 --> 02:08.640
+So if you look at take your load balancer.
+
+02:09.760 --> 02:10.520
+Copy this.
+
+02:10.640 --> 02:18.560
+And if we go to your terminal right, go to the terminal and run NS lookup.
+
+02:19.880 --> 02:28.440
+So you will see the same address 35 .82.254. 1 or 2 44231199 26.
+
+02:28.680 --> 02:34.120
+You will find the same things in the DNS propagation checker, right?
+
+02:34.160 --> 02:42.640
+That means your DNS propagation is done, but for your network, that is with respect to your ISP internet
+
+02:42.640 --> 02:43.520
+service provider.
+
+02:43.760 --> 02:49.000
+Sometimes you might have to restart your router for immediate reflection of changes.
+
+02:49.600 --> 02:51.920
+Overall, yeah there are multiple factors.
+
+02:52.320 --> 02:53.880
+So this looks good.
+
+02:54.280 --> 02:59.360
+Then what you can do is you can go to your load balancer.
+
+02:59.800 --> 03:09.160
+And in the listeners and rules you should see this path pattern is slash and host header is Abhishek
+
+03:09.720 --> 03:10.440
+Dot shop.
+
+03:10.720 --> 03:14.320
+That means your ingress controller also updated things, right?
+
+03:14.520 --> 03:18.960
+It will only accept if the host header is Abhishek Amala Dot shop.
+
+03:19.280 --> 03:26.360
+This is the second check and final check that you can do is again, go back to your terminal.
+
+03:27.480 --> 03:28.480
+Run this command.
+
+03:29.120 --> 03:31.280
+Curl hyphen hyphen.
+
+03:31.280 --> 03:37.840
+Resolve Abhishek Amala dot shop.
+
+03:38.960 --> 03:47.120
+So basically I am trying to resolve or, you know, set the host header where if someone tries to access
+
+03:49.080 --> 03:53.600
+this particular IP 35 dot, you can pick up one of these three IPS.
+
+03:53.600 --> 03:54.200
+It's okay.
+
+03:54.680 --> 03:59.840
+And so basically what you are doing is you are running curl.
+
+04:00.400 --> 04:01.920
+Abhishek Verma Dot shop.
+
+04:02.120 --> 04:08.560
+But this particular hyphen, hyphen resolve is basically resolving the Abhishek dot shop to this particular
+
+04:08.560 --> 04:15.560
+IP address, which is going to happen once your internet service provider updated the DNS cache.
+
+04:17.000 --> 04:24.920
+So once it is updated, I am trying to check if like maybe after a few hours, once your DNS cache is
+
+04:24.920 --> 04:30.560
+updated, will you see our front end proxy HTTP page or not?
+
+04:30.600 --> 04:32.280
+Sorry, HTML page or not.
+
+04:32.760 --> 04:34.240
+So this is the response that I got.
+
+04:34.400 --> 04:37.800
+You can copy this HTML like if you are interested.
+
+04:38.040 --> 04:38.680
+It's a long one.
+
+04:38.680 --> 04:42.880
+I know you can just copy this till the HTML.
+
+04:45.000 --> 04:45.240
+Right.
+
+04:45.280 --> 04:47.640
+Closing bracket and you can.
+
+04:47.760 --> 04:51.040
+So we will go there and let's try anything.
+
+04:51.320 --> 04:56.040
+Replace and put our HTML file that we got as response to curl.
+
+04:56.520 --> 05:00.680
+And now when you run see you can see the open telemetry page.
+
+05:01.360 --> 05:07.720
+Of course you don't have all of these things because the front end proxy needs to get the images from
+
+05:07.720 --> 05:08.640
+nginx.
+
+05:08.640 --> 05:12.000
+So HTML page without that will only be like this.
+
+05:13.080 --> 05:14.840
+That's not the problem we need.
+
+05:14.880 --> 05:17.760
+We wanted to verify if we are getting the right response or not.
+
+05:18.680 --> 05:18.920
+Right.
+
+05:18.960 --> 05:25.320
+As per our architecture diagram, front end proxy by default does not have the images that images are
+
+05:25.320 --> 05:29.360
+provided by the Image Provider service, which is another microservice.
+
+05:29.880 --> 05:34.880
+Now only if you are taking the HTML page and trying to access the microservice will not provide the
+
+05:34.880 --> 05:35.640
+images to it.
+
+05:35.680 --> 05:38.680
+That's why you see something like this.
+
+05:39.600 --> 05:40.640
+It's totally fine.
+
+05:41.720 --> 05:46.560
+Now, Abhishek, when will I know if my DNS records are updated?
+
+05:47.040 --> 05:47.440
+Right?
+
+05:47.480 --> 05:51.440
+Abhishek, you told me that in the DNS propagator.
+
+05:51.480 --> 05:53.240
+What's my DNS net?
+
+05:53.320 --> 05:56.320
+In this website, you can see if you.
+
+05:56.320 --> 05:59.680
+If you run your website name, you can see this.
+
+06:00.440 --> 06:06.120
+So how will I know it is updated in my network or my ISP or my DNS?
+
+06:06.840 --> 06:15.680
+So what you can do is just run nslookup and provide the domain that you bought.
+
+06:17.640 --> 06:20.640
+Right now server can't find Abhishek dot shop.
+
+06:20.720 --> 06:22.600
+That means till now.
+
+06:23.000 --> 06:25.840
+It is not updated at your local records.
+
+06:26.640 --> 06:33.600
+Once after couple of hours when when you try it and if it is resolved to the IP address, one of these
+
+06:33.640 --> 06:40.840
+IP addresses or all of these things, then you will be able to access the website from your browser.
+
+06:41.600 --> 06:45.920
+If all the checks that I mentioned are working fine, then you don't have to worry.
+
+06:45.960 --> 06:48.960
+Eventually you will be able to access your domain.
+
+06:49.400 --> 06:52.360
+It will take 2 hours to 48 hours also.
+
+06:53.640 --> 06:55.440
+I hope you found this interesting.
+
+06:55.560 --> 07:02.880
+Where we learned how to map our custom domain to the front end proxy, which is our microservice.
+
+07:02.880 --> 07:05.240
+So we used route 53 for it.
+
+07:05.360 --> 07:06.960
+We bought the domain from GoDaddy.
+
+07:07.360 --> 07:11.640
+Then we updated route 53 name servers in GoDaddy.
+
+07:11.920 --> 07:20.520
+And after all this we also updated the ingress resource so that we are able to access our project.
+
+07:21.240 --> 07:22.920
+So this is for this section.
+
+07:23.360 --> 07:25.680
+In the next section we will learn new things.

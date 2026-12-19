@@ -1,0 +1,240 @@
+1
+0.00 --> 3.20
+Hello everyone, welcome back.
+
+2
+3.20 --> 9.64
+In the previous section we learnt about Kubernetes implementation for this project and towards
+
+3
+9.64 --> 18.18
+the end of the section we learnt how to access this project from external world using Kubernetes
+
+4
+18.18 --> 20.52
+Ingress.
+
+5
+20.52 --> 27.44
+So the Ingress controller created a load balancer and we used a dummy domain called example.com
+
+6
+27.44 --> 34.12
+and mapped the domain with this DNS name or the IP address of the load balancer.
+
+7
+34.12 --> 41.28
+However, I mentioned in real time we would use a real domain instead of dummy domains
+
+8
+41.28 --> 44.32
+like example.com.
+
+9
+44.32 --> 48.24
+Now how do you use this real domain?
+
+10
+48.24 --> 50.08
+How do you create a domain?
+
+11
+50.08 --> 55.00
+How do you connect that domain to the DNS and how can you access the project
+
+12
+55.00 --> 60.24
+using that domain is what we will cover in this section.
+
+13
+60.24 --> 65.76
+As the first step, let's learn how do we get a domain.
+
+14
+65.76 --> 73.00
+Although this is not done by DevOps Internet because usually your organization or some
+
+15
+73.00 --> 78.08
+particular team of org, they take care of buying the domain but it's always good
+
+16
+78.08 --> 81.18
+to understand how this process works.
+
+17
+81.18 --> 88.46
+So there are a lot of domain providers, GoDaddy, Hostinger, you have lot of them in the market
+
+18
+88.46 --> 90.82
+and there is no personal choice.
+
+19
+90.82 --> 96.54
+You can go with anyone wherever you get domain for discounted price.
+
+20
+96.54 --> 100.10
+So you can just search for the domain that you want.
+
+21
+100.10 --> 109.78
+My tip for you if you are practicing buy a domain that is of less cost for example
+
+22
+109.78 --> 123.70
+you can look for domains like DevOps experiment or let's say DevOps buy a B and when you
+
+23
+123.70 --> 129.84
+go for domains like dot com, they are definitely expensive.
+
+24
+129.84 --> 134.98
+If I just try make it yours, you will see the complete charges and you know this
+
+25
+134.98 --> 137.58
+goes to a very good price.
+
+26
+138.30 --> 146.78
+If I go for domains like DevOps buy a B dot online or DevOps buy a B dot shop, these
+
+27
+146.78 --> 151.10
+are the domains where I can get really discounted price.
+
+28
+151.10 --> 159.66
+If you look at my products, I bought this domain some time back and because the domain
+
+29
+159.66 --> 165.14
+is Abhishek Veeramalla dot shop as I told you, you will get these domains for less
+
+30
+165.14 --> 166.14
+price.
+
+31
+166.14 --> 170.02
+I got it for Rs.129 per year.
+
+32
+170.02 --> 172.94
+Of course, you can search for free domains on internet.
+
+33
+172.94 --> 178.02
+I wouldn't recommend them because you know you have to provide a lot of details and
+
+34
+178.02 --> 181.22
+end of the day you might or you might not get the free domain.
+
+35
+181.22 --> 184.04
+There are some websites which promise you free domain.
+
+36
+184.04 --> 189.98
+You can try it at your own risk but what I would recommend is if you really
+
+37
+189.98 --> 196.06
+want to do a custom domain thing and experiment on the project, you can buy domains like
+
+38
+196.06 --> 202.32
+dot shop for Rs.100 per year or you can just watch this and understand how this
+
+39
+202.32 --> 203.56
+is done.
+
+40
+203.56 --> 208.34
+Maybe you don't even need to buy and just watch this section, understand how things
+
+41
+208.34 --> 210.90
+are done in real time.
+
+42
+210.90 --> 212.54
+Option is yours.
+
+43
+212.54 --> 218.14
+So this is how you can pick up a domain from any popular domain providers.
+
+44
+218.14 --> 222.42
+Just for practice, you don't have to take any extended service or you don't have
+
+45
+222.42 --> 224.74
+to take email domain.
+
+46
+224.74 --> 233.90
+Just proceed with buying a simple domain like devops by abhi dot shop.
+
+47
+233.90 --> 235.00
+Find the domain.
+
+48
+235.00 --> 240.94
+If you have the domain, just try to make it yours and in the checkout, just select
+
+49
+240.94 --> 248.82
+one year and just this one.
+
+50
+248.82 --> 251.34
+I don't need devops by abhi dot com.
+
+51
+251.34 --> 260.14
+So I will continue to cart and no domain production is also fine because I am just
+
+52
+260.14 --> 262.36
+doing it for a trial purpose.
+
+53
+262.36 --> 264.80
+Continue to cart.
+
+54
+264.80 --> 269.38
+If you are taking this domain for your organization, you take up all the security
+
+55
+269.38 --> 270.70
+related things.
+
+56
+270.70 --> 276.94
+So I will just get rid of this and so I can just get it for $1.49.
+
+57
+276.94 --> 284.62
+If I go for devops by abhi dot online, it says that I can even get it for $1 price.
+
+58
+284.62 --> 289.10
+So yeah, this is how as a first step you can buy the domain.
+
+59
+289.10 --> 294.10
+In the next steps, let's understand once you bought the domain, how can you connect
+
+60
+294.10 --> 295.70
+this to your load balancer?
+

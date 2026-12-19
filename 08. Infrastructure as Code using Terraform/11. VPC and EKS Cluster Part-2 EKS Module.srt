@@ -1,0 +1,448 @@
+1
+0.00 --> 7.56
+Hello everyone, welcome back. In this lecture we will learn how to write EKS module using
+
+2
+7.56 --> 16.24
+Terraform. To be honest it is much more simpler when you compare with VPC module because
+
+3
+16.24 --> 24.08
+in VPC module you have a lot of components whereas in EKS module you will have less
+
+4
+24.08 --> 31.20
+components to deal with. The first thing is if you have created EKS through the console
+
+5
+31.20 --> 39.50
+or through cloud formation templates you would know this. So to create an EKS cluster what
+
+6
+39.50 --> 51.32
+are the things that you need. First is you would need two IAM roles where one IAM role
+
+7
+51.32 --> 59.88
+is for cluster and one IAM node is for the nodes or control plane and one for the data
+
+8
+59.88 --> 65.28
+plane. One is for master components and one is for the node components. So you would
+
+9
+65.28 --> 73.16
+need two roles. Just by creating a role in AWS it means nothing unless you associate
+
+10
+73.16 --> 80.52
+a policy to it. If I just create a role in AWS it doesn't mean anything only when
+
+11
+80.52 --> 86.56
+you create a policy and attach the policy to it the role will get the permissions.
+
+12
+86.56 --> 96.08
+So step one we will create IAM role then we will create a policy for this role which
+
+13
+96.08 --> 102.12
+will have the permissions. So we will attach the policy to the IAM role and
+
+14
+102.12 --> 109.80
+then we will create EKS cluster which will complete the control plane. Now Kubernetes
+
+15
+109.80 --> 115.30
+also has the data plane. Kubernetes master and Kubernetes nodes. So this is for Kubernetes
+
+16
+115.30 --> 127.28
+master component. Now we will do the similar things. IAM role for node create a policy
+
+17
+127.28 --> 132.32
+which has the permissions attach that to the IAM role that you have created for
+
+18
+132.32 --> 140.48
+the nodes and just create the node group and attach the node group to the EKS cluster.
+
+19
+140.48 --> 149.08
+That's it. One, two, three, four, five, six. If you just write these six resource
+
+20
+149.08 --> 155.76
+blocks in your Terraform module file for EKS that's it. You have your code done
+
+21
+155.76 --> 163.08
+and that's it. People who have created EKS cluster from the scratch on their AWS environment
+
+22
+163.08 --> 171.04
+or using CloudFormation templates already knows these steps. You can also go to the
+
+23
+171.04 --> 179.04
+AWS documentation like you know if you want to read more about it and if you just
+
+24
+179.04 --> 187.12
+search for AWS EKS right or Elastic Kubernetes service. Let's search for
+
+25
+187.12 --> 199.88
+Kubernetes right. Click on it. EKS cluster. So you also have examples here how to write
+
+26
+199.88 --> 205.64
+the EKS cluster. You can see resource IAM role which I mentioned policy attachment
+
+27
+205.76 --> 211.64
+and similarly you have for the node as well. So here only for the EKS cluster master
+
+28
+211.64 --> 217.24
+component is provided where they have created a role. They have created a policy and
+
+29
+217.24 --> 225.76
+attach the policy to the role and created EKS cluster which was our step one step two
+
+30
+225.76 --> 231.96
+and step three. Similarly step four five six without data plane or without
+
+31
+231.96 --> 237.24
+worker nodes. Typically your Kubernetes cluster cannot have the pods or you cannot
+
+32
+237.24 --> 242.24
+deploy the applications. That's why we have step four and five and six where we
+
+33
+242.24 --> 247.96
+create another IAM role for the node attach the policy and create the node
+
+34
+247.96 --> 258.88
+groups. Let's go to the modules and within EKS let me create main.tf. Let me
+
+35
+258.88 --> 275.64
+create variables.tf and outputs.tf. So in main.tf I will firstly start with the IAM
+
+36
+275.64 --> 282.88
+role for cluster. So the IAM role code basically you start with resource block
+
+37
+282.88 --> 287.76
+then you say IAM role. What is the name of this resource and what should
+
+38
+287.76 --> 294.00
+be the name of the IAM role itself. So it's better to keep the name of the IAM
+
+39
+294.00 --> 300.40
+role with Kubernetes cluster. So we can call one IAM role as EKS cluster role
+
+40
+300.40 --> 306.96
+and another one as EKS node role or EKS worker group role whatever you
+
+41
+306.96 --> 312.72
+would like to. Let's also declare the variables first so that you know
+
+42
+312.72 --> 318.84
+we are not we don't see that red lines which becomes difficult for me to
+
+43
+318.84 --> 326.16
+explain. Declaring variable as I mentioned is basically writing three
+
+44
+326.16 --> 331.40
+lines for every variable. First start with variable block. What is the name
+
+45
+331.40 --> 336.00
+of your variable? Description, the type of variable, is it a string or a list
+
+46
+336.20 --> 344.12
+anything and if you want you can also provide the default value. What are the
+
+47
+344.12 --> 349.48
+variables that I am declaring? Cluster name, cluster version, VPC ID, subnet IDs
+
+48
+349.48 --> 360.00
+and node groups. Okay step one is done. Let's go to step two where I want
+
+49
+360.00 --> 367.48
+to create a policy and attach the policy to this IAM role. The resource
+
+50
+367.48 --> 373.60
+block for that is IAM role policy attachment. You will find all of it in
+
+51
+373.60 --> 376.88
+documentation. Let's say you don't know the resource name just search for
+
+52
+376.88 --> 383.36
+IAM role attachment and you will find this resource. Okay so this is the
+
+53
+383.36 --> 390.68
+permission that I am providing and I am assigning that to the IAM role which is
+
+54
+390.68 --> 397.32
+this one dot cluster dot name of the cluster. So using this line I am
+
+55
+397.32 --> 404.56
+attaching this policy or this permission to the AWS cluster role and
+
+56
+404.56 --> 410.76
+finally let's install the cluster itself or run the code for cluster
+
+57
+410.76 --> 418.04
+where resource is AWS cluster this is the name of the resource provide a name
+
+58
+418.04 --> 423.00
+for the cluster which version of Kubernetes you want to install assign
+
+59
+423.00 --> 428.84
+the cluster role that you just created to the EKS cluster and depends
+
+60
+428.84 --> 433.76
+on is basically just like Docker compose depends on which says okay
+
+61
+433.76 --> 440.08
+first execute this one and only then create the EKS cluster otherwise EKS
+
+62
+440.08 --> 447.40
+cluster creation will fail. Now we are done with master components one two
+
+63
+447.40 --> 453.20
+three steps now let's proceed with IAM role creation this time per worker
+
+64
+453.20 --> 460.80
+node and do you want to have your nodes as fargate instances or EC2
+
+65
+460.80 --> 465.84
+instances I would like to have EC2 instances that's why I am assuming
+
+66
+465.84 --> 470.92
+this role if you have knowledge of AWS you will understand that what exactly
+
+67
+470.92 --> 477.36
+we are trying to do here we are assuming a role using STS which is the
+
+68
+477.36 --> 483.16
+EC2 service okay we are saying EC2 service should assume this role which
+
+69
+483.16 --> 490.64
+is our Kubernetes worker nodes and just like the above step we will also
+
+70
+490.64 --> 497.04
+attach the role policy here we are granting more permissions to the worker
+
+71
+497.04 --> 503.76
+node one is to the EC2 container registry second to the CNI container
+
+72
+503.76 --> 511.00
+network interface and EKS worker node policy okay just like EKS cluster
+
+73
+511.00 --> 519.74
+policy we are assigning EKS worker node policy okay and the final step is to
+
+74
+519.74 --> 525.98
+create the node group which is EC2 instance group
+
+75
+525.98 --> 533.18
+so resource AWS EKS node group and I have written a simple loop because
+
+76
+533.18 --> 537.50
+there will be multiple worker nodes right if it's a single worker node you
+
+77
+537.50 --> 542.10
+don't need the for each loop because worker nodes are going to be more in
+
+78
+542.10 --> 547.18
+number where I have provided in the variables how many number of worker
+
+79
+547.18 --> 552.30
+nodes we need to have right what is the current capacity what is the maximum
+
+80
+552.30 --> 559.22
+and what is the minimum because this also comes with auto scaling group and
+
+81
+559.22 --> 563.34
+we will provide the cluster name which cluster it belongs to what should
+
+82
+563.34 --> 568.34
+be the node group name subnet IDs and this is the auto scaling group
+
+83
+568.34 --> 576.10
+configuration just like AWS master component or the control plane which
+
+84
+576.10 --> 580.86
+depends on the role that we created for control plane the worker node also
+
+85
+580.86 --> 589.70
+creates depends on the role that we created for worker node okay now let's
+
+86
+589.70 --> 596.38
+go and define what do we want to see in the outputs in VPC we said we
+
+87
+596.38 --> 601.70
+want to have the VPC ID public subnet ID and private subnet ID in
+
+88
+601.82 --> 609.22
+terms of EKS let's say I just want to see the EKS cluster endpoint that is
+
+89
+609.22 --> 614.26
+the master component control plane endpoint and I want to just see the
+
+90
+614.26 --> 620.46
+name of EKS cluster if you don't mention this you can go to the AWS
+
+91
+620.46 --> 626.34
+console and get that information so now we are done with the module
+
+92
+626.34 --> 630.98
+configuration if you try to execute this this cannot be executed because
+
+93
+630.98 --> 637.18
+this is a module module is just a reusable code like a function in your
+
+94
+637.18 --> 643.62
+shell script unless someone invokes the function you take shell script or you
+
+95
+643.62 --> 647.94
+take Python if you just write a function and nobody is invoking it it
+
+96
+647.94 --> 653.04
+becomes a waste code or you are just waiting for someone to invoke that
+
+97
+653.04 --> 657.46
+function so right now we just wrote the code which someone in your
+
+98
+657.46 --> 663.72
+organization if you put push this to get or you invoke the module using the
+
+99
+663.72 --> 670.30
+main.tf again here also you can define just like main.tf you can
+
+100
+670.30 --> 679.08
+write variables.tf and you can write the outputs.tf this is the
+
+101
+679.08 --> 683.50
+main program that you are writing okay I could have actually just written
+
+102
+683.50 --> 689.34
+this instead of writing the modules what I can do is in main.tf I can use a
+
+103
+689.34 --> 694.52
+publicly available module for EKS in Terraform you will get a lot of
+
+104
+694.52 --> 699.30
+modules right if you search on github you will find n number of modules
+
+105
+699.30 --> 705.42
+but the reason why I did not go for it is in your organization you
+
+106
+705.42 --> 711.54
+might be asked to write this module the code for installing EKS reusable
+
+107
+711.54 --> 715.86
+code and during the interviews also they might ask you did you develop any
+
+108
+715.86 --> 720.42
+modules in Terraform what kind of modules so during that time you can
+
+109
+720.42 --> 725.64
+explain it in the next lecture we will write the main.tf where we will
+
+110
+725.64 --> 731.14
+invoke this EKS module pass some variables the values to the variables
+
+111
+731.14 --> 737.70
+that we are using here and similarly VPC as well now that will conclude
+
+112
+737.70 --> 747.38
+our EKS as well as VPC creation on AWS so let's wait for the next lecture
+

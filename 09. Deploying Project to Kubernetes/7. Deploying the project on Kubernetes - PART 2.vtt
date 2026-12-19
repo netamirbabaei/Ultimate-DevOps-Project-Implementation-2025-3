@@ -1,0 +1,310 @@
+WEBVTT
+
+00:00.360 --> 00:04.920
+So in the last lecture we understood deployment resource structure.
+
+00:05.520 --> 00:10.680
+And we also looked at some of our microservices deployment manifest.
+
+00:11.400 --> 00:16.600
+In this lecture let's try to understand the service resource structure.
+
+00:16.960 --> 00:21.480
+And let's also look at some of our service manifests.
+
+00:22.120 --> 00:25.600
+The microservices service manifests of our project.
+
+00:27.680 --> 00:34.720
+Just like last time or any resource in Kubernetes, you should always start with API version.
+
+00:35.680 --> 00:45.200
+And the API version for services is v1 and the kind for services is service.
+
+00:47.560 --> 00:51.120
+Now you will get this exact information in documentation as well.
+
+00:51.120 --> 00:53.640
+If you are wondering Abhishek, how do you know these things?
+
+00:53.920 --> 01:00.640
+Everybody has to look at Kubernetes documentation and as you keep doing these things day in, day out,
+
+01:00.640 --> 01:04.200
+you will know what is the API version for service, right?
+
+01:04.200 --> 01:04.750
+Write it.
+
+01:04.910 --> 01:06.910
+It is something that you will get used to.
+
+01:08.830 --> 01:15.590
+Then again, like every resource in Kubernetes, you will provide the metadata for identification of
+
+01:15.590 --> 01:20.150
+the services, where you will provide the name.
+
+01:21.550 --> 01:25.270
+You can provide any name and you will provide the labels.
+
+01:28.110 --> 01:33.710
+So provide as many labels as possible so that while debugging, while troubleshooting, you know which
+
+01:33.790 --> 01:37.350
+project or you know who owns this service.
+
+01:38.270 --> 01:41.350
+Till now all of this is common information.
+
+01:42.270 --> 01:48.830
+Whenever you find spec inside a Kubernetes resource, understand that within the spec, whatever it
+
+01:48.830 --> 01:52.470
+is, there it is the important part of the resource.
+
+01:53.470 --> 02:03.910
+In service you have something called type where type defines the type of the service.
+
+02:03.950 --> 02:06.590
+In general, there are three types of services.
+
+02:07.070 --> 02:16.060
+One is Cluster IP one is node port and one is load balancer service type.
+
+02:16.620 --> 02:20.020
+I'll explain what are these service types in the next lectures.
+
+02:20.020 --> 02:24.220
+But for now, as I explained in one of the previous lectures as well.
+
+02:24.980 --> 02:32.780
+A service can be used by another microservice to connect, which is within the internal network, and
+
+02:32.820 --> 02:38.020
+a service can also be used directly by the users for external access.
+
+02:38.420 --> 02:41.460
+So that's why you have three different services.
+
+02:41.660 --> 02:43.660
+We will understand their differences.
+
+02:43.820 --> 02:44.540
+Very clear.
+
+02:46.060 --> 02:50.300
+Then you provide port for the service, right?
+
+02:50.420 --> 02:51.820
+This is not the container port.
+
+02:51.860 --> 02:54.420
+Here you can define any port.
+
+02:54.700 --> 02:58.020
+So this port is not the container port.
+
+02:58.580 --> 03:06.220
+You can provide any port for the service where you know, let's say I'll provide the port 8080 so that
+
+03:07.540 --> 03:13.370
+if a pod wants to talk to the service, like I said, it has to talk with the service name.
+
+03:13.650 --> 03:19.090
+So it should be the name of the service call in port of the service.
+
+03:19.890 --> 03:20.330
+Right.
+
+03:20.490 --> 03:24.890
+So just like how you connect to an IP address with name colon port.
+
+03:25.370 --> 03:25.810
+Right.
+
+03:26.010 --> 03:32.730
+Even if one microservice or a pod wants to talk to service, or some external user wants to talk to
+
+03:32.770 --> 03:36.090
+service, they have to talk with service.
+
+03:36.130 --> 03:44.170
+FQDN name colon port FQDN is nothing but fully qualified domain name, right?
+
+03:44.210 --> 03:50.690
+When you create a Kubernetes service, you get a FQDN fully qualified domain name colon port.
+
+03:52.530 --> 03:52.970
+Okay.
+
+03:53.490 --> 04:03.810
+So you have this where you also provide something called target port which is the port of the container.
+
+04:04.730 --> 04:05.050
+Okay.
+
+04:05.090 --> 04:12.010
+So this is the same port that you mentioned in your pod for which port you are creating service.
+
+04:12.210 --> 04:15.010
+Make sure you provide the correct target port.
+
+04:15.010 --> 04:16.960
+Input and final.
+
+04:17.440 --> 04:22.280
+And the most important one which goes into the spec is selector.
+
+04:23.720 --> 04:31.640
+I told multiple times in the previous lectures that a service identifies pods using labels.
+
+04:32.160 --> 04:34.200
+But how will service know?
+
+04:34.240 --> 04:45.360
+Like I said, a service will look at the pod using a particular label so that even if the pod goes down
+
+04:45.360 --> 04:52.280
+and if the IP changes because of this label the service know what is the new IP of the pod.
+
+04:52.840 --> 04:59.560
+But the big question is how will service know which label it has to look at for that?
+
+04:59.680 --> 05:05.720
+Whenever you are writing the service, you will write something called selector, and within the selector
+
+05:06.600 --> 05:08.920
+you will provide the label.
+
+05:09.880 --> 05:19.390
+So this label is the same one that you have in your pod, or that you have in your pod resource Or in
+
+05:19.390 --> 05:21.070
+your deployment template.
+
+05:22.350 --> 05:28.030
+I'll show you one microservice so that you understand this particular section much better.
+
+05:30.190 --> 05:35.070
+So if we go back to our demo project, okay, if we look at the currency service itself.
+
+05:35.710 --> 05:41.230
+So in currency service within the container, what we said is the port.
+
+05:41.470 --> 05:43.150
+We said the port is 88.
+
+05:43.590 --> 05:45.710
+And what we mentioned the labels.
+
+05:45.950 --> 05:47.510
+So we mentioned these labels.
+
+05:48.190 --> 05:54.590
+Now these labels or one of these labels will be used by the selector.
+
+05:54.590 --> 06:00.470
+And within the service this container port will be used as the target port.
+
+06:00.950 --> 06:11.030
+You can verify that we will go to the service of currency and we will go to the selector.
+
+06:11.070 --> 06:14.030
+See opentelemetry.io slash.
+
+06:14.070 --> 06:15.910
+Name this one.
+
+06:17.030 --> 06:22.700
+If I take this deployment in a new file, or if I open it one more time.
+
+06:22.980 --> 06:27.420
+You will find the same thing in the label of the deployment.
+
+06:28.060 --> 06:29.820
+Open telemetry.io slash.
+
+06:29.860 --> 06:31.260
+Name this one.
+
+06:31.380 --> 06:32.500
+Open telemetry slash.
+
+06:32.500 --> 06:34.060
+Demo dot currency service.
+
+06:34.660 --> 06:38.260
+Same thing is mentioned in the selector of the service.
+
+06:38.780 --> 06:47.020
+So this service using the selector knows which pod with which label it has to identify.
+
+06:47.900 --> 06:49.500
+In fact, it does not know which port.
+
+06:49.660 --> 06:57.900
+It will only look at all the ports with this label and understand okay, this is my new port, and this
+
+06:57.900 --> 07:04.540
+target port meets the container port of your deployment resource port is 8080.
+
+07:04.580 --> 07:09.980
+If you go to deployment resource and if you look at the container port it is 8080.
+
+07:10.020 --> 07:18.580
+So if you know how to write a deployment resource, the service resource is this small where selector
+
+07:18.580 --> 07:20.940
+you will copy from deployment port.
+
+07:20.940 --> 07:23.460
+You will copy the target port from the deployment.
+
+07:23.660 --> 07:27.330
+Only thing that you have to mention is what should be the type of the service.
+
+07:27.930 --> 07:28.610
+That's all.
+
+07:29.730 --> 07:37.650
+Now, your assignment here is to go to all the services that are present in this Kubernetes folder and
+
+07:37.930 --> 07:43.090
+try to go through each deployment and service and try to establish the connection.
+
+07:44.090 --> 07:51.890
+Spend a good amount of time here because if you understand what are the key resources that you write
+
+07:51.890 --> 07:58.610
+in the deployment manifest and how it is linked to the service manifest, half of your Kubernetes is
+
+07:58.770 --> 07:59.690
+an easy job.
+
+08:00.090 --> 08:02.930
+I mean, as a DevOps engineer, right?
+
+08:03.090 --> 08:09.930
+So take this as an assignment before you move to the next lecture where we actually deploy the project
+
+08:09.930 --> 08:11.570
+onto the EKS cluster.
+
+08:12.530 --> 08:16.250
+I will run kubectl apply hyphen f on this manifest.
+
+08:16.410 --> 08:21.970
+And then we will see if they are getting created or is there any issue.
+
+08:21.970 --> 08:23.010
+If there is issue.
+
+08:23.050 --> 08:24.610
+We will try to debug.
+
+08:25.770 --> 08:27.330
+See you all in the next lecture.
+
+08:27.490 --> 08:30.170
+But please don't forget about the assignment.

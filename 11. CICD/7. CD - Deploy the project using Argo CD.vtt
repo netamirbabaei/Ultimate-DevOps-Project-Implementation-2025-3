@@ -1,0 +1,346 @@
+WEBVTT
+
+00:00.720 --> 00:01.680
+Hello everyone.
+
+00:01.840 --> 00:02.640
+Welcome back.
+
+00:03.120 --> 00:10.480
+So in this lecture we will see how to configure Argo CD to the git repo so that it deploys the new version
+
+00:10.480 --> 00:11.880
+of our application.
+
+00:12.640 --> 00:19.440
+So just click on Create Application here and provide the name for the application.
+
+00:20.240 --> 00:29.640
+Preferably provide the name of the microservice product catalog or product hyphen catalog, hyphen service
+
+00:29.840 --> 00:32.400
+whatever you would like to call it.
+
+00:32.400 --> 00:35.680
+And this is Argo CD app project.
+
+00:35.880 --> 00:39.840
+Just keep it as default uh, sync policy.
+
+00:40.440 --> 00:46.280
+If you want to do it manually, you can keep it manual or you can just select automatic, which means
+
+00:46.840 --> 00:53.880
+Argo CD will automatically detect any changes in the git repo, which we would like to, and deploys
+
+00:53.880 --> 00:54.800
+that to the cluster.
+
+00:55.440 --> 00:58.840
+However, by default, automatic takes time.
+
+01:00.000 --> 01:05.940
+Argo CD repo server pools, the git repository, which is the repository that you configure.
+
+01:06.500 --> 01:11.300
+So it pulls the repository by default once in every one 80s.
+
+01:11.700 --> 01:15.940
+That means if somebody updates the image version here.
+
+01:17.140 --> 01:25.740
+So Argo CD out of the box will take one 80s to pick up the new image and deploy that to the cluster.
+
+01:26.980 --> 01:29.340
+One 80s in general is a good one.
+
+01:29.340 --> 01:37.300
+Otherwise you can go to the config map and also configure it, but the default is one 80s.
+
+01:37.820 --> 01:38.220
+Okay.
+
+01:38.580 --> 01:42.620
+And these are some very interesting features like auto heal.
+
+01:42.900 --> 01:50.700
+Like I mentioned, it can heal your cluster if someone disturbs it and provide the repository name.
+
+01:51.380 --> 01:56.940
+Sorry, the URL if we go back and just copy this.
+
+01:59.260 --> 02:02.680
+Argo CD is also capable of deploying the helm charts.
+
+02:02.680 --> 02:04.320
+It can deploy, customize.
+
+02:04.920 --> 02:11.160
+It can deploy the plane manifests and other things as well in the path.
+
+02:11.200 --> 02:15.040
+We should definitely provide, uh, in our case.
+
+02:17.840 --> 02:22.280
+Okay, the revision is head and the path is loading.
+
+02:22.280 --> 02:28.640
+So because you provided the git repository, it is trying to read and understand the available paths.
+
+02:29.920 --> 02:32.520
+Meanwhile, let's copy the path.
+
+02:32.560 --> 02:36.200
+I think it's product hyphen.
+
+02:36.400 --> 02:41.160
+Oh no it's Kubernetes slash.
+
+03:24.790 --> 03:25.470
+Kubernetes.
+
+03:25.790 --> 03:26.430
+Slash.
+
+03:27.430 --> 03:28.870
+Let's pick it from here.
+
+03:29.030 --> 03:31.030
+To avoid any issues.
+
+03:31.470 --> 03:32.230
+Kubernetes.
+
+03:32.510 --> 03:33.070
+Slash.
+
+03:34.070 --> 03:35.110
+Product catalog.
+
+03:35.630 --> 03:39.750
+So we can just copy the name from here.
+
+03:42.510 --> 03:42.990
+Right.
+
+03:43.430 --> 03:48.070
+So this is the part where it has the deploy YAML and service dot YAML.
+
+03:48.230 --> 03:49.910
+So it will pick up both of them.
+
+03:50.750 --> 03:51.310
+Cluster.
+
+03:52.270 --> 03:56.510
+So this means Kubernetes dot default dot svc means the same cluster.
+
+03:57.110 --> 04:00.030
+The same cluster in which Argo CD is deployed.
+
+04:00.310 --> 04:04.490
+If you have any other cluster, you should configure that cluster in the settings.
+
+04:04.690 --> 04:06.730
+And then you can see the cluster here.
+
+04:06.810 --> 04:10.650
+Like right now you can only see one cluster if you have multiple clusters.
+
+04:10.770 --> 04:18.130
+Go to the settings and configure them or use Argo CD cli namespace.
+
+04:18.770 --> 04:21.610
+Uh let's use the default right.
+
+04:21.610 --> 04:25.650
+Because in default you already have the old deployment.
+
+04:25.810 --> 04:27.690
+So let's ask Argo CD to apply.
+
+04:27.970 --> 04:32.650
+Apply the latest image in the default namespace.
+
+04:32.650 --> 04:33.090
+That's it.
+
+04:33.130 --> 04:33.930
+We are all good.
+
+04:34.370 --> 04:35.690
+Let's create.
+
+04:39.490 --> 04:49.090
+So see right now it started picking up these things and it said hey okay so this is the service and
+
+04:49.090 --> 04:50.810
+this is the deployment.
+
+04:51.290 --> 04:54.170
+So it is picking up the deployment.
+
+04:54.170 --> 04:59.050
+And let's see if it deployed the latest version.
+
+05:01.530 --> 05:02.250
+Uh name.
+
+05:02.930 --> 05:07.310
+And Right now the image is this.
+
+05:10.270 --> 05:12.030
+So the new replica set is spinning up.
+
+05:12.150 --> 05:13.630
+So this was the previous one.
+
+05:13.630 --> 05:15.670
+And this is the new replica set.
+
+05:16.790 --> 05:17.870
+I hope here.
+
+05:18.310 --> 05:18.830
+Yes.
+
+05:19.830 --> 05:22.750
+So it will get rid of this particular thing.
+
+05:22.750 --> 05:27.710
+And as soon as the new replica set is ready, we should see these pods running.
+
+05:31.070 --> 05:31.470
+Okay.
+
+05:31.750 --> 05:34.310
+So basically, it deployed the new image.
+
+05:34.470 --> 05:36.670
+There can be some issue with the image.
+
+05:37.950 --> 05:38.870
+Too many pods.
+
+05:40.470 --> 05:40.830
+Okay.
+
+05:41.150 --> 05:47.070
+So that is because we might not have enough space, uh, on the Kubernetes cluster.
+
+05:47.510 --> 05:52.990
+So if we just do cube CTL get deploy.
+
+05:58.190 --> 05:58.670
+Right.
+
+05:58.870 --> 06:01.590
+Uh, we have the product catalog service.
+
+06:02.150 --> 06:06.330
+And if I do cube CTL Get replica set.
+
+06:07.930 --> 06:11.570
+Okay, so the new replica set is deployed by.
+
+06:11.890 --> 06:17.050
+So this is the new replica set which is deployed 89 seconds ago by.
+
+06:20.010 --> 06:20.690
+Argo CD.
+
+06:20.810 --> 06:27.210
+And you can see the desired state is one current state is one, but zero in the ready state.
+
+06:27.210 --> 06:30.290
+That is because your cluster does not have the enough space.
+
+06:31.010 --> 06:40.770
+However, what we want to understand is if we just do kubectl edit rs and if I just do the name of the
+
+06:40.850 --> 06:54.290
+rs, I have to see the image called Abhishek f5, which I can see if there is any issue with the application.
+
+06:54.290 --> 06:56.890
+Like let's say the application failed for some reason.
+
+06:57.050 --> 07:05.090
+Probably the code changes that were introduced by the developer or any other thing, then that's something
+
+07:05.360 --> 07:07.560
+you have to report back to the developer.
+
+07:07.960 --> 07:12.200
+However, your responsibility as a DevOps engineer is complete.
+
+07:13.320 --> 07:16.120
+If you want, you can go ahead and increase.
+
+07:52.720 --> 07:57.040
+You can also fix the Kubernetes cluster by adding more resources to it.
+
+07:59.080 --> 08:01.120
+And one more thing that you can do.
+
+08:01.280 --> 08:06.100
+Basically take as an assignment is push a new change to the repo.
+
+08:06.580 --> 08:08.740
+Write to the product catalog.
+
+08:08.900 --> 08:13.780
+Probably you can add some code changes, just like I did some blank changes.
+
+08:14.140 --> 08:21.620
+And verify if CI triggers the new image and CD deploys the new image.
+
+08:21.820 --> 08:23.220
+In one single stretch.
+
+08:23.500 --> 08:25.620
+Okay, so that is the assignment.
+
+08:25.780 --> 08:26.980
+We already saw that.
+
+08:26.980 --> 08:30.860
+But the assignment is that you go back and implement.
+
+08:30.900 --> 08:32.580
+CI CD on your machine.
+
+08:33.180 --> 08:35.860
+So I hope you found this section interesting.
+
+08:36.500 --> 08:41.820
+So we try to implement end to end CI CD for a microservice architecture.
+
+08:42.100 --> 08:44.900
+Application with security static.
+
+08:44.940 --> 08:46.660
+That is static code analysis.
+
+08:46.660 --> 08:47.460
+Unit testing.
+
+08:48.020 --> 08:52.140
+Build deployment using Argo CD that is GitOps.
+
+08:52.500 --> 08:54.900
+And also the containerization.
+
+08:55.060 --> 08:55.540
+Part.
+
+08:57.220 --> 09:00.300
+In the next section, we will learn new things.
+
+09:00.500 --> 09:02.260
+That is about resume creation.
+
+09:02.340 --> 09:05.660
+And other interesting things about the project.
+
+09:05.700 --> 09:07.540
+See you all in the next section.

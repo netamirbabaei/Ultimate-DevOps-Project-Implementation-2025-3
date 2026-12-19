@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00.480 --> 00:04.600
+Let's see how to access this project on the browser.
+
+00:05.640 --> 00:12.600
+By default, if you try to access this project like as per the documentation, the project should be
+
+00:12.640 --> 00:15.480
+accessed on port 8080.
+
+00:15.520 --> 00:22.040
+If you try to do that, like go to the instance and this is a public IP.
+
+00:22.800 --> 00:26.160
+Public IP colon 8080.
+
+00:26.200 --> 00:28.240
+Make sure to add HTTP.
+
+00:28.280 --> 00:33.920
+Because sometimes I have seen people by default they use Https.
+
+00:33.920 --> 00:37.200
+But you know we are running this project on HTTP.
+
+00:37.560 --> 00:39.920
+So HTTP and 80.
+
+00:41.480 --> 00:42.720
+There is no connection.
+
+00:43.400 --> 00:43.800
+Why?
+
+00:44.480 --> 00:48.480
+Because in AWS right.
+
+00:49.040 --> 00:53.800
+Every instance that you create in AWS right.
+
+00:53.840 --> 00:58.680
+There is a security group that is attached to the instance.
+
+00:59.680 --> 01:00.120
+Right.
+
+01:00.280 --> 01:10.470
+So this security group acts as a firewall which does not allow any inbound traffic to the instance.
+
+01:10.910 --> 01:11.190
+Right.
+
+01:11.230 --> 01:17.190
+This is your EC2 instance, and for the EC2 instance, you have a security group defined out of the
+
+01:17.230 --> 01:17.670
+box.
+
+01:18.230 --> 01:23.590
+And by default, nature of this security group is to block everything.
+
+01:25.110 --> 01:32.430
+Of course, there is also something called as an ACL, but the default behavior of an ACL is to allow
+
+01:32.430 --> 01:32.750
+all.
+
+01:32.870 --> 01:34.950
+So it doesn't impact you.
+
+01:35.590 --> 01:39.830
+Whereas security group by default nature is to block everything.
+
+01:40.590 --> 01:45.150
+But Abhishek, how did I connect to this EC2 instance using SSH?
+
+01:45.790 --> 01:52.870
+Because if you remember when you created this instance in the security groups, you allowed the port
+
+01:52.910 --> 01:56.910
+22 and 22 is the port for SSH.
+
+01:57.470 --> 02:04.610
+That's why whatever port you mention in the security group in the inbound traffic.
+
+02:04.690 --> 02:10.450
+If you open the port, then security Group allows you to connect on that particular port.
+
+02:10.890 --> 02:15.490
+So that's why when you try to access port 8080, it is blocked.
+
+02:16.290 --> 02:23.450
+If you want to know more about security groups, just go to day five where I explained about security
+
+02:23.450 --> 02:28.930
+Group and NaCl with practical demonstration in our AWS.
+
+02:28.970 --> 02:31.850
+Zero to hero course.
+
+02:31.890 --> 02:34.970
+Okay, so we will try to open the security group.
+
+02:35.650 --> 02:36.370
+Go to it.
+
+02:37.130 --> 02:41.210
+And we want inbound traffic to be open.
+
+02:41.210 --> 02:44.050
+So I'll just click on that.
+
+02:44.730 --> 02:49.930
+Inbound is basically ingress the traffic that is coming into your EC2 instance.
+
+02:52.890 --> 02:53.410
+Okay.
+
+02:53.450 --> 02:57.210
+Edit inbound rules where we will add a new rule.
+
+02:58.610 --> 02:59.170
+Just for now.
+
+02:59.170 --> 03:00.890
+We will allow all the traffic.
+
+03:03.250 --> 03:05.280
+That is coming from anywhere.
+
+03:05.360 --> 03:12.560
+That is, you know, anywhere on the internet or, you know, you can also just say custom TCP and only
+
+03:12.560 --> 03:14.920
+allow port 8080.
+
+03:14.960 --> 03:16.200
+You can also do that.
+
+03:16.360 --> 03:21.920
+Or you can allow all traffic and that is coming from anywhere.
+
+03:22.040 --> 03:30.160
+Or you can block and say only my IP or only a specific IP range, only your customer IP, only your
+
+03:30.160 --> 03:34.960
+IP, or only your subnet that is used by the developers.
+
+03:35.160 --> 03:39.600
+You can do all that right and save the rules.
+
+03:41.560 --> 03:43.400
+Now let's try to use it.
+
+03:44.000 --> 03:45.480
+It will not take a lot of time.
+
+03:46.280 --> 03:51.320
+See you can access the Opentelemetry demo project.
+
+03:52.400 --> 03:55.360
+So it's your time to play with this project.
+
+03:55.440 --> 03:59.960
+Just like I showed in the section two.
+
+04:00.520 --> 04:07.150
+In section two, you know, I demonstrated the different services, how to use the project, how the
+
+04:07.150 --> 04:08.030
+traffic flows.
+
+04:08.270 --> 04:09.710
+What are the different services?
+
+04:10.110 --> 04:18.070
+Now it's your turn to spend a good amount of time on this project because it's a very well architectured
+
+04:18.110 --> 04:19.510
+e-commerce application.
+
+04:19.910 --> 04:26.670
+You can see this is the shopping service where you have the catalog, where you have a lot of items
+
+04:26.670 --> 04:28.070
+or the products in the catalog.
+
+04:28.550 --> 04:31.390
+You have this currency service, right?
+
+04:31.550 --> 04:33.270
+You also have the cart service.
+
+04:34.830 --> 04:37.750
+If you just go to shopping, select a product.
+
+04:38.150 --> 04:42.110
+And you know this is the description of each and every service.
+
+04:42.150 --> 04:44.270
+Add a product to the cart, right?
+
+04:44.390 --> 04:47.110
+Right now cart service came into action.
+
+04:47.390 --> 04:50.390
+How you went to the catalog added a product.
+
+04:50.390 --> 04:53.790
+And then the request went to the cat's cart service.
+
+04:54.270 --> 04:54.750
+Right.
+
+04:54.790 --> 04:57.590
+And here there is the shipping service payment service.
+
+04:57.870 --> 04:59.110
+You can place the order.
+
+04:59.830 --> 05:08.490
+You can also see the recommendations that you get typically like Amazon or Flipkart or Myntra these
+
+05:08.490 --> 05:08.890
+days.
+
+05:09.050 --> 05:11.490
+As I explained in lecture four as well.
+
+05:11.850 --> 05:14.970
+Every company has e-commerce.
+
+05:15.730 --> 05:20.810
+I mean, I cannot say every company, but most of the companies, they sell something or other through
+
+05:20.810 --> 05:21.570
+their website.
+
+05:21.890 --> 05:29.610
+So it is more relevant to learn a e-commerce project rather than learning any other demo applications.
+
+05:29.610 --> 05:35.090
+Because one is this demo project is a comprehensive one.
+
+05:35.130 --> 05:38.810
+Probably even some e-commerce applications out there.
+
+05:39.010 --> 05:44.970
+They might not have written such well architectured application even in their production.
+
+05:45.010 --> 05:45.450
+Right?
+
+05:45.890 --> 05:48.530
+That well architectured this this application.
+
+05:48.970 --> 05:54.650
+And second thing is that you get a complete hands on of it, right?
+
+05:54.690 --> 06:02.170
+So I hope you will go back and you will run this project using Docker compose and also learn how to
+
+06:02.170 --> 06:03.410
+run it locally.

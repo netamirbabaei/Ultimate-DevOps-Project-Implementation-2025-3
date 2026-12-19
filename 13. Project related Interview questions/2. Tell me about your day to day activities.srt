@@ -1,0 +1,152 @@
+1
+0.00 --> 7.24
+Hello everyone. Welcome back. In the last lecture, we learnt how to explain the project. In this
+
+2
+7.24 --> 15.34
+lecture, let's focus on day to day activities. Honestly, this is one of the favourite questions
+
+3
+15.34 --> 22.44
+of interviewers and I guess no interview actually goes without talking about this
+
+4
+22.44 --> 28.98
+part. So, in this lecture, I will explain how to tell about your day to day activities
+
+5
+28.98 --> 36.76
+according to the real time project that we have learnt. Assuming I am in that situation,
+
+6
+36.76 --> 43.42
+this is how I would answer. So, talking about my day to day activities, as I explained
+
+7
+43.42 --> 50.38
+you before, I work for two development teams where I closely attend their meetings and
+
+8
+50.38 --> 57.90
+I work with them in agile methodology where these development teams plan activities during
+
+9
+57.90 --> 64.38
+the sprints or they plan activities for the entire quarter and I closely involve with
+
+10
+64.38 --> 70.94
+them during that meetings so that I understand the road map of those development teams
+
+11
+70.94 --> 77.34
+for the coming quarter and with that, I can also estimate the amount of work that
+
+12
+77.34 --> 83.74
+is going to come to me and I would plan my activities accordingly. Let me explain
+
+13
+83.74 --> 90.66
+some of the tasks that I get from those teams. For example, the team requests me to create
+
+14
+90.66 --> 97.66
+some infrastructure because I am the one who developed and managed infrastructure as
+
+15
+97.66 --> 103.90
+code for those development teams. One of the recent activity that I worked on was
+
+16
+103.90 --> 110.62
+to set up EKS cluster within VPC and I set that up in the module structure so
+
+17
+110.62 --> 117.90
+that going ahead either other DevOps teams or someone who is joining my team or someone
+
+18
+117.90 --> 124.58
+who is going to work along with me can also use those Terraform modules. Along with that,
+
+19
+124.58 --> 131.50
+I get a lot of requests related to Kubernetes deployments. I have requests to set up GitOps
+
+20
+131.50 --> 139.82
+practices for the development teams or it can be even activities related to AWS and there
+
+21
+139.82 --> 148.02
+are some frequent activities like Git management where we have multiple Git repositories. I set
+
+22
+148.02 --> 153.98
+up webhooks for that. I manage the Git repositories with respect to branching. I make sure the
+
+23
+153.98 --> 160.02
+branching strategy is up to date. These are some of the day-to-day activities that I work
+
+24
+160.02 --> 167.42
+on. This is how you explain your day-to-day activities. On top of this, if you have any
+
+25
+167.58 --> 174.10
+strong zones like in this project, we learnt about containerization so you can also talk
+
+26
+174.10 --> 181.10
+about containerization. You can say I helped the developers to containerize their microservices.
+
+27
+181.10 --> 187.22
+Some of the developers are very new. There are junior developers so I also helped them
+
+28
+187.22 --> 193.30
+with writing Docker files. If you want to add one more point which puts a lot of
+
+29
+193.38 --> 200.94
+weightage, talk about documentation. You can say as a DevOps engineer, I also document
+
+30
+200.94 --> 207.46
+the best practices. For example, how to containerize with the best practices like digitalized
+
+31
+207.46 --> 213.86
+images and I share this documentation across the teams so that any team which does not
+
+32
+213.86 --> 220.22
+have the DevOps engineer can follow the documents. This is how you explain the day-to-day
+
+33
+220.22 --> 227.22
+activities and you convince the interviewer you are the right person for the interview.
+
+34
+227.22 --> 232.02
+And make sure you read the job description because by reading the job description,
+
+35
+232.02 --> 237.82
+you can understand what interviewer might ask you. Also, you can add those things
+
+36
+237.82 --> 244.82
+as your day-to-day tasks. This is about day-to-day tasks. In the next lecture,
+
+37
+244.82 --> 250.92
+let's try to understand what are the challenges that you face. Again, this is an important
+
+38
+250.92 --> 253.92
+question. I will cover that in the next lecture.
+

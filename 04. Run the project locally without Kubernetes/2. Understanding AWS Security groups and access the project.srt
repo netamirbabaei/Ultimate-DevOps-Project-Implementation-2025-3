@@ -1,0 +1,480 @@
+1
+0.00 --> 5.06
+Let's see how to access this project on the browser.
+
+2
+5.06 --> 8.82
+By default, if you try to access this project,
+
+3
+8.82 --> 11.08
+like as per the documentation,
+
+4
+11.08 --> 15.18
+the project should be accessed on port 8080.
+
+5
+15.18 --> 16.68
+If you try to do that,
+
+6
+16.68 --> 22.44
+like go to the instance and this is a public IP,
+
+7
+22.44 --> 25.70
+public IP colon 8080.
+
+8
+25.70 --> 29.06
+Make sure to add HTTP because
+
+9
+29.06 --> 30.98
+sometimes I have seen people,
+
+10
+30.98 --> 33.82
+by default, they use HTTPS.
+
+11
+33.82 --> 37.34
+But we are running this project on HTTP.
+
+12
+37.34 --> 43.02
+So HTTP and 8080, there is no connection.
+
+13
+43.02 --> 48.06
+Why? Because in AWS,
+
+14
+48.06 --> 53.30
+every instance that you create in AWS,
+
+15
+53.30 --> 57.30
+there is a security group that is attached to
+
+16
+57.30 --> 64.26
+the instance. So this security group acts as a firewall,
+
+17
+64.26 --> 66.54
+which does not allow
+
+18
+66.54 --> 70.94
+any inbound traffic to the instance.
+
+19
+70.94 --> 72.94
+This is your EC2 instance,
+
+20
+72.94 --> 74.66
+and for the EC2 instance,
+
+21
+74.66 --> 78.22
+you have a security group defined out of the box.
+
+22
+78.22 --> 80.22
+By default, nature of
+
+23
+80.22 --> 84.30
+this security group is to block everything.
+
+24
+84.30 --> 86.70
+Of course, there is also something called
+
+25
+86.70 --> 90.62
+as NACL, but the default behavior
+
+26
+90.62 --> 92.74
+of NACL is to allow all,
+
+27
+92.74 --> 95.22
+so it doesn't impact you.
+
+28
+95.22 --> 97.30
+Whereas security group,
+
+29
+97.30 --> 100.26
+default nature is to block everything.
+
+30
+100.26 --> 102.30
+But Abhishek, how did I connect to
+
+31
+102.30 --> 105.46
+this EC2 instance using SSH?
+
+32
+105.46 --> 107.66
+Because if you remember,
+
+33
+107.66 --> 111.38
+when you created this instance in the security groups,
+
+34
+111.38 --> 113.98
+you allowed the port 22,
+
+35
+114.14 --> 117.26
+and 22 is a port for SSH.
+
+36
+117.26 --> 120.82
+That's why whatever port you mention,
+
+37
+120.82 --> 122.94
+in the security group,
+
+38
+122.94 --> 124.54
+in the inbound traffic,
+
+39
+124.54 --> 125.90
+if you open the port,
+
+40
+125.90 --> 127.98
+then security group
+
+41
+127.98 --> 130.54
+allows you to connect on that particular port.
+
+42
+130.54 --> 134.42
+So that's why when you try to access port 8080,
+
+43
+134.42 --> 135.82
+it is blocked.
+
+44
+135.82 --> 138.82
+If you want to know more about security groups,
+
+45
+138.82 --> 141.22
+just go to day 5,
+
+46
+141.46 --> 145.54
+where I explained about security group and NACL
+
+47
+145.54 --> 147.46
+with practical demonstration
+
+48
+147.46 --> 150.30
+in our AWS Zero to Hero course.
+
+49
+151.90 --> 155.62
+Okay, so we will try to open the security group,
+
+50
+155.62 --> 157.14
+go to it,
+
+51
+157.14 --> 161.18
+and we want inbound traffic to be open.
+
+52
+161.18 --> 164.74
+So I'll just click on that.
+
+53
+164.74 --> 166.38
+Inbound is basically ingress,
+
+54
+166.38 --> 170.18
+the traffic that is coming into your EC2 instance.
+
+55
+172.22 --> 175.46
+Okay, edit inbound rules,
+
+56
+175.46 --> 177.30
+where we will add a new rule.
+
+57
+178.62 --> 181.10
+Just for now, we will allow all the traffic
+
+58
+183.26 --> 185.30
+that is coming from anywhere,
+
+59
+185.30 --> 188.14
+that is, you know, anywhere on the internet.
+
+60
+188.14 --> 191.62
+Or, you know, you can also just say custom TCP
+
+61
+191.62 --> 194.94
+and only allow port 8080.
+
+62
+194.94 --> 196.34
+You can also do that.
+
+63
+196.34 --> 199.38
+Or you can allow all traffic
+
+64
+199.42 --> 202.10
+and that is coming from anywhere,
+
+65
+202.10 --> 205.06
+or you can block and say only my IP
+
+66
+205.06 --> 208.38
+or only a specific IP range,
+
+67
+208.38 --> 210.90
+only your customer IP, only your IP,
+
+68
+210.90 --> 215.22
+or only your subnet that is used by the developers.
+
+69
+215.22 --> 218.66
+You can do all that, right?
+
+70
+218.66 --> 219.98
+And save the rules.
+
+71
+221.58 --> 223.98
+Now let's try to use it.
+
+72
+223.98 --> 226.26
+It will not take a lot of time.
+
+73
+226.26 --> 231.26
+See, you can access the OpenTelemetry demo project.
+
+74
+232.38 --> 235.54
+So it's your time to play with this project,
+
+75
+235.54 --> 240.54
+just like I showed in the section two.
+
+76
+240.62 --> 242.34
+In section two, you know,
+
+77
+242.34 --> 245.02
+I demonstrated the different services,
+
+78
+245.02 --> 248.30
+how to use the project, how the traffic flows,
+
+79
+248.30 --> 250.10
+what are the different services.
+
+80
+250.10 --> 254.06
+Now it's your turn to spend a good amount of time
+
+81
+254.06 --> 255.02
+on this project,
+
+82
+255.02 --> 258.18
+because it's a very well-architectured
+
+83
+258.18 --> 259.94
+e-commerce application.
+
+84
+259.94 --> 262.90
+You can see this is the shopping service
+
+85
+262.90 --> 265.02
+where you have the catalog,
+
+86
+265.02 --> 266.74
+where you have a lot of items
+
+87
+266.74 --> 268.58
+or the products in the catalog.
+
+88
+268.58 --> 271.58
+You have this currency service, right?
+
+89
+271.58 --> 273.62
+You also have the cart service.
+
+90
+274.90 --> 278.22
+If you just go to shopping, select a product,
+
+91
+278.22 --> 280.30
+and you know, this is a description
+
+92
+280.30 --> 282.18
+of each and every service,
+
+93
+282.18 --> 284.46
+add a product to the cart, right?
+
+94
+284.46 --> 287.38
+Right now, cart service came into action.
+
+95
+287.38 --> 288.22
+How?
+
+96
+288.22 --> 290.46
+You went to the catalog, added a product,
+
+97
+290.46 --> 294.86
+and then the request went to the cart service, right?
+
+98
+294.86 --> 297.94
+And here there is a shipping service, payment service.
+
+99
+297.94 --> 299.90
+You can place the order.
+
+100
+299.90 --> 304.42
+You can also see the recommendations that you get,
+
+101
+304.42 --> 308.18
+typically like Amazon or Flipkart or Mintra.
+
+102
+308.18 --> 311.86
+These days, as I explained in lecture four as well,
+
+103
+311.86 --> 315.78
+every company has e-commerce.
+
+104
+315.78 --> 317.26
+I mean, I cannot say every company,
+
+105
+317.26 --> 319.02
+but most of the companies,
+
+106
+319.02 --> 321.86
+they sell something or other through their website.
+
+107
+321.86 --> 326.50
+So it is more relevant to learn a e-commerce project
+
+108
+326.50 --> 329.66
+rather than learning any other demo applications
+
+109
+329.66 --> 332.06
+because one is this demo project
+
+110
+332.06 --> 334.30
+is a comprehensive one.
+
+111
+335.14 --> 339.06
+Probably even some e-commerce applications out there,
+
+112
+339.06 --> 341.46
+they might not have written such
+
+113
+341.46 --> 343.50
+well-architectured application,
+
+114
+343.50 --> 345.94
+even in their production, right?
+
+115
+345.94 --> 349.02
+That well-architectured is this application.
+
+116
+349.02 --> 350.66
+And second thing is that
+
+117
+350.66 --> 354.74
+you get a complete hands-on of it, right?
+
+118
+354.74 --> 356.34
+So I hope you will go back
+
+119
+356.34 --> 360.26
+and you will run this project using Docker Compose
+
+120
+360.26 --> 363.58
+and also learn how to run it locally.
+

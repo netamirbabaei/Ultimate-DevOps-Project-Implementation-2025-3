@@ -1,0 +1,428 @@
+1
+0.00 --> 8.40
+hello everyone welcome back in this lecture let's learn how to install alb ingress controller
+
+2
+8.40 --> 18.80
+on our eks cluster first thing that we will do is let's get our terminal and make sure we are
+
+3
+18.80 --> 26.00
+connected to the ec2 instance once you are connected to the ec2 instance just let's do
+
+4
+26.00 --> 36.00
+couple of quick checks one is let's verify eksctl is available on this machine we install this
+
+5
+36.80 --> 43.68
+during terraform lecture but let's double check so that we are very sure about it
+
+6
+44.96 --> 52.32
+then important thing is to check if i am connected to the right cluster i can verify
+
+7
+52.32 --> 58.88
+that using the context kubectl config current context which says that i am connected to the
+
+8
+58.88 --> 69.28
+eks cluster perfect now that we have everything ready abhishek what are the steps to install
+
+9
+69.28 --> 76.08
+ingress controller it's very simple i have already provided the detailed steps in our
+
+10
+76.08 --> 84.00
+documentation if you go to ultimate devops project aws and which is our source of
+
+11
+84.00 --> 90.32
+documentation for this entire project you will find a file kubernetes ingress controller dot
+
+12
+90.32 --> 96.56
+md this number might change because i am constantly updating the documentation
+
+13
+97.92 --> 104.72
+so in this documentation i provided detailed steps on how to install alb ingress controller
+
+14
+106.24 --> 110.96
+i'll run step by step and while i run the steps i will also explain you
+
+15
+110.96 --> 117.28
+what exactly the step is doing a very important concept that you should understand before we
+
+16
+117.28 --> 129.04
+install alb controller is oidc connector basically i am oidc provider what is this
+
+17
+129.76 --> 138.08
+so if you look at the alb controller it is deployed within the kubernetes cluster
+
+18
+139.36 --> 149.44
+and alb controller is typically a pod that is running within the aws or eks cluster and what
+
+19
+149.44 --> 157.12
+exactly is this alb controller going to do it is going to create elastic load balancer now the
+
+20
+157.12 --> 166.48
+big question is how can a pod that is within the eks cluster create another resource in aws
+
+21
+166.48 --> 173.92
+which is out of kubernetes cluster for example you all know by now if you want to create
+
+22
+173.92 --> 183.28
+any resource in aws you need to assign a im role to the service or if you are a user
+
+23
+183.84 --> 191.84
+you need to have im user and both the user or policy should user or role should have the
+
+24
+191.84 --> 200.96
+policies only then you can create any resource in aws so how a pod within the eks cluster
+
+25
+201.68 --> 209.20
+which has a service account pods usually have the service account so how a pod with the
+
+26
+209.20 --> 218.40
+service account can create elb it is only possible if the service account is somehow
+
+27
+218.96 --> 226.40
+binded to the im role because im role has the policy that is permissions to create elb
+
+28
+226.40 --> 235.60
+or anything that you want to so this binding is connected by iam oidc provider
+
+29
+236.40 --> 244.80
+so because this is the important job of alb we will install this im oidc provider as the
+
+30
+244.80 --> 251.76
+prerequisite again the steps are provided and it's very simple this concept is important
+
+31
+251.76 --> 259.44
+even for your interviews because interviewers will ask you how can a pod within the eks
+
+32
+260.40 --> 268.80
+cluster perform an activity with respect to a resource outside the eks cluster and you
+
+33
+268.80 --> 276.24
+should explain every pod has a service account so what we will do we will create im role
+
+34
+276.24 --> 282.88
+and assign policy with required permissions to the im role and as the next step we will
+
+35
+282.88 --> 291.44
+connect the service account with im role using im oidc provider okay so let's first install that
+
+36
+292.80 --> 299.68
+to do that let's go back to the terminal and let's go to the steps the first step
+
+37
+299.68 --> 307.52
+that we need to do is export the cluster name so in my case the name of the cluster
+
+38
+307.60 --> 319.12
+is my-eks-cluster then fetch the oidc id this is very specific to you right when you run
+
+39
+319.12 --> 326.64
+aws eks described cluster for each cluster you will get the oidc id so when you run this
+
+40
+327.84 --> 334.48
+for your eks cluster oidc id is saved in this variable you can check that if you run
+
+41
+335.04 --> 344.80
+oidc id perfect now finally what we will do is we will run this eksctl command which will
+
+42
+344.80 --> 354.16
+associate im oidc provider with your cluster so basically it is adding im oidc provider to your
+
+43
+354.16 --> 362.72
+cluster perfect so this is done that means now the service account once we deploy alb controller
+
+44
+363.28 --> 372.24
+is quite capable to connect with im role im policy however we need to create this service
+
+45
+372.24 --> 380.32
+account and we need to create the im role im policy so as the first step for
+
+46
+382.16 --> 390.24
+alb controller installation what we will do first we will create a policy and this policy
+
+47
+390.24 --> 396.40
+should have permissions i'm talking about im policy this policy should have permissions
+
+48
+396.40 --> 407.28
+related to elb elastic load balancer second we will create im rule and attach that to the
+
+49
+407.28 --> 418.08
+service account of alb controller okay so again let's go to the terminal go back to the steps
+
+50
+418.40 --> 427.04
+where the first step is to abhishek but where will i get the policy right how do i know which
+
+51
+427.04 --> 432.48
+permissions are required for the alb controller because alb controller is not my application
+
+52
+433.04 --> 438.48
+it is actually provided by aws so aws also provides the policy.json
+
+53
+439.68 --> 443.92
+okay so you can directly download that by running this curl command
+
+54
+444.56 --> 444.96
+command
+
+55
+447.52 --> 454.32
+so this is the github repository kubernetes sig special interest groups aws load balancer
+
+56
+454.32 --> 461.92
+controller and this is part of this repository and this is the version 2.11.0
+
+57
+462.96 --> 469.76
+the latest version basically now when i do ls i will find im policy.json
+
+58
+469.76 --> 478.96
+i can show you the contents of this file if we open this like i told you it will have
+
+59
+478.96 --> 487.12
+all the permissions which are related to elastic load balancer okay everything related to elastic
+
+60
+487.12 --> 496.00
+load balancer so this is done now the next step is im rule
+
+61
+496.08 --> 504.08
+but we just downloaded the policy locally we did not create the policy on aws so this is the
+
+62
+504.08 --> 513.84
+command aws im create policy name of the policy anything that you want and policy document is the
+
+63
+513.84 --> 525.44
+im policy.json perfect so the policy got created with all the permissions next step is
+
+64
+525.44 --> 532.40
+next step we will assign the im role to the service account for that again i have the command
+
+65
+532.40 --> 543.52
+here ekctl create im service account and that will be mapped to the role okay so we are doing
+
+66
+543.52 --> 550.72
+both of that in one single command you should provide your aws account id
+
+67
+551.20 --> 557.52
+better to keep it handy because we are going to use it a couple of times so if you go to any
+
+68
+558.56 --> 569.12
+instance and just get the account id okay and then the other parameter that you need to pass
+
+69
+569.12 --> 572.00
+to this command is your cluster name
+
+70
+580.72 --> 588.40
+okay let's run it
+
+71
+590.88 --> 595.68
+so what this does under the hood is it creates a cloud formation template
+
+72
+598.32 --> 605.12
+so in case you already have that service account just run hyphen hyphen override
+
+73
+605.12 --> 606.64
+existing service accounts
+
+74
+610.88 --> 620.56
+okay so this step is also done where im role is done im policy integration with service account
+
+75
+620.56 --> 628.48
+is done so let's use the helm chat to download alb controller okay so for that
+
+76
+629.36 --> 635.12
+you should have helm command on your machine i have helm command if you don't have
+
+77
+635.76 --> 642.88
+just go to the helm documentation and look for these three steps if you go to the helm
+
+78
+642.88 --> 650.32
+documentation search for installing helm or directly on the browser scroll down go to the
+
+79
+650.32 --> 657.52
+section from script and run this curl command grant the permissions and get helm.sh that's it
+
+80
+657.52 --> 668.88
+you will have helm and first let's add the helm repo related to eks so helm repo add this is the
+
+81
+668.88 --> 678.64
+repo then we will run the command to install the alb controller so helm install
+
+82
+680.72 --> 685.44
+aws load balancer controller and these are the parameters that we need to pass
+
+83
+686.24 --> 693.52
+first is vpc id where will you get this if you go to the eks itself
+
+84
+698.40 --> 700.96
+go to the networking tab you will see
+
+85
+703.36 --> 706.08
+vpc right just copy that
+
+86
+706.56 --> 712.48
+and in the region provide the region where you have your
+
+87
+713.68 --> 722.88
+cluster in my case us west 2 and then i should also set the cluster name
+
+88
+725.12 --> 729.12
+looks like there is some indentation or spacing issue that's why
+
+89
+729.12 --> 732.48
+i'm just getting rid of these new line characters
+
+90
+732.48 --> 739.04
+so cluster name is my-eks-cluster
+
+91
+743.92 --> 749.52
+yep just remove this and let's run the command
+
+92
+754.56 --> 761.76
+so this is going to install the alb or aws load balancer controller
+
+93
+761.76 --> 769.84
+for us this will take less than couple of minutes but once this is done like you see
+
+94
+769.84 --> 776.40
+once this is done what we need to do is verify the alb pods are up and running
+
+95
+777.12 --> 785.28
+how will we do that cubectl get pods hyphen n cube system
+
+96
+785.28 --> 795.36
+we should see both of these things in ready state as well as running so you should see
+
+97
+795.36 --> 800.96
+one out of one and one out of one there will be two pods of alb controller and both of them
+
+98
+800.96 --> 808.88
+should be in the running state here one by one refers to one container one container by one
+
+99
+808.88 --> 817.12
+container is ready this is not pods okay perfect now we have the alb controller as well we can
+
+100
+817.84 --> 826.32
+just double check by looking at the logs of the controller cubectl logs hyphen n cube system
+
+101
+828.88 --> 836.32
+if there is no error in the logs that means your installation is successful
+
+102
+836.32 --> 847.04
+you can also check with other pod just copy this cubectl logs hyphen n cube system
+
+103
+850.48 --> 856.48
+okay there is no error that means the alb controller installation is successful
+
+104
+857.36 --> 864.08
+in the next lecture we will learn how to create ingress resource and we will try to
+
+105
+864.08 --> 871.76
+access the project from the browser now this is very important right because we are going
+
+106
+871.76 --> 879.84
+to access the project from outside kubernetes cluster as an external user so super excited
+
+107
+879.84 --> 891.60
+for the next lecture let's get there
+

@@ -1,0 +1,332 @@
+1
+0.00 --> 9.02
+Ok, so we bought the domain, we created route 53 hosted zone, we updated route 53 name servers
+
+2
+9.02 --> 10.56
+in GoDaddy.
+
+3
+10.56 --> 21.76
+So if you immediately try to access AbhishekVeeramalla.shop, which is our record, you will still see
+
+4
+21.76 --> 25.12
+that you can't access the website.
+
+5
+25.12 --> 31.54
+Now the reason for that is DNS takes time to propagate.
+
+6
+31.54 --> 37.28
+You can verify if you have done things right or wrong by following the steps that I am
+
+7
+37.28 --> 39.00
+going to share.
+
+8
+39.00 --> 44.80
+Usually it might also take 2 hours or sometimes it might also take 48 hours.
+
+9
+44.80 --> 49.72
+So if you are not able to access, don't think that you have done something wrong.
+
+10
+49.72 --> 53.20
+DNS changes sometimes take a lot of time to propagate.
+
+11
+53.20 --> 58.44
+It depends on your internet service provider, it depends on your router, it depends on
+
+12
+58.44 --> 60.04
+your DNS cache.
+
+13
+60.04 --> 65.28
+So I am going to share you some steps with which you can verify if you have done things
+
+14
+65.28 --> 66.28
+right.
+
+15
+66.28 --> 73.52
+Later maybe after few hours you can check if the configuration is working fine or not.
+
+16
+73.52 --> 77.80
+That is you can access your website or not.
+
+17
+77.80 --> 85.18
+So first thing that you can do is there is a very good website called What's My DNS.
+
+18
+85.18 --> 88.56
+So this is DNS propagation checker.
+
+19
+88.56 --> 100.80
+Just go to AbhishekVeeramalla.shop, enter and you should see, so 35.82.250.102,
+
+20
+101.80 --> 109.96
+In this particular area of United States you don't have the DNS propagation done whereas
+
+21
+109.96 --> 117.04
+for Dallas Texas the DNS propagation is done because it has to update in different parts.
+
+22
+117.04 --> 118.04
+What are these IPs?
+
+23
+118.04 --> 124.26
+So it says AbhishekVeeramalla.shop is mapped to 35.82.250.102.
+
+24
+124.26 --> 135.58
+So if you look at, take your load balancer, copy this and if you go to the terminal and
+
+25
+135.58 --> 139.98
+run nslookup.
+
+26
+139.98 --> 148.78
+So you will see the same address 35.82.250.102, 44.231.199.26.
+
+27
+148.78 --> 154.32
+You will find the same things in the DNS propagation checker.
+
+28
+154.32 --> 160.98
+That means your DNS propagation is done but for your network that is with respect
+
+29
+160.98 --> 166.26
+to your ISP, Internet Service Provider, sometimes you might have to restart your
+
+30
+166.26 --> 172.42
+router for immediate reflection of changes, overall there are multiple factors.
+
+31
+172.42 --> 174.48
+So this looks good.
+
+32
+174.48 --> 183.92
+Then what you can do is, you can go to your load balancer and in the listeners and rules
+
+33
+183.92 --> 190.88
+you should see this path pattern is slash and host header is AbhishekVeeramalla.shop.
+
+34
+190.88 --> 194.60
+That means your Ingress Controller also updated things right.
+
+35
+194.60 --> 199.40
+It will only accept if the host header is AbhishekVeeramalla.shop.
+
+36
+199.40 --> 201.68
+This is the second check.
+
+37
+201.68 --> 208.20
+And final check that you can do is again go back to your terminal, run this command
+
+38
+208.20 --> 219.08
+curl-resolve AbhishekVeeramalla.shop.
+
+39
+219.08 --> 226.28
+So basically I am trying to resolve or set the host header where if someone tries to
+
+40
+226.28 --> 236.52
+access this particular IP, you can pick up one of these three IPs it's okay.
+
+41
+236.52 --> 242.04
+So basically what you are doing is you are running curl AbhishekVeeramalla.shop
+
+42
+242.04 --> 247.68
+but this particular hyphen hyphen resolve is basically resolving the AbhishekVeeramalla.shop
+
+43
+247.68 --> 253.48
+to this particular IP address which is going to happen once your Internet Service Provider
+
+44
+254.32 --> 257.00
+DNS cache.
+
+45
+257.00 --> 263.96
+So once it is updated, I am trying to check if like maybe after a few hours once your
+
+46
+263.96 --> 271.60
+DNS cache is updated, will you see our front end proxy HTTP page or not sorry HTML page
+
+47
+271.60 --> 272.84
+or not.
+
+48
+272.84 --> 274.46
+So this is the response that I got.
+
+49
+274.46 --> 280.24
+You can copy this HTML like if you are interested, it's a long one I know.
+
+50
+280.24 --> 288.28
+You can just copy this till the HTML right closing bracket and you can so we will go
+
+51
+288.28 --> 295.40
+there and let's try anything replace and put our HTML file that we got as response
+
+52
+295.40 --> 301.44
+to curl and now when you run see you can see the open telemetry page.
+
+53
+301.44 --> 306.30
+Of course you don't have all of these things because the front end proxy needs
+
+54
+306.30 --> 308.74
+to get the images from Nginx.
+
+55
+308.74 --> 313.34
+So HTML page without that will only be like this.
+
+56
+313.34 --> 314.34
+That's not the problem.
+
+57
+314.34 --> 319.46
+We need we wanted to verify if we are getting the right response or not right as per our
+
+58
+319.46 --> 325.14
+architecture diagram front end proxy by default does not have the images that images
+
+59
+325.14 --> 329.94
+are provided by the image provider service, which is another micro service.
+
+60
+329.94 --> 334.06
+Now only if you are taking the HTML page and trying to access the micro service will
+
+61
+334.06 --> 335.86
+not provide the images to it.
+
+62
+335.86 --> 339.78
+That's why you see something like this.
+
+63
+339.78 --> 340.78
+It's totally fine.
+
+64
+340.78 --> 348.30
+No Abhishek when will I know if my DNS records are updated right Abhishek you told me
+
+65
+348.30 --> 355.30
+that in the DNS propagator, what's my DNS net in this website.
+
+66
+355.30 --> 360.54
+You can see if you if you run your website name, you can see this.
+
+67
+360.54 --> 366.98
+So how will I know it is updated in my network or my ISP or my DNS.
+
+68
+366.98 --> 377.80
+So what you can do is just run NS lookup and provide the domain that you bought.
+
+69
+377.80 --> 380.88
+Right now server can't find Abhishek Viramalla dot shop.
+
+70
+380.88 --> 388.70
+That means till now it is not updated at your local records once after a couple
+
+71
+389.26 --> 394.90
+of hours when you try it and if it is resolved to the IP address one of these IP addresses
+
+72
+394.90 --> 401.74
+or all of these things, then you will be able to access the website from your browser.
+
+73
+401.74 --> 406.42
+If all the checks that I mentioned are working fine, then you don't have to worry.
+
+74
+406.42 --> 409.50
+Eventually you will be able to access your domain.
+
+75
+409.50 --> 413.66
+It will take two hours to 48 hours also.
+
+76
+413.70 --> 420.38
+I hope you found this interesting where we learnt how to map our custom domain to the
+
+77
+420.38 --> 422.98
+front end proxy, which is our microservice.
+
+78
+422.98 --> 425.26
+So we used Route 53 for it.
+
+79
+425.26 --> 431.92
+We bought the domain from GoDaddy then we updated Route 53 name servers in GoDaddy
+
+80
+431.92 --> 438.98
+and after all this, we also updated the Ingress resource so that we are able to
+
+81
+438.98 --> 441.34
+access our project.
+
+82
+441.34 --> 443.48
+So this is for this section.
+
+83
+443.48 --> 445.72
+In the next section, we will learn new things.
+

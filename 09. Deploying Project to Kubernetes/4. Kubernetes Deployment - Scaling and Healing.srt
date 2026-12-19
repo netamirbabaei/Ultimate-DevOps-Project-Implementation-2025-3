@@ -1,0 +1,676 @@
+1
+0.00 --> 3.00
+Hello everyone, welcome back.
+
+2
+3.00 --> 6.60
+In the previous lecture, we learnt about service account
+
+3
+6.60 --> 10.46
+and the significance of service account in real time.
+
+4
+11.40 --> 16.20
+Before we deploy this project on our EKS cluster,
+
+5
+16.20 --> 20.52
+we should learn about two important resources,
+
+6
+20.52 --> 23.84
+the ones that we are going to use
+
+7
+23.84 --> 27.44
+to deploy this project on EKS cluster.
+
+8
+27.44 --> 30.36
+First is the deployment resource,
+
+9
+30.36 --> 34.96
+second is the service resource of Kubernetes.
+
+10
+36.36 --> 40.96
+If you remember, when we were implementing Docker
+
+11
+40.96 --> 45.24
+or when we were implementing containerization
+
+12
+45.24 --> 48.96
+for some services of this project,
+
+13
+48.96 --> 51.16
+I clearly told you,
+
+14
+51.16 --> 54.52
+if you want to deploy this application
+
+15
+54.52 --> 58.12
+on local environment, containers are fine,
+
+16
+58.12 --> 62.56
+but containers are ephemeral in nature,
+
+17
+62.56 --> 65.60
+that means they are very short-lived
+
+18
+65.60 --> 68.88
+and anytime if the container goes down
+
+19
+68.88 --> 70.44
+and if it comes up,
+
+20
+70.44 --> 75.44
+the IP address of containers is going to change.
+
+21
+76.20 --> 78.12
+And that is one of the reasons
+
+22
+78.12 --> 81.72
+why Kubernetes is used
+
+23
+81.72 --> 85.16
+in your lower environment, higher environment,
+
+24
+85.16 --> 87.32
+as well as the staging environment.
+
+25
+88.44 --> 90.92
+So I told two primary reasons.
+
+26
+90.92 --> 93.88
+Of course, there are N number of reasons
+
+27
+93.88 --> 96.16
+why Kubernetes has become popular,
+
+28
+96.16 --> 98.40
+but for the scope of this project,
+
+29
+98.40 --> 101.76
+I told you there are two important reasons.
+
+30
+101.76 --> 106.76
+One is the scaling feature of Kubernetes.
+
+31
+106.96 --> 111.96
+Second is the service discovery of Kubernetes.
+
+32
+118.44 --> 121.64
+And the scaling as well as healing,
+
+33
+121.64 --> 123.24
+which I'm going to explain,
+
+34
+123.24 --> 128.24
+both the scaling and healing are taken care by deployment.
+
+35
+128.60 --> 131.04
+And service discovery is taken care
+
+36
+131.04 --> 135.04
+by the service resource of Kubernetes.
+
+37
+135.04 --> 137.16
+In this lecture, let's understand
+
+38
+137.16 --> 140.24
+what is this scaling and healing.
+
+39
+140.24 --> 141.40
+In the next lecture,
+
+40
+141.40 --> 143.88
+let's understand what is service discovery
+
+41
+143.88 --> 148.04
+and how it helps Kubernetes significantly.
+
+42
+149.88 --> 154.48
+So when you deploy a container,
+
+43
+156.76 --> 161.76
+and let's say you deployed it through Docker or Podman,
+
+44
+162.72 --> 166.36
+by default, if you don't have any restart policy,
+
+45
+167.52 --> 169.16
+if the container goes down,
+
+46
+171.32 --> 173.16
+let's say you deployed a container,
+
+47
+173.16 --> 174.48
+and for some reason,
+
+48
+174.48 --> 176.68
+maybe it ran into memory issue
+
+49
+176.68 --> 179.72
+or some thread in the container field
+
+50
+179.72 --> 181.52
+or some process field in the container,
+
+51
+181.52 --> 183.24
+for any reason,
+
+52
+183.24 --> 184.96
+let's say the container goes down.
+
+53
+185.88 --> 188.88
+By default, if you don't have restart policy,
+
+54
+188.88 --> 191.72
+the container does not come up.
+
+55
+192.64 --> 197.64
+There is no auto-healing for containers by default.
+
+56
+200.52 --> 204.44
+And similarly, let's say you have deployed the container
+
+57
+204.44 --> 208.44
+and during the peak time,
+
+58
+208.44 --> 210.08
+it can be because we are talking
+
+59
+210.08 --> 211.80
+about e-commerce applications,
+
+60
+211.80 --> 213.76
+let's say there is a peak sale time.
+
+61
+215.12 --> 216.16
+During that time,
+
+62
+216.16 --> 219.76
+you would need high availability for your containers.
+
+63
+219.76 --> 223.12
+That means just one copy of your container
+
+64
+223.12 --> 224.60
+will not be enough.
+
+65
+224.60 --> 228.44
+You would need multiple copies of your container
+
+66
+228.44 --> 232.44
+and you need a load balancer balancing the node.
+
+67
+234.16 --> 238.32
+So if this container can handle 10 requests,
+
+68
+238.32 --> 240.68
+and during your peak sale time,
+
+69
+240.68 --> 243.52
+let's say you receive 40 requests,
+
+70
+243.52 --> 245.24
+there should be a mechanism
+
+71
+245.28 --> 250.12
+where I can scale this container rapidly to number four.
+
+72
+251.32 --> 253.40
+And there should be a mechanism
+
+73
+253.40 --> 257.96
+where each of these containers receive 10 requests each.
+
+74
+259.00 --> 261.68
+Or at least like there should be a mechanism for me
+
+75
+261.68 --> 264.52
+how to rapidly scale this container to four
+
+76
+264.52 --> 266.96
+or 10 or 100.
+
+77
+266.96 --> 270.08
+And if want, I should also be able
+
+78
+270.08 --> 273.80
+to rapidly decrease the container count
+
+79
+273.80 --> 277.12
+from 100 to 90 to 80 to 10.
+
+80
+278.72 --> 281.04
+So we are talking about two things.
+
+81
+281.04 --> 283.52
+One is the scaling.
+
+82
+284.92 --> 287.92
+Second is the healing.
+
+83
+289.92 --> 293.16
+These particular things are provided
+
+84
+293.16 --> 295.68
+by a resource of Kubernetes,
+
+85
+295.68 --> 298.12
+which is called as deployment.
+
+86
+298.52 --> 299.36
+Deployment.
+
+87
+303.72 --> 308.72
+So deployment is a very popular resource of Kubernetes.
+
+88
+309.04 --> 312.20
+In fact, 90% of the times,
+
+89
+312.20 --> 314.20
+or even more than that,
+
+90
+314.20 --> 317.64
+you would deploy your microservices in Kubernetes
+
+91
+317.64 --> 319.84
+using the deployment resource.
+
+92
+321.00 --> 324.20
+So what exactly this deployment resource does
+
+93
+324.20 --> 325.84
+to implement these things.
+
+94
+326.84 --> 329.56
+Of course, you don't need this information for this project,
+
+95
+329.56 --> 332.76
+but still I'm trying to provide you an overview.
+
+96
+334.40 --> 338.76
+In Kubernetes, there is the lowest level of deployment,
+
+97
+338.76 --> 340.12
+which is called as pod.
+
+98
+341.08 --> 345.00
+You can consider it as somewhat equivalent
+
+99
+345.00 --> 349.72
+to a container in world of Docker.
+
+100
+349.72 --> 352.68
+However, a pod can be a single container
+
+101
+352.68 --> 355.24
+or multiple containers as well.
+
+102
+355.32 --> 358.76
+But just like how container holds your microservice,
+
+103
+358.76 --> 360.56
+a pod is a resource in Kubernetes
+
+104
+360.56 --> 363.24
+that actually holds your microservice.
+
+105
+364.72 --> 367.08
+Now, what Kubernetes does is,
+
+106
+367.08 --> 368.56
+because a container goes down
+
+107
+368.56 --> 371.00
+in the typical container environment,
+
+108
+371.00 --> 373.20
+because of multiple reasons.
+
+109
+373.20 --> 377.28
+So what Kubernetes does is using,
+
+110
+377.28 --> 379.56
+I mean, it will ask users
+
+111
+379.56 --> 382.84
+to use a deployment resource called deployment.
+
+112
+382.84 --> 386.40
+And this resource called deployment
+
+113
+386.40 --> 389.96
+will handle your pod, right?
+
+114
+389.96 --> 392.00
+So what it does is,
+
+115
+392.00 --> 394.48
+when you want to deploy a microservice,
+
+116
+394.48 --> 398.20
+if you create that microservice as deployment,
+
+117
+398.20 --> 400.68
+it will create an intermediate resource
+
+118
+400.68 --> 402.76
+called replica set.
+
+119
+402.76 --> 407.44
+And this replica set will spin up the containers
+
+120
+407.44 --> 409.76
+or the pods in Kubernetes world.
+
+121
+410.72 --> 412.88
+In this deployment YAML file,
+
+122
+412.88 --> 415.88
+if you say replica count as three,
+
+123
+416.84 --> 419.76
+then the intermediate resource called replica set,
+
+124
+419.76 --> 422.96
+it is going to make sure that all the time,
+
+125
+422.96 --> 425.40
+the pod count is three.
+
+126
+425.40 --> 427.40
+That means for some reason,
+
+127
+427.40 --> 429.68
+if this pod goes down,
+
+128
+429.68 --> 432.40
+that is the microservice in this pod goes down.
+
+129
+432.40 --> 435.64
+And because of that, if this pod goes down,
+
+130
+435.64 --> 439.12
+replica set will immediately create a new pod.
+
+131
+439.20 --> 441.80
+So it will always make sure
+
+132
+441.80 --> 446.56
+that the count is as mentioned in the deployment.
+
+133
+446.56 --> 448.32
+So what problem it is solving?
+
+134
+448.32 --> 451.28
+It is solving the problem of auto-healing.
+
+135
+452.24 --> 454.80
+So in deployment,
+
+136
+454.80 --> 458.60
+if you mention the replica count as four,
+
+137
+459.52 --> 461.68
+immediately it will create a replica set.
+
+138
+461.68 --> 464.20
+And this replica set will ensure
+
+139
+464.20 --> 467.84
+that always four copies of your container
+
+140
+467.84 --> 470.12
+are running within the pods.
+
+141
+472.04 --> 476.16
+Now imagine situation where there is a peak load time
+
+142
+476.16 --> 479.32
+and you mentioned four replicas.
+
+143
+479.32 --> 481.40
+So this replica set is making sure
+
+144
+481.40 --> 482.96
+there are four replicas.
+
+145
+482.96 --> 485.76
+For some reason, this pod has gone down.
+
+146
+487.16 --> 489.60
+Immediately it will create a new pod
+
+147
+489.60 --> 491.76
+and it will connect that pod.
+
+148
+491.76 --> 492.92
+Because of that,
+
+149
+494.36 --> 497.40
+a auto-healing is implemented.
+
+150
+498.56 --> 499.40
+Right?
+
+151
+499.40 --> 501.40
+It will automatically heal the situation
+
+152
+501.40 --> 503.76
+if something goes wrong.
+
+153
+503.76 --> 506.72
+So replica set is a controller in Kubernetes,
+
+154
+506.72 --> 509.40
+which is taking care of these things.
+
+155
+509.40 --> 511.08
+And who creates replica set?
+
+156
+511.08 --> 513.64
+It is a deployment resource.
+
+157
+513.64 --> 515.92
+So that's why overall,
+
+158
+515.92 --> 518.60
+a deployment resource is the one
+
+159
+518.60 --> 523.60
+that takes care of healing and scaling in Kubernetes.
+
+160
+524.68 --> 527.52
+Now when we try to deploy our application,
+
+161
+527.92 --> 532.24
+or our project microservices using deployment resource,
+
+162
+532.24 --> 534.64
+you will understand a little more.
+
+163
+534.64 --> 536.40
+But at this point,
+
+164
+536.40 --> 540.44
+just remember that deployment is the resource
+
+165
+540.44 --> 545.08
+which is taking care of scaling and healing in Kubernetes
+
+166
+545.08 --> 547.40
+because of which it is better
+
+167
+547.40 --> 551.08
+than the typical container solutions like Docker.
+
+168
+552.92 --> 553.88
+In the next lecture,
+
+169
+553.88 --> 557.60
+we will understand about services in Kubernetes.
+

@@ -1,0 +1,454 @@
+WEBVTT
+
+00:00.360 --> 00:01.240
+Hello, everyone.
+
+00:01.560 --> 00:02.360
+Welcome back.
+
+00:02.960 --> 00:11.520
+In the last lecture, we learned how to deploy the project on ECS and access it from the browser using
+
+00:11.720 --> 00:13.760
+load balancer service type.
+
+00:14.560 --> 00:19.160
+In this lecture let's understand the cons of taking this approach.
+
+00:20.280 --> 00:27.760
+That is what are the negative sides of taking this approach and how we can improve that.
+
+00:29.160 --> 00:34.800
+Just a one minute overview of what we did in the last lecture.
+
+00:35.240 --> 00:39.280
+So we created a service of type load balancer.
+
+00:39.760 --> 00:44.600
+And this instruction was taken by API server.
+
+00:45.800 --> 00:50.800
+It passed this information to the Cloud Control manager CM.
+
+00:51.320 --> 00:53.120
+And this.
+
+00:56.120 --> 01:00.320
+Got in contact with AWS because our cloud provider is AWS.
+
+01:00.320 --> 01:04.690
+And AWS Generated a load balancer.
+
+01:05.290 --> 01:11.090
+And then this IP address is attached to the service of type load balancer.
+
+01:12.290 --> 01:16.970
+Now anybody from the external world can access to this service.
+
+01:17.210 --> 01:19.170
+So this is what has happened.
+
+01:20.410 --> 01:22.810
+Now there are few downsides.
+
+01:23.370 --> 01:24.090
+First one.
+
+01:27.210 --> 01:34.570
+If you look at this entire thing, the load balancer that got created is not created declaratively.
+
+01:36.210 --> 01:41.890
+That means I mean the configuration of the load balancer itself is not declarative.
+
+01:43.210 --> 01:46.490
+So assume if you look at the project right.
+
+01:47.130 --> 01:51.690
+So now this got created with HTTP which is out of the box.
+
+01:52.170 --> 01:58.650
+Let's say my manager asked me to make this load balancer https.
+
+01:59.970 --> 02:01.410
+So I will go to ACM.
+
+02:01.450 --> 02:06.020
+I will try to add some certificates and I will try to make it https.
+
+02:06.620 --> 02:10.500
+So I will modify the load balancer configuration.
+
+02:10.820 --> 02:17.060
+Going to the AWS console because I cannot do that from the Kubernetes service manifest.
+
+02:17.860 --> 02:22.460
+Everything that is available in the service manifest is just the service type.
+
+02:23.420 --> 02:27.100
+So I can only say the service type has to be the load balancer.
+
+02:27.380 --> 02:30.220
+And AWS is creating this load balancer for me.
+
+02:31.300 --> 02:36.220
+Any configuration change that I make here I might be changing the network mapping security.
+
+02:36.260 --> 02:38.100
+Health check target instances.
+
+02:38.460 --> 02:40.140
+I'm not doing it declaratively.
+
+02:40.700 --> 02:43.300
+That is I'm updating it from UI.
+
+02:43.660 --> 02:52.140
+And two days later if someone wants to understand what I changed, they will not have a track, right?
+
+02:52.180 --> 02:54.780
+Because it is created by cloud control manager.
+
+02:54.980 --> 02:56.740
+And I updated it manually.
+
+02:57.380 --> 02:59.580
+I cannot update that.
+
+02:59.620 --> 03:05.540
+You know I cannot go to the Kubernetes service manifest and say, hey, I want to update the.
+
+03:06.460 --> 03:07.780
+uh, maybe the certificates.
+
+03:08.300 --> 03:08.780
+Right?
+
+03:08.820 --> 03:11.260
+I want to make it https.
+
+03:11.260 --> 03:13.740
+So I want to update these certificates.
+
+03:14.020 --> 03:20.100
+That's not possible because by default it can only create HTTP when I do it.
+
+03:20.140 --> 03:21.460
+Load balancer service type.
+
+03:21.580 --> 03:28.180
+And if you want to make it https, just as an example, I have to make that change manually and I have
+
+03:28.180 --> 03:29.340
+to keep a track of it.
+
+03:29.660 --> 03:31.460
+Someone else might not know it.
+
+03:31.580 --> 03:34.820
+So that is called lack of declarative approach.
+
+03:35.820 --> 03:38.220
+Load balancers are very, very powerful.
+
+03:38.860 --> 03:48.300
+If you take load balancer like F5 or if you take a simple nginx, even they have thousands of properties.
+
+03:49.140 --> 03:52.780
+That means you can configure thousands of things on load balancer.
+
+03:53.140 --> 04:00.220
+It can be the load balancer algorithm like round robin or weighted ratio based.
+
+04:00.500 --> 04:06.060
+Or it can be things like making the load balancer Https by adding TLS.
+
+04:07.510 --> 04:11.510
+Nothing of that is supported by Kubernetes service type.
+
+04:13.150 --> 04:18.550
+Okay, so this is one drawback, which is actually a major drawback because you don't have the control
+
+04:18.590 --> 04:21.430
+on the load balancer that is created for your service.
+
+04:22.910 --> 04:29.470
+Second thing, it is also not very cost effective in our project.
+
+04:29.470 --> 04:31.110
+We just have one microservice.
+
+04:31.110 --> 04:37.950
+If you see only front end proxy has external access, rest, all are within the internal network.
+
+04:38.710 --> 04:40.630
+In this cases it's totally fine.
+
+04:40.630 --> 04:49.230
+It doesn't matter in terms of cost, but assume when there are ten services that needs to have external
+
+04:49.230 --> 04:53.470
+access, then you will go to ten services.
+
+04:53.470 --> 04:57.230
+And for ten services you will change the service type to load balancer.
+
+04:57.590 --> 05:05.670
+Because of that, AWS like this entire process will create ten load balancer and they are very costly.
+
+05:08.480 --> 05:11.240
+Instead, you know, you could have created one load balancer.
+
+05:11.320 --> 05:14.680
+And in the load balancer you can assign different target groups.
+
+05:17.520 --> 05:21.040
+So even that flexibility by default is not available.
+
+05:21.040 --> 05:27.440
+So it's not cost effective to some extent it might be there but you know it's not as flexible.
+
+05:28.480 --> 05:32.320
+Uh, and it is a very cost ineffective approach.
+
+05:33.800 --> 05:34.200
+Okay.
+
+05:34.440 --> 05:37.200
+So this is a second thing, cost ineffectiveness.
+
+05:37.800 --> 05:46.480
+And there is also one more thing when it comes to using service of type load balancer.
+
+05:48.600 --> 05:50.720
+It is tied to CCM.
+
+05:51.200 --> 05:57.040
+That means you can only get the Alb AWS load balancer.
+
+05:57.960 --> 06:00.920
+What if I want to use F5 load balancer?
+
+06:01.120 --> 06:03.560
+Or what if I want to use nginx load balancer?
+
+06:03.920 --> 06:07.280
+Or what if I want to use Traffic Envoy?
+
+06:07.320 --> 06:07.600
+Right.
+
+06:07.640 --> 06:09.360
+Why should I go for Alb only?
+
+06:09.880 --> 06:12.170
+With this approach, you cannot change that.
+
+06:12.610 --> 06:15.810
+You will be tied to the Alb load balancer itself.
+
+06:16.570 --> 06:17.050
+Right?
+
+06:17.050 --> 06:19.170
+So lack of flexibility.
+
+06:19.730 --> 06:23.290
+By default CM can only create Alb load balancer.
+
+06:24.250 --> 06:27.090
+This is another downside of it.
+
+06:27.210 --> 06:27.930
+Fourth one.
+
+06:29.010 --> 06:31.730
+What if you know if you are doing it on AWS?
+
+06:31.730 --> 06:32.650
+It's totally fine.
+
+06:32.850 --> 06:37.850
+But how about doing it on a minikube let's say.
+
+06:37.890 --> 06:46.610
+Or how about doing it on a cluster that does not have Cloud control manager or CM component load balancer?
+
+06:46.610 --> 06:48.250
+Service type will not work.
+
+06:48.730 --> 06:53.930
+So because of all of these reasons, you know, make sure you note all of these reasons.
+
+06:54.250 --> 07:00.250
+I'll also try to put that in documentation, but this is going to greatly help you in terms of your
+
+07:00.250 --> 07:00.970
+interviews.
+
+07:02.330 --> 07:07.810
+A very commonly asked question, what is the difference between load balancer service type and your
+
+07:09.090 --> 07:10.730
+service or sorry ingress.
+
+07:11.050 --> 07:17.660
+So you should be able to explain the downsides of load balancer service type as I explained in this
+
+07:17.660 --> 07:18.140
+video.
+
+07:19.380 --> 07:19.700
+Okay.
+
+07:19.780 --> 07:28.300
+So because of these downsides, using a service type of load balancer, although it is solving the purpose
+
+07:28.340 --> 07:32.380
+is not a good, uh, good solution, right.
+
+07:32.420 --> 07:35.740
+I'm able to access a website, but it's not a good approach.
+
+07:36.540 --> 07:41.820
+So the good approach is actually to go for ingress resource.
+
+07:43.220 --> 07:45.700
+Ingress is declarative.
+
+07:46.740 --> 07:50.940
+That means it is again a YAML file.
+
+07:51.700 --> 07:54.860
+And you can update the load balancer configuration.
+
+07:55.260 --> 07:58.260
+You can make your load balancer https.
+
+07:58.300 --> 08:06.420
+You can use the annotations of ingress labels of ingress to modify thousands of properties related to
+
+08:06.460 --> 08:07.660
+your load balancer.
+
+08:08.300 --> 08:10.420
+Of course your load balancer has to support it.
+
+08:10.420 --> 08:12.020
+But yeah mostly they do.
+
+08:12.820 --> 08:19.750
+So first advantage of using ingress it can be defined in declarative approach.
+
+08:19.950 --> 08:27.350
+Because of that, and because of labels and annotations on your ingress, the load balancer can be updated
+
+08:27.470 --> 08:32.350
+and modified, that is, declaratively using a YAML file.
+
+08:33.190 --> 08:42.070
+Second, it is cost effective because even if you have ten microservices or 100 microservices using
+
+08:42.870 --> 08:49.670
+Path and Host, you can just create one load balancer and 100 target groups.
+
+08:49.830 --> 08:58.750
+So that just one load balancer will route request to ten or 20 or 100 microservices, typically using
+
+08:59.070 --> 09:01.550
+host based routing or path based routing.
+
+09:02.430 --> 09:04.590
+So it is also very cost effective.
+
+09:05.990 --> 09:08.670
+And then as you can see the points here.
+
+09:09.430 --> 09:11.910
+So this particular thing is flexible.
+
+09:12.190 --> 09:14.950
+If you are going for ingress you can change.
+
+09:15.910 --> 09:21.270
+If you deploy nginx ingress controller, you can actually create nginx load balancer.
+
+09:21.710 --> 09:28.550
+If you create F5 ingress controller, you can deploy a F5 load balancer, right?
+
+09:28.590 --> 09:35.350
+Similarly, traffic envoy a lot of things are supported if you are going for ingress resource.
+
+09:36.830 --> 09:43.870
+And finally this is not at all dependent on CDN whether you are using minikube, whether you are using,
+
+09:44.470 --> 09:49.350
+uh, let's say a cluster which does not have CCM.
+
+09:49.390 --> 09:57.630
+Still, your ingress controller can create an external IP address for you, maybe using reverse proxy
+
+09:57.630 --> 10:02.590
+or maybe by using some mechanism, but it is not dependent on CCM.
+
+10:03.550 --> 10:06.830
+So these are the downsides of load balancer service type.
+
+10:06.830 --> 10:13.390
+And these are the proceeds of ingress and ingress controller.
+
+10:13.430 --> 10:16.070
+We will also see how to write this ingress file.
+
+10:16.680 --> 10:19.040
+we will see how to deploy the ingress controller.
+
+10:19.280 --> 10:19.840
+Everything.
+
+10:19.960 --> 10:20.960
+In the next lecture.
+
+10:21.160 --> 10:26.160
+But for now, just try to understand the cons and the pros of ingress.
+
+10:27.040 --> 10:31.040
+Abhishek, are there any advantages of using load balancer service type?
+
+10:31.840 --> 10:32.680
+Right.
+
+10:32.720 --> 10:39.160
+If interviewers ask me like okay, you explained this pretty well, but can you explain other way around?
+
+10:39.880 --> 10:42.720
+Any advantage of using service of load balancer?
+
+10:43.960 --> 10:45.120
+There is only one advantage.
+
+10:45.120 --> 10:47.560
+That is it is very easy to configure.
+
+10:48.440 --> 10:52.040
+Just go to your service, change the type to service type load balancer.
+
+10:52.320 --> 10:57.040
+You don't need ingress another YAML, you don't need ingress controller.
+
+10:57.040 --> 10:58.080
+Maybe helm chart.
+
+10:58.800 --> 11:00.400
+All that can be reduced.
+
+11:00.720 --> 11:06.160
+So operations overhead can be reduced if you go for service type load balancer.
+
+11:06.320 --> 11:08.400
+But it comes with all of these flaws.
+
+11:09.720 --> 11:12.000
+I hope you found this lecture informative.
+
+11:12.560 --> 11:18.720
+See you all in the next lecture when we deploy Ingress and Ingress controller on EKS cluster.

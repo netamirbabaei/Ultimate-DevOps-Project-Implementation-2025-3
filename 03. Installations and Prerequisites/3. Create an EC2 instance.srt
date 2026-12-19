@@ -1,0 +1,344 @@
+1
+0.00 --> 8.56
+In this lecture, we will learn how to create an EC2 instance and how to use this EC2 instance
+
+2
+8.56 --> 11.24
+per implementing the project.
+
+3
+11.24 --> 18.24
+However, you can also implement this project on your local machine because my local machine
+
+4
+18.24 --> 23.64
+is Mac and a lot of people tend to use EC2 instance.
+
+5
+23.64 --> 28.28
+This is what I noticed from my previous videos on YouTube.
+
+6
+29.04 --> 33.40
+This time, I will be using an EC2 instance.
+
+7
+33.40 --> 38.16
+You can also use an EC2 instance and run exactly the same.
+
+8
+38.16 --> 41.60
+The first thing that you do is search for EC2.
+
+9
+41.60 --> 53.08
+EC2 is an AWS service for creating compute, basically for creating a virtual machine.
+
+10
+53.08 --> 58.60
+I am using my IAM user which I created in the previous lecture.
+
+11
+58.60 --> 64.52
+Instead of using root user, I am using this as it is a better practice.
+
+12
+64.52 --> 68.84
+By default, the region is US West 2 for me.
+
+13
+68.84 --> 72.88
+In your case, it could be US East 1 or anything.
+
+14
+72.88 --> 77.52
+What I would recommend is pick up a region that is near to you.
+
+15
+77.52 --> 81.64
+This will avoid latency as much as possible.
+
+16
+82.64 --> 83.72
+Perfect.
+
+17
+83.72 --> 93.00
+I have chosen the region as Asia Pacific, Mumbai which is AP South 1.
+
+18
+93.00 --> 97.40
+It's time to create an instance which is a virtual machine.
+
+19
+97.40 --> 100.08
+Click on launch instance.
+
+20
+100.08 --> 106.96
+Let's call this as DevOps demo.
+
+21
+106.96 --> 110.44
+My favorite is Ubuntu.
+
+22
+110.44 --> 113.24
+I will use an Ubuntu image.
+
+23
+113.24 --> 116.88
+The latest one is 24.04.
+
+24
+116.88 --> 121.48
+You can also use 22.04 which is quite popular.
+
+25
+121.48 --> 126.76
+But let's go with the latest one, 24.04.
+
+26
+126.76 --> 130.36
+I am not messing up with any of the default architecture here.
+
+27
+130.36 --> 138.40
+We can't use T2 Micro because T2 Micro just comes up with 1 CPU and 1 GB RAM which
+
+28
+138.44 --> 140.44
+is too less for this project.
+
+29
+140.44 --> 147.84
+We are going to install a lot of tools and softwares on the machine like Terraform,
+
+30
+147.84 --> 153.84
+Docker, CubeCTL, EKSCTL and we are also going to install Helm.
+
+31
+153.84 --> 160.08
+So for all that, at least I would need T2 Medium or T2 Large.
+
+32
+160.08 --> 164.64
+In my case, I have AWS credits so I will go for T2 Large.
+
+33
+164.64 --> 166.80
+You can try out T2 Medium.
+
+34
+166.88 --> 173.20
+The performance will be slow but still if cost is a major concern for you, you can
+
+35
+173.20 --> 179.64
+go for T2 Medium and if it doesn't work, you can come back to T2 Large.
+
+36
+179.64 --> 180.64
+Key Pair.
+
+37
+180.64 --> 183.00
+Let's create a new one.
+
+38
+183.00 --> 191.16
+Let's call this Key Pair as DevOps demo and if you are using Windows and if you
+
+39
+191.16 --> 199.56
+are using PuTTY, you should be using the .ppk file whereas if you are using something
+
+40
+199.56 --> 207.48
+like GitBash or if you are using maybe a Linux machine or if you are using
+
+41
+207.48 --> 214.48
+something like a Linux equivalent, so you can go with PEM file.
+
+42
+214.48 --> 219.64
+Let's click on Create Key Pair and the PEM file is downloaded on my
+
+43
+219.64 --> 225.44
+machine which I will use further to connect to this instance.
+
+44
+225.44 --> 233.16
+Make sure allow SSH is clicked and also you need to make sure in the network setting
+
+45
+233.16 --> 241.16
+configuration auto assign public IP is enabled otherwise you will not be able to access
+
+46
+241.16 --> 244.88
+this machine using a public IP address.
+
+47
+244.88 --> 249.60
+Now it's time to click on launch instance.
+
+48
+249.60 --> 256.48
+Sometimes you might see an error saying you don't have enough quota to create T2 Large
+
+49
+256.48 --> 264.34
+or T2 Medium that is mostly because you might have pending AWS bills and probably
+
+50
+264.34 --> 269.44
+you did not pay it for couple of months, your account is about to get suspended.
+
+51
+269.44 --> 274.48
+In such cases, you might see that error either create a new account or clear the
+
+52
+274.48 --> 275.48
+previous dues.
+
+53
+275.96 --> 280.52
+These are the two options that you have.
+
+54
+280.52 --> 288.72
+So the instance is created but make sure in the status check the state is not initializing
+
+55
+288.72 --> 296.08
+you need to wait for it and you know at least the state moves to the next level.
+
+56
+296.08 --> 306.00
+So just like previous video if you want to watch the EC2 service in detail like you
+
+57
+306.00 --> 313.12
+are new to AWS so you can go and check my AWS zero to hero course on YouTube where
+
+58
+313.12 --> 319.56
+I covered all the AWS services in detail just like I am in previous lecture EC2,
+
+59
+319.56 --> 325.40
+EKS everything that one needs for DevOps and cloud roles.
+
+60
+325.40 --> 330.16
+Okay let me quickly refresh it's still initializing.
+
+61
+330.16 --> 336.80
+So while it's initializing let's take a terminal first I will copy the IP address
+
+62
+336.80 --> 346.40
+so this is the public IP address just copy it and go to the download folder where
+
+63
+346.40 --> 351.60
+you have your pen file.
+
+64
+351.60 --> 357.04
+So the downloads folder in your case might be a different location make sure you go accordingly
+
+65
+357.04 --> 361.80
+to the downloads folder maybe if you are a windows user probably you might do something
+
+66
+361.80 --> 367.80
+like this users followed by the username followed by downloads yeah just make sure
+
+67
+367.80 --> 376.56
+you go to the downloads folder and then run this command SSH hyphen I name of the
+
+68
+377.56 --> 387.92
+DevOps demo dot PEM ubuntu is the username at the IP address.
+
+69
+387.92 --> 394.44
+So it says are you sure you want to continue connecting yes I want to and it failed saying
+
+70
+394.44 --> 397.88
+that the PEM file permissions are to open.
+
+71
+397.88 --> 404.04
+This is a common error because we just downloaded the PEM file just run the CH
+
+72
+404.04 --> 411.72
+mod command and grant either 400 or 600 permissions to the PEM file.
+
+73
+411.72 --> 418.40
+So I just do CH mod 400 and when I run it for the next time I should be connected
+
+74
+418.40 --> 424.92
+to the instance perfect so now we are connected to the EC2 instance if you don't want to
+
+75
+424.92 --> 431.88
+do it this way you can also use other options like if you go to the dashboard
+
+76
+431.92 --> 439.52
+click on the instance AWS also allows you to connect to the instance through the management
+
+77
+439.52 --> 446.20
+console the one that you see here where click on the instance and click on the
+
+78
+446.20 --> 453.28
+connect button you have session manager you have EC2 serial console or EC2 instance
+
+79
+453.28 --> 458.96
+connect for example click on the session manager once the instance is initialized
+
+80
+459.12 --> 464.64
+you should see the button similarly you can use EC2 instance connect and also connect
+
+81
+464.64 --> 471.64
+to the instance however I would not recommend this approach I would recommend using the
+
+82
+471.64 --> 479.40
+terminal if you are in windows maybe use git bash or you can install some Linux
+
+83
+479.40 --> 486.48
+distribution on your windows machine right or you can use EC2 instance just like
+
+84
+486.48 --> 499.20
+me or if you are on Linux then you can use the default terminal same even with
+
+85
+499.20 --> 505.36
+Mac so now we are connected to the EC2 instance in next lecture we will start
+
+86
+505.36 --> 507.88
+with installations and configurations
+

@@ -1,0 +1,384 @@
+1
+0.00 --> 7.52
+So, before we start identifying the microservices and containerizing them, the first thing that
+
+2
+7.52 --> 14.88
+we need to do is login to the EC2 instance that we created in previous lectures.
+
+3
+14.88 --> 23.68
+For that, go to the instance, click on the instance ID and copy the public IP address.
+
+4
+24.64 --> 33.20
+Now, go to your terminal and go to the downloads folder where you have your PEM file.
+
+5
+35.04 --> 44.48
+Just run the command ssh-i name of the PEM file ubuntu and the IP address.
+
+6
+44.48 --> 54.16
+Perfect, now we are in the EC2 instance which we will use for containerizing microservices.
+
+7
+55.04 --> 60.24
+Now, the big question is which microservices should we start containerizing?
+
+8
+61.84 --> 68.88
+So, there are a lot of microservices, approximately 21 services in the architecture.
+
+9
+69.60 --> 76.80
+What we will do is we will pick up popular programming languages so that we get to understand
+
+10
+76.80 --> 80.88
+how to containerize those programming language microservices.
+
+11
+82.16 --> 87.12
+We will go with Golang, Java and Python.
+
+12
+88.48 --> 92.08
+For Golang, if you look at the color here,
+
+13
+92.64 --> 100.24
+right, so the service that is available or written in Golang, one is checkout service
+
+14
+100.24 --> 108.08
+and other is product catalog service. So, we will pick up the product catalog service
+
+15
+108.08 --> 111.52
+in Golang. So, let's write that down.
+
+16
+113.28 --> 120.40
+Product, catalog, so now as a DevOps engineer, assume you are working with
+
+17
+120.40 --> 125.68
+multiple development teams where these are the microservices that you are working for.
+
+18
+126.24 --> 136.48
+One is the product catalog service which is written in Go and let's also pick
+
+19
+136.48 --> 141.28
+one for Java and one for Python.
+
+20
+144.08 --> 148.00
+So, in Java, let's see which microservices we have.
+
+21
+148.64 --> 155.68
+So, this is the color, there is ad service, there is frontend and there is flag UI.
+
+22
+157.12 --> 163.76
+So, what we will do is we will pick up frontend, right, so frontend service
+
+23
+166.80 --> 172.80
+and in Python, again if we go back to the architecture diagram, we have
+
+24
+173.76 --> 180.48
+recommendation service written in Python. So, let's take up recommendation service.
+
+25
+184.88 --> 188.96
+I would definitely recommend you identifying the microservices
+
+26
+190.00 --> 196.16
+not to pick up all the microservices and try to containerize everyone out there,
+
+27
+196.16 --> 201.04
+everything out there because it will be too overwhelming if you start
+
+28
+201.84 --> 207.04
+containerizing all the 20 microservices, sometimes you feel overwhelmed and sometimes you might
+
+29
+207.04 --> 214.64
+feel lost. So, pick up the programming languages like the popular ones are Go, Python and Java.
+
+30
+215.92 --> 220.80
+In the demo, I will show you the Go programming language product catalog service.
+
+31
+220.80 --> 226.32
+Probably you can try out another microservice in the same language such as
+
+32
+226.32 --> 232.64
+checkout service so that you get to work with multiple services but do not go ahead
+
+33
+232.64 --> 238.80
+and start containerizing all the services, you might feel lost or overwhelmed.
+
+34
+240.00 --> 246.64
+Cool, so these are the microservices that we have identified, product catalog service,
+
+35
+246.64 --> 253.68
+frontend and recommendation service. We will start with the Golang service
+
+36
+253.68 --> 260.24
+that is product catalog. Now, how do we start the process of containerization?
+
+37
+260.88 --> 267.52
+Do we directly jump ahead and write the Dockerfile? Definitely no.
+
+38
+268.72 --> 273.12
+First thing that we should do is first go to the repository.
+
+39
+273.52 --> 282.56
+So, this is our repo and within the repo, go to the src and we are talking about
+
+40
+283.44 --> 290.88
+product catalog. So, go to that folder. So, as per the readme file, when this service is run,
+
+41
+290.88 --> 298.56
+the output should be similar to the following. So, we should see something like this when
+
+42
+298.56 --> 305.28
+the Go binary is executed but we also have steps to build this binary which is very important.
+
+43
+306.32 --> 312.16
+So, we will take these steps and we will execute them against the source code.
+
+44
+312.96 --> 319.04
+For that, let's go back. So, we are on the EC2 instance. First, verify
+
+45
+320.64 --> 327.12
+if you have local copy of the repository. So, if I do ls, I already have the local copy,
+
+46
+327.68 --> 336.00
+ultimate DevOps project demo. In case you don't have it, just run git clone on the repository
+
+47
+336.80 --> 344.08
+URL. So, if you go to ultimate DevOps project demo, click on this green button and just copy.
+
+48
+345.20 --> 351.36
+Once you copy it, you just have to paste it here and execute this command. You will see
+
+49
+351.36 --> 358.48
+ultimate DevOps project demo when you run ls. Let's change the directory ultimate DevOps project
+
+50
+358.48 --> 367.52
+demo and what we need to do is we should head to the folder where the source code of this
+
+51
+367.52 --> 380.08
+repository is available. So, we should go to ls cdsrc and in src, you have all of these services.
+
+52
+381.92 --> 389.76
+As I mentioned before, it is very unlikely to have all the microservices in one repository
+
+53
+389.76 --> 396.88
+when you join an organization. Usually, groups of microservices are put in a repository or
+
+54
+396.88 --> 402.56
+individual microservices might also have a repository. Having this architecture is called
+
+55
+402.56 --> 409.92
+as monorepo architecture where all of your code is in a single repository and it's very
+
+56
+409.92 --> 415.60
+less practiced in the organizations. Of course, we are not talking if it's a good practice or
+
+57
+415.60 --> 421.92
+bad practice, but that is what you would usually see that group of microservices might be in a
+
+58
+421.92 --> 433.60
+repository. Cool. So, let's go to product catalog and let's start with the commands
+
+59
+433.60 --> 441.92
+developer has provided to run this binary locally. Product catalog and there is a readme file in
+
+60
+441.92 --> 448.00
+here. If this information is not available in the readme file, developer should definitely
+
+61
+448.00 --> 454.24
+have it. You can ask the developer to update the readme file or you can also ask if this
+
+62
+454.24 --> 459.12
+information is available somewhere else, maybe confluence or other place.
+
+63
+459.12 --> 469.92
+So, the first thing is to export product catalog port. So, this is required. Basically,
+
+64
+469.92 --> 477.28
+when you run the binary, you need a port. So, let's say the port as something unique,
+
+65
+477.28 --> 489.68
+maybe 8088. Okay. And the next step is to run go build. For that, you should have go installed.
+
+66
+490.96 --> 497.04
+If I do go hyphen hyphen version, I have go installed. Let's say you don't have it.
+
+67
+498.00 --> 506.88
+It's okay. You can just run sudo apt install go lang hyphen go. So, this will install
+
+68
+506.88 --> 513.04
+go lang on your machine. Because I already have it, it says zero upgraded, zero new installed.
+
+69
+514.64 --> 518.72
+Now, it's time to execute the build command.
+
+70
+518.72 --> 529.04
+So, go build will download all the dependencies. You might wonder, but, Abhishek, how does go
+
+71
+529.04 --> 536.72
+know about the dependencies? It's very simple. Every programming language has a dependency file.
+
+72
+536.72 --> 543.28
+For example, Python has a dependency file, which is requirements.txt. Similarly,
+
+73
+543.36 --> 549.92
+Java has a dependency file. If you're using maven, the dependencies are written in pom.xml.
+
+74
+549.92 --> 555.92
+If you're using Gradle, the dependencies are defined in Gradle files. Similarly, for go,
+
+75
+556.88 --> 562.00
+there is a file called go.mod where the complete dependencies are mentioned.
+
+76
+563.04 --> 568.88
+Direct dependencies as well as indirect dependencies. Who mentions these dependencies?
+
+77
+568.88 --> 578.64
+It is developers' responsibility. So, you might see a lot of OTEL-related dependencies. OTEL is
+
+78
+578.64 --> 585.20
+shortcut for open telemetry. So, you might see this because this project is a demo project,
+
+79
+585.20 --> 593.76
+right? So, all these OTEL libraries are actually for open telemetry to demo their
+
+80
+594.72 --> 601.20
+open telemetry receiver and open telemetry-related things to their customers.
+
+81
+601.20 --> 605.12
+So, that's why you will see all these dependencies. You can completely ignore them.
+
+82
+605.68 --> 608.72
+You will see them during the build process. You might also see them
+
+83
+609.52 --> 616.96
+in Docker Compose file, Kubernetes files. So, don't worry about it. Okay. Let's go back.
+
+84
+616.96 --> 624.96
+So, what is this command doing? It downloaded the dependencies and it is creating a build
+
+85
+625.60 --> 632.88
+where hyphen o stands for the destination, right? Even if you just provide go build dot,
+
+86
+633.44 --> 640.00
+that is also good. But hyphen o says that, okay, this has to be the destination where
+
+87
+640.00 --> 646.64
+the binary name has to be product catalog. If I say hyphen o Abhishek, then the output
+
+88
+646.64 --> 652.80
+binary would be with name Abhishek. Okay. Now, let's do ls hyphen ltr. So,
+
+89
+652.80 --> 659.60
+this is the one that got created. I will execute dot product catalog. And what I should see
+
+90
+662.48 --> 669.12
+loaded 10 products, product catalog, gRPC server started with port. Now, this is exactly what
+
+91
+670.88 --> 675.44
+developer mentioned in the readme file. So, the build process is successful.
+
+92
+676.40 --> 683.28
+As the first step, you learned. So, just press control C to come out of it. As the first step,
+
+93
+683.28 --> 691.28
+you learned how to build the go binary locally on your machine. Now, we will start with
+
+94
+691.28 --> 697.20
+the lifecycle of Docker. That is, as the first step, we will start creating the Docker file.
+
+95
+697.76 --> 703.68
+We will run this Docker image and we will containerize it. So, let's see that in the
+
+96
+703.68 --> 710.16
+next lecture where we will write the Docker file, Docker image and create the Docker container.
+

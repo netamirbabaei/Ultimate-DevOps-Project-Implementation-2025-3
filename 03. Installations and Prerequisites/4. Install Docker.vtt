@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00.520 --> 00:09.280
+Now that we learned how to connect to the EC2 instance, the next step is to install Docker on this
+
+00:09.280 --> 00:09.880
+machine.
+
+00:10.520 --> 00:13.400
+Now why are we going to install Docker?
+
+00:15.120 --> 00:21.600
+So if you look at the course syllabus what we are going to do in this section that is section three
+
+00:21.960 --> 00:30.800
+is we will install Docker cube CTL and Terraform because that will help us going forward.
+
+00:30.800 --> 00:39.200
+That is in section four when we want to run this project locally, when we want to containerize this
+
+00:39.200 --> 00:48.200
+project or when we want to create infrastructure for this project, we need some tools as prerequisites.
+
+00:48.200 --> 00:54.600
+That's why we are going to learn how to install Docker Cube, CTL as well as Terraform.
+
+00:55.240 --> 00:57.960
+Let's start with Docker in this lecture.
+
+00:59.040 --> 01:03.570
+So for that we can just search for Docker.
+
+01:05.890 --> 01:14.690
+Install get Docker and if you just scroll down you have Docker Desktop for Mac, Docker Desktop for
+
+01:14.690 --> 01:17.890
+Windows, and Docker desktop for Linux.
+
+01:18.210 --> 01:22.610
+But we are not using a Linux machine or a Linux computer.
+
+01:22.610 --> 01:27.170
+But what we are using is actually an EC2 instance.
+
+01:27.170 --> 01:32.250
+So that's why what I will do is I'll just install the Docker engine.
+
+01:33.130 --> 01:43.050
+So for the Docker engine, let's select ubuntu and you have the steps on how to install Docker on ubuntu.
+
+01:43.050 --> 01:46.450
+So set up Docker using the apt repos.
+
+01:46.450 --> 01:49.650
+And these are the commands that we need to execute.
+
+01:50.890 --> 01:58.450
+So first let's run sudo apt get update right install using the app repository.
+
+01:58.730 --> 01:59.970
+So this is the
+
+02:03.510 --> 02:05.950
+So this is my terminal back again.
+
+02:06.310 --> 02:08.670
+Let's run sudo apt update.
+
+02:10.070 --> 02:13.510
+So this will update the apt repositories again.
+
+02:13.590 --> 02:20.790
+If you are on windows laptop or if you're on Mac laptop, you can go for Docker desktop installation.
+
+02:22.830 --> 02:31.190
+Docker desktop installation is fairly simple if you just go back and search for Docker desktop install,
+
+02:32.710 --> 02:33.150
+right?
+
+02:33.190 --> 02:40.110
+So click on this button whether you are on AMD or ARM, and it will just install executable.
+
+02:40.190 --> 02:42.110
+Just double click and follow the steps.
+
+02:42.830 --> 02:46.510
+Even with Mac OS you will download a DMG.
+
+02:46.790 --> 02:53.710
+And when you just double click the DMG or just move that to the application section, you can install
+
+02:53.910 --> 02:55.390
+Docker through the Docker desktop.
+
+02:57.510 --> 02:58.110
+Perfect.
+
+02:58.230 --> 03:02.550
+So this particular command is complete which is apt.
+
+03:02.590 --> 03:03.230
+Update.
+
+03:06.640 --> 03:10.440
+And what is the next step in this entire thing?
+
+03:10.800 --> 03:16.720
+You can also take a look at the GitHub repository for the steps, in case you don't follow the exact
+
+03:16.720 --> 03:18.120
+links that I'm sharing here.
+
+03:18.320 --> 03:21.400
+You can also look at the GitHub repository which will have the steps.
+
+03:24.280 --> 03:26.440
+So let's run this command next.
+
+03:28.440 --> 03:29.160
+Perfect.
+
+03:29.680 --> 03:32.200
+Then let's install the Keyrings.
+
+03:37.160 --> 03:44.760
+And the next command which will download few things for us and update the permissions.
+
+03:45.920 --> 03:49.400
+Now add the repository to APT packages.
+
+03:49.760 --> 03:58.720
+So this is the important step where the Docker patches packages are updated to the apt repos.
+
+03:58.760 --> 04:06.780
+After that we will just run this command which will install if we take a take a look at this command.
+
+04:06.940 --> 04:09.500
+So this is installing Docker Community edition.
+
+04:09.780 --> 04:15.620
+Docker cli container d the build plus uh build x plugin and docker compose.
+
+04:16.180 --> 04:17.580
+We will need all of this.
+
+04:17.700 --> 04:22.300
+So make sure you install using the same steps.
+
+04:24.340 --> 04:29.580
+docs.docker.com engine slash install slash ubuntu.
+
+04:31.900 --> 04:38.660
+Now this command might take a little time because it is installing the plugins and all the required
+
+04:38.660 --> 04:40.300
+things CLI as well.
+
+04:43.060 --> 04:46.940
+Processing the triggers running and that's it.
+
+04:47.540 --> 04:50.220
+Now we have Docker installed.
+
+04:50.460 --> 04:59.780
+To verify the docker installation just run this command sudo docker run hello world and you should see
+
+05:00.100 --> 05:02.340
+that it is able to pull a image.
+
+05:02.500 --> 05:05.020
+And you can also just run docker PS.
+
+05:05.620 --> 05:13.150
+Now the docker PS if you observe carefully it says permission denied because I did not use sudo.
+
+05:14.150 --> 05:19.190
+When I use sudo, it executes and it tells me that there are no running processes.
+
+05:19.990 --> 05:23.030
+Important thing is how to address this.
+
+05:23.070 --> 05:26.070
+Abhishek I don't want to use sudo all the time.
+
+05:26.070 --> 05:30.270
+How can I grant access for my docker to ubuntu?
+
+05:30.310 --> 05:31.550
+Just follow these steps.
+
+05:32.350 --> 05:39.910
+Sudo usermod hyphen a g docker ubuntu.
+
+05:40.710 --> 05:45.870
+So what we are doing here is we are just adding ubuntu user to the docker group.
+
+05:46.510 --> 05:53.870
+When ubuntu user is added to the docker group now the expectation is that you should be able to run
+
+05:53.870 --> 05:54.990
+without sudo.
+
+05:55.750 --> 06:00.310
+Now when I do docker PS so it still says permission denied.
+
+06:00.790 --> 06:11.210
+Let's try to restart the docker service, or we can simply log out and log in back because the user
+
+06:11.210 --> 06:13.410
+configuration has to be updated.
+
+06:14.010 --> 06:17.650
+I simply logged out of the EC2 instance and logged in back.
+
+06:18.250 --> 06:26.530
+Now if I check docker PS perfect, or if I run docker images, there is a image that we downloaded.
+
+06:27.610 --> 06:31.690
+It is absolutely working fine without the root user as well.
+
+06:33.930 --> 06:39.650
+You don't have to use the root user all the time, so it is better you grant the required users permissions
+
+06:39.650 --> 06:41.010
+to the docker CLI.
+
+06:41.050 --> 06:51.610
+That is by running this command called user mod hyphen ag, where we are modifying the user and adding
+
+06:51.610 --> 06:54.570
+the user to a group called Docker.
+
+06:55.610 --> 06:59.410
+So group name followed by the user name.
+
+06:59.450 --> 06:59.890
+Perfect.
+
+06:59.970 --> 07:02.610
+So this is about Docker installation.
+
+07:02.810 --> 07:05.530
+Now we have installed Docker on this machine.
+
+07:05.530 --> 07:08.530
+So let's proceed with the next installation.
+
+07:08.730 --> 07:09.850
+In the next lecture.

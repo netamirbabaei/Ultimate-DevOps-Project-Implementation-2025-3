@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00.440 --> 00:00.920
+Okay.
+
+00:01.280 --> 00:06.240
+So let's go to the terminal and let's do cube ctl.
+
+00:06.920 --> 00:14.520
+Get svc pipe grep front end proxy.
+
+00:16.240 --> 00:23.560
+And we will take this service name cube ctl edit svc.
+
+00:25.040 --> 00:36.960
+And let's go to the last of the file and just change the type from cluster IP to load balancer.
+
+00:38.480 --> 00:48.400
+Save it and wait for five minutes at least, because as soon as you do it, as I told you, API server
+
+00:48.600 --> 00:51.200
+should send the instructor instruction to CCM.
+
+00:51.920 --> 00:58.000
+If I do cube CTL get svc and this.
+
+00:58.000 --> 01:07.160
+Okay, you might see this particular address immediately, but so it talked to CM, CM generated a FQDN,
+
+01:07.240 --> 01:08.800
+FQDN public one.
+
+01:08.800 --> 01:12.330
+But still for this FQDN to be available.
+
+01:12.610 --> 01:24.090
+It will take at least five minutes because in AWS if you go to EC2, what it did is Kim created a load
+
+01:24.090 --> 01:25.130
+balancer for us.
+
+01:27.170 --> 01:28.530
+It's here right?
+
+01:28.810 --> 01:30.130
+So if you look at the.
+
+01:32.170 --> 01:34.610
+Region I think we should go to West two.
+
+01:35.650 --> 01:37.330
+Uh, that is the one that we are using.
+
+01:39.810 --> 01:41.650
+At least that's the one I am using.
+
+01:41.970 --> 01:44.330
+In your case, make sure you are at the right one.
+
+01:45.450 --> 01:47.530
+And if we go to load balancers.
+
+01:47.530 --> 01:48.090
+Yeah.
+
+01:48.130 --> 01:54.050
+See, this is just created, uh, if I have the time here somewhere.
+
+01:54.570 --> 01:54.770
+Yeah.
+
+01:54.770 --> 02:01.290
+It got created at, like, right now it's 1:38 a.m. at the time of recording it, that is like, yeah,
+
+02:01.290 --> 02:03.250
+I know it's too late, but yeah.
+
+02:03.250 --> 02:07.530
+So it got created at 1:38 a.m. and right now it's 1:40 a.m..
+
+02:07.530 --> 02:10.090
+That means it just got created two minutes ago.
+
+02:11.730 --> 02:12.370
+Perfect.
+
+02:12.570 --> 02:12.810
+So.
+
+02:14.850 --> 02:26.020
+I'll copy this or I can actually copy it from here and make sure we also know the port support is 8080.
+
+02:27.260 --> 02:28.180
+Let's get it here.
+
+02:30.020 --> 02:32.220
+Colon 8080.
+
+02:33.780 --> 02:34.460
+Perfect.
+
+02:34.620 --> 02:38.940
+We have our application deployed on Kubernetes.
+
+02:39.300 --> 02:42.700
+So we deployed the complete project on Kubernetes.
+
+02:44.020 --> 02:52.260
+Make sure you like you know verify it like probably you can click on shopping uh get add some items
+
+02:52.300 --> 02:53.500
+add that to the cart.
+
+02:54.300 --> 02:55.300
+Change the currency.
+
+02:56.060 --> 02:56.500
+Right.
+
+02:56.500 --> 02:58.420
+So instantly that got reflected.
+
+02:58.700 --> 03:02.820
+Maybe add your shipping address and just try place order.
+
+03:04.580 --> 03:06.660
+And it says the order placement is complete.
+
+03:06.660 --> 03:11.300
+If you go to the cart you should see empty because you already placed it.
+
+03:11.300 --> 03:18.260
+Next time just place an item, add to the cart, go to the cart, verify you see the product in the
+
+03:18.260 --> 03:20.580
+shopping cart right?
+
+03:20.580 --> 03:23.100
+So this is how you can play with the application.
+
+03:23.300 --> 03:29.820
+And whenever you are doing something, that means one microservice is actually connecting to the other
+
+03:29.820 --> 03:33.440
+one, that means the complete architecture is implemented.
+
+03:33.960 --> 03:40.080
+CART is talking to a sorry frontend is talking to cart, checkout is talking to shipping.
+
+03:40.480 --> 03:46.720
+Then it is talking to the code because we are able to see the information like the shipping delivery.
+
+03:47.800 --> 03:50.800
+So from checkout I am able to change the currency.
+
+03:51.040 --> 03:54.760
+So overall everything is working perfectly fine.
+
+03:55.240 --> 04:01.960
+And we deployed the project on Kubernetes cluster using load balancer service type.
+
+04:03.040 --> 04:08.800
+In next lecture we will understand what are the better ways of doing it.
+
+04:08.800 --> 04:14.760
+Like we will learn why ingress is better than load balancer service type.
+
+04:15.040 --> 04:22.640
+And in next couple of lectures we will also learn deploying this project using ingress and not load
+
+04:22.640 --> 04:23.280
+balancer.
+
+04:24.080 --> 04:29.920
+So that will be our next 2 to 3 lectures where load balancer service type versus ingress.
+
+04:29.920 --> 04:31.160
+How ingress is better.
+
+04:31.760 --> 04:39.240
+We will deploy ingress and ingress controller on our EKS cluster and finally access the project using
+
+04:39.840 --> 04:41.720
+ingress IP address as well.
+
+04:42.760 --> 04:44.680
+See you all in the next lecture.

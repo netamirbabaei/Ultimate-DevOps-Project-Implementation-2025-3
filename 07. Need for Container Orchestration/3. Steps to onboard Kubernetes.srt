@@ -1,0 +1,236 @@
+1
+0.00 --> 7.56
+Okay, so we learnt about Docker versus Kubernetes, Docker compose versus Kubernetes.
+
+2
+7.56 --> 13.60
+Now the big question is, how do we get started with Kubernetes?
+
+3
+13.60 --> 18.60
+So there are multiple things or multiple ways to get started with Kubernetes.
+
+4
+18.60 --> 23.00
+You can use a local Kubernetes platform.
+
+5
+23.00 --> 33.64
+That is, you actually create a local Kubernetes cluster, something like Minikube or you can
+
+6
+33.64 --> 47.64
+use K3S, Kind, you can also use K3D, MicroK8s, there are lot of local Minikube platforms
+
+7
+47.64 --> 51.16
+which you can actually install on your machine.
+
+8
+51.16 --> 58.36
+And you can definitely run this project on these machines, otherwise you can spin up
+
+9
+58.36 --> 64.96
+multiple virtual machines and install Kubernetes on these virtual machines.
+
+10
+64.96 --> 72.92
+For example, you can create three EC2 instances or five EC2 instances and you can install
+
+11
+72.92 --> 80.24
+using kubeadm or any other utilities out there.
+
+12
+80.24 --> 84.44
+So this is basically self-managed Kubernetes cluster.
+
+13
+84.44 --> 95.16
+And another way is to go with a managed Kubernetes cluster, something like AWS EKS.
+
+14
+95.16 --> 100.68
+And this is where a lot of customers are looking towards these days because management
+
+15
+100.68 --> 104.40
+of Kubernetes is a huge thing.
+
+16
+104.40 --> 109.32
+So to manage a Kubernetes cluster, local Kubernetes cluster is fine, but it is
+
+17
+109.32 --> 113.68
+not used in the production use cases or in real time.
+
+18
+113.68 --> 118.24
+This is only for development use cases.
+
+19
+118.24 --> 120.56
+And this comes with a lot of management.
+
+20
+120.56 --> 124.96
+This comes with a lot of cost optimization that you have to do by yourself.
+
+21
+124.96 --> 127.48
+You need to set up scaling by yourself.
+
+22
+127.48 --> 132.04
+You need to de-scale your cluster by yourself, right?
+
+23
+132.04 --> 136.76
+And there are a lot of other challenges, whereas if you go with a managed Kubernetes
+
+24
+136.76 --> 142.24
+cluster, upgrades becomes very easy.
+
+25
+142.24 --> 148.12
+If you want to upgrade from one Kubernetes version to other, it becomes very straightforward.
+
+26
+148.12 --> 156.34
+You can also rely on the cloud providers because they manage your control plane.
+
+27
+156.34 --> 162.64
+These days, cloud providers also started managing your data plane.
+
+28
+162.64 --> 167.12
+Control plane, data plane are basically the Kubernetes.
+
+29
+167.12 --> 171.84
+It's part of Kubernetes architecture where control plane is where your Kubernetes primary
+
+30
+171.84 --> 180.20
+components are and data plane is where your applications or pods are run.
+
+31
+180.20 --> 185.20
+If you want more information on that, just like how we have a Docker's zero to
+
+32
+186.20 --> 194.96
+We do also have Kubernetes zero to hero playlist and it is one of the popular ones on YouTube.
+
+33
+194.96 --> 200.24
+The Kubernetes video, which we have for seven hours or the playlist, almost has
+
+34
+200.24 --> 201.84
+half a million views.
+
+35
+201.84 --> 208.44
+So if you are a beginner in Kubernetes, I would highly recommend to go through Kubernetes
+
+36
+208.44 --> 214.62
+zero to hero playlist or a seven hour Kubernetes video that we have on our channel.
+
+37
+214.62 --> 218.20
+Both of them are similar ones.
+
+38
+218.20 --> 224.82
+So if you go over managed Kubernetes cluster upgrades becomes easy, they will manage your
+
+39
+224.82 --> 231.30
+control plane and apart from that, scaling your Kubernetes cluster becomes easy, adding
+
+40
+231.30 --> 233.22
+more nodes to it.
+
+41
+233.22 --> 240.50
+You will also get an integrated Kubernetes user interface from which you can manage
+
+42
+240.58 --> 248.06
+your Kubernetes workloads and costing also is an effective factor.
+
+43
+248.06 --> 255.02
+So considering all of these things, enterprises are looking at managed Kubernetes solutions
+
+44
+255.02 --> 262.82
+such as Elastic Kubernetes Service on AWS or Azure Kubernetes Service or Google Kubernetes
+
+45
+262.82 --> 269.72
+Engine, Rancher, managed Ranch and Service or managed OpenShift Service.
+
+46
+269.72 --> 277.00
+So there are a lot of options in the managed space because this is a popular choice for
+
+47
+277.00 --> 278.00
+this project.
+
+48
+278.00 --> 286.20
+We will also go for a managed Kubernetes cluster, which is EKS and we will spin up
+
+49
+286.20 --> 293.56
+EKS cluster using Terraform, which is infrastructure as code.
+
+50
+294.40 --> 301.08
+We will not create the EKS cluster manually because in real time, infrastructure as code
+
+51
+301.08 --> 303.28
+platforms like Terraform are used.
+
+52
+303.28 --> 308.80
+So we will also learn using Terraform, that is in your AWS account, how can you
+
+53
+308.80 --> 314.28
+create a virtual private cloud and within this virtual private cloud, how you can create
+
+54
+314.28 --> 321.60
+EKS with all the best practices such as remote backend and state locking.
+
+55
+321.64 --> 327.64
+So personally, this section is super important because infrastructure as code or even for
+
+56
+327.64 --> 328.80
+your interviews.
+
+57
+328.80 --> 332.60
+So make sure you focus on the next section.
+
+58
+332.60 --> 333.60
+See you all in the next section.
+
+59
+333.60 --> 334.40
+Take care.
+

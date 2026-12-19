@@ -1,0 +1,240 @@
+1
+0.00 --> 6.86
+Hello everyone. Welcome back. So in this lecture we will see how to configure Argo CD to the
+
+2
+6.86 --> 14.32
+Git repo so that it deploys the new version of our application. So just click on create
+
+3
+14.32 --> 21.96
+application here and provide the name for the application. Preferably provide the name
+
+4
+21.96 --> 30.52
+of the microservice product catalog or product hyphen catalog hyphen service whatever you
+
+5
+30.52 --> 39.28
+would like to call it. And this is Argo CD app project. Just keep it as default. Sync
+
+6
+39.28 --> 44.48
+policy if you want to do it manually you can keep it manual or you can just select
+
+7
+44.48 --> 51.50
+automatic which means Argo CD will automatically detect any changes in the Git repo which
+
+8
+51.50 --> 58.42
+we would like to and deploys that to the cluster. However by default automatic takes
+
+9
+58.42 --> 66.52
+time. Argo CD repo server pulls the Git repository which is the repository that you configure.
+
+10
+66.52 --> 73.84
+So it pulls the repository by default once in every 180 seconds. That means if somebody
+
+11
+73.84 --> 83.06
+updates the image version here. So Argo CD out of the box will take 180 seconds to
+
+12
+83.06 --> 88.74
+pick up the new image and deploy that to the cluster. 180 seconds in general is a
+
+13
+88.74 --> 94.60
+good one otherwise you can go to the config map and also configure it. But the
+
+14
+94.60 --> 101.90
+default is 180 seconds. Okay and these are some very interesting features like
+
+15
+101.90 --> 108.84
+autoheal. Like I mentioned it can heal your cluster if someone disturbs it. And provide
+
+16
+108.84 --> 120.48
+the repository name. Sorry the URL. If we go back and just copy this. Argo CD is also
+
+17
+120.48 --> 126.48
+capable of deploying the Helm charts. It can deploy customize. It can deploy the
+
+18
+126.48 --> 134.38
+plane manifest and other things as well. In the path we should definitely provide in
+
+19
+134.38 --> 143.88
+our case. Okay the revision is ahead and the path is loading. So because you provided
+
+20
+143.88 --> 150.50
+the Git repository it is trying to read and understand the available paths. Meanwhile
+
+21
+150.50 --> 161.30
+let's copy the path. I think it's product hyphen. It's Kubernetes slash.
+
+22
+180.50 --> 208.50
+Kubernetes slash. Let's pick it from here to avoid any issues.
+
+23
+208.50 --> 223.50
+Kubernetes slash product catalog. So we can just copy the name from here. Right?
+
+24
+223.50 --> 229.38
+So this is the path where it has the deploy.yml and service.yml. So it will pick up both
+
+25
+229.38 --> 237.78
+of them. Cluster so this means kubernetes.default.svc means the same cluster. The same cluster
+
+26
+237.78 --> 243.16
+in which Argo CD is deployed. If you have any other cluster you should configure that
+
+27
+243.16 --> 247.46
+cluster in the settings and then you can see the cluster here. Like right now you
+
+28
+247.46 --> 251.98
+can only see one cluster. If you have multiple clusters go to the settings and
+
+29
+251.98 --> 262.42
+configure them. Or use Argo CD CLI. Namespace let's use the default. Because in default
+
+30
+262.42 --> 269.98
+you already have the old deployment. So let's ask Argo CD to apply the latest image
+
+31
+269.98 --> 280.80
+in the default namespace. That's it. We are all good. Let's create. So see right
+
+32
+280.80 --> 288.86
+now it started picking up these things and it said hey okay so this is the service
+
+33
+289.10 --> 298.06
+and this is the deployment. So it is picking up the deployment and let's see if it deployed
+
+34
+298.06 --> 311.30
+the latest version. Name and right now the image is this. So the new replica set
+
+35
+311.30 --> 317.42
+is spinning up. So this was the previous one and this is the new replica set. I hope
+
+36
+317.42 --> 324.66
+here yes. So it will get rid of this particular thing and as soon as the new replica set
+
+37
+324.66 --> 334.62
+is ready we should see these pods running. So basically it deployed the new image. There
+
+38
+334.62 --> 342.98
+can be some issue with the image. Too many pods. So that is because we might not
+
+39
+342.98 --> 359.42
+have enough space on the Kubernetes cluster. So if we just do kubectl get deploy. We have
+
+40
+359.42 --> 370.02
+the product catalog service and if I do kubectl get replica set. So the new replica set is
+
+41
+370.02 --> 376.94
+deployed by so this is the new replica set which is deployed 89 seconds ago by
+
+42
+376.94 --> 384.22
+Argo CD and you can see the desired state is one current state is one but
+
+43
+384.22 --> 390.02
+zero in the ready state that is because your cluster does not have the enough space.
+
+44
+390.02 --> 399.98
+However what we want to understand is if we just do kubectl edit RS and if I just do the
+
+45
+399.98 --> 410.58
+name of the RS I have to see the image called Abhishek fi which I can see. If there is
+
+46
+410.58 --> 417.06
+any issue with the application like let's say the application failed for some reason
+
+47
+417.06 --> 423.86
+probably the code changes that were introduced by the developer or any other thing then
+
+48
+423.86 --> 430.06
+that's something you have to report back to the developer. However your responsibility
+
+49
+430.06 --> 435.86
+as a DevOps engineer is complete. If you want you can go ahead and increase.
+
+50
+453.86 --> 476.74
+You can also fix the Kubernetes cluster by adding more resources to it.
+
+51
+477.74 --> 485.58
+And one more thing that you can do basically take as an assignment is push a new change to the
+
+52
+485.58 --> 492.38
+repo to the product catalog. Probably you can add some code changes just like I did some
+
+53
+492.38 --> 502.22
+blank changes and verify if CI triggers the new image and CD deploys the new image in one
+
+54
+502.22 --> 509.34
+single stretch. So that is the assignment. We already saw that but the assignment is that you
+
+55
+509.34 --> 515.74
+go back and implement CI CD on your machine. So I hope you found this section interesting.
+
+56
+515.74 --> 523.26
+So we try to implement end-to-end CI CD for a micro service architecture application with
+
+57
+523.42 --> 532.46
+security, static code analysis, unit testing, build, deployment using Argo CD that is GitOps
+
+58
+532.46 --> 540.78
+and also the containerization part. In the next section we will learn new things that is
+
+59
+540.78 --> 546.86
+about resume creation and other interesting things about the project. See you all in the
+
+60
+546.86 --> 550.46
+next section.
+

@@ -1,0 +1,1268 @@
+1
+0.00 --> 8.98
+Okay, so in this lecture, let's see how to build resume for experienced DevOps engineers
+
+2
+8.98 --> 10.78
+right from scratch.
+
+3
+10.78 --> 14.92
+That is right from selecting a plain word document.
+
+4
+14.92 --> 20.98
+I will show you how to build the resume according to this project and task performed as per
+
+5
+20.98 --> 23.64
+this project.
+
+6
+23.64 --> 27.74
+So first thing is you can use a plain Google document.
+
+7
+27.74 --> 31.38
+Lot of people ask me about resume template.
+
+8
+31.38 --> 35.54
+So to be honest, you can use any resume template.
+
+9
+35.54 --> 41.88
+It doesn't matter as long as it is plain, neat and clear.
+
+10
+41.88 --> 47.90
+So I will use Google Word document and in the past I have seen lot of my followers
+
+11
+47.90 --> 49.98
+who used plain Google document.
+
+12
+49.98 --> 56.86
+They did very well with ATS core and also getting their profile shortlisted.
+
+13
+56.86 --> 62.96
+So first, we will start with the header section where we populate all the important details
+
+14
+62.96 --> 66.90
+such as name of the candidate.
+
+15
+66.90 --> 71.54
+You need to provide the full name, always make sure you provide the full name and
+
+16
+71.54 --> 73.82
+then what is the current designation?
+
+17
+73.82 --> 77.06
+I mentioned as cloud and DevOps engineer.
+
+18
+77.06 --> 82.70
+You can probably mention senior DevOps engineer, junior DevOps engineer or you can also just
+
+19
+82.70 --> 89.22
+say software engineer because in some companies DevOps engineers are still called as senior
+
+20
+89.22 --> 95.08
+software engineer or principle software engineer, things like that.
+
+21
+95.08 --> 101.82
+So once you populate these basic details, get a simple horizontal line.
+
+22
+101.82 --> 103.62
+I will also share the resume template.
+
+23
+103.62 --> 110.16
+So I will upload a sample so you don't have to worry a lot about the format
+
+24
+110.16 --> 111.86
+of the resume.
+
+25
+111.86 --> 118.22
+So you will find the format of this resume and you can modify the details accordingly.
+
+26
+118.22 --> 122.38
+But I want to show you things from sketch.
+
+27
+122.38 --> 127.02
+So once you have these details, make sure you provide your LinkedIn.
+
+28
+127.02 --> 133.78
+If you don't have a LinkedIn profile, please create one because these days recruiters
+
+29
+133.78 --> 139.84
+focus a lot on your LinkedIn profile and they also see your activities on the LinkedIn.
+
+30
+139.84 --> 144.48
+So if you're not active on LinkedIn, try to post something and make sure you create
+
+31
+144.48 --> 148.00
+a LinkedIn profile.
+
+32
+148.00 --> 156.98
+Okay and then write a few lines which defines your passion and why do you want to get
+
+33
+156.98 --> 158.48
+into DevOps and all.
+
+34
+158.48 --> 163.60
+So something that I have prepared which is very standard and I highly recommend
+
+35
+163.60 --> 170.06
+you to change this accordingly, according to your nature, dedicated and result-driven
+
+36
+170.06 --> 174.84
+DevOps professional with let's say five years experience.
+
+37
+174.84 --> 180.80
+Let's prepare this resume for a five years experience candidate who worked in two companies,
+
+38
+180.80 --> 182.56
+let's say.
+
+39
+182.56 --> 188.22
+So dedicated and result-driven DevOps professional with five years of hands-on experience
+
+40
+188.22 --> 193.04
+in optimizing and streamlining IT operations.
+
+41
+193.04 --> 201.80
+So again, some people ask me, Abhishek, I have total experience of 11 years and most
+
+42
+201.80 --> 206.00
+of my experience is into development, but now I want to get into DevOps.
+
+43
+206.00 --> 212.04
+So in my resume, how to show the experience that is how many years of DevOps experience
+
+44
+212.04 --> 215.52
+should I show, although I did not work on DevOps.
+
+45
+215.52 --> 218.12
+I have practiced a lot of such projects.
+
+46
+219.12 --> 227.36
+So I want to show three to four years experience or five years experience because I am confident
+
+47
+227.36 --> 231.72
+that I can answer the questions of five years experience level.
+
+48
+231.72 --> 234.48
+So how to show this experience?
+
+49
+234.48 --> 235.68
+It's very simple.
+
+50
+235.68 --> 240.64
+If you have learned from the projects, if you have watched videos, done practicals
+
+51
+240.64 --> 245.68
+and if you believe you can clear interviews of five years of experience level, so
+
+52
+245.68 --> 252.00
+put the five years experience into DevOps and put the rest of experience into development
+
+53
+252.00 --> 257.56
+and you can explain that while you switched between the companies or while you are in
+
+54
+257.56 --> 262.44
+a company, you got a good opportunity and you transitioned into DevOps.
+
+55
+262.44 --> 267.56
+So it's totally according to you because you have only put five years of experience
+
+56
+267.56 --> 268.56
+into DevOps.
+
+57
+268.56 --> 272.08
+That doesn't mean your experience will be calculated as five years.
+
+58
+272.08 --> 275.48
+You will still be an 11 years experience candidate.
+
+59
+277.48 --> 281.48
+Okay, so going back.
+
+60
+281.48 --> 285.20
+Since this is done, now a very important section.
+
+61
+285.20 --> 291.64
+Personally, I love this section that is technical skills.
+
+62
+291.64 --> 295.00
+Often people ignore this, but this is one of my favorites.
+
+63
+295.00 --> 301.68
+And if I interview a candidate, I first look at this section because sometimes going
+
+64
+301.68 --> 305.20
+through a two pager resume is difficult.
+
+65
+305.20 --> 311.00
+First I focus on this section to understand what are the core skills of the candidate
+
+66
+311.00 --> 318.96
+and then I will go ahead and look at the day to day tasks that candidate has performed.
+
+67
+318.96 --> 325.48
+Okay, so if you look at the technical skills, like what should I put in here?
+
+68
+326.28 --> 331.28
+So as a candidate, let's say I am applying for opportunities outside.
+
+69
+331.28 --> 338.86
+What I usually do is I research for the trending or the recruiter's favorite platforms
+
+70
+338.86 --> 340.86
+or the tools.
+
+71
+340.86 --> 345.46
+At this point, every recruiter will be searching for experience on cloud.
+
+72
+345.46 --> 347.68
+So I put AWS.
+
+73
+347.68 --> 351.68
+If you have experience of Azure, you can also put Azure or just Azure.
+
+74
+351.68 --> 353.88
+You can also change it accordingly.
+
+75
+354.28 --> 362.32
+But because this project is completely focused on AWS, so I'll stick to AWS because I can
+
+76
+362.32 --> 364.60
+answer the questions.
+
+77
+364.60 --> 374.72
+Then the build tools, we used a lot, we used Gradle, we also used, for example,
+
+78
+374.72 --> 381.56
+the build language for Python, we used NPM, that is Node Package Manager for downloading
+
+79
+381.56 --> 388.88
+the dependencies, but you can just say Gradle so that you can explain one one build language
+
+80
+388.88 --> 392.80
+effectively and that's totally fine.
+
+81
+392.80 --> 398.20
+Container technologies, basically Docker and Kubernetes, Kubernetes comes under
+
+82
+398.20 --> 401.16
+container orchestration, but it's okay.
+
+83
+401.16 --> 404.82
+You can put it as container technologies.
+
+84
+404.82 --> 411.44
+Then scripting, shell scripting and Python version control system, very important.
+
+85
+411.44 --> 417.92
+Python management, infrastructure as code, CACD, where a lot of people ask me, is Jenkins
+
+86
+417.92 --> 419.12
+still relevant?
+
+87
+419.12 --> 421.68
+Yes, it is very relevant.
+
+88
+421.68 --> 431.48
+If you are hesitant, you can put GitHub actions and Jenkins or GitHub actions, Jenkins
+
+89
+431.48 --> 435.20
+and Argo CD.
+
+90
+435.20 --> 439.12
+If you don't want to put Jenkins, it's totally fine, but I would highly recommend
+
+91
+439.12 --> 445.68
+to have GitHub actions and Argo CD because these are the two things that are currently
+
+92
+445.68 --> 448.92
+very widely used in the market.
+
+93
+448.92 --> 454.56
+So GitHub actions, Jenkins and Argo CD, if you are comfortable with any other platforms,
+
+94
+454.56 --> 459.68
+any other tools, make sure you add that to the list.
+
+95
+459.68 --> 467.12
+Now once the technical skills part is done, I have the professional summary section
+
+96
+467.12 --> 472.20
+which I usually prefer in my resumes.
+
+97
+472.20 --> 477.64
+People also go for highlights and achievements at this point of time, but I usually prefer
+
+98
+477.64 --> 481.00
+having the highlights and achievements at the end.
+
+99
+481.00 --> 488.08
+So first I will start with professional summary and this resume which we are preparing,
+
+100
+488.08 --> 489.08
+what are we doing?
+
+101
+489.08 --> 495.40
+We are basically preparing for a candidate who has five years of experience and assuming
+
+102
+495.40 --> 501.24
+the candidate wants to show three years of experience into DevOps and two years of
+
+103
+501.24 --> 509.04
+experience as a developer previously or as a non-IT candidate previously, anything.
+
+104
+509.04 --> 514.20
+Three years experience into DevOps and two years of prior experience into non-IT or
+
+105
+514.20 --> 517.46
+development, QE, anything.
+
+106
+517.46 --> 523.12
+So we will split this five years experience into two companies.
+
+107
+523.12 --> 530.52
+In the first company, sorry, in the latest company, candidate is working as DevOps engineer.
+
+108
+530.52 --> 537.40
+That is what we will show in the profile, although the five years original experience
+
+109
+537.40 --> 545.92
+of candidate, let's say into development, QE or non-IT, but we want to show the latest
+
+110
+545.92 --> 550.92
+experience that is three years into DevOps and the first company candidate worked
+
+111
+550.92 --> 556.92
+on development, QE or non-IT.
+
+112
+556.92 --> 565.92
+So we will make this very generic so that everybody can adopt this section.
+
+113
+565.92 --> 569.40
+In the first company or in the previous experience, we will keep the points quite
+
+114
+569.40 --> 575.92
+generic that is not too much into DevOps or not too much into non-IT, QE or Dev,
+
+115
+575.92 --> 583.92
+whereas in the latest company, we will show all the day to day activities as DevOps engineer.
+
+116
+583.92 --> 592.92
+Now, going back to the professional summary, first you have to update your project or
+
+117
+592.92 --> 596.92
+company related information or the client related information.
+
+118
+596.92 --> 599.92
+This is where a lot of people do things wrong.
+
+119
+599.92 --> 604.92
+So they go through the projects like this where they learn a lot.
+
+120
+604.92 --> 608.92
+Obviously, if you have gone through this entire Udemy course, you have definitely
+
+121
+608.92 --> 609.92
+learned a lot.
+
+122
+609.92 --> 618.92
+So what people do mistake is they put open telemetry demo app.
+
+123
+618.92 --> 622.92
+So this is where your profile gets rejected because by looking at it, resume
+
+124
+622.92 --> 626.92
+interviewer will understand that you don't have real experience.
+
+125
+626.92 --> 632.92
+You just worked on a demo project and you want to show two to three years of experience.
+
+126
+632.92 --> 638.92
+So what you need to do, always the name of the project should be the client that you
+
+127
+638.92 --> 644.92
+are working for or the company that you are working for because you are not a fresher.
+
+128
+644.92 --> 649.92
+If you are a fresher, then yeah, the project can be open telemetry demo application or
+
+129
+649.92 --> 654.92
+multi micro service architecture, e-commerce demo application.
+
+130
+654.92 --> 659.92
+In this case, what you are trying to do, you are learning from projects on the
+
+131
+659.92 --> 665.92
+internet, you are learning from projects on Udemy because you can go back and you can
+
+132
+665.92 --> 671.92
+show that experience as two to three years experience DevOps instead or four to five.
+
+133
+671.92 --> 677.92
+So what you need to do, you should keep the project name as the name of your company.
+
+134
+677.92 --> 681.92
+Let's say your company is Nike.
+
+135
+681.92 --> 688.92
+Okay, so you will put the client or the project as Nike, whichever location you are
+
+136
+688.92 --> 691.92
+in and you are currently working as DevOps engineer.
+
+137
+691.92 --> 696.92
+So let's say from 2022 to 2025, almost three years.
+
+138
+696.92 --> 700.92
+Abhishek, but my company is completely non IT company.
+
+139
+700.92 --> 704.92
+See, even your company is a non IT company.
+
+140
+704.92 --> 712.92
+Still, there will be opportunity where your company has a website or your company sells
+
+141
+712.92 --> 714.92
+something through e-commerce.
+
+142
+714.92 --> 720.92
+So when interviewer asks you, you can say I work on the IT side of the company.
+
+143
+720.92 --> 724.92
+Let's say you're working for Walmart and you're working in non IT background or you're
+
+144
+724.92 --> 727.92
+working for Amazon in the non IT background.
+
+145
+727.92 --> 731.92
+So you can actually showcase because you have learned a lot, right?
+
+146
+731.92 --> 736.92
+You spent a lot of time learning things and you really want to get into DevOps.
+
+147
+736.92 --> 742.92
+So you can say that my past three years experience is into the IT background of
+
+148
+742.92 --> 747.92
+this company and you will write the points accordingly.
+
+149
+747.92 --> 754.92
+You will define the items accordingly or the day to day tasks accordingly, which makes
+
+150
+754.92 --> 759.92
+the recruiter as well as interviewer believe that you actually worked on this project
+
+151
+759.92 --> 762.92
+as DevOps engineer.
+
+152
+762.92 --> 769.92
+For example, we can add a point where we can say.
+
+153
+769.92 --> 772.92
+Streamlined CI CD process.
+
+154
+772.92 --> 777.92
+So one of the points can be streamlined CI CD process.
+
+155
+777.92 --> 783.92
+For Java based application or you can simply say microservice architecture application
+
+156
+783.92 --> 791.92
+or if you are favorite programming language in our demo application, we learned how
+
+157
+791.92 --> 796.92
+to containerize go based application Java based application and Python based
+
+158
+796.92 --> 801.92
+application and we also learned how to deploy we learned about Argo CD Github actions.
+
+159
+801.92 --> 807.92
+So whatever is your favorite, make sure you put the point like streamline the CI
+
+160
+807.92 --> 814.92
+CD pipeline for some programming language based application using Gradle.
+
+161
+814.92 --> 821.92
+Let's say resulted in 20% reduction in build and deployment types.
+
+162
+821.92 --> 827.92
+Okay, so we are basically saying that you have a strong experience in setting up the
+
+163
+827.92 --> 834.92
+CI CD, which resulted in reduction in the build and deployment type.
+
+164
+834.92 --> 841.92
+Always make sure you put the points that are very trending in the market and the
+
+165
+841.92 --> 843.92
+points that recruiters love.
+
+166
+843.92 --> 848.92
+For example, right now CI CD.
+
+167
+848.92 --> 850.92
+Kubernetes.
+
+168
+850.92 --> 854.92
+Docker or containers.
+
+169
+854.92 --> 856.92
+Terraform.
+
+170
+856.92 --> 858.92
+AWS.
+
+171
+858.92 --> 864.92
+So these are very widely used and recruiters often look at these things.
+
+172
+864.92 --> 870.92
+So we will make sure that day to day activities as a DevOps engineer sound like that.
+
+173
+870.92 --> 875.92
+Okay, so in the resume till now we showcased that this is the project that you're working
+
+174
+875.92 --> 877.92
+for and in the project.
+
+175
+877.92 --> 882.92
+This is one of your day to day activity which helped the organization to achieve
+
+176
+882.92 --> 886.92
+20% reduction in build and deployment times.
+
+177
+886.92 --> 903.92
+Then you can say strong experience in containerizing micro service architecture.
+
+178
+903.92 --> 907.92
+There is a typo containerization.
+
+179
+907.92 --> 912.92
+Of microservice architecture.
+
+180
+912.92 --> 914.92
+Applications.
+
+181
+914.92 --> 917.92
+Where.
+
+182
+917.92 --> 922.92
+I have containerized.
+
+183
+922.92 --> 928.92
+Services of three development teams.
+
+184
+928.92 --> 936.92
+Okay, so you can say you have worked on containerization for one or two development teams or even more than that.
+
+185
+936.92 --> 940.92
+Then you can say.
+
+186
+940.92 --> 942.92
+Pionade.
+
+187
+942.92 --> 944.92
+The.
+
+188
+944.92 --> 947.92
+Kubernetes adoption.
+
+189
+947.92 --> 949.92
+In the organization.
+
+190
+949.92 --> 954.92
+That means in your organization you have Pionade the Kubernetes adoption.
+
+191
+954.92 --> 960.92
+That means you started the Kubernetes adoption and.
+
+192
+960.92 --> 963.92
+Which helped the.
+
+193
+963.92 --> 968.92
+Organization achieve.
+
+194
+968.92 --> 973.92
+20% efficiency.
+
+195
+973.92 --> 976.92
+In terms of.
+
+196
+976.92 --> 977.92
+Cost.
+
+197
+977.92 --> 987.92
+Okay, so you basically migrated the existing micro services or previously the application was in monolithic architecture.
+
+198
+987.92 --> 994.92
+Your developers migrated the application to microservice architecture and as a DevOps engineer.
+
+199
+994.92 --> 1000.92
+You have containerized those microservices and deployed those microservices onto Kubernetes.
+
+200
+1000.92 --> 1003.92
+Even if your interviewer asks you how did you do it.
+
+201
+1003.92 --> 1006.92
+You can say the same things that we did here.
+
+202
+1006.92 --> 1007.92
+You can say.
+
+203
+1007.92 --> 1008.92
+I first.
+
+204
+1008.92 --> 1011.92
+Learned Terraform and I.
+
+205
+1011.92 --> 1018.92
+Created the Kubernetes clusters using Terraform using the concept of infrastructure as code and then.
+
+206
+1018.92 --> 1021.92
+On the created Kubernetes cluster.
+
+207
+1021.92 --> 1025.92
+I did a lot of proof of concepts related to Ingress.
+
+208
+1025.92 --> 1027.92
+Service type load balancer.
+
+209
+1027.92 --> 1031.92
+I did proof of concept related to Ingress controller and.
+
+210
+1031.92 --> 1037.92
+I helped organization to decide upon these factors and finally.
+
+211
+1037.92 --> 1040.92
+I have deployed the applications onto Kubernetes.
+
+212
+1040.92 --> 1046.92
+So overall it helped organization in achieving the efficiency which is 20%.
+
+213
+1046.92 --> 1050.92
+This is just an example.
+
+214
+1050.92 --> 1052.92
+Implemented.
+
+215
+1052.92 --> 1054.92
+Infra.
+
+216
+1054.92 --> 1058.92
+Structure as code.
+
+217
+1058.92 --> 1062.92
+For the.
+
+218
+1062.92 --> 1066.92
+Microservices and.
+
+219
+1066.92 --> 1069.92
+The Kubernetes.
+
+220
+1069.92 --> 1072.92
+Infrastructure.
+
+221
+1072.92 --> 1075.92
+On AWS.
+
+222
+1075.92 --> 1079.92
+Then you can mention about AWS which is very important.
+
+223
+1079.92 --> 1083.92
+So what you will do is strong.
+
+224
+1083.92 --> 1089.92
+Experience in AWS and.
+
+225
+1089.92 --> 1095.92
+AWS networking such as PPC.
+
+226
+1095.92 --> 1103.92
+Load balancing which you have learned in this project VPC load balancing you can talk about.
+
+227
+1103.92 --> 1105.92
+Let's say.
+
+228
+1105.92 --> 1110.92
+Compute that is easy to related thing and I am.
+
+229
+1110.92 --> 1121.92
+Which we have learned in this project if you have experience with more services make sure you frame a good sentence related to those services and put that in the.
+
+230
+1121.92 --> 1123.92
+Resume.
+
+231
+1123.92 --> 1130.92
+Then you can mention the point about collaboration which is very important so.
+
+232
+1130.92 --> 1135.92
+Developer and DevOps engineer collaboration is very important so.
+
+233
+1135.92 --> 1145.92
+I usually add a point to the resume where introduced version control best practices with get improving code collaboration and traceability.
+
+234
+1145.92 --> 1155.92
+So basically you have helped your organization with like you can say helped teams with branching.
+
+235
+1155.92 --> 1160.92
+Strategy although we did not cover branching strategy in this project.
+
+236
+1160.92 --> 1171.92
+You can go to the YouTube channel and you can watch the videos on branching strategy which we have on the channel help teams with branching strategy and.
+
+237
+1171.92 --> 1178.92
+Web hook configuration just as an example you can add any points related to GitHub.
+
+238
+1178.92 --> 1184.92
+What I'm trying to do is I'm trying to cover all the important points that the recruiters love.
+
+239
+1184.92 --> 1190.92
+So I covered CI CD I covered kids I covered Docker Terraform and AWS.
+
+240
+1190.92 --> 1196.92
+Now let's try to add more points about the same topic right.
+
+241
+1196.92 --> 1204.92
+So I just have one point related to Kubernetes so I can add few more points where.
+
+242
+1204.92 --> 1207.92
+Helped in.
+
+243
+1207.92 --> 1213.92
+Educating the junior DevOps engineers.
+
+244
+1213.92 --> 1220.92
+Or other development teams.
+
+245
+1220.92 --> 1225.92
+In on boarding.
+
+246
+1225.92 --> 1235.92
+Kubernetes by performing proof of concepts so here interviewer will definitely ask you what proof of concept did you perform.
+
+247
+1235.92 --> 1244.92
+You can exactly explain what we have done in this project right from creating EKS cluster using Terraform to.
+
+248
+1244.92 --> 1251.92
+Understanding the difference between load balancer service type you can say I did a proof of concept to understand.
+
+249
+1251.92 --> 1258.92
+What are the drawbacks of using load balancer service type and how to overcome those drawbacks using Ingress.
+
+250
+1258.92 --> 1263.92
+And then I did a proof of concept evaluating different Ingress controllers.
+
+251
+1263.92 --> 1271.92
+Finally I came up with the ALB Ingress controller which seemed perfect because we are already on AWS.
+
+252
+1271.92 --> 1278.92
+You can say something like that always important to add points related to knowledge sharing.
+
+253
+1278.92 --> 1288.92
+Because it will make you sound like a team player that's why you can say lead knowledge sharing sessions on CI CD and automation.
+
+254
+1288.92 --> 1294.92
+Empowering the teammates or team members to take ownership of their workflows.
+
+255
+1294.92 --> 1302.92
+This is a quite generic line that anybody can have and this is to just show that you are a team player.
+
+256
+1302.92 --> 1317.92
+Also one of the major things people usually look at from experienced internet is critical issues or customer obsession.
+
+257
+1317.92 --> 1324.92
+So this is a very popular thing that people look at that is your customer obsession.
+
+258
+1324.92 --> 1330.92
+How obsessed are with your customer and how quickly you resolve issues of your customers.
+
+259
+1330.92 --> 1340.92
+Whether you are working in a product based company or in a service based company you have customers and as DevOps engineers you directly or indirectly interact with them.
+
+260
+1340.92 --> 1353.92
+So you can just add a point where resolve critical production incidents promptly maintaining system availability and maximizing business impact.
+
+261
+1354.92 --> 1363.92
+We have observability zero to hero playlist on our channel where I explained about metrics, logging, tracing.
+
+262
+1363.92 --> 1375.92
+At least watch first two videos of observability playlist or you know you can instead just say that you have your inbuilt observability platform not the external ones like Prometheus.
+
+263
+1375.92 --> 1394.92
+And you have knowledge of that where you proactively track the incidents and one of the incident was you know the Kubernetes cluster was running out of resources and you promptly fix it addressing a very critical business impact.
+
+264
+1394.92 --> 1398.92
+So you can say something like that.
+
+265
+1398.92 --> 1412.92
+And also like I can add one more point which is related to Kubernetes or we can add one point related to AWS where a lot of companies are interested in cloud these days.
+
+266
+1412.92 --> 1431.92
+So you can say received an appreciation for resolving critical AWS VPC issues or if you are not confident with VPC you can just say resolve critical AWS issues with respect to load balancer or route 53 or hosted zones.
+
+267
+1431.92 --> 1433.92
+Whatever you learnt in this project.
+
+268
+1433.92 --> 1448.92
+So basically you should add the projects that are related at the points that are related to this project and along with that you should also add generic points which helps your profile become strong.
+
+269
+1448.92 --> 1477.92
+Now let's add few projects a few points related to the project for example experience integrating route 53 or experience working with route 53 and hosted zones where I have integrated or where I have
+
+270
+1477.92 --> 1497.92
+orchestrated route 53 and ALV integration for custom domain implementation in Kubernetes.
+
+271
+1497.92 --> 1525.92
+Okay and we did a lot related to Kubernetes Ingress so you can also add a point explaining mastered Kubernetes Ingress and implementation of Kubernetes Ingress for multiple micro services.
+
+272
+1525.92 --> 1531.92
+Okay so this resume is now covering or addressing the most important points.
+
+273
+1531.92 --> 1546.92
+If somebody comes here and let's say if somebody search for Kubernetes so they will find a lot of points related to Kubernetes or if they search for AWS let's say or if they search for Terraform we can add one more point related to Terraform as well.
+
+274
+1546.92 --> 1574.92
+We did set up a Terraform remote backend and locking mechanism for the organization using AWS I am intensely writing AWS S3 because it helps a lot when recruiters looks for the keywords.
+
+275
+1574.92 --> 1579.92
+AWS S3 bucket and DynamoDB.
+
+276
+1582.92 --> 1587.92
+Okay and you can also add one more point where you mentioned
+
+277
+1587.92 --> 1614.92
+experience with Terraform remote state management for multiple development teams which we did in this project.
+
+278
+1614.92 --> 1629.92
+So I added good number of points related to Terraform good number of points related to Kubernetes AWS if you want you can keep adding more but make sure that are related to the project and you can explain during the interview.
+
+279
+1629.92 --> 1642.92
+Now I will also explain how to explain about this project during your interviews don't worry about that that will be covered in the next section right now we are focused on preparing the resume.
+
+280
+1642.92 --> 1667.92
+Okay so this is about the current organization similarly you should also update the second organization so we will just copy this from here and let's just paste it where you can put your second company assume you work for Walmart.
+
+281
+1667.92 --> 1679.92
+Okay and you worked as a non-IT engineer let's say and this was from 2020 to 2022.
+
+282
+1679.92 --> 1703.92
+Okay although you worked as non-IT engineer what you can do is you can add few points related to non-IT at the same time you can add few points where you learn DevOps or you started gaining interest on DevOps so that you can explain why did you transition from non-IT to DevOps.
+
+283
+1703.92 --> 1720.92
+Right so these two years let's say you are a developer you can say you worked on development related activities while working on DevOps you started looking at DevOps and you felt it is very interesting that's why in the next company you transitioned as a DevOps engineer.
+
+284
+1720.92 --> 1745.92
+So let me add some points so that you understand so assume you are a developer because if you are a non-IT engineer that will be too technical let's say you are a non-IT engineer who is working as a sales expert so that will be too technical for other people so we will understand from a developer point of view.
+
+285
+1745.92 --> 1757.92
+So let me copy one point and paste it here just I am trying to format the file accordingly.
+
+286
+1757.92 --> 1781.92
+Okay so now if you are a developer you can say experience with Spring Boot framework for developing Java based microservices just as an example.
+
+287
+1781.92 --> 1802.92
+Okay assume you are a Java developer and you are working on Spring Boot framework for developing Java based microservices or if you are a QA engineer just say experience testing Java microservices based on Spring Boot.
+
+288
+1802.92 --> 1821.92
+Okay just change the point accordingly because the stress is not on this particular point the stress is to just add few points related to your past experience if you are non-IT engineer just write one point related to non-IT or two three points and then we will add points related to DevOps itself.
+
+289
+1821.92 --> 1844.92
+And that will not be too technical I will show you how to write that okay and you can say experience with developing monolithic applications or you can say experience working with
+
+290
+1844.92 --> 1860.92
+multiple programming languages such as Java, Python and NodeJS.
+
+291
+1860.92 --> 1885.92
+Okay you can update the point accordingly now let's add the point related to DevOps where you can explain the interviewer that see initially my experience was on development but while working on it I learnt that there is a scripting language called Ansible or there is a configuration management tool called Ansible.
+
+292
+1885.92 --> 1902.92
+And there I have written Ansible YAML scripts to configure the remote servers which is quite believable that initially you are a developer or QA engineer then you explored Ansible where you learnt about Ansible for configuration management.
+
+293
+1902.92 --> 1918.92
+Then you can also say for example one more point related to Ansible because we did not cover that in the previous section infrastructure patch management for all unique servers using Ansible very much believable.
+
+294
+1918.92 --> 1938.92
+You can just say using Ansible you patched a HTTPD service or using Ansible you deployed some mandatory files onto the Linux systems or upgraded version of some packages which is very straightforward not even 30-40 lines of Ansible YAML.
+
+295
+1938.92 --> 1965.92
+Also you can say developed some simple shell scripts this is where your interest into DevOps started that's why I am not writing complicated things I am just writing small things like developed shell script for automation of node check, CPU and you can also say during that time I was not aware of observability when I transitioned into DevOps engineer role there I learnt about observability.
+
+296
+1965.92 --> 1978.92
+Even if you are non-IT engineer you can say these points are very much believable as a non-IT engineer you know starting with Ansible starting with shell script is something that your recruiters will believe.
+
+297
+1978.92 --> 1992.92
+Okay so this person started as non-IT engineer worked in sales or worked in support and then he came to know about Ansible he did something with Ansible then with shell scripting and things like that.
+
+298
+1993.92 --> 2006.92
+Okay then also you can add points related to continuous integration and if you want one more point where you talk about collaboration with other developers that's it.
+
+299
+2006.92 --> 2019.92
+Okay simple points like this where you can confidently explain your experience in the previous background and how you transitioned started transitioning into DevOps.
+
+300
+2020.92 --> 2036.92
+Now this is fairly good about your work experience even if you have let's say 8-9 years experience what is the only thing that will change just you will add one more section right or you might have worked for one more company.
+
+301
+2036.92 --> 2045.92
+So two companies you might show as DevOps engineer and one company you might show as a developer maybe or non-IT engineer.
+
+302
+2046.92 --> 2070.92
+If you have very good education qualification you can also put a point related to education probably you know if you just have BTEC as your highest level of qualification just add one point otherwise let's say you went to IITs or IIMs or any reputed college you can also put that because that adds a lot of value.
+
+303
+2070.92 --> 2088.92
+Now personally towards the end I prefer adding the highlights so lot of people put languages and all that's not of that important so add highlights here where some of your highlights can be.
+
+304
+2088.92 --> 2100.92
+For example you can say always write about the appreciation received star of the month award every company has such things.
+
+305
+2100.92 --> 2120.92
+You can say received star of the month award for implementing 20% cost reduction using Terraform and Kubernetes.
+
+306
+2120.92 --> 2142.92
+It doesn't have to be cost all the time it can also be reduction in the time improvement in the efficiency of the processes it can be anything like you can say received star of the month award for improving the efficiency of infrastructure and container management using Terraform and Kubernetes.
+
+307
+2142.92 --> 2170.92
+And then you can say won hackathon something like that or if you want to keep it focused to DevOps you can say participated and presented at various local meetups for sharing data.
+
+308
+2172.92 --> 2178.92
+Knowledge to the community or learning things from the community.
+
+309
+2178.92 --> 2201.92
+This is not 100% well phrased but what I am trying to show you is how you can add the points participated and presented at various local meetups for sharing knowledge to the community for sharing and learning knowledge.
+
+310
+2201.92 --> 2222.92
+And you can add any other highlight like if you have a certification so you can just say certified Kubernetes administrator and some people also put the number like the unique number that you get or let's say you have any other certification you can add those points.
+
+311
+2222.92 --> 2234.92
+So typically your resume is done in two pages if you have a lot of experience you can go till three pages or you can just reduce the font size and stick it to two pages itself.
+
+312
+2234.92 --> 2242.92
+It's up to you but do not go beyond two pages is my suggestion or at least three pages if you have a lot of experience.
+
+313
+2242.92 --> 2266.92
+Now this resume I am 100% sure this will perform very good in terms of ATS and whether it performs with ATS or not but it will do very good in terms of your Naukri and LinkedIn profiles or any job portal if you upload this resume because it has all the keywords that people look for.
+
+314
+2267.92 --> 2285.92
+And that is what is good thing about the resume. Now if you want to prepare your let's say LinkedIn profile what you can do you can copy the same points in your LinkedIn when you provide your job details within the company about section of your LinkedIn or what did you do?
+
+315
+2285.92 --> 2299.92
+LinkedIn asks you in that company just copy paste these points. So if you prepare a good resume half of your job for LinkedIn optimization and Naukri optimization is already done.
+
+316
+2299.92 --> 2319.92
+I hope you enjoyed this experienced DevOps engineer resume. I will also upload this like you can find this in the resources section of the Udemy lecture with the name experienced DevOps resume.
+
+317
+2319.92 --> 2338.92
+You can add more points but my intention was to show you how to prepare the experienced DevOps resume. This format will do good for you. In the next lecture we will see how to prepare fresher DevOps resume. If you are interested watch the next lecture.
+

@@ -1,0 +1,392 @@
+1
+0.00 --> 9.20
+Hello everyone, welcome to section 8. In this section we will use infrastructure as code
+
+2
+9.20 --> 18.40
+with all the best practices to create EKS cluster in AWS and that is also within a virtual
+
+3
+18.40 --> 26.70
+private cloud. Now the question is why do we need to use infrastructure as cloud and
+
+4
+26.70 --> 31.74
+what are the prerequisites that is what is the minimum setup that you need to get started
+
+5
+31.74 --> 39.94
+with this section. So infrastructure as code has become a very popular thing in the recent
+
+6
+39.94 --> 47.52
+times because previously infrastructure was handled mostly through the user interface
+
+7
+47.52 --> 54.74
+or through the command line interface but mostly it was user interface that is if
+
+8
+54.74 --> 62.74
+you take AWS for example. So you can create EC2 instance on AWS through the user interface
+
+9
+62.74 --> 70.10
+as well. Just click 4 to 5 buttons and you have the EC2 instance. But imagine when you
+
+10
+70.10 --> 77.22
+are working in an organization and you get hundreds of requests to create EC2 instances
+
+11
+77.22 --> 84.58
+probably throughout the year you might get thousands of requests as well. Now if you
+
+12
+84.58 --> 91.54
+are doing this thing through the user interface so you will execute the same thing that
+
+13
+91.54 --> 98.26
+is you will log into the AWS account you will click on these 5 buttons you will do
+
+14
+98.26 --> 101.98
+the same thing for thousand times maybe it will take you know every time you
+
+15
+101.98 --> 108.66
+try to do it it will take some 2 to 3 minutes which is still fair enough but
+
+16
+108.66 --> 119.06
+what if instead of EC2 instance someone asks you to create a VPC and all the components of
+
+17
+119.06 --> 129.38
+VPC for best practices things like subnet, routes, route tables, internet gateway and along
+
+18
+129.38 --> 137.22
+with that if they ask you to install elastic Kubernetes cluster. Now if you try to do this
+
+19
+137.22 --> 145.30
+manually through the AWS account that is user interface you will take one hour to do it.
+
+20
+146.66 --> 152.90
+Now considering all the best practices right EKS also takes the time to come up and you know
+
+21
+152.90 --> 157.38
+you create VPC all the components probably you might take one hour to create this.
+
+22
+158.50 --> 164.26
+If you do through the user interface and if you get 100 similar requests over the period
+
+23
+164.26 --> 171.86
+of 3 months let's say so you are actually spending 100 hours and every time you do
+
+24
+171.86 --> 177.70
+you are reinventing the wheel or you write these steps in a document you look at the
+
+25
+177.70 --> 185.14
+document and do these things every single time. Now this is where infrastructure as code
+
+26
+185.22 --> 194.10
+became very popular because this allows to write your infrastructure as code.
+
+27
+195.54 --> 202.90
+Just like how you write code for your application just like how you write some scripts IAC is a
+
+28
+202.90 --> 210.02
+concept where you write the infrastructure as code. There are various tools in this space
+
+29
+210.02 --> 219.54
+for example almost every cloud provider has their own thing AWS has CFT, Azure has
+
+30
+220.82 --> 229.30
+ARM templates right and Google cloud has their own templating similarly every cloud has their
+
+31
+229.30 --> 238.26
+own thing. Why people go for Terraform? One of the primary reason is that Terraform is
+
+32
+238.26 --> 244.82
+vendor neutral that is with one Terraform you can automate infrastructure on AWS,
+
+33
+244.82 --> 251.22
+you can automate infrastructure on Azure, you can automate infrastructure on Google cloud platform
+
+34
+251.22 --> 257.30
+and the best thing is that you don't have to learn Terraform for these cloud providers
+
+35
+257.86 --> 263.14
+you just need to learn Terraform once no matter tomorrow there is a new cloud called
+
+36
+263.14 --> 271.70
+Abhishek you will still write the same Terraform hcl files which is hashicorp language
+
+37
+271.70 --> 276.98
+right so you will still write the same thing only things that will change are the place
+
+38
+276.98 --> 285.06
+holders right in Terraform we use resources which we will take a look in the next sections
+
+39
+285.06 --> 291.54
+so the hcl files will be 90 percentage same only thing that will change with the
+
+40
+291.54 --> 297.54
+cloud providers is the resource names which we will come to know if we go to their documentation
+
+41
+298.10 --> 304.10
+Terraform also provides very good documentation so that's why it became a popular choice
+
+42
+304.74 --> 310.26
+because this is a world of hybrid cloud some companies might use AWS some companies might use
+
+43
+310.26 --> 315.62
+AWS plus Azure and even within Azure you know you have
+
+44
+315.62 --> 324.90
+Azure's own templates Azure has bicep which is another way AWS has multiple ways of doing
+
+45
+324.90 --> 332.34
+CFT or it can be CDK or it can be the AWS CLI instead of learning all of these things
+
+46
+332.34 --> 340.18
+you can just learn one single platform that is Terraform now the question is Abhishek for this
+
+47
+340.18 --> 348.90
+particular section what are the prerequisites as I told you in the last section at the end
+
+48
+348.90 --> 358.34
+of last section what we are going to do is within AWS we are going to create a virtual
+
+49
+358.34 --> 364.42
+private cloud right again if you want to know what is virtual private cloud what are the
+
+50
+364.50 --> 372.02
+different components we have AWS zero to hero series and in that series there is a wonderful
+
+51
+372.02 --> 379.46
+video on VPC I will put the link in the description you will really love it but because
+
+52
+379.46 --> 385.54
+this is a project video let's focus on the project rather than going in depth of every
+
+53
+385.54 --> 395.38
+topic so we will create a VPC and within this VPC it will have all the components of VPC
+
+54
+396.66 --> 400.82
+there will be EKS cluster which we are going to create
+
+55
+403.06 --> 410.26
+so for this to create VPC to create EKS cluster to set up connection with AWS
+
+56
+410.26 --> 414.10
+you need some things that you need to set up before you get started
+
+57
+415.22 --> 422.58
+first thing the very first thing is we will write this entire code in visual studio
+
+58
+422.58 --> 428.98
+code so you should have VS code installed you might be using windows you might be
+
+59
+428.98 --> 435.06
+using Linux or Mac it is very simple to download VS code but Abhishek till now we
+
+60
+435.06 --> 445.38
+are using EC2 instance right so won't we continue to use VS code sorry EC2 instance
+
+61
+446.10 --> 451.86
+right till now we are using this EC2 instance right for containerization and going ahead also
+
+62
+451.86 --> 461.38
+we'll use it the thing is on the AWS EC2 instance you cannot actually open the visual
+
+63
+461.38 --> 466.74
+studio code because it does not have the graphical user interface unless you spin up
+
+64
+466.74 --> 474.90
+AWS windows virtual machine so you will end up writing Terraform files let's say main.tf
+
+65
+475.62 --> 480.90
+so you will not have the support of plugins you will every time you have to literally
+
+66
+480.90 --> 487.30
+write without auto completion so it is not a best practice go back write your code
+
+67
+487.38 --> 494.58
+the Terraform or the HCL files on your local machine and execute them once the resources are
+
+68
+494.58 --> 501.70
+created we will come back to this EC2 instance so this particular section we are not going to
+
+69
+501.70 --> 508.98
+do on the EC2 instance but we are going to do on our personal machines so first we should
+
+70
+508.98 --> 515.46
+have visual studio code installed once you install you will see something like this just
+
+71
+515.46 --> 521.86
+to show you so this is the visual studio code once you have it you should see this
+
+72
+522.74 --> 529.70
+second we will install plugins in visual studio code so just click on this button
+
+73
+529.70 --> 537.46
+and search for Terraform you will find bunch of things but go for HashiCorp Terraform
+
+74
+538.18 --> 545.06
+okay so this is the one just click on this and install this plugin why because it will
+
+75
+545.06 --> 551.14
+help you with syntax highlighting and auto completion of Terraform you can write the
+
+76
+551.14 --> 557.14
+code much better and then also make sure you have the yaml extension
+
+77
+559.22 --> 564.42
+so this yaml extension is provided by Red Hat make sure you are downloading the right one
+
+78
+565.78 --> 572.82
+why are we installing these plugins one is Terraform plugin provided by HashiCorp
+
+79
+573.38 --> 583.54
+and second is the yaml plugin provided by Red Hat because these plugins accelerate writing Terraform
+
+80
+583.54 --> 595.14
+files third the source code for Terraform that is I have already written this entire thing
+
+81
+595.14 --> 600.82
+and I put this in the documentation repository for now this is private but
+
+82
+601.38 --> 608.18
+by the time the course is live you will see this repository public this is not the source
+
+83
+608.18 --> 615.54
+code repository where you have open telemetry right open telemetry repository name is ultimate
+
+84
+615.54 --> 623.54
+DevOps project demo whereas this one is ultimate DevOps project AWS I might change this to docs
+
+85
+624.10 --> 632.90
+but you will find the link in the description and in this you will find the complete documentation
+
+86
+632.90 --> 638.42
+of this project whatever I am doing if you want to follow or in future you want to revise
+
+87
+638.42 --> 644.34
+you can use this documentation how to create easy to instance how to create AWS account
+
+88
+644.34 --> 651.22
+what did we do in the containerization every step by step okay so here you have a folder
+
+89
+651.22 --> 659.38
+called EKS install so the source for Terraform whatever we are going to do in section 8
+
+90
+659.38 --> 665.86
+is already available here so in case you are stuck somewhere or in case after watching the
+
+91
+665.86 --> 671.22
+video you are still not able to do it that's totally fine you can take a reference from
+
+92
+671.22 --> 680.18
+this repository however we will watch this section by section and we will try to write
+
+93
+680.18 --> 687.46
+that on our visual studio code but still you have the source code fourth and the most
+
+94
+687.46 --> 696.98
+important one is you should keep the Terraform official just go for Terraform docs
+
+95
+699.14 --> 705.22
+so this is official Terraform documentation just go with this right just keep it handy
+
+96
+705.22 --> 711.38
+because with this documentation we can actually write things much faster and you can also
+
+97
+711.38 --> 719.30
+understand things much better so this is the first lecture of infrastructure as code section
+
+98
+720.34 --> 726.02
+in the next lectures we will proceed with writing Terraform files
+

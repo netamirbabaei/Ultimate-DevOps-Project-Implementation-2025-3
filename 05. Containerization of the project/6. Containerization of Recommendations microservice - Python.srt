@@ -1,0 +1,548 @@
+1
+0.00 --> 7.84
+In the previous lectures, we learned containerization of Java and Go based microservices.
+
+2
+7.84 --> 14.58
+In this lecture, let's learn containerization of recommendation service which is written
+
+3
+14.58 --> 18.44
+in Python programming language.
+
+4
+18.44 --> 27.56
+So to do that, just like the previous lectures, start with your EC2 instance.
+
+5
+27.56 --> 31.60
+So make sure you are in the right directory.
+
+6
+31.60 --> 35.92
+So right now I am in ultimate DevOps project demo.
+
+7
+35.92 --> 39.52
+This is the root of my GitHub repository.
+
+8
+39.52 --> 49.10
+So I will switch to SRC and then I will switch to recommendation service.
+
+9
+49.10 --> 56.12
+After making sure I am in the right directory, now we will go back to the GitHub repository
+
+10
+56.12 --> 64.24
+to see if there are any instructions provided by the developer.
+
+11
+64.24 --> 70.30
+So okay, we will see here that where is the recommendation service.
+
+12
+70.30 --> 76.84
+So this is the recommendation service and this is the readme file.
+
+13
+76.84 --> 82.36
+There are no instructions provided by the developer this time and I intentionally picked
+
+14
+82.36 --> 88.76
+up this service because you know what to do when instructions are not provided by
+
+15
+88.76 --> 91.26
+the developer.
+
+16
+91.26 --> 98.02
+Of course, first thing is you can directly talk to the developer, ask developer, hey,
+
+17
+98.02 --> 104.84
+can you share the steps on how to build this application locally?
+
+18
+104.84 --> 110.60
+In the meanwhile, like while you write this email or while you try to get in touch
+
+19
+110.60 --> 116.92
+with the developer, you can also try to understand the code by yourself.
+
+20
+116.92 --> 122.16
+Typically for Python applications, it is very straightforward.
+
+21
+122.16 --> 124.08
+I'll try to explain.
+
+22
+124.08 --> 133.04
+So here if you look at the different files of this application, there is requirements.txt
+
+23
+133.04 --> 135.76
+which is very important for us.
+
+24
+135.76 --> 144.04
+Using Python requirements.txt is like pom.xml or go.mod in go where all the dependencies
+
+25
+144.04 --> 147.84
+for the application are defined.
+
+26
+147.84 --> 151.20
+So these are the dependencies that we should first download.
+
+27
+151.20 --> 155.32
+Okay, we understood that particular thing.
+
+28
+155.32 --> 161.52
+Then you have the recommendation server.py according to the naming convention.
+
+29
+161.52 --> 169.56
+I understood this is the main Python file of this program where the product recommendations
+
+30
+169.56 --> 170.56
+are provided.
+
+31
+170.56 --> 175.16
+Okay, then there is matrix.py which is for metrics.
+
+32
+175.16 --> 176.60
+I can ignore it.
+
+33
+176.60 --> 181.80
+This is for observability, logger.py again something that I can ignore.
+
+34
+181.80 --> 188.28
+This is the protocol of a related file and then we have the readme file.
+
+35
+188.28 --> 189.28
+That's it.
+
+36
+190.28 --> 197.00
+We will delete the Docker file and let's see if we can actually write a Docker file for
+
+37
+197.00 --> 200.32
+this application.
+
+38
+200.32 --> 207.80
+So we will head here and let's do rm-rf Docker file.
+
+39
+207.80 --> 212.48
+Don't worry, I'm just deleting it from my local.
+
+40
+212.48 --> 217.52
+In case you are stuck anywhere, you always have this GitHub repository where you can
+
+41
+217.52 --> 225.36
+go and look for the Docker files or anything that you need related to the source code.
+
+42
+225.36 --> 234.92
+Okay, now that it is deleted, let's start writing the Docker file.
+
+43
+234.92 --> 242.94
+Just like every time we will define a from statement where we will pull the base image.
+
+44
+242.94 --> 249.90
+So let's pull a base image which is Python 3.12.
+
+45
+249.90 --> 255.98
+I'm just assuming this program works with 3.12 because you need to get this information
+
+46
+255.98 --> 258.02
+from the developer.
+
+47
+258.02 --> 263.98
+Usually Python applications are backward compatible, so they should be executable.
+
+48
+263.98 --> 272.26
+So we will use 3.12 and let's use a slim image that is available on Docker Hub
+
+49
+272.34 --> 275.02
+which is bookworm.
+
+50
+275.02 --> 279.74
+If you're wondering how did I get this, just go to Docker Hub and search for Python
+
+51
+279.74 --> 281.14
+3.12.
+
+52
+281.14 --> 283.54
+You will find various base images.
+
+53
+283.54 --> 287.90
+You can pick up one that you trust.
+
+54
+287.90 --> 290.62
+And let's call this as base.
+
+55
+290.62 --> 293.62
+Perfect.
+
+56
+293.62 --> 303.30
+Now what we will do is we will start with installing the dependencies in Python.
+
+57
+303.30 --> 308.26
+Or first let's define the work directory just like every time.
+
+58
+308.26 --> 321.50
+Work directory is user src app and in Python, like I told you, the file that
+
+59
+321.50 --> 326.38
+is holding the dependencies is requirements.txt.
+
+60
+326.38 --> 341.30
+So let's say copy requirements.txt to the Docker file.
+
+61
+341.30 --> 344.90
+And then how do we execute it?
+
+62
+344.90 --> 358.06
+So for that, we will use pip install-r requirements.txt.
+
+63
+358.06 --> 364.98
+But you know, if you already worked with Python applications before, you first need
+
+64
+364.98 --> 370.42
+to upgrade the pip before you, like for the very first time, even if you're installing
+
+65
+371.42 --> 378.14
+You will run a command called pip install hyphen hyphen upgrade pip.
+
+66
+378.14 --> 380.66
+So it's better to have this.
+
+67
+380.66 --> 381.86
+Okay.
+
+68
+381.86 --> 384.34
+I think even without this, it would work.
+
+69
+384.34 --> 388.74
+But just as a good practice, I am adding it.
+
+70
+388.74 --> 391.98
+So now all the dependencies will be installed.
+
+71
+391.98 --> 396.50
+And the next step is to execute this program.
+
+72
+396.50 --> 399.94
+How will we execute the program in Python?
+
+73
+399.94 --> 408.50
+You can just define the, I mean, to execute the program, the command is Python followed
+
+74
+408.50 --> 416.70
+by the name of the file, which is recommendation underscore server dot py.
+
+75
+416.70 --> 423.66
+So what I'll do is I'll just put this in entry point.
+
+76
+423.66 --> 430.30
+At this point, I'm not going with multi-stage Docker build because I want to understand
+
+77
+430.30 --> 433.50
+if this actually works.
+
+78
+433.50 --> 443.14
+So let's so this is a command Python recommendation server dot py.
+
+79
+443.14 --> 450.34
+So what I did till now, I use this base image and I choose a working directory.
+
+80
+450.34 --> 452.78
+I copied the requirements.txt.
+
+81
+452.78 --> 459.74
+I downloaded the dependencies using requirements.txt and I just executed this file.
+
+82
+459.74 --> 469.98
+However, I missed one step where we copy the source code that is copy dot space dot.
+
+83
+469.98 --> 472.38
+In Python, you don't have to create the binary.
+
+84
+472.38 --> 474.94
+You can directly execute the program.
+
+85
+474.94 --> 480.14
+That's why within the entry point, I just provided Python recommendation server dot
+
+86
+480.98 --> 485.66
+py, which is the command to execute the Python program.
+
+87
+485.66 --> 498.62
+Okay, let's save this file and let's do Docker build hyphen t Abhishek fi recommendation
+
+88
+498.62 --> 505.42
+service colon t1 and the location of the Docker file.
+
+89
+505.42 --> 509.82
+Okay, so the base image is downloaded.
+
+90
+510.46 --> 512.94
+It switched to the working directory.
+
+91
+512.94 --> 521.14
+Now it is trying to see if there is pip in that image and it is trying to upgrade
+
+92
+521.14 --> 523.14
+pip.
+
+93
+523.14 --> 525.78
+Cool.
+
+94
+525.78 --> 530.38
+So it is trying to upgrade pip, which is good.
+
+95
+530.38 --> 534.94
+And the next step would be to download the dependencies using pip.
+
+96
+534.94 --> 539.06
+If this succeeds, okay, that went well.
+
+97
+539.06 --> 542.98
+Now pip install hyphen R requirements dot txt.
+
+98
+542.98 --> 547.22
+This is also working.
+
+99
+547.22 --> 553.86
+And once the dependencies are downloaded, the final step is just to execute this Python
+
+100
+553.86 --> 558.10
+file recommendation underscore server dot py.
+
+101
+558.10 --> 564.78
+Now I could have updated the documentation here, but with the only intention that
+
+102
+564.82 --> 569.82
+there are also cases where developers might not provide you the documentation.
+
+103
+569.82 --> 576.46
+So if you have experience writing Docker files before, with that experience, you
+
+104
+576.46 --> 581.10
+can actually write the Docker files, right?
+
+105
+581.10 --> 588.18
+Especially if the programming languages are like Python, Go or even Java, the
+
+106
+588.18 --> 593.38
+commands keep repeating within the Docker file, the steps in the Docker file keep
+
+107
+593.38 --> 596.94
+repeating so that you don't have to worry a lot.
+
+108
+596.94 --> 600.98
+All that you need to do is you first understand the program, where is the
+
+109
+600.98 --> 606.46
+requirements dot txt, which is the main file, and just run that file in the
+
+110
+606.46 --> 608.94
+entry point.
+
+111
+608.94 --> 621.78
+Now, let's see if I just do LS Docker run Abhishek F5 slash
+
+112
+621.78 --> 626.18
+recommendation service column V1.
+
+113
+626.18 --> 627.86
+So this is what we provided.
+
+114
+627.86 --> 632.34
+Let's see if the container runs successfully.
+
+115
+632.34 --> 634.54
+So the application is running fine.
+
+116
+634.54 --> 640.06
+It says hotel service name is not defined, which is an environment variable.
+
+117
+640.06 --> 644.98
+That is totally fine when we deploy this application on Kubernetes or
+
+118
+644.98 --> 650.38
+whenever somebody runs this container, they can pass this environment variable
+
+119
+650.38 --> 654.82
+or they can update the environment variable and pass what is hotel service
+
+120
+654.82 --> 659.22
+name, which is completely out of context of this application.
+
+121
+659.22 --> 663.90
+Hotel is open telemetry because we are using their demo application.
+
+122
+663.90 --> 667.54
+So environment variable is missing.
+
+123
+667.54 --> 671.98
+When we run this using Docker compose, this will be fixed automatically
+
+124
+671.98 --> 677.06
+because we are going to pass this environment variable.
+
+125
+677.06 --> 683.86
+So for this lecture, we actually containerized even developer did not
+
+126
+683.86 --> 689.58
+provide us the required information, but still we were able to containerize it
+
+127
+689.58 --> 695.62
+because of our experience with containerizing previous applications.
+
+128
+695.62 --> 701.34
+So that's why if you come across Python, Go or Java applications,
+
+129
+701.34 --> 703.86
+it is very easy to containerize them.
+
+130
+703.86 --> 709.26
+In fact, other programming languages as well, because most of the commands,
+
+131
+709.26 --> 713.70
+most of the steps in the Docker file keep repeating.
+
+132
+713.70 --> 718.94
+Now you learned how to containerize a Java application using Gradle,
+
+133
+718.94 --> 721.78
+a Python application, a Go application.
+
+134
+721.78 --> 725.70
+Next time when you come across these programming languages,
+
+135
+725.70 --> 728.74
+you will find containerizing very simple.
+
+136
+728.74 --> 730.78
+So that is all for this lecture.
+
+137
+730.78 --> 732.70
+See you all in the next one.
+

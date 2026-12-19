@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00.360 --> 00:09.080
+So in the previous lecture, we learned how to build Java based microservice, in our case the add microservice
+
+00:09.440 --> 00:10.040
+locally.
+
+00:10.480 --> 00:13.600
+Now it's time to start writing the Docker file.
+
+00:14.560 --> 00:21.280
+I already deleted the docker file, which is provided by the project, so that we can write it from
+
+00:21.280 --> 00:21.920
+the scratch.
+
+00:23.240 --> 00:26.440
+Let's create this file called vim docker file.
+
+00:27.640 --> 00:33.000
+At any point, if you are stuck or if you don't understand this docker file, you need help.
+
+00:33.480 --> 00:34.120
+Don't worry.
+
+00:34.840 --> 00:40.960
+In the GitHub repository, docker file is already available and you can take the reference of it.
+
+00:41.240 --> 00:45.000
+But please make sure what I'm writing in the docker file.
+
+00:47.240 --> 00:51.960
+So we always start with from where we will use the base image.
+
+00:53.600 --> 01:00.320
+In this case the base image that we want to use is eclipse hyphen.
+
+01:02.650 --> 01:12.930
+Turin, and we will use the same version of JDK which we used locally, that is 21 hyphen JDK.
+
+01:12.970 --> 01:16.690
+There is no rocket science in this particular image.
+
+01:17.010 --> 01:21.290
+This is just a image from Docker Hub which is quite popular.
+
+01:21.330 --> 01:22.890
+JDK base image.
+
+01:23.970 --> 01:30.770
+Let's call this image as builder because we are going to do a multi-stage docker build.
+
+01:33.610 --> 01:36.050
+As always, let's define the work directory.
+
+01:36.810 --> 01:43.850
+There is no problem if you don't define the work directory, but it is always a best practice to choose
+
+01:44.130 --> 01:49.650
+work directory where all the commands in the docker file are going to execute.
+
+01:50.450 --> 01:57.570
+So what you are typically doing here, you are saying that this is the directory where the next instructions
+
+01:57.570 --> 01:59.610
+in the docker file are going to be
+
+02:03.060 --> 02:11.500
+So we will start with first copying all the Gradle related files, and we will download the dependencies.
+
+02:12.220 --> 02:21.540
+When we build this program locally, we just ran the dot slash gradle wrapper and installed dist.
+
+02:21.540 --> 02:28.780
+But when we do in the docker file, even you might have seen in the previous video, what we will do
+
+02:28.900 --> 02:37.900
+is we will first copy the dependency related files or the build related files, and we will download
+
+02:37.900 --> 02:39.260
+the dependencies.
+
+02:39.260 --> 02:48.900
+That is in this case, if we go back to the ad microservice, you will find a bunch of Gradle related
+
+02:48.900 --> 02:49.420
+files.
+
+02:50.180 --> 02:51.820
+For example the Gradle wrapper.
+
+02:52.140 --> 02:55.980
+You will find this Gradle w file.
+
+02:56.140 --> 02:58.780
+This is the Gradle folder and this is the Gradle wrapper.
+
+02:59.100 --> 03:01.460
+You will find the settings dot gradle file.
+
+03:02.150 --> 03:08.230
+We will take all of these files first and we will run the Gradle download command.
+
+03:09.550 --> 03:15.110
+This is typically to first download all the dependencies and then to perform the build process.
+
+03:15.590 --> 03:18.870
+Of course you can do both at a time even in the docker file.
+
+03:19.110 --> 03:25.390
+But it is a good practice that we first download the dependencies.
+
+03:26.790 --> 03:38.910
+So Gradle wrapper settings dot gradle build dot gradle which has the build configuration.
+
+03:39.550 --> 03:44.630
+So let's copy this to the user src app directory.
+
+03:44.750 --> 03:46.790
+So that's why I mentioned as dot.
+
+03:47.670 --> 03:50.910
+And finally let's also copy this Gradle folder.
+
+03:51.630 --> 03:56.910
+So I will just say dot slash gradle two dot slash Gradle.
+
+03:58.390 --> 04:05.640
+So I'm following the same standard which is present in the local or in the repository.
+
+04:05.920 --> 04:09.440
+I'm copying that to the Docker image with the same file names.
+
+04:11.520 --> 04:17.040
+Now let's run the Gradle wrapper to download the dependencies.
+
+04:17.920 --> 04:31.160
+As I told you, first we should grant the permissions mod plus x dot slash Gradle wrapper and we will
+
+04:31.160 --> 04:41.160
+just run the Gradle wrapper and dot slash Gradle wrapper download repos.
+
+04:41.920 --> 04:45.920
+So this is one command which we added additionally to the docker file.
+
+04:46.360 --> 04:55.080
+As I told you, instead of doing in one simple step, what we are trying to do is we will first download
+
+04:55.080 --> 05:02.440
+the dependencies as step one and as step two, we will proceed with the build process.
+
+05:03.520 --> 05:07.080
+This is going to greatly help us in terms of caching as well.
+
+05:07.400 --> 05:12.520
+Every time you run a Docker image, multiple layers are created.
+
+05:12.520 --> 05:15.560
+So we are separating the layers where one.
+
+05:16.320 --> 05:18.680
+The first step is to download the dependencies.
+
+05:18.920 --> 05:25.400
+Second step is to build the complete Gradle project or the Java project.
+
+05:26.520 --> 05:29.400
+Okay, let's copy the rest of the files.
+
+05:30.160 --> 05:32.560
+Copy dot to dot.
+
+05:33.120 --> 05:33.440
+Right.
+
+05:33.480 --> 05:38.680
+That means copy everything that you see here in the source code.
+
+05:41.560 --> 05:45.240
+Everything in the source code to the folder here.
+
+05:47.600 --> 05:54.560
+One thing that we also need to do is if you look at the instruction that is provided by the developer
+
+05:54.560 --> 05:56.280
+locally, we ran this command.
+
+05:56.280 --> 06:01.120
+But the better way to run the command is by passing the proto file.
+
+06:02.000 --> 06:03.530
+But where is this proto file?
+
+06:04.090 --> 06:04.410
+Right.
+
+06:04.450 --> 06:05.970
+We are passing the proto file.
+
+06:05.970 --> 06:07.450
+But where exactly is it?
+
+06:08.890 --> 06:13.650
+If you scout through the code, you will find a folder which is protobuf.
+
+06:14.210 --> 06:17.650
+And within the protobuf you have the demo dot proto file.
+
+06:18.570 --> 06:23.690
+And because I also have experience in development I know what is PBE.
+
+06:23.730 --> 06:25.210
+Otherwise you can check with the developer.
+
+06:25.250 --> 06:26.810
+Where is the proto file?
+
+06:27.490 --> 06:30.490
+So PB demo dot proto is available here.
+
+06:30.810 --> 06:37.530
+We need to copy this demo dot proto and modify the name as dot slash, proto or proto.
+
+06:38.330 --> 06:41.130
+For that, just say copy.
+
+06:42.810 --> 06:42.970
+What?
+
+06:42.970 --> 06:46.490
+We are copying everything within the PB directory.
+
+06:47.610 --> 06:53.930
+There is only one file within the PB directory, so we will just copy that file with the name proto.
+
+06:54.890 --> 06:56.810
+So for copy there are two arguments.
+
+06:57.050 --> 07:01.570
+One is your local and one is within the docker file.
+
+07:01.570 --> 07:06.020
+So The PB folder within your local is copied.
+
+07:06.260 --> 07:10.340
+There is only one file in it and it is named as dot proto.
+
+07:10.980 --> 07:16.220
+So we replaced demo dot proto file as proto.
+
+07:17.700 --> 07:25.020
+Once again, let's make sure enough permissions are available before.
+
+07:25.220 --> 07:28.740
+Every time before we execute Gradle wrapper, you know.
+
+07:28.780 --> 07:30.620
+Otherwise there are chances.
+
+07:30.940 --> 07:34.140
+If the permissions does not exist, it might fail.
+
+07:34.460 --> 07:36.540
+So we will grant the permission.
+
+07:36.540 --> 07:40.900
+And now we will run the command that is provided by the developer.
+
+07:42.940 --> 07:50.060
+Instead of running this I'm just running this command which is a complete command with proto or the
+
+07:50.060 --> 07:51.060
+Protocol Buffers.
+
+07:53.500 --> 08:00.540
+At this point, we can actually conclude our Dockerfile by defining entry point.
+
+08:00.540 --> 08:11.110
+So we can just define entry point and say, right this we can just add this particular thing and we
+
+08:11.110 --> 08:17.790
+can say we are done or we are actually good with the Docker file.
+
+08:18.230 --> 08:28.910
+However, we will not do it because we want to build a multi-stage Docker build as a DevSecOps practice
+
+08:29.030 --> 08:31.670
+or as the best practice.
+
+08:31.670 --> 08:39.190
+We need to define multi-stage docker build, where we will take the binary or the code that is built
+
+08:39.190 --> 08:44.590
+in the previous step, and copy that to the multi-stage build or the final stage.
+
+08:45.230 --> 08:51.070
+The advantage that we get is we will not have all of these dependencies which we downloaded in the previous
+
+08:51.070 --> 08:51.470
+stage.
+
+08:52.110 --> 08:53.950
+So the image becomes light.
+
+08:54.310 --> 08:58.430
+As the image becomes light, there are less chances of vulnerabilities.
+
+08:59.430 --> 09:04.640
+If you want to understand more about this, you can go to my Docker zero to hero series.
+
+09:04.960 --> 09:11.600
+There is a dedicated video on multi-stage Docker builds, which is a 30 minute video where I showed
+
+09:11.600 --> 09:16.640
+how to reduce the image by 800% using Distroless images.
+
+09:18.880 --> 09:22.400
+Okay, so let's go back to the terminal.
+
+09:24.680 --> 09:35.000
+From here we cannot use alpine as we used in the previous lecture, because in the previous lecture
+
+09:35.200 --> 09:37.800
+we were dealing with go.
+
+09:37.800 --> 09:46.680
+And go is a very special case where when you build a go binary, let's say in the previous stage we
+
+09:46.680 --> 09:47.920
+built a go binary.
+
+09:48.360 --> 09:52.480
+You can use alpine image and you can write a copy command.
+
+09:52.520 --> 09:54.080
+Copy hyphen.
+
+09:54.120 --> 09:58.880
+Hyphen from is equals to builder and just copy.
+
+09:59.080 --> 10:02.400
+Let's say the go binary name is x y, z.
+
+10:03.160 --> 10:11.570
+So you can copy x, y, z to this location and you can execute this x, y, z even though go is not
+
+10:11.610 --> 10:13.210
+installed in this step.
+
+10:13.770 --> 10:16.450
+Whereas with Java you cannot do that.
+
+10:17.290 --> 10:25.570
+If you want to execute a Java Jar file, or if you want to execute a Java war file, you need to have
+
+10:25.610 --> 10:26.650
+Java runtime.
+
+10:27.970 --> 10:29.450
+Why it is different with go.
+
+10:29.490 --> 10:40.450
+Because this concept is called as self contained binaries where the binary of go is actually self contained.
+
+10:40.890 --> 10:51.050
+That means you can take the go binary or the go executable and run it on the machine, even where go
+
+10:51.050 --> 10:52.250
+is not installed.
+
+10:52.810 --> 10:57.850
+You can take that binary to a new laptop and actually run it and it gets executed.
+
+10:58.010 --> 11:00.810
+Because go binaries or self contained binaries.
+
+11:01.370 --> 11:06.780
+That's why be used you know from alpine, which is a very lightweight image.
+
+11:07.660 --> 11:14.140
+If we want to use the same image in the next step, we need to install j r e.
+
+11:14.540 --> 11:23.300
+That is, we need to use the run command and install j using APT or anything, or using curl to avoid
+
+11:23.300 --> 11:23.700
+that.
+
+11:23.740 --> 11:33.100
+What we will do is we will find a lightweight image which already has the JRE which is eclipse hyphen
+
+11:34.860 --> 11:35.460
+tamarin.
+
+11:36.060 --> 11:36.380
+Right.
+
+11:36.420 --> 11:40.540
+The same one eclipse hyphen tamarin.
+
+11:40.820 --> 11:50.020
+But this image does not have the JDK Java development kit, but it just has the Java runtime.
+
+11:50.020 --> 11:54.180
+So that makes this image lightweight when compared to the previous stage.
+
+11:54.740 --> 12:02.700
+In the previous stage we used JDK, which is a heavy image, and on that heavy image we also downloaded
+
+12:02.700 --> 12:06.110
+all the dependencies that are required to build this application.
+
+12:07.190 --> 12:10.390
+So we will use the gray image and we will just copy.
+
+12:11.030 --> 12:18.950
+So from builder that is from the previous stage I forgot to define the work directory which is important.
+
+12:19.510 --> 12:27.630
+So work directory let's set user src app.
+
+12:29.550 --> 12:29.950
+Okay.
+
+12:30.390 --> 12:36.390
+And from the builder let's just copy everything that is in this directory.
+
+12:36.390 --> 12:45.950
+Because we saw that it is created like the binary as well as the script, the jar file as well as the
+
+12:45.950 --> 12:46.790
+executable.
+
+12:47.190 --> 12:54.310
+This executable is actually created within this directory or the current directory.
+
+12:54.310 --> 12:57.390
+We saw that when we ran the program locally on the machine.
+
+12:57.590 --> 13:03.470
+So within the directory where we are, a folder called build is created.
+
+13:03.470 --> 13:13.030
+And within that build you have all of these locations install open telemetry, demo bin, add jar and
+
+13:13.030 --> 13:13.590
+everything.
+
+13:13.990 --> 13:17.070
+So that's why because this is our working directory.
+
+13:17.070 --> 13:22.950
+In the previous image I am saying copy everything that is in this directory.
+
+13:24.230 --> 13:24.870
+Okay.
+
+13:24.870 --> 13:33.870
+Once we are done with it let's provide the environment variable add underscore port 9099.
+
+13:36.030 --> 13:36.310
+Okay.
+
+13:36.350 --> 13:39.350
+And entry point which is provided by the developer already.
+
+13:40.310 --> 13:40.910
+Perfect.
+
+13:41.270 --> 13:42.390
+I hope that is clear.
+
+13:44.030 --> 13:46.230
+Now let's try to run this docker file.
+
+13:47.070 --> 13:57.430
+Docker build Abhishek F5 slash add service.
+
+13:58.430 --> 14:04.990
+Or let's say add service colon v1.
+
+14:05.040 --> 14:07.160
+And this is the location of the Docker file.
+
+14:09.960 --> 14:10.880
+For the first time.
+
+14:12.200 --> 14:12.560
+Uh.
+
+14:12.560 --> 14:13.200
+What happened?
+
+14:13.320 --> 14:14.280
+Oh, sorry.
+
+14:14.320 --> 14:19.080
+Docker build hyphen t for the first time.
+
+14:19.080 --> 14:27.560
+It might take, you know, um, maybe 2 to 3 minutes to execute this because it has to start the Gradle
+
+14:27.560 --> 14:31.440
+server that is the daemon, and it has to download the dependencies.
+
+14:31.760 --> 14:39.480
+Like, you see, it started downloading the dependencies, and then it has to compile everything that
+
+14:39.480 --> 14:41.680
+we did on our local machine.
+
+14:42.240 --> 14:47.280
+So just be patient for 2 to 3 minutes and let's see how it goes.
+
+14:49.440 --> 14:50.080
+Perfect.
+
+14:50.080 --> 14:51.680
+The build is successful.
+
+14:52.000 --> 14:57.240
+Now let's verify by using the docker run command.
+
+14:57.920 --> 14:59.280
+Docker run.
+
+15:01.920 --> 15:03.440
+Add service version one.
+
+15:07.130 --> 15:10.450
+Looks like it is going to run fine.
+
+15:12.450 --> 15:21.730
+So it is just taking time because the executable that we put in the entry point should invoke the program.
+
+15:21.730 --> 15:26.450
+And you know, you can see the jar file throws this log.
+
+15:26.450 --> 15:35.290
+That means our add service is started and it is listening on port 9099 which is actually good.
+
+15:35.410 --> 15:39.850
+We have containerized our Java microservice as well.
+
+15:40.570 --> 15:46.450
+So till now we learned how to containerize a Java microservice which is based on Gradle.
+
+15:46.890 --> 15:55.370
+And we also learned how to containerize a go microservice, which is based on sorry, a go microservice,
+
+15:55.530 --> 15:57.730
+which is products catalog.
+
+15:59.290 --> 16:04.730
+In the next video we will learn the containerization of another microservice.
+
+16:05.130 --> 16:06.090
+Till then.
+
+16:06.090 --> 16:06.530
+Bye.

@@ -1,0 +1,814 @@
+WEBVTT
+
+00:00.520 --> 00:01.360
+Hello everyone.
+
+00:01.960 --> 00:05.800
+So in the previous lectures we learnt how to set up Terraform.
+
+00:06.080 --> 00:08.640
+How to connect Terraform with AWS.
+
+00:09.120 --> 00:10.200
+What is state file?
+
+00:10.360 --> 00:11.920
+What is state file management?
+
+00:12.720 --> 00:15.800
+Remote backend, state locking modules.
+
+00:16.240 --> 00:21.080
+Now it's time to actually write the modules in Terraform.
+
+00:21.240 --> 00:24.560
+That is we will write a ECS module.
+
+00:24.640 --> 00:33.120
+We will write VPC module, and we will learn how to invoke those modules so that we will create ECS
+
+00:33.120 --> 00:37.560
+cluster in AWS account for that.
+
+00:37.720 --> 00:44.360
+First I mean before we directly jump on to writing this Terraform code, let me explain what we are
+
+00:44.360 --> 00:51.240
+going to write theoretically, so that when we are writing this code, you will find things much easier.
+
+00:52.640 --> 00:58.360
+So what we are going to create as per the information that we have right now.
+
+00:58.360 --> 01:01.890
+So we want to create It a VPC module.
+
+01:02.570 --> 01:06.370
+Write module is end of the day a reusable code.
+
+01:06.490 --> 01:13.810
+So we will write code for VPC, and within that VPC we will install ECS.
+
+01:14.810 --> 01:18.890
+Assume a group of Kubernetes nodes or the Kubernetes cluster.
+
+01:20.410 --> 01:28.210
+Now if I just write the code for VPC, or if I just write a simple VPC resource in the module, will
+
+01:28.250 --> 01:28.930
+that be enough?
+
+01:29.610 --> 01:40.450
+No, because just by creating VPC and not creating any of its components, what it means.
+
+01:40.650 --> 01:47.610
+That means there will be no traffic to the ECS cluster, or there will not be any traffic sent out of
+
+01:47.610 --> 01:48.930
+the ECS cluster.
+
+01:49.330 --> 01:54.650
+So that's why along with VPC, you also need VPC components.
+
+01:54.690 --> 01:55.810
+Let me give you an example.
+
+01:56.650 --> 02:02.420
+So people within your AWS organization or people who have access to this VPC.
+
+02:02.460 --> 02:05.500
+It can be your Q engineer or dev engineer.
+
+02:05.900 --> 02:08.900
+They should be able to access this Kubernetes nodes, right.
+
+02:08.940 --> 02:11.740
+Or they should be able to access the Kubernetes cluster.
+
+02:12.340 --> 02:20.980
+So to access that this Kubernetes cluster should be associated with a private subnet.
+
+02:23.020 --> 02:23.460
+Right.
+
+02:23.500 --> 02:30.540
+I'm not talking about network within the Kubernetes cluster, but network which allows the Kubernetes
+
+02:30.580 --> 02:36.180
+nodes to communicate with each other or people within your organization to talk to the Kubernetes nodes.
+
+02:36.300 --> 02:43.220
+You need a private subnet, just like when you create a EC2 instance, how you get a private IP and
+
+02:43.220 --> 02:47.180
+public IP using private subnet and public subnet.
+
+02:48.060 --> 02:51.020
+But Abhishek, in this case, why do I need a public subnet?
+
+02:52.180 --> 02:53.140
+That's a good question.
+
+02:53.220 --> 03:01.630
+It is required because as you can see in the architecture diagram the front end application will be
+
+03:01.670 --> 03:06.470
+accessed from the internet for someone to access from the internet.
+
+03:06.630 --> 03:07.550
+What is required?
+
+03:08.070 --> 03:11.430
+You need a public subnet.
+
+03:12.670 --> 03:19.990
+However, just by creating a public subnet, the resources in the public subnet will not be accessible
+
+03:19.990 --> 03:20.910
+from internet.
+
+03:21.470 --> 03:27.470
+What you need is you should assign the public subnet with internet gateway.
+
+03:29.310 --> 03:36.310
+Similarly, if this Kubernetes components or any of the application wants to talk to the internet,
+
+03:37.110 --> 03:45.150
+okay, then it is a good practice that you configure Nat gateway to your private subnet.
+
+03:45.270 --> 03:45.790
+Why?
+
+03:45.830 --> 03:50.630
+Because Nat gateway will help you with network address translation.
+
+03:50.630 --> 03:51.630
+People will not know.
+
+03:51.870 --> 03:57.590
+Let's say you are accessing google.com or let's say you are accessing a website.
+
+03:58.070 --> 04:04.200
+Now if you use a Nat gateway, The network address will be translated and nobody will know.
+
+04:04.200 --> 04:09.920
+What is your private subnet address or the instance private IP address.
+
+04:11.520 --> 04:14.480
+If you want to know more about these things like what is Nat gateway?
+
+04:14.480 --> 04:17.680
+What is internet gateway, what is subnet, what is Cidr?
+
+04:18.680 --> 04:19.760
+You don't have to worry.
+
+04:20.360 --> 04:25.520
+In our AWS Zero to Hero course, we have explained these things very detailed.
+
+04:26.040 --> 04:27.280
+You can look at this video.
+
+04:27.520 --> 04:28.920
+Best VPC explanation.
+
+04:28.920 --> 04:35.080
+This has 250 K views because it explains VPC right from the basics.
+
+04:35.240 --> 04:40.240
+Even if you don't understand anything in networking, you can go ahead and understand from that.
+
+04:42.040 --> 04:49.320
+Okay, so till now what all things we understood just for writing a VPC module.
+
+04:50.160 --> 04:57.680
+First thing is you need to write a VPC resource a VPC Terraform resource I mean right.
+
+04:58.040 --> 05:00.850
+Then once you write a VPC Terraform resource.
+
+05:02.170 --> 05:05.810
+We need a private subnet resource.
+
+05:07.530 --> 05:11.490
+Similarly, we need a public subnet resource.
+
+05:12.330 --> 05:15.650
+And this private subnet resource.
+
+05:16.170 --> 05:23.130
+Or if you start with the public subnet resource the public subnet resource should be connected to internet
+
+05:23.130 --> 05:23.610
+gateway.
+
+05:24.690 --> 05:28.770
+And private subnet should be connected to Nat gateway.
+
+05:29.530 --> 05:32.930
+So you should write Terraform resource for private subnet.
+
+05:32.970 --> 05:38.210
+Public subnet Terraform resource for internet gateway Terraform resource for Nat gateway.
+
+05:38.210 --> 05:42.530
+And then you should also write the route tables.
+
+05:44.570 --> 05:44.810
+Why?
+
+05:45.410 --> 05:52.370
+Because to associate public subnet with internet Gateway you should have a route table.
+
+05:54.010 --> 05:57.610
+So route table will be associated with Internet Gateway.
+
+05:57.650 --> 06:00.410
+Route table will be associated with Nat gateway.
+
+06:00.730 --> 06:03.210
+And then you associate the route table with.
+
+06:03.330 --> 06:04.330
+Private subnet.
+
+06:04.850 --> 06:05.250
+Right.
+
+06:05.450 --> 06:08.010
+So step one you will create private subnet.
+
+06:08.490 --> 06:10.730
+Then you will create Nat gateway.
+
+06:11.610 --> 06:14.250
+Route table will be connected to the Nat gateway.
+
+06:14.250 --> 06:18.850
+And then both the subnet and route table will be associated.
+
+06:20.450 --> 06:22.450
+For another brief explanation.
+
+06:22.450 --> 06:29.570
+Or if somebody did not understand this point here because it's very important if you just create a subnet
+
+06:29.570 --> 06:35.930
+in AWS, assume this is the public subnet, even though the network or the subnet is public.
+
+06:36.370 --> 06:44.130
+If you don't associate a internet gateway to it, users will not be able to access instances in this
+
+06:44.130 --> 06:44.770
+subnet.
+
+06:45.050 --> 06:47.490
+So you need to create internet gateway.
+
+06:48.930 --> 06:52.690
+Now internet gateway cannot be directly attached to the subnet.
+
+06:53.090 --> 06:55.210
+Every subnet has a route table.
+
+06:55.290 --> 06:58.570
+That is you need to create a route table for every subnet.
+
+06:59.220 --> 07:01.820
+So first you will create route table.
+
+07:02.500 --> 07:09.820
+You will associate the route table with Internet Gateway and then you will attach the route table to
+
+07:09.860 --> 07:10.980
+the subnet.
+
+07:11.260 --> 07:17.100
+This is a usual process even if you try to do things manually from AWS User interface.
+
+07:18.540 --> 07:24.460
+Now if you understand these steps, you can write the code for VPC module like.
+
+07:24.460 --> 07:25.620
+It will be a cakewalk.
+
+07:26.740 --> 07:34.060
+In fact, I will tell you that if you just refer the AWS documentation and understand this parts theoretically,
+
+07:34.260 --> 07:38.780
+you can write VPC module in 30 to 30 minutes to one hour.
+
+07:39.980 --> 07:43.380
+Not more than that, because you also need to take care of syntaxes.
+
+07:43.380 --> 07:45.380
+That's why I said 30 minutes to 1 hour.
+
+07:46.140 --> 07:52.860
+And as you keep writing this, the good part about Terraform, which I mentioned before, also whether
+
+07:52.860 --> 07:59.420
+you are writing this VPC code in Amazon company, Amazon organization, or you are writing in, let's
+
+07:59.510 --> 08:01.350
+say Flipkart or any startup.
+
+08:01.670 --> 08:08.990
+The code will still be the same because Terraform is the same thing and Terraform resources are the
+
+08:08.990 --> 08:09.870
+same things.
+
+08:10.390 --> 08:13.030
+The API call that Terraform makes is also the same thing.
+
+08:13.510 --> 08:18.830
+So if you learn this once, you will write the same thing anywhere.
+
+08:18.830 --> 08:21.670
+And components like VPC are very common.
+
+08:21.870 --> 08:27.150
+So end of the day, that's the reason why we are writing module as well.
+
+08:27.190 --> 08:30.830
+Because VPC is a very usually created resource on AWS.
+
+08:31.030 --> 08:33.430
+That's why we are creating VPC module.
+
+08:33.550 --> 08:35.910
+And you can explain this in your interviews.
+
+08:37.550 --> 08:38.710
+Okay perfect.
+
+08:39.070 --> 08:46.390
+So we will go to this VPC folder and we will create a file called Main.tf.
+
+08:48.310 --> 08:56.110
+Along with that we will also create a file called Variables.tf and outputs.tf.
+
+08:56.950 --> 08:58.310
+Now you might ask why.
+
+09:00.080 --> 09:01.120
+Simple logic.
+
+09:02.000 --> 09:03.760
+Ignore you don't know Terraform as well.
+
+09:04.680 --> 09:11.600
+And let's say you are writing a function in shell script, which is a reusable function, right?
+
+09:11.640 --> 09:17.640
+Functions are basically reusable codes in Python, in Golang anywhere.
+
+09:18.760 --> 09:23.040
+And let's say you're writing a addition function okay.
+
+09:23.040 --> 09:27.200
+In the addition function will you write two plus three?
+
+09:27.840 --> 09:34.200
+If it's addition of two numbers, will you hardcode the numbers or will you write addition.
+
+09:35.480 --> 09:39.600
+And you will define two variables called a plus b.
+
+09:39.640 --> 09:44.080
+Whoever wants to invoke this function, they will say addition.
+
+09:46.560 --> 09:47.440
+Two comma three.
+
+09:47.560 --> 09:52.560
+Or somebody else will say add addition I mean four comma five.
+
+09:52.880 --> 09:58.160
+So if you write this way only then it will become reusable code.
+
+09:59.010 --> 10:04.970
+So just writing a function does not make any code reusable unless they use variables.
+
+10:05.410 --> 10:08.130
+It is not in Terraform, it is in shell scripting.
+
+10:08.130 --> 10:10.050
+It is in Python, it is everywhere.
+
+10:10.850 --> 10:15.010
+If you want to write the reusable code, you should make use of variables.
+
+10:15.530 --> 10:18.810
+That's why everything that we write here we will use variables.
+
+10:19.610 --> 10:22.610
+Output of TFX is to just show what it created.
+
+10:22.730 --> 10:23.330
+That's it.
+
+10:23.490 --> 10:27.970
+Once Terraform creates the resources in output TFX, you can define that.
+
+10:28.010 --> 10:29.170
+Okay.
+
+10:29.210 --> 10:32.090
+Uh, just print on the terminal or on the console.
+
+10:32.930 --> 10:41.010
+What is the VPC ID that got created or what is the subnet public subnet Cidr range that got created?
+
+10:43.010 --> 10:43.410
+Cool.
+
+10:43.690 --> 10:47.770
+So let's start writing in modules.
+
+10:48.370 --> 10:55.770
+You don't have to write the provider configuration because modules are reusable.
+
+10:55.770 --> 11:01.940
+So that will be used by somebody else where they will provide the provider configuration.
+
+11:02.580 --> 11:02.980
+Right.
+
+11:03.940 --> 11:09.540
+This code is used by someone and it is invoked and executed in their code.
+
+11:10.460 --> 11:15.860
+So that's why you don't need to define provider configuration because this module itself does not get
+
+11:15.860 --> 11:17.580
+executed directly.
+
+11:18.180 --> 11:24.900
+The module has to be invoked by your Main.tf or Main.tf or some person in the US.
+
+11:25.260 --> 11:28.380
+If you push this to GitHub repository or someone else.
+
+11:29.100 --> 11:33.620
+So that's why in modules you can directly start with resources blocks.
+
+11:35.740 --> 11:37.620
+Just remember this architecture.
+
+11:37.740 --> 11:40.180
+We are going to write exactly the same way.
+
+11:41.020 --> 11:44.700
+Or even I have the code in this GitHub repository.
+
+11:44.940 --> 11:50.220
+So you can also take a look at this while I'm writing the code or while you are practicing.
+
+11:52.420 --> 11:54.220
+This will be shared in the description.
+
+11:55.940 --> 12:01.870
+Okay, so first let's go to AWS or use Copilot.
+
+12:02.350 --> 12:05.030
+Search for AWS underscore VPC.
+
+12:06.670 --> 12:14.750
+And here they have example already which you can copy directly or Abhishek I don't want to copy.
+
+12:15.430 --> 12:19.430
+You can also use GitHub Copilot which I explained in the previous videos.
+
+12:20.110 --> 12:25.910
+You know it is not worth writing each and every line, especially when I'm talking about the demo.
+
+12:26.110 --> 12:30.750
+If you are writing at your end, yeah, you should be writing each and every line, either watching
+
+12:30.750 --> 12:34.030
+the video or looking at the AWS documentation.
+
+12:34.030 --> 12:41.800
+But for the demo, if I write 500 or thousands of line of code, then it will just waste your 1 to 2
+
+12:41.800 --> 12:42.030
+hours.
+
+12:42.230 --> 12:49.190
+So what I'll do is I'll copy either from the documentation, or I will use GitHub Copilot, or I'll
+
+12:49.190 --> 12:53.430
+copy from the GitHub repository that I already have the code.
+
+12:55.350 --> 12:55.750
+Okay.
+
+12:55.990 --> 13:02.640
+So first one is you can take it from AWS documentation, but better.
+
+13:03.360 --> 13:07.800
+I will take from my GitHub repository and explain you what I wrote here.
+
+13:09.440 --> 13:11.800
+So resource AWS underscore VPC.
+
+13:11.840 --> 13:16.760
+We are creating VPC resource where we need Cidr block.
+
+13:17.160 --> 13:21.400
+We need to enable DNS host names and DNS support.
+
+13:22.440 --> 13:25.160
+It doesn't matter if you don't define the tags.
+
+13:25.320 --> 13:26.360
+It's totally cool.
+
+13:27.360 --> 13:36.480
+But with AWS tags play an important role in cost optimization or identifying the stale resources or
+
+13:36.520 --> 13:37.600
+for cost grouping.
+
+13:37.960 --> 13:41.720
+So that's why every company prefers having tags.
+
+13:43.360 --> 13:47.880
+Abhishek, where will I know which fields are mandatory or which fields?
+
+13:47.920 --> 13:48.960
+Terraform supports?
+
+13:49.400 --> 13:56.720
+If you go to the documentation and scroll down, you will find each and every field here Cidr block
+
+13:58.410 --> 14:01.610
+IPv6 enabled DNS support, which I added.
+
+14:01.610 --> 14:04.130
+And you know, this is an optional field.
+
+14:04.330 --> 14:08.810
+If it is a required field, you will also find the field name as required.
+
+14:10.090 --> 14:12.690
+Nobody in the world will remember.
+
+14:12.850 --> 14:13.890
+What are these fields?
+
+14:14.130 --> 14:20.530
+Either they have to copy from documentation or they have to use copilot or something, because there
+
+14:20.530 --> 14:29.770
+is no way you are going to remember 10,000 fields that are related to AWS provided by Terraform.
+
+14:30.610 --> 14:36.290
+So yeah, don't think that in interview you will ask to write each and every field here.
+
+14:36.650 --> 14:39.450
+What you need to explain in interview is the structure.
+
+14:40.130 --> 14:44.210
+You should roughly tell them that okay, this is how I'll write the resource block.
+
+14:44.410 --> 14:49.290
+And in resource block I will define Cidr and something related to DNS.
+
+14:51.210 --> 14:51.610
+Cool.
+
+14:52.610 --> 15:02.300
+So I could have hardcoded the kdr here, but I could have said like ten dot ten .0.0 slash 16, but
+
+15:02.300 --> 15:05.020
+then this module will not be reusable.
+
+15:05.300 --> 15:08.420
+So that's why I have defined a variable.
+
+15:10.540 --> 15:16.300
+You see the red line here because we did not define the variables or declare.
+
+15:16.860 --> 15:18.340
+So here we are defining the variables.
+
+15:18.340 --> 15:23.100
+But we did not declare the variables in the variable.tf.
+
+15:23.780 --> 15:30.340
+So first let me declare all the variables that I'm going to use in this tf file so that you don't find
+
+15:30.340 --> 15:31.300
+that red line.
+
+15:31.300 --> 15:33.620
+And I can explain much better.
+
+15:37.140 --> 15:37.500
+Cool.
+
+15:37.620 --> 15:39.460
+So this is the VPC block.
+
+15:39.940 --> 15:46.380
+Once this is done, as per our theory part we are going to create a private subnet.
+
+15:47.340 --> 15:49.940
+Copilot is already giving me suggestions.
+
+15:49.940 --> 15:56.300
+So this is the private subnet where you will provide the count.
+
+15:56.300 --> 15:58.420
+You will provide the VPC id.
+
+15:59.860 --> 16:07.940
+If you don't provide VPC ID, how will AWS know for which VPC or within which VPC you are creating this
+
+16:07.940 --> 16:08.580
+subnet?
+
+16:08.780 --> 16:17.700
+So that's why you will create VPC ID, Cidr block, availability zone, and all of these variables are
+
+16:17.860 --> 16:19.740
+defined in the Variables.tf.
+
+16:20.900 --> 16:23.140
+Declaring a variable is very simple.
+
+16:23.140 --> 16:25.780
+First, just like how we write a resource block.
+
+16:26.140 --> 16:27.660
+Write the variable block.
+
+16:28.220 --> 16:32.620
+Provide the name of the variable and provide description and type.
+
+16:33.500 --> 16:37.420
+Type can be string, list, int or anything.
+
+16:40.220 --> 16:47.260
+Okay, after we write the private subnet let's write the resource block for public subnet.
+
+16:48.820 --> 16:52.260
+You can also copy this exact same thing from AWS documentation.
+
+16:52.420 --> 16:55.140
+You will actually find almost the same.
+
+16:56.740 --> 17:01.110
+Okay So in public subnet make sure you add this line.
+
+17:01.150 --> 17:06.790
+A lot of people miss it and because of it you sometimes might not get the public IP address.
+
+17:09.310 --> 17:09.750
+Okay.
+
+17:10.630 --> 17:13.950
+Private subnet is then public subnet is then what you need.
+
+17:13.990 --> 17:19.870
+Next you should create internet gateway as explained in the theory part.
+
+17:20.510 --> 17:29.670
+And then once you have the internet gateway what you need to do is you need to create a route table
+
+17:31.390 --> 17:32.670
+for the public subnet.
+
+17:34.470 --> 17:39.950
+And finally you should associate the route table with the public subnet.
+
+17:41.470 --> 17:41.950
+Okay.
+
+17:41.990 --> 17:42.710
+Sounds good.
+
+17:43.030 --> 17:46.830
+So let's associate the route table for that.
+
+17:46.830 --> 17:49.070
+The resource block is very straightforward.
+
+17:50.630 --> 17:57.880
+Provide the subnet ID provide the route table ID and this resource block or Terraform will associate
+
+17:57.880 --> 17:59.960
+this subnet with the route table.
+
+18:01.720 --> 18:05.400
+So in last few lines what we did we created internet gateway.
+
+18:05.800 --> 18:07.080
+We created route table.
+
+18:07.520 --> 18:12.000
+We attached internet gateway to the route table with this line.
+
+18:12.400 --> 18:16.080
+And finally we attached the route table to the public subnet.
+
+18:17.000 --> 18:21.000
+Now we will do the same steps to private subnet as well.
+
+18:21.840 --> 18:26.960
+So what we are going to do is we will create a Nat gateway.
+
+18:30.240 --> 18:34.840
+And we will attach sorry.
+
+18:34.880 --> 18:37.960
+First we will create a route table.
+
+18:39.360 --> 18:43.000
+And then we will attach the Nat gateway to the route table.
+
+18:44.120 --> 18:44.520
+Right.
+
+18:44.640 --> 18:45.800
+So this is the route table.
+
+18:47.320 --> 18:56.440
+And finally we will associate the private subnet and the route table.
+
+18:57.770 --> 19:00.370
+Just like what I explained in the theory part.
+
+19:00.730 --> 19:08.010
+First time you might find it confusing, but as I told you, this code is same because VPC creation,
+
+19:08.290 --> 19:13.250
+whether you do it one time ten times in different companies, everybody is going to do the same.
+
+19:13.610 --> 19:20.370
+So just try to go through this file either from the GitHub repo or from the video that I'm showing you.
+
+19:22.650 --> 19:25.050
+You will find it easy as you keep doing it.
+
+19:26.530 --> 19:26.970
+Okay.
+
+19:27.290 --> 19:33.890
+So this is the VPC Main.tf variables.tf.
+
+19:34.290 --> 19:36.370
+And in outputs dot df.
+
+19:37.010 --> 19:45.250
+What we will do is let's provide the output that we want to see when someone executes this Terraform
+
+19:45.250 --> 19:49.610
+or the VPC module, what are the outputs that they should see.
+
+19:49.650 --> 19:53.610
+Typically people mention the VPC ID or things like that.
+
+19:54.530 --> 19:58.820
+We will provide VPC id as output.
+
+19:59.020 --> 20:01.740
+Private subnet ID and public subnet ID.
+
+20:04.500 --> 20:06.220
+How does Terraform get that information?
+
+20:06.380 --> 20:12.100
+Once it executes the complete Terraform apply, it will look at your output where you are asking VPC
+
+20:12.100 --> 20:17.820
+ID and you are providing the value as AWS vpc.main.id.
+
+20:18.220 --> 20:19.620
+So it will go to Main.tf.
+
+20:20.260 --> 20:24.380
+It will go to AWS, VPC main and id.
+
+20:24.420 --> 20:30.180
+It will also get this information from state file and it is going to print that on your terminal.
+
+20:31.060 --> 20:39.940
+Similarly, when you are asking for private subnet ID, AWS subnet, all the private subnet range or
+
+20:39.940 --> 20:44.860
+the different blocks that you have, and within that the ID.
+
+20:44.860 --> 20:47.260
+So this is going to print multiple values for us.
+
+20:49.180 --> 20:49.540
+Okay.
+
+20:49.700 --> 20:52.060
+So we are done with the VPC module.
+
+20:52.700 --> 20:57.740
+In next lecture we will understand how to write the ECS module.

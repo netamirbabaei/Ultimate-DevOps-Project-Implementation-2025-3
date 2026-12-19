@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00.480 --> 00:01.360
+Hello everyone.
+
+00:01.680 --> 00:04.000
+Welcome to section eight.
+
+00:04.840 --> 00:13.760
+In this section we will use infrastructure as code with all the best practices to create ECS cluster
+
+00:14.000 --> 00:15.280
+in AWS.
+
+00:15.760 --> 00:21.000
+And that is also within a virtual private cloud.
+
+00:21.040 --> 00:28.040
+Now the question is why do we need to use infrastructure as cloud and what are the prerequisites?
+
+00:28.160 --> 00:33.200
+That is what is the minimum setup that you need to get started with this section.
+
+00:34.960 --> 00:43.880
+So infrastructure as code has become a very popular thing in the recent times because previously infrastructure
+
+00:44.000 --> 00:50.800
+was handled mostly through the user interface or through the command line interface.
+
+00:50.800 --> 00:53.840
+But mostly it was user interface.
+
+00:53.840 --> 00:56.800
+That is, if you take AWS for example.
+
+00:57.720 --> 01:03.600
+So you can create EC2 instance on AWS through the user interface as well.
+
+01:04.280 --> 01:07.840
+Just click 4 to 5 buttons and you have the EC2 instance.
+
+01:08.840 --> 01:17.400
+But imagine when you're working in a organization and you get hundreds of requests to create EC2 instances.
+
+01:18.040 --> 01:22.920
+Probably throughout the year, you might get thousands of requests as well.
+
+01:24.040 --> 01:31.520
+Now, if you're doing this thing through the user interface so you will execute the same thing, that
+
+01:31.520 --> 01:35.480
+is, you will log in to the AWS account.
+
+01:35.640 --> 01:37.760
+You will click on these five buttons.
+
+01:37.760 --> 01:40.200
+You will do the same thing for 1000 times.
+
+01:40.200 --> 01:46.120
+Maybe it will take, you know, every time you try to do it, it will take some 2 to 3 minutes, which
+
+01:46.120 --> 01:47.040
+is still fair enough.
+
+01:47.600 --> 02:00.240
+But what if instead of EC2 instance, someone asks you to create a VPC and all the components of VPC
+
+02:00.280 --> 02:01.960
+for best practices.
+
+02:02.240 --> 02:11.560
+Things like subnet routes, route tables, internet gateway, and along with that, if they ask you
+
+02:11.560 --> 02:14.920
+to install elastic Kubernetes cluster.
+
+02:15.640 --> 02:24.720
+Now if you try to do this manually through the AWS account that is user interface, you will take one
+
+02:24.720 --> 02:25.560
+hour to do it.
+
+02:26.800 --> 02:33.080
+Now, considering all the best practices right, ECS also takes the time to come up and you know you
+
+02:33.120 --> 02:34.920
+create VPC, all the components.
+
+02:35.240 --> 02:40.280
+Probably you might take one hour to create this if you do through the user interface.
+
+02:40.680 --> 02:45.840
+And if you get 100 similar requests over the period of three months, let's say.
+
+02:46.360 --> 02:49.520
+So you are actually spending 100 hours.
+
+02:50.280 --> 02:54.360
+And every time you do, you are reinventing the wheel.
+
+02:54.360 --> 02:57.200
+Or you write these steps in a document.
+
+02:57.200 --> 03:00.600
+You look at the document and do these things every single time.
+
+03:01.640 --> 03:12.210
+Now this is where infrastructure has as code became very popular because this allows to write your infrastructure
+
+03:12.770 --> 03:22.290
+as code, just like how you write code for your application, just like how you write some scripts.
+
+03:22.330 --> 03:26.610
+IAC is a concept where you write the infrastructure as code.
+
+03:27.610 --> 03:29.930
+There are various tools in this space.
+
+03:30.130 --> 03:36.130
+For example, almost every cloud provider has their own thing.
+
+03:36.370 --> 03:37.970
+AWS has CFD.
+
+03:39.050 --> 03:42.810
+Azure has ARM templates, right?
+
+03:42.970 --> 03:47.010
+And Google Cloud has their own templating.
+
+03:47.290 --> 03:49.930
+Similarly, every cloud has their own thing.
+
+03:52.050 --> 03:54.450
+Why people go for Terraform.
+
+03:54.810 --> 03:59.450
+One of the primary reason is that Terraform is vendor neutral.
+
+03:59.810 --> 04:04.730
+That is, with one Terraform you can automate infrastructure on AWS.
+
+04:05.010 --> 04:07.450
+You can automate infrastructure on Azure.
+
+04:07.810 --> 04:11.010
+You can automate infrastructure on Google Cloud Platform.
+
+04:11.370 --> 04:17.530
+And the best thing is that you don't have to learn Terraform for these cloud providers.
+
+04:17.970 --> 04:20.810
+You just need to learn Terraform once.
+
+04:20.810 --> 04:23.890
+No matter tomorrow there is a new cloud called Abhishek.
+
+04:25.730 --> 04:32.290
+You will still write the same Terraform HCL files which is HashiCorp language, right?
+
+04:32.410 --> 04:34.410
+So you will still write the same thing.
+
+04:34.690 --> 04:38.730
+Only things that will change are the placeholders, right?
+
+04:39.490 --> 04:45.010
+In Terraform we use resources which we will take a look in the next sections.
+
+04:45.210 --> 04:49.690
+So the HCL files will be 90% same.
+
+04:50.330 --> 04:55.530
+Only thing that will change with the cloud providers is the resource names, which we will come to know
+
+04:55.690 --> 04:57.850
+if we go to their documentation.
+
+04:58.330 --> 05:00.770
+Terraform also provides very good documentation.
+
+05:01.410 --> 05:06.970
+So that's why it became a popular choice because this is a world of hybrid cloud.
+
+05:07.210 --> 05:15.210
+Some companies might use AWS, some companies might use AWS plays Azure, and even within Azure, you
+
+05:15.210 --> 05:19.410
+know, you have, uh, Azure's own templates.
+
+05:19.450 --> 05:22.450
+Azure has, uh, bicep, which is another way.
+
+05:22.730 --> 05:29.850
+AWS has multiple ways of doing CFD, or it can be CDK or it can be the AWS CLI.
+
+05:29.890 --> 05:37.330
+Instead of learning all of these things, you can just learn one single platform that is Terraform.
+
+05:37.970 --> 05:44.530
+Now the question is Abhishek for this particular section, what are the prerequisites?
+
+05:45.290 --> 05:53.770
+As I told you in the last section, at the end of last section, what we are going to do is within AWS,
+
+05:54.530 --> 06:00.650
+we are going to create a virtual private cloud, right?
+
+06:01.090 --> 06:03.970
+Again, if you want to know what is virtual private cloud?
+
+06:04.170 --> 06:06.930
+What are the different components we have?
+
+06:07.210 --> 06:07.370
+AWS.
+
+06:07.410 --> 06:08.570
+Zero to hero series.
+
+06:08.770 --> 06:13.530
+And in that series there is a wonderful video on VPC.
+
+06:13.570 --> 06:15.770
+I will put the link in the description.
+
+06:15.850 --> 06:18.690
+You will really love it.
+
+06:18.690 --> 06:25.530
+But because this is a project video, let's focus on the project rather than going in depth of every
+
+06:25.530 --> 06:26.050
+topic.
+
+06:27.730 --> 06:30.210
+So we will create a VPC.
+
+06:30.690 --> 06:36.730
+And within this VPC it will have all the components of VPC.
+
+06:36.770 --> 06:41.170
+There will be ECS cluster which we are going to create.
+
+06:43.210 --> 06:51.650
+So for this to create VPC to create ECS cluster to set up connection with AWS, you need some things
+
+06:51.650 --> 06:55.290
+that you need to set up before you get started.
+
+06:55.330 --> 07:03.170
+First thing the very first thing is we will write this entire code in Visual Studio Code.
+
+07:03.730 --> 07:06.210
+so you should have VS code installed.
+
+07:07.250 --> 07:08.610
+You might be using windows.
+
+07:08.610 --> 07:10.490
+You might be using Linux or Mac.
+
+07:10.650 --> 07:13.210
+It is very simple to download vs code.
+
+07:13.770 --> 07:18.010
+But Abhishek till now we are using EC2 instance, right?
+
+07:18.210 --> 07:23.890
+So won't we continue to use VS code?
+
+07:23.930 --> 07:24.410
+Sorry.
+
+07:24.610 --> 07:26.610
+EC2 instance right?
+
+07:26.650 --> 07:29.050
+Till now we are using this EC2 instance, right?
+
+07:29.090 --> 07:32.690
+For containerization and going ahead also we will use it.
+
+07:33.170 --> 07:42.730
+The thing is, on the AWS EC2 instance, you cannot actually open the Visual Studio Code because it
+
+07:42.730 --> 07:48.690
+does not have the graphical user interface unless you spin up AWS Windows Virtual Machine.
+
+07:49.410 --> 07:55.130
+So you will end up writing Terraform files, uh, let's say Main.tf.
+
+07:55.770 --> 07:57.610
+So you will not have the support of plugins.
+
+07:57.610 --> 08:02.650
+You will, uh, every time you have to literally write without autocompletion.
+
+08:02.810 --> 08:04.810
+So it is not a best practice.
+
+08:05.690 --> 08:06.210
+Go back.
+
+08:06.490 --> 08:07.410
+Write your code.
+
+08:07.530 --> 08:15.050
+The Terraform or the HCL files on your local machine and execute them once the resources are created.
+
+08:15.130 --> 08:17.530
+We will come back to this EC2 instance.
+
+08:18.330 --> 08:25.570
+So this particular section we are not going to do on the EC2 instance, but we are going to do on our
+
+08:25.730 --> 08:26.770
+personal machines.
+
+08:27.970 --> 08:31.370
+So first we should have Visual Studio Code installed.
+
+08:32.450 --> 08:36.170
+Once you install you will see something like this just to show you.
+
+08:37.850 --> 08:39.770
+So this is the Visual Studio Code.
+
+08:39.890 --> 08:42.090
+Once you have it, you should see this.
+
+08:42.810 --> 08:48.050
+Second, we will install plugins in Visual Studio Code.
+
+08:48.210 --> 08:51.850
+So just click on this button and search for Terraform.
+
+08:53.210 --> 08:57.610
+You will find a bunch of things but go for HashiCorp Terraform.
+
+08:58.330 --> 09:00.210
+Okay so this is the one.
+
+09:00.210 --> 09:03.450
+Just click on this and install this plugin.
+
+09:03.450 --> 09:03.730
+it.
+
+09:03.770 --> 09:04.170
+Why?
+
+09:04.570 --> 09:09.930
+Because it will help you with syntax highlighting and auto completion of Terraform.
+
+09:10.570 --> 09:17.410
+You can write the code much better, and then also make sure you have the YAML extension.
+
+09:19.330 --> 09:21.890
+So this YAML extension is provided by Red hat.
+
+09:21.930 --> 09:24.650
+Make sure you are downloading the right one.
+
+09:25.850 --> 09:27.930
+Why are we installing these plugins?
+
+09:28.290 --> 09:38.170
+One is Terraform plugin provided by HashiCorp and second is the YAML plugin provided by Red hat.
+
+09:38.610 --> 09:44.170
+Because these plugins accelerate writing Terraform files.
+
+09:46.210 --> 09:46.690
+Third.
+
+09:48.810 --> 09:50.370
+The source code for Terraform.
+
+09:50.370 --> 09:50.930
+That is.
+
+09:52.170 --> 09:59.210
+I have already written this entire thing and I put this in the documentation repository.
+
+09:59.730 --> 10:03.940
+For now, this is private, but by the time the course is live, life.
+
+10:04.220 --> 10:06.540
+You will see this repository public.
+
+10:07.300 --> 10:11.860
+This is not the source code repository where you have open telemetry.
+
+10:11.900 --> 10:12.300
+Right?
+
+10:12.460 --> 10:20.380
+Open telemetry repository name is ultimate DevOps project demo, whereas this one is ultimate DevOps
+
+10:20.380 --> 10:22.220
+project AWS.
+
+10:22.260 --> 10:27.260
+I might change this to docs as well, but you will find the link in the description.
+
+10:28.140 --> 10:34.380
+And in this you will find the complete documentation of this project.
+
+10:34.380 --> 10:35.460
+Whatever I am doing.
+
+10:35.540 --> 10:40.540
+If you want to follow or in future you want to revise, you can use this documentation.
+
+10:41.020 --> 10:42.580
+How to create EC2 instance.
+
+10:42.580 --> 10:44.420
+How to create AWS account.
+
+10:44.460 --> 10:46.460
+What did we do in the containerization?
+
+10:46.500 --> 10:49.860
+Every step by step okay.
+
+10:50.020 --> 10:52.900
+So here you have a folder called EKS install.
+
+10:53.140 --> 11:01.220
+So the source for Terraform, whatever we are going to do in section eight is already available here.
+
+11:01.740 --> 11:07.860
+So in case you are stuck somewhere or in case after watching the video, you are still not able to do
+
+11:07.860 --> 11:08.220
+it.
+
+11:08.300 --> 11:09.340
+That's totally fine.
+
+11:09.500 --> 11:13.500
+You can take a reference from this repository.
+
+11:13.540 --> 11:22.100
+However, we will watch this section by section and we will try to write that on our Visual Studio Code.
+
+11:22.220 --> 11:25.940
+But still you have the source code for it.
+
+11:26.100 --> 11:32.740
+And the most important one is you should keep the Terraform official.
+
+11:35.220 --> 11:37.180
+Just go for Terraform docs.
+
+11:39.260 --> 11:41.820
+So this is official Terraform documentation.
+
+11:42.180 --> 11:43.660
+Just go with this.
+
+11:43.700 --> 11:43.900
+Right.
+
+11:43.940 --> 11:50.300
+Just keep it handy because with this documentation we can actually write things much faster.
+
+11:50.540 --> 11:53.260
+And you can also understand things much better.
+
+11:53.860 --> 11:59.620
+So this is the first lecture of Infrastructure as Code section.
+
+12:00.460 --> 12:05.500
+In the next lectures we will proceed with writing Terraform files.

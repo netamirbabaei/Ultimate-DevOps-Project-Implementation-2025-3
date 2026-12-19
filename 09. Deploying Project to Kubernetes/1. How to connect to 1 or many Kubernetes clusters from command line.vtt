@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00.200 --> 00:01.080
+Hello everyone.
+
+00:01.440 --> 00:02.200
+Welcome back.
+
+00:02.960 --> 00:07.080
+In previous lecture we created ECS cluster using Terraform.
+
+00:07.560 --> 00:14.480
+Now the big question is how can you access this ECS cluster from your EC2?
+
+00:16.440 --> 00:18.960
+Going ahead we will not be using our local machine.
+
+00:19.040 --> 00:24.360
+We will be using this EC2 instance we created in the initial lectures.
+
+00:25.040 --> 00:31.360
+If you are using your local machine right from the first lectures, yeah, you can proceed with using
+
+00:31.360 --> 00:32.360
+your local machine.
+
+00:33.200 --> 00:42.240
+Only reason why we used our local machine in Terraform lectures is that Terraform HCL files can be written
+
+00:42.720 --> 00:46.640
+better if you use Visual Studio Code or any IDE.
+
+00:46.960 --> 00:50.040
+And this EC2 instance does not support that.
+
+00:51.200 --> 00:51.640
+Okay.
+
+00:52.000 --> 00:57.280
+Now Abhishek, we used or we installed kubectl in the first lectures.
+
+00:57.520 --> 01:00.200
+So if I do kubectl get nodes.
+
+01:00.200 --> 01:00.300
+notes.
+
+01:01.820 --> 01:05.060
+No, it does not show the X cluster that I created.
+
+01:05.180 --> 01:05.420
+Why?
+
+01:05.900 --> 01:11.220
+Because by default cube CTL will not know what is your cluster.
+
+01:11.940 --> 01:17.820
+So cube CTL actually depends on a file called cube config.
+
+01:20.180 --> 01:28.300
+As the name suggests, it is the cube config file where you can provide a list of clusters in your organization
+
+01:28.780 --> 01:31.900
+or list of clusters that you want to connect to.
+
+01:33.460 --> 01:39.940
+And in this cube config file, because there are multiple clusters, there is something called context
+
+01:39.940 --> 01:44.740
+which will tell cube CTL which cluster it is connected.
+
+01:44.820 --> 01:50.500
+At this point of time, because in the cube config you can have multiple clusters in your organization.
+
+01:50.500 --> 01:56.140
+There can be ten Kubernetes clusters, 20 Kubernetes clusters, and everything is updated in the cube
+
+01:56.140 --> 02:00.640
+config file using the context cube kubectl will understand.
+
+02:00.760 --> 02:01.160
+Okay.
+
+02:01.480 --> 02:03.560
+Right now this is the cluster that I'm connected to.
+
+02:04.080 --> 02:09.000
+And you can change the context using kubectl itself and tell that.
+
+02:09.480 --> 02:14.960
+Now let's connect to this context or let's connect to this cluster right.
+
+02:15.200 --> 02:25.640
+So you can actually see that if you run kubectl config view right now kubectl says that hey the list
+
+02:25.640 --> 02:28.400
+of clusters information that I have is null.
+
+02:28.640 --> 02:32.280
+That means I don't have any information of the context.
+
+02:32.560 --> 02:36.320
+If you give me the Kubernetes clusters then I can connect to it.
+
+02:37.240 --> 02:47.120
+You can also do kubectl config current context which will say out of the clusters.
+
+02:47.160 --> 02:48.480
+Of course we have null cluster.
+
+02:48.480 --> 02:50.640
+But let's say you have ten clusters.
+
+02:50.920 --> 02:58.080
+If you run this command it will tell you out of these ten clusters which one is kubectl currently connected
+
+02:58.080 --> 02:58.360
+to.
+
+02:59.260 --> 03:08.140
+And if you want to switch between the clusters, you can just use kubectl config, use context and you
+
+03:08.140 --> 03:10.140
+should say the name of the context.
+
+03:10.140 --> 03:16.380
+For example, if this context name or if this cluster's context name is Abhishek, you should just say
+
+03:16.420 --> 03:18.220
+kubectl config use context.
+
+03:18.260 --> 03:18.860
+Abhishek.
+
+03:19.780 --> 03:22.620
+It says no context is available at this point.
+
+03:23.580 --> 03:30.540
+Okay, so now the big question is but Abhishek, how can I update this kube config file with my eks
+
+03:30.540 --> 03:31.780
+cluster information?
+
+03:32.700 --> 03:33.460
+Very simple.
+
+03:33.820 --> 03:38.220
+All that you need to have is aws cli installed.
+
+03:39.540 --> 03:44.740
+In the initial lectures we did not install aws cli, we actually missed it.
+
+03:44.740 --> 03:52.660
+So we will just go to the aws cli which we did same during the Terraform classes.
+
+03:52.660 --> 03:58.680
+So we will search for Linux and we will just run this commands Okay.
+
+03:59.120 --> 04:08.120
+So a prerequisite is to run sudo apt install unzip because unzip is not available out of the box and
+
+04:08.120 --> 04:11.280
+this command is using unzip hyphen y.
+
+04:12.640 --> 04:17.840
+So once you have unzip installed again just run sudo copy paste.
+
+04:20.320 --> 04:20.720
+Okay.
+
+04:21.760 --> 04:26.800
+AWS cli is installed but that does not end here.
+
+04:27.120 --> 04:30.440
+You also need to run AWS configure.
+
+04:31.720 --> 04:34.560
+We already learned how to run AWS configure, right?
+
+04:34.600 --> 04:38.200
+Just go to your AWS account with your IAM user.
+
+04:38.840 --> 04:40.360
+Take the security credentials.
+
+04:42.640 --> 04:48.840
+You also will have the security credentials on your local machine because previously when we were running
+
+04:48.840 --> 04:53.280
+the Terraform thing, we already did AWS configure.
+
+04:53.280 --> 05:00.700
+So even you can go to your local machine and look for this path.org/credentials.
+
+05:02.340 --> 05:02.700
+Okay.
+
+05:02.900 --> 05:09.420
+So I will get my credentials and let me pause the video when I run AWS configure.
+
+05:13.660 --> 05:24.540
+So I went to dollar dot AWS credentials file on my machine that is on my laptop where I executed.
+
+05:24.780 --> 05:28.140
+You can either run cat or vim and I got the credentials.
+
+05:28.220 --> 05:31.860
+I pass that credentials to AWS configure command.
+
+05:33.060 --> 05:36.780
+Now we will run just one command.
+
+05:37.100 --> 05:43.580
+AWS eks update Kubeconfig with the name of your cluster.
+
+05:43.940 --> 05:47.740
+The name of our EKS cluster is basically.
+
+05:50.540 --> 05:55.940
+My EKS cluster and the region is US West two.
+
+05:57.320 --> 05:58.720
+So let's choose us.
+
+05:58.760 --> 05:59.800
+West two.
+
+06:01.400 --> 06:06.880
+And now when I run this, it says added new context.
+
+06:06.960 --> 06:10.840
+Context is nothing but a complete Kubernetes related information.
+
+06:10.960 --> 06:13.920
+And it said it created the kube config file.
+
+06:14.680 --> 06:23.400
+Now if I run kubectl config view see you can see everything about my eks cluster.
+
+06:23.880 --> 06:37.120
+And if I run kubectl config show or sorry current context I see it said this is your current context.
+
+06:37.120 --> 06:41.440
+My EKS cluster in the US west two region and this is the Arn.
+
+06:43.480 --> 06:51.080
+So I can just do kubectl get nodes and you will see that I am connected to the eks cluster.
+
+06:51.720 --> 06:56.240
+So this is how you connect your kubectl with the EKS cluster.

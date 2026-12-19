@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00.520 --> 00:00.920
+Okay.
+
+00:01.320 --> 00:04.840
+So we learned about Docker versus Kubernetes.
+
+00:05.120 --> 00:06.840
+Docker compose versus Kubernetes.
+
+00:07.480 --> 00:12.240
+Now the big question is how do we get started with Kubernetes.
+
+00:13.480 --> 00:18.080
+So there are multiple things or multiple ways to get started with Kubernetes.
+
+00:18.480 --> 00:22.880
+You can use a local Kubernetes platform.
+
+00:22.880 --> 00:31.480
+That is you actually create a local Kubernetes cluster, something like minikube.
+
+00:32.760 --> 00:36.920
+Or you can use K3S kind.
+
+00:39.160 --> 00:43.560
+You can also use k 3D micro k eight.
+
+00:43.600 --> 00:51.240
+There are a lot of local minikube platforms which you can actually install on your machine, and you
+
+00:51.240 --> 00:54.200
+can definitely run this project on these machines.
+
+00:55.080 --> 01:04.120
+Otherwise, you can spin up multiple virtual machines and install Kubernetes on these virtual machines.
+
+01:04.840 --> 01:14.420
+For example, you can create Three EC2 instances or five EC2 instances, and you can install using cube,
+
+01:14.460 --> 01:19.300
+ADM, or any other utilities out there.
+
+01:20.140 --> 01:24.220
+So this is basically self managed Kubernetes cluster.
+
+01:24.220 --> 01:34.180
+And another way is to go with a managed Kubernetes cluster, something like AWS, EKS.
+
+01:34.940 --> 01:41.620
+And this is where a lot of customers are looking towards these days because management of Kubernetes
+
+01:41.900 --> 01:43.380
+is a huge thing.
+
+01:44.260 --> 01:51.380
+So to manage a Kubernetes cluster, local Kubernetes cluster is fine, but it is not used in the production
+
+01:51.380 --> 01:53.580
+use cases or in real time.
+
+01:53.580 --> 02:00.420
+This is only for development use cases and this comes with a lot of management.
+
+02:00.420 --> 02:04.340
+This comes with a lot of cost optimization that you have to do by yourself.
+
+02:04.900 --> 02:07.060
+You need to set up scaling by yourself.
+
+02:07.420 --> 02:09.940
+You need to descale your cluster by yourself.
+
+02:11.500 --> 02:11.820
+Right.
+
+02:11.860 --> 02:13.660
+And there are a lot of other challenges.
+
+02:14.010 --> 02:21.210
+Whereas if you go with a managed Kubernetes cluster, upgrades becomes very easy.
+
+02:22.090 --> 02:26.970
+If you want to upgrade from one Kubernetes version to other, it becomes very straightforward.
+
+02:28.050 --> 02:35.490
+You can also rely on the cloud providers because they manage your control plane.
+
+02:36.210 --> 02:42.890
+These days, cloud providers also started managing your data plane and control plane.
+
+02:42.890 --> 02:45.570
+Data plane are basically the Kubernetes.
+
+02:46.210 --> 02:52.410
+Uh, it's part of Kubernetes architecture where control plane is where your Kubernetes primary components
+
+02:52.410 --> 02:59.410
+are, and data plane is where your applications or pods are run.
+
+03:00.050 --> 03:06.930
+If you want more information on that, just like how we have a Docker zero to hero playlist, we do
+
+03:07.010 --> 03:13.890
+also have Kubernetes zero to hero playlist, and it is one of the popular ones on YouTube.
+
+03:14.850 --> 03:21.390
+The Kubernetes video, which we have for seven hours or the playlist almost has half a million views.
+
+03:21.830 --> 03:29.110
+So if you're a beginner in Kubernetes, I would highly recommend to go through Kubernetes Zero to Hero
+
+03:29.110 --> 03:34.230
+playlist or a seven hour Kubernetes video that we have on our channel.
+
+03:34.470 --> 03:36.470
+Both of them are similar ones.
+
+03:38.150 --> 03:43.030
+So if you go for managed Kubernetes cluster upgrades becomes easy.
+
+03:43.670 --> 03:45.710
+They will manage your control plane.
+
+03:46.390 --> 03:50.990
+And apart from that, scaling your Kubernetes cluster becomes easy.
+
+03:51.030 --> 03:53.110
+Adding more nodes to it.
+
+03:53.110 --> 04:01.150
+You will also get an integrated Kubernetes user interface from which you can manage your Kubernetes
+
+04:01.190 --> 04:02.070
+workloads.
+
+04:02.070 --> 04:06.910
+And costing also is an effective factor.
+
+04:07.990 --> 04:15.950
+So considering all of these things, enterprises are looking at managed Kubernetes solutions such as
+
+04:15.990 --> 04:25.230
+Elastic Kubernetes Service on AWS or Azure Kubernetes Service or Google Kubernetes Engine, rancher
+
+04:25.270 --> 04:29.260
+managed, rancher Service or managed OpenShift service.
+
+04:29.700 --> 04:37.660
+So there are a lot of options in the managed space because this is a popular choice for this project.
+
+04:37.740 --> 04:47.260
+We will also go for a managed Kubernetes cluster, which is ECS, and we will spin up a EKS cluster
+
+04:47.820 --> 04:53.540
+using Terraform, which is infrastructure as code.
+
+04:54.540 --> 05:01.700
+We will not create the EKS cluster manually because in real time infrastructure as code platforms like
+
+05:01.740 --> 05:03.100
+Terraform are used.
+
+05:03.220 --> 05:05.700
+So we will also learn using Terraform.
+
+05:05.940 --> 05:08.180
+That is in your AWS account.
+
+05:08.420 --> 05:11.220
+How can you create a virtual private cloud?
+
+05:11.220 --> 05:18.940
+And within this virtual private cloud, how you can create ECS with all the best practices such as remote
+
+05:18.940 --> 05:20.580
+back end and state locking?
+
+05:21.540 --> 05:28.420
+So personally, this section is super important because infrastructure as code or even for your interviews.
+
+05:28.700 --> 05:31.580
+So make sure you focus on the next section.
+
+05:32.500 --> 05:33.700
+See you all in the next section.
+
+05:34.020 --> 05:34.540
+Take care.

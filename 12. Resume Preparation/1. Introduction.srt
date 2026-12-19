@@ -1,0 +1,148 @@
+1
+0.00 --> 3.04
+Hello everyone, welcome back.
+
+2
+3.04 --> 4.64
+In the previous lectures,
+
+3
+4.64 --> 9.12
+we focused on DevOps implementation for this project,
+
+4
+9.12 --> 11.48
+which is a multi microservice
+
+5
+11.48 --> 14.16
+architecture e-commerce project.
+
+6
+15.16 --> 17.52
+And we learned DevOps implementation
+
+7
+17.52 --> 19.04
+right from the sketch
+
+8
+19.04 --> 21.88
+to deploying this whole project
+
+9
+21.88 --> 26.88
+onto the Kubernetes cluster using multiple ways.
+
+10
+26.88 --> 30.16
+Now it's time to focus on resume building.
+
+11
+31.32 --> 33.00
+In this section,
+
+12
+33.00 --> 35.48
+I will focus on resume building
+
+13
+35.48 --> 38.12
+and it has two primary lectures.
+
+14
+38.12 --> 43.12
+One is resume building for experienced engineers
+
+15
+44.32 --> 48.72
+and second is resume building for freshers.
+
+16
+49.84 --> 53.28
+Now when I say experienced engineers,
+
+17
+53.28 --> 56.72
+that means you are already a DevOps engineer
+
+18
+57.68 --> 62.68
+or you are a developer who want to transition into DevOps
+
+19
+63.28 --> 68.28
+or you are QE or in any other field in the IT industry
+
+20
+69.16 --> 71.96
+or you can be from the non-IT background.
+
+21
+74.04 --> 77.36
+All of these is counted as experience
+
+22
+77.36 --> 81.56
+so you should consider yourself as experienced engineer.
+
+23
+81.60 --> 83.84
+Even you worked in IT for some time
+
+24
+83.84 --> 85.68
+and then you have taken a career gap,
+
+25
+85.68 --> 89.16
+still you are counted as experienced engineer.
+
+26
+90.52 --> 93.96
+Then resume building for freshers,
+
+27
+93.96 --> 95.96
+basically college students
+
+28
+96.88 --> 101.88
+or people after college who have taken career gap
+
+29
+103.24 --> 107.00
+that is people who don't have any prior experience
+
+30
+107.00 --> 109.72
+and also have a career gap.
+
+31
+109.72 --> 114.72
+So both of these categories are considered as freshers.
+
+32
+115.72 --> 119.80
+So we will focus on resume building for experienced
+
+33
+119.80 --> 124.60
+as well as resume building for freshers in this section.
+
+34
+125.68 --> 127.88
+So make sure you complete this section
+
+35
+127.88 --> 130.80
+and prepare the resume accordingly.
+
+36
+130.80 --> 132.12
+See you all in the next lecture
+
+37
+132.12 --> 135.80
+where we will start with resume building for experienced.
+

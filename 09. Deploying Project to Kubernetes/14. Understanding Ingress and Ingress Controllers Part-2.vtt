@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00.320 --> 00:09.520
+So in the previous lecture, we learned about ingress, where one point that I mentioned is ingress
+
+00:09.520 --> 00:15.880
+resource which defines the rules is read by ingress controller.
+
+00:16.640 --> 00:23.000
+And this ingress controller creates the load balancer.
+
+00:24.920 --> 00:30.320
+Right now the big question is what is this ingress controller.
+
+00:30.640 --> 00:33.400
+Is it available by default on the cluster?
+
+00:33.840 --> 00:34.160
+No.
+
+00:35.720 --> 00:41.840
+You need to understand Kubernetes is not opinionated about the ingress controller.
+
+00:42.280 --> 00:49.720
+That means Kubernetes does not say that this is the ingress controller, or this is the code for the
+
+00:49.720 --> 00:52.480
+ingress controller that you have to deploy.
+
+00:53.160 --> 01:01.640
+Because Kubernetes want to provide you the flexibility of using any load balancer that you want.
+
+01:01.680 --> 01:04.010
+Now, if you want the load balancer.
+
+01:04.690 --> 01:06.810
+Something like Amazon load balancer.
+
+01:08.250 --> 01:10.250
+Application load balancer from Amazon.
+
+01:10.250 --> 01:15.290
+Or you might want to use a Enginex load balancer.
+
+01:15.570 --> 01:19.410
+Or you might want to use NLB of Amazon.
+
+01:19.770 --> 01:22.290
+Or let's say you want to use F5 load balancer.
+
+01:23.450 --> 01:25.930
+Kubernetes is not opinionated about it.
+
+01:25.970 --> 01:32.330
+In fact, Kubernetes says you can use any load balancer that you want because different load balancer
+
+01:32.330 --> 01:34.170
+has different capabilities.
+
+01:34.970 --> 01:41.330
+Some load balancers might not even support the host based routing that we were talking about, or some
+
+01:41.370 --> 01:47.250
+are super advanced where they might be able to do blacklisting, whitelisting, and much more.
+
+01:48.490 --> 01:53.570
+So what Kubernetes says is the ingress controller should be deployed by you.
+
+01:54.770 --> 01:57.850
+Now you will say, but Abhishek, how can I deploy the ingress controller?
+
+01:58.210 --> 01:59.210
+It's very simple.
+
+02:00.010 --> 02:04.730
+First you need to identify which load balancer you want to use.
+
+02:05.170 --> 02:14.230
+Let's say you want to use nginx load balancer, then what you need to do is you need to deploy nginx
+
+02:14.470 --> 02:15.470
+ingress controller.
+
+02:16.350 --> 02:18.430
+Let's say you want to use Kong.
+
+02:19.950 --> 02:22.750
+So then you have to use Kong ingress controller.
+
+02:23.510 --> 02:25.990
+Let's say you want to use traffic load balancer.
+
+02:26.110 --> 02:30.470
+Then you have to use traffic load balancer right.
+
+02:30.670 --> 02:37.110
+So depending on which load balancer you want to use, if you want to use Alb application Load balancer
+
+02:37.110 --> 02:41.950
+of Amazon, then you need to use Alb ingress controller.
+
+02:43.030 --> 02:44.590
+Now who provides this thing.
+
+02:45.550 --> 02:51.750
+Every load balancer company I should say most of the load balancer companies, they write this ingress
+
+02:51.750 --> 02:58.870
+controller code, which is basically a go program or a Kubernetes go based controller.
+
+02:59.790 --> 03:04.990
+So you can go to the docs, you can go to internet and search for those ingress controllers and you
+
+03:04.990 --> 03:07.030
+can deploy the ingress controller.
+
+03:07.910 --> 03:10.720
+So again, I'm repeating a very important thing.
+
+03:11.120 --> 03:20.120
+If you just deploy ingress resource for your service, nothing happens until and unless you have ingress
+
+03:20.120 --> 03:21.720
+controller deployed.
+
+03:21.720 --> 03:28.560
+And this ingress controller should be I mean by default it will watch the ingress resource.
+
+03:28.840 --> 03:30.200
+It will read the YAML file.
+
+03:30.760 --> 03:33.520
+It will understand the rules you want to configure.
+
+03:34.000 --> 03:37.720
+According to that it will create the load balancer for you.
+
+03:38.800 --> 03:39.240
+Right.
+
+03:40.160 --> 03:51.640
+For this particular project, what we will do is we will deploy a ELB controller first, which is Amazon
+
+03:51.640 --> 03:55.160
+based ingress controller, application load balancer, ingress controller.
+
+03:56.120 --> 03:56.600
+Right.
+
+03:56.800 --> 04:02.440
+And then we already have the resources deployed, all the microservices.
+
+04:02.960 --> 04:07.280
+What we will do is we will create ingress resource.
+
+04:09.520 --> 04:11.180
+For front end service.
+
+04:13.300 --> 04:21.500
+Once the Alb controller reads the ingress resource, Alb controller creates the load balancer just like
+
+04:21.620 --> 04:24.500
+what it did here, right?
+
+04:24.540 --> 04:26.140
+Just like what it did here.
+
+04:26.580 --> 04:35.620
+Similarly, Alb controller will create the load balancer and we will try to see if we can access on
+
+04:35.620 --> 04:41.620
+this random domain name, or we can access on the IP address that is created by the domain name.
+
+04:41.660 --> 04:47.580
+Of course it will not because we are using ingress resource whatever domain name that we provide in
+
+04:47.580 --> 04:48.940
+the ingress resource.
+
+04:48.980 --> 04:54.820
+Alb controller will tell the load balancer hey, only allow that particular domain name.
+
+04:55.580 --> 04:57.060
+So immediate.
+
+04:57.060 --> 05:01.180
+Next lecture we will learn how to create Alb controller.
+
+05:02.100 --> 05:03.620
+Then the next lecture.
+
+05:03.620 --> 05:11.980
+After that we will learn how to create ingress resource and access the project.
+
+05:12.020 --> 05:14.220
+See you all in the next lecture.

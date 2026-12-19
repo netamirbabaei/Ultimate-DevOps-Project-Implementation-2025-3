@@ -1,0 +1,808 @@
+1
+0.00 --> 1.52
+Hello, everyone.
+
+2
+1.52 --> 3.00
+Welcome back.
+
+3
+3.00 --> 7.36
+Now it's time to execute our GitHub workflow
+
+4
+7.36 --> 11.20
+and check if all the stages run and also
+
+5
+11.20 --> 17.16
+to verify if the new image tag is updated in the Kubernetes
+
+6
+17.16 --> 19.16
+deployment file.
+
+7
+19.16 --> 22.56
+Before we start, I made a very simple change
+
+8
+22.56 --> 25.60
+after the previous lecture.
+
+9
+25.60 --> 29.64
+That is, I forgot to add gomod download
+
+10
+29.64 --> 31.28
+to download the dependencies.
+
+11
+31.28 --> 36.12
+So I just changed this particular fields.
+
+12
+36.12 --> 41.72
+Previously, we were just running this command directly.
+
+13
+41.72 --> 46.56
+gomod product gomod, sorry, go build hyphen o,
+
+14
+46.56 --> 49.20
+followed by we provided the path here,
+
+15
+49.20 --> 53.56
+src product catalog slash main.go.
+
+16
+53.56 --> 57.96
+But then I realized we should also download the dependencies.
+
+17
+57.96 --> 60.92
+So now I just switch the directory,
+
+18
+60.92 --> 63.76
+downloaded the dependencies, and here I'm
+
+19
+63.76 --> 66.48
+running the go build command.
+
+20
+66.48 --> 69.72
+I did the same thing with go test as well.
+
+21
+69.72 --> 70.24
+That's it.
+
+22
+70.24 --> 73.64
+That's the change that I have done after the last lecture.
+
+23
+73.64 --> 79.00
+Now let's go to our terminal.
+
+24
+79.00 --> 82.08
+Or you can also use the terminal here
+
+25
+82.08 --> 84.36
+to create a pull request.
+
+26
+84.36 --> 89.56
+We will do what we'll do first is we will create a branch.
+
+27
+89.56 --> 95.12
+Let's call this branch as GitHub CI check.
+
+28
+95.12 --> 98.72
+And let's push a dummy change.
+
+29
+98.72 --> 101.52
+We can also push from here.
+
+30
+101.52 --> 103.00
+I mean, let's create a dummy change.
+
+31
+103.00 --> 105.72
+We will go to product catalog.
+
+32
+105.72 --> 112.76
+And let's go to the main.go and add some lines here.
+
+33
+112.76 --> 114.40
+Let's say I add a few lines.
+
+34
+118.52 --> 119.16
+Cool.
+
+35
+119.16 --> 125.08
+Now we should see when we run git status.
+
+36
+125.08 --> 125.68
+Yes.
+
+37
+125.68 --> 127.84
+So assume I'm a developer and I'm
+
+38
+127.84 --> 132.08
+making some vague changes just to verify if the CI check
+
+39
+132.08 --> 133.52
+passes.
+
+40
+133.52 --> 139.56
+So git add, and let's run git commit hyphen am.
+
+41
+139.56 --> 151.92
+Chore, verify, GitHub actions, git push origin,
+
+42
+151.92 --> 155.56
+GitHub CI check.
+
+43
+155.56 --> 156.12
+OK.
+
+44
+156.12 --> 159.24
+So you will get URL for pull request here.
+
+45
+159.24 --> 165.28
+You can just take this, go back to your browser,
+
+46
+165.28 --> 165.84
+paste it.
+
+47
+166.40 --> 169.20
+So it is asking, should I create a pull request
+
+48
+169.20 --> 171.44
+on OpenTelemetry official repo?
+
+49
+171.44 --> 172.04
+No.
+
+50
+172.04 --> 174.12
+I just want it on my repo.
+
+51
+174.12 --> 180.80
+So let's also validate the file which it updated.
+
+52
+180.80 --> 181.76
+Correct.
+
+53
+181.76 --> 183.24
+So a dummy change.
+
+54
+183.24 --> 186.36
+And let's create the pull request.
+
+55
+186.36 --> 188.76
+So now when I create this, you
+
+56
+188.76 --> 192.00
+should see four jobs that will run.
+
+57
+192.04 --> 196.40
+So if we go to ci.yml, we have different jobs.
+
+58
+196.40 --> 199.68
+The build job, the code quality job, the Docker job,
+
+59
+199.68 --> 202.28
+as well as update.k8 job.
+
+60
+202.28 --> 204.40
+So overall, there are four jobs,
+
+61
+204.40 --> 207.92
+and all four of them should trigger.
+
+62
+207.92 --> 211.24
+But Abhishek, then why I can see only two?
+
+63
+211.24 --> 214.24
+That is because we have mentioned dependencies
+
+64
+214.24 --> 215.88
+in update.k8 job.
+
+65
+215.88 --> 219.00
+So let's see why we can see only two.
+
+66
+219.52 --> 223.24
+We have mentioned dependencies in update.k8,
+
+67
+223.24 --> 226.32
+as well as in the Docker stage.
+
+68
+226.32 --> 229.60
+So this will only trigger if the build stage succeeds,
+
+69
+229.60 --> 234.32
+and this will only trigger if the Docker stage succeeds.
+
+70
+234.32 --> 237.60
+So that's why they are not even showing up.
+
+71
+237.60 --> 241.80
+Once this will pass, the other will show up.
+
+72
+241.80 --> 244.52
+OK, the build stage succeeded.
+
+73
+244.52 --> 247.72
+Now the Docker one got triggered.
+
+74
+247.72 --> 250.72
+There is some issue with code quality, which is good.
+
+75
+250.72 --> 252.44
+We are identifying.
+
+76
+252.44 --> 256.32
+I mean, we have identified some issue with the code.
+
+77
+256.32 --> 259.96
+There is, I mean, the static code analysis failed.
+
+78
+259.96 --> 261.96
+Let's see what happened.
+
+79
+261.96 --> 270.24
+So when golang-ci-lint ran, it says, OK,
+
+80
+270.24 --> 272.40
+they are using some deprecated.
+
+81
+272.40 --> 274.36
+So in the code, they are basically
+
+82
+274.36 --> 278.84
+using some deprecated function.
+
+83
+278.84 --> 281.24
+So dial context is a deprecated function,
+
+84
+281.24 --> 284.12
+and it is suggesting to use something else.
+
+85
+284.12 --> 287.40
+Similarly, there is a function called createClient
+
+86
+287.40 --> 288.92
+that is unused.
+
+87
+288.92 --> 292.28
+So we can see here, even if your interviewer asks,
+
+88
+292.28 --> 295.40
+what kind of static code analysis did you deal with?
+
+89
+295.40 --> 297.00
+So you can clearly explain.
+
+90
+297.00 --> 301.48
+So we dealt with developers not using the functions,
+
+91
+301.48 --> 305.12
+like created a function, but not invoking the function
+
+92
+305.12 --> 307.32
+or using the deprecated modules,
+
+93
+307.32 --> 309.32
+as I've explained during the theory part.
+
+94
+309.32 --> 311.28
+So the static check failed.
+
+95
+311.28 --> 312.40
+So this is a good sign.
+
+96
+312.40 --> 316.64
+We can tell the developers that, hey, something failed,
+
+97
+316.64 --> 318.32
+so you need to fix it.
+
+98
+318.32 --> 320.92
+Otherwise, the Docker stage passed,
+
+99
+320.92 --> 327.36
+where we were able to push the image to Docker Hub.
+
+100
+327.36 --> 328.40
+So what is the image?
+
+101
+328.40 --> 328.96
+Let's see.
+
+102
+331.64 --> 332.84
+Docker push.
+
+103
+332.84 --> 339.56
+So generating the build summary, OK.
+
+104
+339.56 --> 342.76
+And it created a new image, and it
+
+105
+342.76 --> 344.96
+pushed the new image as well.
+
+106
+344.96 --> 347.60
+OK, looks great.
+
+107
+347.60 --> 351.32
+And that image should also be updated in the Kubernetes
+
+108
+351.32 --> 352.48
+manifest file.
+
+109
+352.48 --> 354.08
+Let's also check that.
+
+110
+354.08 --> 361.04
+If I take a new window, and if I look at Kubernetes,
+
+111
+361.08 --> 365.12
+and if we go to product catalog, because the one only for this,
+
+112
+365.12 --> 368.20
+we wrote the CI check.
+
+113
+368.20 --> 371.64
+And if I search for image, it should have with my name.
+
+114
+371.64 --> 372.24
+Perfect.
+
+115
+372.24 --> 374.76
+Abhishek, product catalog 1.3.
+
+116
+374.76 --> 377.08
+And even if I go to Docker Hub,
+
+117
+377.08 --> 381.40
+I should see the latest tag as the same.
+
+118
+381.40 --> 382.32
+Let me refresh.
+
+119
+385.28 --> 386.84
+So this is the one.
+
+120
+386.84 --> 390.44
+Let me copy and check here.
+
+121
+390.44 --> 391.52
+Not this.
+
+122
+391.52 --> 394.68
+We should be checking it here.
+
+123
+394.68 --> 395.20
+Cool.
+
+124
+395.20 --> 397.72
+So all the four stages actually passed.
+
+125
+397.72 --> 400.88
+I mean, code quality failed, but as a DevOps engineer,
+
+126
+400.88 --> 402.52
+you wrote the pipeline.
+
+127
+402.52 --> 403.52
+That is working.
+
+128
+403.52 --> 407.72
+What I mean by all the four stages passed,
+
+129
+407.72 --> 410.12
+that is, the CI-CD pipeline that you wrote,
+
+130
+410.12 --> 411.92
+or the CI pipeline that you wrote,
+
+131
+411.92 --> 413.96
+is working absolutely fine.
+
+132
+413.96 --> 416.32
+Static code analysis is detecting some issues
+
+133
+416.32 --> 419.32
+with the developer changes.
+
+134
+419.32 --> 422.68
+If you look at the pull request, the pull request is closed
+
+135
+422.68 --> 427.64
+because the last stage got passed.
+
+136
+427.64 --> 431.32
+If I view the details, so build passed, Docker,
+
+137
+431.32 --> 434.88
+and update K8s, which we provided,
+
+138
+434.88 --> 437.24
+this stage is actually pushing changes.
+
+139
+437.24 --> 440.28
+It is updating changes to the Git repository.
+
+140
+440.28 --> 445.28
+That's why the CI stage actually
+
+141
+445.28 --> 447.72
+closed the pull request.
+
+142
+447.72 --> 451.12
+So if you go to our CI pipeline,
+
+143
+451.12 --> 454.80
+so what we are doing is we are pushing the changes
+
+144
+454.80 --> 456.40
+to the Git repo.
+
+145
+456.40 --> 458.80
+We are updating the Kubernetes manifest,
+
+146
+458.80 --> 461.48
+because of which the branch got closed.
+
+147
+461.48 --> 465.36
+And that's why CI actually closed the pull request.
+
+148
+465.36 --> 467.64
+But Abhishek, how do I avoid that?
+
+149
+467.64 --> 471.64
+Like, I want this stage to only run.
+
+150
+471.64 --> 475.20
+I want the Docker image to be only updated
+
+151
+475.20 --> 478.84
+in the Kubernetes manifest if build is passed,
+
+152
+478.84 --> 480.40
+code quality is passed,
+
+153
+480.40 --> 483.84
+and Docker image creation is also passed.
+
+154
+483.84 --> 485.48
+It's a very simple thing,
+
+155
+485.48 --> 488.48
+and it's a very good question as well.
+
+156
+488.48 --> 492.76
+What we should do is we should go to the needs
+
+157
+492.76 --> 495.36
+and create a simple array,
+
+158
+495.36 --> 500.36
+where we say build, Docker, and code quality.
+
+159
+501.44 --> 503.28
+So now what happens?
+
+160
+503.28 --> 505.72
+This stage will only get triggered
+
+161
+505.72 --> 508.68
+if all the previous stages are successful.
+
+162
+509.84 --> 511.88
+However, we want this particular thing
+
+163
+511.88 --> 516.64
+because for CD to trigger, that is continuous delivery,
+
+164
+516.64 --> 519.68
+we want to update the KEdge manifest.
+
+165
+519.68 --> 523.44
+This is just for our CI-CD implementation.
+
+166
+523.44 --> 525.64
+In general, this is what you will do,
+
+167
+525.64 --> 527.40
+and you will tell the developer that,
+
+168
+527.40 --> 529.16
+hey, with CI-CD,
+
+169
+529.16 --> 531.84
+we found out some security issues with your code,
+
+170
+531.84 --> 535.68
+and it's your time to fix the code changes.
+
+171
+535.68 --> 537.36
+Developer will fix the code quality
+
+172
+537.36 --> 539.44
+and create another pull request
+
+173
+539.44 --> 542.08
+when all the checks will pass.
+
+174
+542.96 --> 547.96
+However, your job as a DevOps engineer is done perfect.
+
+175
+547.96 --> 551.64
+Now, we will head to the CD part
+
+176
+551.64 --> 555.48
+and see continuous integration we learned,
+
+177
+555.48 --> 558.04
+changes have triggered,
+
+178
+558.04 --> 561.08
+and all of that we learned here.
+
+179
+562.08 --> 566.44
+Entire thing got triggered, which is a very good sign.
+
+180
+566.44 --> 568.00
+Now, let's see,
+
+181
+568.00 --> 570.52
+because KEdge manifest is also updated,
+
+182
+570.52 --> 573.52
+can our CD pick up that new version
+
+183
+573.52 --> 577.12
+and deploy the new version to our Kubernetes cluster?
+
+184
+577.12 --> 580.24
+Now, this will make our CI-CD complete.
+
+185
+580.24 --> 581.48
+Why?
+
+186
+581.48 --> 583.92
+Till now, CI is successful,
+
+187
+583.92 --> 587.84
+but if we go to our Kubernetes cluster,
+
+188
+587.84 --> 592.84
+and if I just do kubectl get deploy,
+
+189
+595.00 --> 600.00
+so in our product catalog deployment, this one, right?
+
+190
+601.44 --> 605.44
+So if I just do kubectl describe
+
+191
+607.12 --> 608.80
+product catalog service,
+
+192
+610.56 --> 614.48
+kubectl describe deploy product catalog service.
+
+193
+615.36 --> 618.80
+Now, the only thing that is pending is,
+
+194
+618.80 --> 620.24
+CI triggered all the stages,
+
+195
+620.24 --> 625.24
+but still in CD, the image is the older one, right?
+
+196
+625.72 --> 627.92
+If I just search for image here,
+
+197
+629.24 --> 631.60
+it is still from the GHCR
+
+198
+631.60 --> 635.32
+and the one that is provided by OpenTelemetry developers.
+
+199
+636.52 --> 638.48
+If the CI-CD is successful,
+
+200
+638.48 --> 641.00
+here you should see Abhishek FI
+
+201
+641.04 --> 644.68
+followed by product catalog, followed by the tag.
+
+202
+644.68 --> 647.76
+In the next lecture, let's see how to implement that.
+

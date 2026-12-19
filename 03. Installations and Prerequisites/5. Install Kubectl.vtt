@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00.440 --> 00:04.520
+In the last lecture we saw how to install Docker.
+
+00:05.240 --> 00:09.240
+In this lecture let's see how to install Terraform.
+
+00:09.920 --> 00:13.120
+Once again, why are we doing this installations.
+
+00:13.480 --> 00:18.240
+Because as part of our future sections that is section four.
+
+00:18.240 --> 00:26.640
+Section five, containerization or running the project locally or even for container orchestration and
+
+00:26.640 --> 00:31.880
+infrastructure creation, we would need these tools as dependencies.
+
+00:32.320 --> 00:34.000
+That's why we installed Docker.
+
+00:34.080 --> 00:38.280
+And now we are proceeding with installation of kubectl.
+
+00:39.640 --> 00:41.280
+So what is cube ctl.
+
+00:41.520 --> 00:50.160
+Cube CTL is basically a Kubernetes command line tool which is used to interact with Kubernetes API server.
+
+00:51.120 --> 00:56.560
+Just like how we are using AWS CLI to interact with AWS.
+
+00:57.320 --> 01:05.510
+Similarly, we use cube CTL to interact with Kubernetes cluster through the CLI utility or through your
+
+01:05.710 --> 01:06.270
+terminal.
+
+01:07.950 --> 01:09.270
+So let's see.
+
+01:09.310 --> 01:15.990
+Install tools and select install cube CTL on Linux.
+
+01:16.030 --> 01:18.310
+Again you have multiple options here.
+
+01:18.550 --> 01:22.230
+Install cube CTL with curl on Linux.
+
+01:22.550 --> 01:27.430
+Or use the native package manager or any other package management.
+
+01:28.270 --> 01:29.830
+So we can go with curl.
+
+01:30.510 --> 01:34.190
+Uh we are using x 84 X8664.
+
+01:34.350 --> 01:36.150
+That is AMD.
+
+01:36.510 --> 01:38.590
+So let's copy this.
+
+01:39.670 --> 01:40.630
+This is the first step.
+
+01:41.630 --> 01:43.070
+So I have copied it.
+
+01:43.470 --> 01:44.670
+Go back to our terminal.
+
+01:45.190 --> 01:46.390
+Run the curl command.
+
+01:49.430 --> 01:54.030
+If you do ls after this you should see the cube CTL binary here.
+
+01:54.430 --> 02:00.470
+And it is always a good practice to validate the binary that is installed, right.
+
+02:00.510 --> 02:03.010
+So let's copy this command.
+
+02:03.850 --> 02:09.290
+What this does is it will basically download the cube CTL checksum file.
+
+02:09.530 --> 02:11.090
+And after that.
+
+02:11.690 --> 02:14.130
+So basically you are validating what you have downloaded.
+
+02:14.250 --> 02:20.810
+Sometimes you might be downloading from a wrong website or you know any wrong utility that you have
+
+02:20.850 --> 02:21.290
+downloaded.
+
+02:21.290 --> 02:26.450
+You can verify using this checksum download and the echo command.
+
+02:27.570 --> 02:35.050
+This is mostly useful when somebody impersonates the website or in case of somebody tries to hack your
+
+02:35.530 --> 02:42.170
+Kubernetes clusters by putting out a wrong cube CTL file out there, or the binary out there.
+
+02:42.210 --> 02:44.970
+Okay, so we have verified the checksum.
+
+02:44.970 --> 02:46.170
+It's also perfect.
+
+02:46.410 --> 02:50.090
+Now it's time to install the cube CTL.
+
+02:50.410 --> 02:51.770
+So we have the cube CTL here.
+
+02:51.850 --> 02:56.650
+Now we are running this command to install it on our machine.
+
+03:00.650 --> 03:01.250
+Perfect.
+
+03:01.370 --> 03:07.720
+So Now this command got executed if we just run kubectl version.
+
+03:10.560 --> 03:12.520
+So it says the client version.
+
+03:12.520 --> 03:15.520
+That is the cube ctl that you have installed.
+
+03:16.040 --> 03:16.880
+There are two things.
+
+03:16.880 --> 03:18.440
+One is client and one is server.
+
+03:18.800 --> 03:21.080
+So you are using this CLI utility.
+
+03:21.320 --> 03:25.680
+So the client is basically the cube CTL utility that you have installed.
+
+03:26.480 --> 03:33.600
+If you just run cube CTL version it will print the client version and also the server version where
+
+03:33.640 --> 03:36.280
+server is your Kubernetes cluster.
+
+03:37.480 --> 03:42.280
+Let me make it simple in case people are not familiar with this approach.
+
+03:42.920 --> 03:46.920
+Basically you have a Kubernetes cluster.
+
+03:46.920 --> 03:53.080
+Let's say it can be EKS, it can be AKS or even multiple Kubernetes clusters.
+
+03:53.680 --> 03:54.880
+How do you manage this?
+
+03:56.080 --> 04:01.440
+You use a utility called cube CTL on your machine, right.
+
+04:01.720 --> 04:09.510
+So on your laptop you install a Kubernetes client called kubectl, where let's say you want to check
+
+04:09.510 --> 04:10.110
+the nodes.
+
+04:10.550 --> 04:14.350
+You run this kubectl get nodes or kubectl get pods.
+
+04:15.230 --> 04:22.710
+Now this command gets executed against your Kubernetes server which is your Kubernetes API server.
+
+04:23.710 --> 04:33.790
+So when you run cube CTL version there are two important things that returns in output.
+
+04:34.310 --> 04:40.430
+One is the client version that is the kubectl version that you have installed.
+
+04:40.750 --> 04:43.230
+Second is the server version.
+
+04:43.830 --> 04:46.910
+Server version is your actual Kubernetes version.
+
+04:47.630 --> 04:53.750
+Maybe your client version is 1.30 and your Kubernetes version is 1.32.
+
+04:53.790 --> 04:55.030
+It's quite possible.
+
+04:55.990 --> 04:59.470
+A lot of times people don't understand this difference.
+
+04:59.470 --> 05:01.190
+When they run kubectl version.
+
+05:01.630 --> 05:08.130
+They don't understand that there is both client version and server version, and they mistakenly communicate
+
+05:08.130 --> 05:09.690
+the client version as.
+
+05:09.850 --> 05:10.730
+Server version.
+
+05:10.970 --> 05:16.730
+That is when a manager asks what is the Kubernetes version, they just run kubectl version.
+
+05:16.770 --> 05:22.090
+They first look at the client version and say, hey, our Kubernetes version is 1.30, but actually
+
+05:22.090 --> 05:24.170
+they should look at the server version.
+
+05:24.610 --> 05:31.050
+If anybody asks you what is your kubectl version only then you need to tell the client version, right?
+
+05:31.250 --> 05:40.050
+So that's why in the installation docs the command was very specific kubectl version hyphen hyphen client.
+
+05:40.250 --> 05:42.570
+So it only returned the client version for us.
+
+05:42.850 --> 05:48.370
+When you run kubectl version it will provide client version as well as server version.
+
+05:49.170 --> 05:51.250
+In our case we don't have Kubernetes cluster.
+
+05:51.250 --> 05:53.370
+That's why it threw an.
+
+05:53.410 --> 05:57.210
+It threw an error saying that connection to server refused.
+
+05:58.170 --> 05:58.770
+Perfect.
+
+05:58.890 --> 06:01.570
+So this is about kubectl installation.
+
+06:01.890 --> 06:06.410
+In the next lecture we will learn about Terraform installation.

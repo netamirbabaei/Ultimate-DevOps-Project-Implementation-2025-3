@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00.440 --> 00:07.840
+So before we start identifying the microservices and containerizing them, the first thing that we need
+
+00:07.840 --> 00:13.840
+to do is log in to the EC2 instance that we created in previous lectures.
+
+00:14.800 --> 00:24.840
+For that, go to the instance, click on the instance ID and copy the public IP address.
+
+00:24.880 --> 00:26.000
+Now go to your terminal.
+
+00:28.560 --> 00:33.520
+And go to the downloads folder where you have your PEM file.
+
+00:35.200 --> 00:46.680
+Just run the command ssh hyphen I name of the PEM file ubuntu and the IP address.
+
+00:46.720 --> 00:47.280
+Perfect.
+
+00:47.320 --> 00:54.400
+Now we are in the EC2 instance which we will use for Containerizing microservices.
+
+00:55.200 --> 01:00.540
+Now the big question is which microservices should we start That containerizing.
+
+01:02.060 --> 01:04.180
+So there are a lot of microservices.
+
+01:04.460 --> 01:09.020
+Approximately 21 services in the architecture.
+
+01:09.740 --> 01:12.180
+What we will do is we will pick up.
+
+01:12.860 --> 01:18.220
+Popular programming languages so that we get to understand how to containerize.
+
+01:18.660 --> 01:21.140
+Those programming language microservices.
+
+01:22.260 --> 01:27.380
+We will go with Golang, Java and Python.
+
+01:28.620 --> 01:29.380
+For Golang.
+
+01:29.860 --> 01:33.340
+If you look at the color here right.
+
+01:34.460 --> 01:41.100
+So the service that is available or written in Golang one is checkout service and other.
+
+01:41.180 --> 01:43.620
+Is product catalog service.
+
+01:44.580 --> 01:48.020
+So we will pick up the product catalog service.
+
+01:48.260 --> 01:48.980
+In Golang.
+
+01:49.460 --> 01:50.980
+So let's write that.
+
+01:51.020 --> 01:51.860
+Write that down.
+
+01:53.420 --> 01:56.060
+Product catalog.
+
+01:57.060 --> 02:03.250
+So now as a DevOps engineer, I assume you're working with multiple development teams where these are
+
+02:03.250 --> 02:06.010
+the microservices that you are working for.
+
+02:06.450 --> 02:13.210
+One is the product catalog service, which is written in go.
+
+02:14.770 --> 02:21.530
+And let's also pick one for Java and one for Python.
+
+02:24.250 --> 02:28.330
+So in Java let's see which microservices we have.
+
+02:28.810 --> 02:29.810
+So this is the color.
+
+02:30.370 --> 02:32.410
+There is add service.
+
+02:32.730 --> 02:35.890
+There is frontend and there is flag UI.
+
+02:37.250 --> 02:40.730
+So what we will do is we will pick up front end right.
+
+02:40.770 --> 02:44.010
+So front end service.
+
+02:46.890 --> 02:55.650
+And in Python again if we go back to the architecture diagram we have recommendation service written
+
+02:55.650 --> 02:56.450
+in Python.
+
+02:56.810 --> 03:00.830
+So let's take up recommendation service.
+
+03:05.110 --> 03:09.270
+I would definitely recommend you identifying the microservices.
+
+03:10.110 --> 03:16.190
+Not to pick up all the microservices and try to containerize every one out there.
+
+03:16.310 --> 03:24.350
+Everything out there because it will be too overwhelming if you start containerizing all the 20 microservices.
+
+03:24.550 --> 03:27.950
+Sometimes you feel overwhelmed and sometimes you might feel lost.
+
+03:28.270 --> 03:34.790
+So pick up the programming languages like the popular ones are go, Python and Java.
+
+03:35.990 --> 03:39.230
+In the demo, I'll show you the go programming language.
+
+03:39.470 --> 03:40.710
+Product catalog service.
+
+03:40.910 --> 03:48.150
+Probably you can try out another microservice in the same language, such as checkout Service, so that
+
+03:48.270 --> 03:55.630
+you get to work with multiple services, but do not go ahead and start containerizing all the services.
+
+03:55.670 --> 03:59.060
+You know you might feel lost or overwhelmed.
+
+04:00.180 --> 04:00.660
+Cool.
+
+04:00.660 --> 04:04.500
+So these are the microservices that we have identified.
+
+04:05.260 --> 04:09.380
+Product catalog, service front end and recommendation service.
+
+04:10.820 --> 04:13.500
+We will start with the Golang service.
+
+04:13.820 --> 04:16.100
+That is product catalog.
+
+04:17.260 --> 04:20.540
+Now how do we start the process of containerization?
+
+04:21.020 --> 04:25.300
+Do we directly jump ahead and write the Docker file?
+
+04:26.060 --> 04:27.700
+Definitely no.
+
+04:28.860 --> 04:33.260
+First thing that we should do is first go to the repository.
+
+04:34.860 --> 04:35.940
+So this is our repo.
+
+04:36.460 --> 04:39.700
+And within the repo go to the src.
+
+04:40.980 --> 04:44.420
+And we are talking about product catalog.
+
+04:44.620 --> 04:45.740
+So go to that folder.
+
+04:46.700 --> 04:54.020
+So as per the Readme file when this service is run the output should be similar to the following.
+
+04:54.820 --> 05:00.440
+So we should see something like this when the go binary is executed.
+
+05:00.680 --> 05:05.680
+But we also have steps to build this binary, which is very important.
+
+05:06.520 --> 05:12.440
+So we will take these steps and you know we will execute them against the source code.
+
+05:13.040 --> 05:14.800
+For that let's go back.
+
+05:15.760 --> 05:17.880
+So we are on the EC2 instance.
+
+05:18.360 --> 05:23.200
+First verify if you have local copy of the repository.
+
+05:23.680 --> 05:27.720
+So if I do ls I already have the local copy.
+
+05:27.760 --> 05:29.840
+Ultimate DevOps project demo.
+
+05:30.720 --> 05:37.520
+In case you don't have it, just run git clone on the repository URL.
+
+05:38.240 --> 05:44.320
+So if you go to ultimate DevOps project demo, click on this green button and just copy.
+
+05:45.360 --> 05:50.040
+Once you copy it, you just have to paste it here and execute this command.
+
+05:50.720 --> 05:57.030
+You will see ultimate DevOps project demo when you run Let's change the directory.
+
+05:57.150 --> 05:59.070
+Ultimate DevOps project demo.
+
+05:59.590 --> 06:09.510
+And what we need to do is we should head to the folder where the source code of this repository is available.
+
+06:11.830 --> 06:16.190
+So we should go to ls CD src.
+
+06:16.910 --> 06:21.270
+And in src you have all of these services right?
+
+06:22.070 --> 06:29.590
+As I mentioned before, it is very unlikely to have all the microservices in one repository.
+
+06:29.870 --> 06:37.430
+When you join an organization, usually group of microservices are put in a repository or individual
+
+06:37.430 --> 06:40.830
+microservice might also have a repository.
+
+06:40.870 --> 06:47.030
+Having this architecture is called as monorepo architecture, where all of your code is in a single
+
+06:47.030 --> 06:47.830
+repository.
+
+06:48.070 --> 06:52.830
+And it's very less practiced in the organizations.
+
+06:52.830 --> 06:58.460
+Of course, we are not talking if it's a good practice or bad practice, but that is what you would
+
+06:58.460 --> 06:59.180
+usually see.
+
+06:59.420 --> 07:02.820
+That group of microservices might be in a repository.
+
+07:04.420 --> 07:04.820
+Cool.
+
+07:05.140 --> 07:13.540
+So let's go to product catalog and let's start with the commands.
+
+07:13.660 --> 07:17.180
+Developer has provided to run this binary locally.
+
+07:18.660 --> 07:19.580
+Product catalog.
+
+07:20.100 --> 07:22.380
+And there is a Readme file in here.
+
+07:23.580 --> 07:28.700
+If this information is not available in the Readme file, developer should definitely have it.
+
+07:28.780 --> 07:35.980
+You can ask the developer to update the Readme file, or you can also ask if this information is available
+
+07:36.180 --> 07:36.940
+somewhere else.
+
+07:37.140 --> 07:39.380
+Maybe confluence or other place.
+
+07:41.940 --> 07:47.180
+So the first thing is to export product catalog port.
+
+07:47.860 --> 07:48.020
+Okay.
+
+07:48.060 --> 07:49.180
+So this is required.
+
+07:49.380 --> 07:53.640
+Basically when you run the binary you need a port.
+
+07:54.360 --> 07:57.160
+So let's say the port as something unique.
+
+07:57.440 --> 08:00.000
+Maybe 8088.
+
+08:01.880 --> 08:02.240
+Okay.
+
+08:02.480 --> 08:05.200
+And the next step is to run.
+
+08:05.240 --> 08:06.080
+Go build.
+
+08:06.960 --> 08:09.960
+For that, you should have go installed.
+
+08:11.080 --> 08:15.200
+If I do go hyphen hyphen version I have go installed.
+
+08:15.520 --> 08:17.320
+Let's say you don't have it.
+
+08:18.160 --> 08:18.680
+It's okay.
+
+08:18.760 --> 08:24.240
+You can just run sudo apt install Golang hyphen.
+
+08:24.240 --> 08:24.600
+Go.
+
+08:25.800 --> 08:30.120
+So this will install Golang on your machine because I already have it.
+
+08:30.160 --> 08:33.360
+It says zero upgraded, zero new installed.
+
+08:34.760 --> 08:39.000
+Now it's time to execute the build command.
+
+08:42.400 --> 08:45.280
+So go build will download all the dependencies.
+
+08:46.160 --> 08:50.440
+You might wonder but Abhishek, how does go know about the dependencies?
+
+08:51.360 --> 08:52.390
+It's very simple.
+
+08:52.830 --> 08:56.750
+Every programming language has a dependency file.
+
+08:56.910 --> 09:02.390
+For example, Python has a dependency file which is requirements.txt.
+
+09:02.430 --> 09:04.990
+Similarly, Java has a dependency file.
+
+09:05.070 --> 09:09.630
+If you're using Maven, the dependencies are written in Pom.xml.
+
+09:09.990 --> 09:14.270
+If you're using Gradle, the dependencies are defined in Gradle files.
+
+09:14.590 --> 09:22.190
+Similarly for go, there is a file called Go.mod where the complete dependencies are mentioned.
+
+09:23.070 --> 09:26.390
+Direct dependencies as well as indirect dependencies.
+
+09:27.150 --> 09:28.830
+Who mentions these dependencies?
+
+09:28.950 --> 09:31.110
+It is developer's responsibility.
+
+09:33.150 --> 09:37.870
+So you might see a lot of auto repair related dependencies.
+
+09:38.030 --> 09:40.590
+Hotel is shortcut for Opentelemetry.
+
+09:41.350 --> 09:45.670
+So you might see this because this project is a demo project right.
+
+09:45.790 --> 09:57.210
+So all these hotel libraries are actually for Opentelemetry to demo their opentelemetry receiver and
+
+09:57.210 --> 10:01.010
+opentelemetry related things to their customers.
+
+10:01.410 --> 10:03.690
+So that's why you will see all these dependencies.
+
+10:03.690 --> 10:05.810
+You can completely ignore them.
+
+10:05.810 --> 10:07.730
+You will see them during the build process.
+
+10:07.730 --> 10:12.450
+You might also see them in docker compose file Kubernetes files.
+
+10:12.570 --> 10:15.730
+So don't worry about it.
+
+10:15.930 --> 10:16.370
+Okay.
+
+10:16.410 --> 10:17.250
+Let's go back.
+
+10:19.130 --> 10:21.010
+So what is this command doing.
+
+10:21.490 --> 10:29.770
+It downloaded the dependencies and it is creating a build where hyphen O stands for the destination.
+
+10:29.770 --> 10:30.090
+Right.
+
+10:30.130 --> 10:34.770
+Even if you just provide go build dot that is also good.
+
+10:34.770 --> 10:42.530
+But hyphen O says that okay, this has to be the destination where the binary name has to be product
+
+10:42.570 --> 10:43.170
+catalog.
+
+10:44.050 --> 10:48.490
+If I say hyphen o Abhishek, then the output binary would be with name Abhishek.
+
+10:49.610 --> 10:52.310
+Okay, now let's do ls hyphen ltr.
+
+10:52.790 --> 10:54.950
+So this is the one that got created.
+
+10:55.350 --> 10:58.230
+I will execute dot product catalog.
+
+10:58.470 --> 10:59.790
+And what I should see.
+
+11:02.550 --> 11:04.030
+Loaded ten products.
+
+11:04.190 --> 11:07.510
+Product catalog gRPC server started with port.
+
+11:07.550 --> 11:13.070
+Now this is exactly what developer mentioned in the Readme file.
+
+11:13.350 --> 11:18.510
+So the build process is successful as the first step you learned.
+
+11:18.630 --> 11:21.470
+So just press Ctrl C to come out of it.
+
+11:22.030 --> 11:29.430
+As the first step, you learned how to build the go binary locally on your machine.
+
+11:30.150 --> 11:32.910
+Now we will start with the life cycle of Docker.
+
+11:33.350 --> 11:37.350
+That is, as a first step we will start creating the docker file.
+
+11:37.870 --> 11:42.150
+We will run this Docker image and we will containerize it.
+
+11:42.590 --> 11:49.070
+So let's see that in the next lecture where we will write the Docker file docker image and create the
+
+11:49.110 --> 11:50.030
+Docker container.

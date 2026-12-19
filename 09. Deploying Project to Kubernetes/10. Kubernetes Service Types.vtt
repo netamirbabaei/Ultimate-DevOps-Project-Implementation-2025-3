@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00.360 --> 00:01.280
+Hello everyone.
+
+00:01.520 --> 00:02.320
+Welcome back.
+
+00:02.960 --> 00:06.920
+In the last lecture, we deployed the project in Kubernetes.
+
+00:07.360 --> 00:16.200
+And when we try to access the front end using the service IP address colon port, we were not able to
+
+00:16.400 --> 00:17.760
+do it.
+
+00:17.760 --> 00:25.280
+But to access the project, you need people from external world to access the front end or front end
+
+00:25.280 --> 00:25.840
+proxy.
+
+00:26.480 --> 00:26.960
+Right?
+
+00:27.000 --> 00:28.840
+Without that, it's not possible.
+
+00:29.720 --> 00:33.920
+So how will we solve this problem using Kubernetes services?
+
+00:34.920 --> 00:42.640
+For that, you need to understand that there are three different service types in Kubernetes, and you
+
+00:42.640 --> 00:46.480
+need to understand what each service type is used for.
+
+00:48.080 --> 00:53.880
+So Kubernetes services are typically of three types.
+
+00:53.880 --> 00:56.920
+One is cluster IP.
+
+00:59.520 --> 01:09.500
+Second is node port And third is load balancer service type.
+
+01:10.620 --> 01:21.100
+If you look at our ECS cluster and if you run kubectl get svc, all of the services are of type cluster
+
+01:21.100 --> 01:21.540
+IP.
+
+01:22.300 --> 01:27.540
+Now what does this cluster IP mean and why did it block our external access.
+
+01:29.060 --> 01:31.580
+If we go back to our architecture what we did.
+
+01:31.780 --> 01:34.220
+We created a VPC.
+
+01:35.300 --> 01:43.260
+And within that VPC we created a Kubernetes cluster with multiple nodes typically using the node group.
+
+01:43.700 --> 01:45.660
+Let's assume this is my node one.
+
+01:45.660 --> 01:46.900
+This is my node two.
+
+01:46.940 --> 01:50.060
+And this is my node three.
+
+01:50.100 --> 01:55.620
+Now this pod, whatever we are trying to access front end, let's assume the pod is here.
+
+01:56.260 --> 01:58.540
+And for that pod we created a service.
+
+02:00.580 --> 02:01.620
+Within Kubernetes.
+
+02:01.940 --> 02:08.170
+Whenever you create a Kubernetes cluster, you all know it creates internal network, right?
+
+02:08.170 --> 02:09.570
+Which is the cluster network.
+
+02:10.690 --> 02:17.970
+Using CNI container network interface within Kubernetes an internal network is created and this internal
+
+02:17.970 --> 02:25.250
+network is not accessed by anyone until and unless they are in the Kubernetes cluster.
+
+02:26.210 --> 02:29.010
+For example, there are two services within the Kubernetes cluster.
+
+02:29.210 --> 02:33.290
+Yes, they can access each other because they are already in the same network.
+
+02:33.970 --> 02:39.410
+But if there is a lambda function within the VPC, right?
+
+02:39.530 --> 02:47.650
+Or if there is a EC2 instance within this VPC itself, but because they are not inside the Kubernetes
+
+02:47.650 --> 02:55.370
+cluster by default, they cannot access or they cannot get into the Kubernetes cluster network.
+
+02:56.210 --> 03:01.170
+If they try to ping, they will receive not reachable, right?
+
+03:01.170 --> 03:04.570
+This is because internal Kubernetes has its own network.
+
+03:05.850 --> 03:11.150
+Of course, within the Within the VPC, there is a network, and that network is only connected to the
+
+03:11.350 --> 03:12.470
+nodes of Kubernetes.
+
+03:13.190 --> 03:20.870
+Whatever we created the private network or you know, whatever is assigned to this nodes Lambda function
+
+03:20.870 --> 03:22.990
+can connect to the node IP address.
+
+03:23.030 --> 03:29.030
+EC2 can connect to the node IP address, but it cannot connect to the service which is within the Kubernetes
+
+03:29.030 --> 03:29.550
+cluster.
+
+03:30.230 --> 03:34.870
+That is because by default the service type is cluster IP.
+
+03:35.990 --> 03:42.350
+So cluster IP only allows service to service communication within the cluster or port to pod communication
+
+03:42.510 --> 03:43.430
+within the cluster.
+
+03:43.590 --> 03:54.390
+It is extremely secure, and it can be used in cases where a service should not be explored outside,
+
+03:54.870 --> 03:55.310
+right?
+
+03:55.390 --> 04:00.070
+It should not be exposed outside or the scope of the service is only within the cluster.
+
+04:00.430 --> 04:02.190
+It has some sensitive information.
+
+04:02.590 --> 04:05.670
+In such cases you can go for it.
+
+04:05.670 --> 04:06.950
+Maybe your databases?
+
+04:06.950 --> 04:07.870
+Something like that.
+
+04:08.470 --> 04:08.750
+Now.
+
+04:10.620 --> 04:17.180
+But Abhishek, you know my EC2 instance should connect to the service.
+
+04:17.580 --> 04:19.140
+In such case, what should I do?
+
+04:19.500 --> 04:22.100
+My EC2 instance is in the VPC.
+
+04:22.140 --> 04:24.380
+Kubernetes nodes are also in the VPC.
+
+04:24.660 --> 04:31.820
+So can I connect to this node IP and somehow my request goes to the service which is within the node.
+
+04:32.580 --> 04:36.900
+Yes there is something called as node port service type.
+
+04:37.540 --> 04:45.020
+So when you change the service type in your service dot YAML file, if you go to service dot YAML and
+
+04:45.180 --> 04:52.300
+if you change this type to node port, what happens is that internally the Kubernetes IP tables are
+
+04:52.300 --> 04:52.780
+updated.
+
+04:52.860 --> 04:54.820
+If you want to understand in deep.
+
+04:54.940 --> 05:02.540
+But overall what happens is that when you change a service type node port Kubernetes API server, what
+
+05:02.540 --> 05:10.580
+it does is it will create a like EC2 instance can connect to this node, especially for this service.
+
+05:12.360 --> 05:18.440
+There is a node port that gets created, for example 33,000.
+
+05:18.480 --> 05:18.840
+Okay.
+
+05:19.120 --> 05:26.680
+So now if the EC2 instance tries to connect on this node IP call on the port.
+
+05:27.400 --> 05:33.480
+If you have ten microservices and if you want to expose ten microservices in node port, Kubernetes
+
+05:33.520 --> 05:34.920
+says it's totally fine.
+
+05:34.920 --> 05:35.720
+You can do it.
+
+05:36.200 --> 05:41.240
+Tell me which services change the service type to node port and for each service.
+
+05:41.640 --> 05:47.480
+As soon as you change the type to node port, I will assign you with a unique port.
+
+05:48.000 --> 05:56.000
+So for frontend, if you change the service type to node port, Kubernetes will say access that on node
+
+05:56.040 --> 05:59.840
+ip colon 33,000 for example.
+
+06:00.640 --> 06:07.400
+Again if you change product catalog let's say so Kubernetes says okay EC2 instance you can connect but
+
+06:07.520 --> 06:19.140
+this time to connect to product catalog node IP colon in 34,000 if it wants to connect to cart microservice
+
+06:19.380 --> 06:19.860
+again.
+
+06:20.180 --> 06:22.220
+Change the service type to node IP.
+
+06:22.260 --> 06:24.540
+Kubernetes will understand your intention.
+
+06:24.660 --> 06:26.100
+That is okay.
+
+06:26.140 --> 06:33.620
+Maybe within a private network or they want to allow access on the node IP address.
+
+06:33.780 --> 06:42.180
+So what I should do is I should allow access on node IP colon 36,000.
+
+06:42.220 --> 06:44.900
+Internally this is done using route tables.
+
+06:44.940 --> 06:46.460
+Sorry IP tables.
+
+06:47.380 --> 06:47.740
+Okay.
+
+06:48.020 --> 06:51.340
+So this is how kube proxy updates the IP tables.
+
+06:51.340 --> 06:54.020
+And then the internal routing actually works.
+
+06:54.860 --> 07:01.780
+But overall what node ports allows is it will go a step beyond cluster IP.
+
+07:01.820 --> 07:05.060
+Cluster IP only allows within cluster configuration.
+
+07:05.060 --> 07:15.250
+Node port takes this a step beyond and says I will allow access within the VPC or I will allow access
+
+07:15.530 --> 07:18.130
+on the node IP address.
+
+07:19.170 --> 07:21.010
+Now within your organization.
+
+07:21.290 --> 07:27.850
+Anybody who can access this node, they can access the pod which is in the Kubernetes cluster or service,
+
+07:27.850 --> 07:29.770
+which is in the Kubernetes cluster.
+
+07:30.170 --> 07:32.850
+That's why it's called as node port.
+
+07:34.210 --> 07:36.370
+End of the day, node is also an EC2 instance, right?
+
+07:36.530 --> 07:42.370
+So anybody who can access the IP address of this EC2 instance, they can access the port or IP address
+
+07:42.370 --> 07:42.850
+of this.
+
+07:42.850 --> 07:44.490
+They can access the pod IP address.
+
+07:44.490 --> 07:46.130
+Of this they can access the port.
+
+07:47.170 --> 07:52.570
+So now you have to decide within the VPC what components you should have.
+
+07:52.850 --> 07:57.410
+If you are exposing service with type node port, it's totally up to you.
+
+07:58.650 --> 08:05.370
+Now Abhishek, that is all fine, but I want access from internet.
+
+08:05.370 --> 08:07.450
+You said from within the cluster.
+
+08:07.730 --> 08:13.210
+You said if somebody can access the node that is typically within your organization, right?
+
+08:13.250 --> 08:21.390
+Mostly in your organization you will be able to access or at least ping any node unless the access is
+
+08:21.390 --> 08:22.110
+restricted.
+
+08:22.670 --> 08:29.190
+So Abhishek, I don't want within the cluster, I don't want within my organization, but I want somebody
+
+08:29.230 --> 08:34.830
+from external world to access this pod which is within the cluster.
+
+08:35.830 --> 08:41.230
+In such case, what you can do is you can change the service type to load balancer.
+
+08:42.070 --> 08:42.630
+Okay.
+
+08:42.670 --> 08:47.270
+Again you will go here and you will change the service type to load balancer.
+
+08:47.910 --> 08:53.350
+Then what happens is that okay so this is very important.
+
+08:53.630 --> 09:01.870
+When you change the service type to load balancer now Kubernetes cluster or the API server it will understand
+
+09:01.870 --> 09:02.310
+that.
+
+09:02.310 --> 09:03.190
+Oh okay.
+
+09:03.230 --> 09:04.870
+Now you want external access.
+
+09:05.110 --> 09:10.390
+So API server will say okay I have a friend called.
+
+09:13.550 --> 09:18.070
+Cloud
+
+09:18.500 --> 09:21.140
+Control or cloud controller manager.
+
+09:22.940 --> 09:23.180
+Okay.
+
+09:23.220 --> 09:24.380
+Cc-m basically.
+
+09:24.660 --> 09:28.020
+So API server will say I have a friend called Cc-m.
+
+09:28.380 --> 09:34.860
+And let me ask Cc-m if it can create external IP address for you.
+
+09:35.780 --> 09:36.380
+Okay.
+
+09:36.420 --> 09:45.060
+So as soon as you change the service type to load balancer, what happens is that API server will talk
+
+09:45.220 --> 09:49.620
+to another component which is in the control plane, which is called as Cc-m.
+
+09:50.140 --> 09:56.540
+And this Cc-m will talk to AWS.
+
+09:56.580 --> 09:59.300
+If your cloud provider is AWS, it will talk to AWS.
+
+09:59.300 --> 10:03.820
+If your cloud provider is Azure, it will talk to Azure and it will tell Azure.
+
+10:03.980 --> 10:07.780
+Can you create a load balancer for me.
+
+10:07.780 --> 10:13.500
+And I will share this load balancer with the service name so that anybody on internet can access.
+
+10:14.740 --> 10:21.760
+If your cloud provider does not support Cc-m, for example, minikube does not support CCM or kind does
+
+10:21.760 --> 10:22.760
+not support CM.
+
+10:23.240 --> 10:24.880
+K3 is on your laptop.
+
+10:24.880 --> 10:26.040
+Will not support CM.
+
+10:26.560 --> 10:34.120
+In such cases, if you change your service type to load balancer, nothing will happen because API server
+
+10:34.240 --> 10:38.920
+will read your instruction that you change the service type to load balancer.
+
+10:38.920 --> 10:47.440
+And this aca API server will talk to CM if it exists and it will tell CM talk to the cloud provider.
+
+10:47.760 --> 10:51.800
+It can be Azure and ask it if it can create a load balancer.
+
+10:53.360 --> 11:01.320
+So that I can put this load balancer IP address on the service, which is changed by the user so that
+
+11:02.400 --> 11:10.960
+that user can share the service, external IP or service external FQDN with external users.
+
+11:11.120 --> 11:15.600
+That is people outside the organization and they can access it.
+
+11:15.680 --> 11:18.800
+So overall there are three types of services.
+
+11:18.920 --> 11:21.200
+Just a brief overview.
+
+11:21.240 --> 11:22.880
+One is cluster type.
+
+11:23.710 --> 11:27.270
+that is cluster IP only within cluster access.
+
+11:27.750 --> 11:37.230
+Second node port, which is typically a network within your company or network within VPC.
+
+11:38.150 --> 11:43.510
+Only people who are inside that VPC, or only people who can access the nodes.
+
+11:44.030 --> 11:47.350
+They can get access to the service with node port.
+
+11:47.790 --> 11:55.750
+And finally load balancer service type which is your API server will talk to the Cloud Control manager.
+
+11:55.910 --> 12:00.590
+CCM and CCM will talk to the underlying cloud provider, AWS.
+
+12:01.030 --> 12:08.830
+And it will get a load balancer or external IP address so that anybody can from world can talk to it.
+
+12:09.870 --> 12:18.470
+In our next lecture, we will change the front end proxy IP address to load balancer service type or
+
+12:18.470 --> 12:24.150
+service Type to load balancer and see if we can access the deployed project.
+
+12:24.230 --> 12:26.030
+See you all in the next lecture.

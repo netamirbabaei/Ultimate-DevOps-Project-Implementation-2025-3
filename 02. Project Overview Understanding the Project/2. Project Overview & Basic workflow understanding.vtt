@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00.400 --> 00:04.480
+So in this lecture let's explore more about the project.
+
+00:04.640 --> 00:08.880
+And let's also learn the basic project workflow.
+
+00:10.520 --> 00:16.480
+As you can see here, this project is a demo e-commerce application.
+
+00:17.120 --> 00:27.320
+And this e-commerce application is basically selling astronomy products just like Amazon selling merchandise
+
+00:27.520 --> 00:31.920
+or Flipkart selling some goods through their e-commerce.
+
+00:32.440 --> 00:39.240
+This e-commerce application is basically selling telescopes or astronomy related products.
+
+00:40.480 --> 00:48.360
+Now this e-commerce project is developed with the mindset it should be as real time as possible.
+
+00:48.760 --> 00:57.440
+That's why you will find services that you will actually find in any e-commerce application out there.
+
+00:58.360 --> 01:05.050
+For example, you can click on the Go shopping where you will see a bunch of products.
+
+01:05.530 --> 01:09.850
+So a shopping service which calls the catalog service.
+
+01:10.330 --> 01:10.970
+Don't worry.
+
+01:11.330 --> 01:16.250
+I'm also going to explain the project architecture in a different lecture.
+
+01:16.730 --> 01:19.770
+For now just understand the basic overview.
+
+01:20.810 --> 01:22.130
+So there is a shopping service.
+
+01:22.650 --> 01:29.650
+Once you click on it you go to the catalog service where there are bunch of products and you click on
+
+01:29.650 --> 01:30.450
+any product.
+
+01:30.570 --> 01:34.090
+You get the complete description of the product.
+
+01:34.090 --> 01:36.730
+You get the image of the product.
+
+01:36.730 --> 01:45.250
+You can check the price of the product, and you can add the product to the cart where there is a cart
+
+01:45.250 --> 01:48.330
+service as well as there is a shopping service.
+
+01:49.490 --> 01:52.890
+You can also change the currency through the currency service.
+
+01:53.610 --> 02:00.290
+Whenever I am saying a service, that means we are talking about different micro services.
+
+02:00.290 --> 02:04.570
+So shopping micro service is independent of currency micro service.
+
+02:05.130 --> 02:13.180
+So this might be developed by one small team, and this shopping service might be developed by another
+
+02:13.180 --> 02:13.820
+small team.
+
+02:14.420 --> 02:17.980
+Card service might be developed by another small team.
+
+02:18.540 --> 02:19.780
+As a DevOps engineer.
+
+02:20.220 --> 02:29.620
+You are taking care of deployment of all of these services, which we will learn in the future lectures.
+
+02:29.620 --> 02:31.140
+So you can change the currency.
+
+02:31.140 --> 02:39.900
+Let's say I choose a Australian dollar, let's say, and then there is a shipping service where, you
+
+02:39.900 --> 02:43.460
+know, you provide your address and you can place the order.
+
+02:44.780 --> 02:53.060
+Then just like Amazon, you also have a recommendation service based on the merchandise that you purchased.
+
+02:53.620 --> 02:58.060
+So it is as good as a real time application.
+
+02:58.860 --> 03:09.060
+By working on this project, you will get experience almost similar to working on any e-commerce application
+
+03:09.220 --> 03:10.820
+out there.
+
+03:10.900 --> 03:12.580
+Now, what is the advantage of this?
+
+03:13.260 --> 03:21.220
+The advantage that you get is almost every company these days are selling some or the other through
+
+03:21.220 --> 03:22.780
+their e-commerce portals.
+
+03:23.180 --> 03:30.100
+You can take Nike or you can take any merchandise company, or even you can take companies in the pharma
+
+03:30.140 --> 03:31.100
+domain.
+
+03:31.100 --> 03:37.380
+They have their own websites and they are trying to sell something or the other through their websites.
+
+03:38.140 --> 03:44.180
+So e-commerce has become one of the common applications in the real world.
+
+03:45.060 --> 03:49.940
+That's why this demo application is going to be a great help for us.
+
+03:50.780 --> 03:53.300
+We will learn DevOps in this project.
+
+03:53.500 --> 03:55.500
+Practical DevOps implementation.
+
+03:55.500 --> 04:00.020
+And we will also learn how to add this project to our resume.
+
+04:00.740 --> 04:03.420
+So once again there are different services.
+
+04:03.900 --> 04:11.300
+We will learn about the architecture of the services, how one service is connected to another service
+
+04:11.300 --> 04:15.430
+through the architecture diagram which I'm going to cover in the next lecture.
+
+04:16.190 --> 04:18.710
+For now we have this service called shopping.
+
+04:19.870 --> 04:22.150
+Which connects to the catalog service.
+
+04:22.390 --> 04:25.910
+Then there is product service which explains.
+
+04:25.990 --> 04:27.790
+About the product description.
+
+04:27.790 --> 04:29.710
+You have the quota service.
+
+04:30.390 --> 04:32.870
+You also have recommendation service.
+
+04:33.790 --> 04:34.870
+Currency service.
+
+04:35.870 --> 04:36.310
+Right.
+
+04:36.350 --> 04:38.590
+I want to show you all the services so that.
+
+04:39.270 --> 04:41.030
+You get the feel of the product.
+
+04:41.710 --> 04:43.510
+You can add this to shopping cart.
+
+04:43.710 --> 04:45.270
+Then you have the shipping service.
+
+04:45.870 --> 04:49.110
+Along with that you also have a lot of other.
+
+04:49.150 --> 04:52.550
+Things like the front end service and the back end services.
+
+04:53.790 --> 04:54.390
+Perfect.
+
+04:54.590 --> 05:01.150
+So I hope you got a very good glimpse of the project that we are going to work on.
+
+05:01.150 --> 05:05.750
+At this point, you don't have experience of deploying this application locally.
+
+05:05.750 --> 05:07.950
+We also have lectures for that.
+
+05:08.870 --> 05:16.470
+See you all in the next lecture where we will learn about the architecture and the architecture design
+
+05:16.510 --> 05:18.030
+of this project.

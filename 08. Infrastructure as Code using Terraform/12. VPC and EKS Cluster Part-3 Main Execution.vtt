@@ -1,0 +1,445 @@
+WEBVTT
+
+00:00.400 --> 00:01.200
+Hello everyone.
+
+00:01.520 --> 00:02.280
+Welcome back.
+
+00:02.960 --> 00:11.640
+In this lecture we will learn how to create VPC and ECS using the modules that we wrote in the previous
+
+00:11.640 --> 00:12.240
+lecture.
+
+00:13.000 --> 00:15.440
+Because we already wrote the modules.
+
+00:15.760 --> 00:24.440
+Now writing this is just like some 1520 lines or little more than that because everything is already
+
+00:24.440 --> 00:26.440
+done as part of modules.
+
+00:27.400 --> 00:33.400
+If your organization allows, you can also use public modules that are available in GitHub where you
+
+00:33.400 --> 00:36.560
+don't have to write these hundreds of lines of code.
+
+00:37.280 --> 00:44.120
+If your organization does not allow using the public modules as DevOps engineer, you should write these
+
+00:44.320 --> 00:48.200
+modules as explained in the previous lecture.
+
+00:49.440 --> 00:58.120
+Okay, so let's start with the actual code where we are creating VPC and ECS on AWS.
+
+00:59.920 --> 01:08.860
+So first thing that we write is the back end configuration because we want to use remote backend.
+
+01:08.860 --> 01:13.860
+That is S3 bucket that we created using the backend configuration.
+
+01:14.380 --> 01:17.340
+For that just say terraform block.
+
+01:17.860 --> 01:22.460
+And within terraform block just say the backend configuration.
+
+01:23.860 --> 01:32.020
+So if you just mention backend the copilot is populating for the recommended backend.
+
+01:32.020 --> 01:38.540
+But in my case the backend configuration that I want to use is this.
+
+01:40.660 --> 01:41.060
+Okay.
+
+01:41.380 --> 01:44.900
+So okay let's also provide this required provider.
+
+01:45.260 --> 01:45.620
+Why?
+
+01:46.060 --> 01:52.700
+Because this Terraform script that we want to execute, we want to use the remote backend concept that
+
+01:52.700 --> 01:54.140
+is S3 bucket.
+
+01:54.740 --> 01:56.420
+Now what is the bucket name.
+
+01:56.420 --> 01:59.860
+We already created that in one of our previous lectures.
+
+02:00.120 --> 02:05.520
+So let's go to our AWS account and use that bucket.
+
+02:05.520 --> 02:08.640
+You could have also created that bucket manually.
+
+02:08.920 --> 02:13.840
+There is no problem just to explain you if you want to do it in AWS.
+
+02:13.880 --> 02:16.360
+I created using Terraform.
+
+02:18.280 --> 02:18.480
+Okay.
+
+02:18.480 --> 02:23.600
+If I just search for S3 and the region that we choose was US West two.
+
+02:24.000 --> 02:24.400
+Yep.
+
+02:25.240 --> 02:30.680
+So let's copy this bucket name and put it in the backend configuration.
+
+02:32.960 --> 02:33.600
+Perfect.
+
+02:34.080 --> 02:38.920
+And what should be the name of the Terraform state file?
+
+02:39.200 --> 02:41.680
+Let's keep it terraform.tf state itself.
+
+02:42.200 --> 02:45.440
+This object will be stored in the S3 bucket that we created.
+
+02:45.440 --> 02:54.160
+Right now it is empty as you see, but once we run this terraform apply, you will see a file Terraform.tf
+
+02:54.160 --> 02:58.520
+state will be created here and region.
+
+02:58.600 --> 03:04.900
+Let's continue to continue to use US West two itself because of the VPN configuration that I have.
+
+03:05.460 --> 03:07.740
+Uh, US West two is very faster for me.
+
+03:08.060 --> 03:09.300
+There will be less latency.
+
+03:09.420 --> 03:11.940
+So that's why I'm choosing US West two.
+
+03:12.260 --> 03:15.260
+In your case, you can pick up AP South one or anything.
+
+03:17.020 --> 03:23.300
+And then we should also take a look at the DynamoDB that we created for state locking.
+
+03:27.260 --> 03:27.940
+Dynamo.
+
+03:31.300 --> 03:31.820
+DB.
+
+03:33.980 --> 03:38.420
+So here let's go to the tables and pick up the name.
+
+03:40.300 --> 03:43.820
+Please understand one thing and this is very important.
+
+03:44.460 --> 03:52.180
+The backend that we created of course it is looking or I put this in the same under ECS.
+
+03:52.460 --> 03:56.420
+But this backend is nowhere related to the code that we are writing.
+
+03:57.060 --> 04:01.320
+So this backend can be in any other Terraform project of yours.
+
+04:01.560 --> 04:07.720
+Only thing is that with this backend, we created the S3 bucket and we created the DynamoDB.
+
+04:08.360 --> 04:14.600
+Otherwise, you can remove this code from this particular project that we are writing as well, because
+
+04:14.600 --> 04:18.440
+we are not going to invoke anything in this backend repository.
+
+04:19.920 --> 04:20.360
+Okay.
+
+04:22.240 --> 04:24.760
+So this configuration is good.
+
+04:24.920 --> 04:29.640
+Now let's write the provider block which is another important one.
+
+04:30.120 --> 04:35.360
+Provider is AWS and my region would be US West two.
+
+04:38.120 --> 04:44.240
+And then all that you should do to invoke a module is use the module block.
+
+04:44.920 --> 04:45.320
+Okay.
+
+04:45.640 --> 04:46.640
+Just say module.
+
+04:47.200 --> 04:51.720
+Which module I want to use the name of the module will be VPC.
+
+04:52.280 --> 05:01.180
+And within the brackets the first thing that you provide Is where can I source this module from?
+
+05:02.140 --> 05:05.780
+In my case, the module is in the same location.
+
+05:06.220 --> 05:09.100
+So I'll just say dot modules.
+
+05:09.260 --> 05:17.700
+VPC that is, I am telling Terraform to use the module that is in the modules folder and that is in
+
+05:17.740 --> 05:19.140
+the VPC folder.
+
+05:19.740 --> 05:24.260
+If the module is in a remote git location, you will change the location here.
+
+05:24.660 --> 05:28.420
+Let's say the module is in some other place in your organization.
+
+05:28.580 --> 05:34.020
+So only thing that you have to change is the source line which is invoking your module.
+
+05:34.620 --> 05:41.500
+So I'm stressing a lot on module invocation because this is something your interviewers will be interested.
+
+05:41.820 --> 05:43.500
+Where are your modules stored.
+
+05:44.100 --> 05:50.980
+So you can say as a DevOps engineer we have a centralized repository within our organization where we
+
+05:50.980 --> 05:58.880
+store all the modules like ECS, VPC, and we source them if in A, B, C ABC project.
+
+05:58.880 --> 06:00.120
+That module is required.
+
+06:00.320 --> 06:05.200
+We source that module or invoke that module using this particular line.
+
+06:06.840 --> 06:08.920
+Location will change here.
+
+06:09.240 --> 06:13.120
+My location is in the same directory that is in the modules directory.
+
+06:13.320 --> 06:18.880
+If it was in a remote git repository, I would have mentioned something related to the git.
+
+06:20.960 --> 06:29.360
+Okay, so in our case the module configuration will be just 5 to 6 lines for VPC.
+
+06:32.360 --> 06:34.880
+Where this is how invoked module.
+
+06:34.880 --> 06:37.240
+And these are the variables that I need to pass.
+
+06:37.920 --> 06:42.600
+If you are writing a module without any variables your code would have been this.
+
+06:43.000 --> 06:43.720
+That's it.
+
+06:45.640 --> 06:49.320
+Just like in shell script, how you invoke a function with variables.
+
+06:50.320 --> 06:55.240
+If you are invoking a addition function in shell script which is written by someone, what you would
+
+06:55.240 --> 07:04.690
+do, you would write, add and pass variable a comma b or two comma three if it is integer of two numbers,
+
+07:05.570 --> 07:06.050
+right?
+
+07:06.290 --> 07:11.770
+Similarly, in Terraform, also, when you want to invoke a module, you will right where to source
+
+07:11.770 --> 07:17.810
+the module from, where to invoke it from, and what are the variables that you need to pass to the
+
+07:17.850 --> 07:18.450
+module.
+
+07:20.970 --> 07:25.930
+And definitely either you can hardcode it here, which I would not recommend.
+
+07:26.130 --> 07:34.050
+Go to the Variables.tf and just define what should be your variables.
+
+07:34.610 --> 07:39.730
+Simple things like what is your region, what is your Cidr block and other things.
+
+07:42.290 --> 07:53.090
+Just like the VPC, we will also invoke the module for ECS where the code to invoke the ECS module.
+
+07:53.610 --> 07:55.130
+Again, you will write.
+
+08:05.710 --> 08:06.830
+Is this.
+
+08:08.150 --> 08:15.750
+So module X source the module from the module folder and pass these variables.
+
+08:17.710 --> 08:20.990
+Finally if we define the outputs.tf.
+
+08:21.310 --> 08:29.590
+Now we are good to execute this and see if Terraform is going to create the resources for us.
+
+08:30.270 --> 08:36.030
+We will just output vpc id cluster name and cluster endpoint.
+
+08:36.030 --> 08:37.150
+That is enough for us.
+
+08:38.310 --> 08:38.710
+Okay.
+
+08:39.190 --> 08:40.950
+So that's it.
+
+08:40.950 --> 08:42.670
+This is our Terraform code.
+
+08:42.910 --> 08:45.590
+Now let's save this.
+
+08:46.270 --> 08:48.470
+Go to our terminal.
+
+08:49.510 --> 08:53.630
+Just to remind you we are still using our terminal.
+
+08:53.750 --> 08:55.670
+That is our local machine terminal.
+
+08:56.030 --> 09:03.970
+It can be your git bash, it can be your, uh, probably your SLE, or it can be your terminal on Mac.
+
+09:05.530 --> 09:13.490
+Once we are done with Terraform, then we will move back to the EC2 instance because it does not support
+
+09:13.490 --> 09:14.850
+the Visual Studio Code.
+
+09:16.330 --> 09:16.690
+Okay.
+
+09:16.970 --> 09:20.170
+So this is where I have the code.
+
+09:22.010 --> 09:23.130
+This is where I have the module.
+
+09:23.130 --> 09:26.970
+This is where I have main.tf outputs.tf Variables.tf.
+
+09:28.690 --> 09:33.570
+If you have not written this Abhishek, you know it will take a lot of time for me to write this.
+
+09:33.570 --> 09:36.410
+Uh, in my case, how should I execute ECS?
+
+09:36.450 --> 09:40.530
+Don't worry, just clone this repository and this repository.
+
+09:40.570 --> 09:48.290
+Go to the ECS, install and run the same commands that I am running Terraform init.
+
+09:52.570 --> 09:54.250
+So what is it saying?
+
+09:54.770 --> 09:57.230
+Initializing the backend S3 bucket.
+
+09:58.590 --> 10:05.870
+So we have successfully used the remote backend, that is the S3 bucket that we created in previous
+
+10:05.870 --> 10:06.550
+lectures.
+
+10:07.870 --> 10:14.910
+So we are also solving the state locking and remote state management solve problem with this project
+
+10:14.910 --> 10:16.070
+or for this project.
+
+10:16.830 --> 10:22.030
+Okay, so now the terraform init is done only for the first time.
+
+10:22.150 --> 10:23.270
+It will take more time.
+
+10:23.790 --> 10:26.590
+So now let's run Terraform plan.
+
+10:28.150 --> 10:33.350
+Terraform plan will tell you if you have any issues in the code that you have written.
+
+10:35.110 --> 10:36.310
+Acquiring the state lock.
+
+10:36.550 --> 10:39.430
+If you look at this line, this is what I was talking about.
+
+10:39.430 --> 10:45.870
+When you run Terraform plan or Terraform apply there, it is going to show you that okay, you have
+
+10:45.870 --> 10:52.150
+acquired the lock and now DynamoDB is going to say or next time, if somebody is going to run plan or
+
+10:52.150 --> 10:57.250
+apply, they will be on hold because you are doing the Terraform execution.
+
+10:58.890 --> 10:59.890
+Everything is green.
+
+10:59.970 --> 11:07.530
+It said 32 resources will be created which includes all the VPC components x you can see everything
+
+11:07.530 --> 11:09.290
+in the plan in order.
+
+11:09.370 --> 11:11.930
+What are the resources that are going to be created.
+
+11:13.890 --> 11:16.730
+So I'll go ahead and run Terraform apply.
+
+11:18.730 --> 11:22.010
+And I will also say yes.
+
+11:27.970 --> 11:32.290
+Now my Terraform project that we have written.
+
+11:32.570 --> 11:36.290
+So it will start first with creating the VPC components.
+
+11:36.290 --> 11:38.250
+Then it will create ECS.
+
+11:38.610 --> 11:42.930
+Overall this is going to take more than 20 minutes.
+
+11:42.930 --> 11:47.530
+So please be patient while the execution is going on.
+
+11:47.530 --> 11:56.090
+And once it is done, we will go to the AWS UI and verify if VPC and X are created or not.

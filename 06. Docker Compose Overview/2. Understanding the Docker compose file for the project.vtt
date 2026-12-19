@@ -1,0 +1,511 @@
+WEBVTT
+
+00:00.400 --> 00:08.280
+So as I explained, we will learn how to write Docker compose in three simple steps in this lecture.
+
+00:09.520 --> 00:15.920
+So first thing is you will create a YAML file, a file with dot YAML extension.
+
+00:16.320 --> 00:21.720
+And within this file there are three parent objects.
+
+00:22.280 --> 00:25.760
+First object is services object.
+
+00:26.800 --> 00:35.160
+Second object is networks object and third object is volumes object.
+
+00:36.080 --> 00:40.520
+Of course there are other things, but these are the primary and the important ones.
+
+00:43.720 --> 00:45.040
+In the services.
+
+00:45.240 --> 00:51.320
+What you will do is you will define your microservices.
+
+00:51.320 --> 00:57.880
+That is how to pull and run these microservices.
+
+00:57.880 --> 01:00.930
+In our case one for product catalog.
+
+01:01.170 --> 01:04.290
+One for ads and one for recommendation.
+
+01:04.770 --> 01:10.810
+Whereas if you are dealing with this entire project, you know, as I told you, typically as DevOps
+
+01:10.810 --> 01:14.650
+engineer, you will work with 1 or 2 development teams.
+
+01:14.970 --> 01:19.650
+So for every development team, you will create a file like this the Docker compose.
+
+01:20.250 --> 01:27.610
+But end of the day, for the demo project, we want to set up a single docker compose file so that we
+
+01:27.610 --> 01:31.090
+can run this entire project using docker compose.
+
+01:34.290 --> 01:39.930
+But you need to remember in real time you will not write for all the services in your organization.
+
+01:40.330 --> 01:44.330
+That means Amazon has a e-commerce, right?
+
+01:44.370 --> 01:45.450
+Amazon.com.
+
+01:45.450 --> 01:51.970
+But all the microservices of Amazon are not executed using a single Docker compose file.
+
+01:52.650 --> 02:00.380
+The payments team of Amazon will have a DevOps engineer, and that DevOps engineer will be will be responsible
+
+02:00.380 --> 02:05.420
+for writing docker compose of only payments related microservices.
+
+02:05.700 --> 02:12.220
+In this case, I mean, in our case the three microservices and then a network.
+
+02:13.380 --> 02:19.980
+In the docker compose file, you will write simple lines for network, which will create network for
+
+02:20.140 --> 02:22.100
+all of these microservices.
+
+02:22.100 --> 02:26.540
+That is, all of these microservices will be placed in the common network.
+
+02:27.380 --> 02:33.700
+And in case you need any volumes for a particular container, you will also define how to create those
+
+02:33.700 --> 02:34.340
+volumes.
+
+02:35.340 --> 02:36.180
+That's it.
+
+02:36.180 --> 02:41.780
+If you know these three things, you can write docker compose file for any project.
+
+02:42.940 --> 02:50.260
+Now we will look at our docker compose file, the compose file, this entire project that is for 20
+
+02:50.300 --> 02:51.300
+microservices.
+
+02:51.860 --> 02:56.260
+You will understand how this is written and how this is executed.
+
+02:58.140 --> 03:04.790
+Like I told the name of name of the project file is Docker-compose.yaml, which is at the root of this
+
+03:04.790 --> 03:05.790
+entire project.
+
+03:06.750 --> 03:10.230
+If we open this in the raw mode, we can see.
+
+03:11.430 --> 03:20.230
+So there is a parent object for networks where using this YAML lines or couple of lines, you will define
+
+03:20.950 --> 03:24.070
+a default object where you will say the driver.
+
+03:24.310 --> 03:26.990
+The network driver for Docker is bridge.
+
+03:27.830 --> 03:34.950
+That means this section will tell docker compose to create a bridge network with name Opentelemetry
+
+03:34.990 --> 03:35.430
+demo.
+
+03:36.270 --> 03:39.550
+No matter which docker compose file you write for this company.
+
+03:39.550 --> 03:42.070
+For other company, this section will not change.
+
+03:42.510 --> 03:48.510
+Only thing in this section you need to change is the name of the network and the type of the network.
+
+03:48.950 --> 03:52.390
+It can be bridge network, it can be host network or anything else.
+
+03:53.430 --> 04:01.160
+Then like I mentioned in the services you will define A section for each microservice.
+
+04:01.920 --> 04:04.440
+So this is a section for accounting microservice.
+
+04:04.800 --> 04:08.920
+This is a section for services microservice ad service.
+
+04:09.720 --> 04:18.440
+This is a section for cart microservice and so on for all the 20 microservices, which is exactly something
+
+04:18.440 --> 04:19.520
+that I explained here.
+
+04:20.080 --> 04:22.400
+One section for each microservice.
+
+04:23.120 --> 04:25.680
+But Abhishek, what do we write in this section?
+
+04:27.000 --> 04:28.200
+Again, it's very simple.
+
+04:29.080 --> 04:33.720
+You will write the first thing within services.
+
+04:33.720 --> 04:37.280
+Let's say you are writing for ad microservice.
+
+04:38.120 --> 04:43.640
+So in the ad microservice, first you will define what is the name of the image.
+
+04:44.840 --> 04:49.520
+If the image is already available locally, what Docker compose will do?
+
+04:49.800 --> 04:51.560
+It will directly run this image.
+
+04:52.040 --> 04:55.800
+Or it can also pull the image from container registry.
+
+04:57.400 --> 04:58.650
+If it is not available.
+
+04:58.650 --> 05:00.690
+You can also build the image.
+
+05:00.930 --> 05:05.050
+So you can say build and provide the location of the Docker file.
+
+05:06.810 --> 05:14.330
+But mostly you run the image which is available in the Docker Hub or the image that is available on
+
+05:14.330 --> 05:15.450
+your local machine.
+
+05:16.290 --> 05:22.890
+Because you already created the image using Docker, uh, I mean docker run, you already created the
+
+05:22.890 --> 05:23.250
+image.
+
+05:24.010 --> 05:28.650
+Then there is a section for defining environment variables.
+
+05:29.850 --> 05:34.770
+And most importantly there is a section for depends on.
+
+05:35.770 --> 05:42.970
+This depends on is very important because this is the one which tells which container this particular
+
+05:42.970 --> 05:45.010
+microservice is dependent on.
+
+05:45.730 --> 05:54.010
+If add service is dependent on flag D, so you will write flag D here, which tells Docker compose that
+
+05:54.010 --> 05:59.100
+it should start this microservice first, and then it should start the ads microservice.
+
+06:00.300 --> 06:06.340
+Now, knowing these three steps and understanding what goes into the service, you can understand this
+
+06:06.340 --> 06:08.140
+complete docker compose file.
+
+06:09.180 --> 06:09.900
+I'm not joking.
+
+06:10.420 --> 06:12.100
+You can start with one of the service.
+
+06:12.420 --> 06:13.700
+Let's start with cart.
+
+06:15.420 --> 06:21.020
+So within the services you have a cart microservice where you defined image.
+
+06:21.500 --> 06:22.700
+What is the name of the image?
+
+06:24.260 --> 06:32.700
+If you have the image you can say Abhishek f5 colon uh, you know, cart microservice followed by tag.
+
+06:32.740 --> 06:36.620
+If you want to provide the tag, what should be the name of the container?
+
+06:36.700 --> 06:38.860
+When you run it, this is an optional field.
+
+06:39.780 --> 06:44.700
+Like I said, you can also build the container from the docker file.
+
+06:45.180 --> 06:46.260
+You can build the image.
+
+06:46.620 --> 06:48.540
+For that you have the build context.
+
+06:49.700 --> 06:52.420
+Deploy is to tell how to run the container.
+
+06:52.540 --> 06:53.980
+This is also optional.
+
+06:54.940 --> 06:58.140
+So if you want to limit the Limit the container with memory.
+
+06:58.260 --> 07:00.860
+Then you provide this or limit with CPU.
+
+07:00.900 --> 07:01.860
+Then you provide it.
+
+07:03.300 --> 07:06.580
+You define port for your microservice environment variables.
+
+07:06.700 --> 07:09.180
+And finally depends on.
+
+07:09.180 --> 07:15.020
+So this cards microservice depends on one key which is like a key value pair right.
+
+07:15.060 --> 07:21.140
+And then it depends on Otel collector and flagged only for this section.
+
+07:21.140 --> 07:26.700
+You need to have understanding of the dependency between your containers right.
+
+07:26.740 --> 07:32.820
+You can also get this information from developer like you know if card service is dependent on it or
+
+07:34.580 --> 07:36.340
+if you download the project.
+
+07:36.340 --> 07:43.060
+If you run the project locally, like we did in lecture number four, you can also understand the dependency
+
+07:43.060 --> 07:44.260
+between the services.
+
+07:45.220 --> 07:51.100
+Or you can refer the architecture diagram which clearly explains that Card microservice is dependent
+
+07:51.100 --> 07:52.540
+on wall key.
+
+07:52.620 --> 07:52.740
+Right.
+
+07:52.740 --> 07:55.060
+You can see here this is the card microservice.
+
+07:55.100 --> 08:02.350
+It is dependent on one key and it is also dependent on flag D, so that's why they are mentioned in
+
+08:02.350 --> 08:04.030
+the dependencies section.
+
+08:05.150 --> 08:09.110
+You can just go over this complete docker compose file.
+
+08:09.190 --> 08:15.430
+You will not find anything different if you know how to write one microservice within the Docker compose
+
+08:15.630 --> 08:23.910
+you can write 100, or you can even write 1000 microservices within a single docker compose file, because
+
+08:24.350 --> 08:26.230
+the syntax remains the same.
+
+08:26.350 --> 08:29.550
+Only thing that you have to change is the field names.
+
+08:31.670 --> 08:40.470
+Now let's go to our instance because fortunately we have docker compose file for the entire project
+
+08:40.470 --> 08:41.790
+in the GitHub repository.
+
+08:42.350 --> 08:49.030
+So we will try to run the docker compose and see if it can start all the 20 microservices with network
+
+08:49.230 --> 08:51.630
+and if we can access the project.
+
+08:52.470 --> 08:55.230
+So CD ultimate DevOps.
+
+08:57.640 --> 08:59.680
+So here we have the docker compose file.
+
+09:00.480 --> 09:03.920
+Let's try our luck by running docker compose.
+
+09:06.760 --> 09:10.720
+Uh, one thing that I have to mention, I already have these container images before.
+
+09:11.200 --> 09:18.560
+Uh, so first I will do docker compose down, which is to remove all the networks to remove all the
+
+09:18.560 --> 09:19.320
+containers.
+
+09:20.560 --> 09:23.760
+Again there is a single command called docker compose down.
+
+09:26.360 --> 09:33.720
+See it is deleting the containers in the same order that it has created before for lecture four, where
+
+09:33.720 --> 09:35.240
+I explained the project overview.
+
+09:35.280 --> 09:42.520
+I actually created this using Docker compose, so I'm just removing all the containers, networks and
+
+09:42.520 --> 09:43.160
+volumes.
+
+09:45.400 --> 09:49.760
+The order of creating is same as order of deleting because there are dependencies.
+
+09:51.240 --> 09:55.370
+Okay, so it deleted the network and it deleted the Containers.
+
+09:56.530 --> 10:00.410
+Now we will try our luck by running docker compose up.
+
+10:05.250 --> 10:05.930
+Perfect.
+
+10:06.130 --> 10:09.010
+It actually ran all the containers.
+
+10:09.130 --> 10:09.890
+If you can see.
+
+10:10.770 --> 10:16.610
+And what it did is it started running all of the containers.
+
+10:16.890 --> 10:20.490
+If you don't want to see this log, it's fairly simple.
+
+10:20.890 --> 10:31.570
+What you can do is docker compose up hyphen d, that is, to run the containers in the background so
+
+10:31.570 --> 10:33.450
+that you will not see the logs.
+
+10:36.050 --> 10:40.850
+Okay, so once these containers are up how do you access the project?
+
+10:40.970 --> 10:45.450
+You access the project using user interface.
+
+10:45.490 --> 10:45.970
+Yeah.
+
+10:46.010 --> 10:51.530
+You can see there is one parent microservice for all of these services.
+
+10:52.090 --> 10:58.420
+So if you access the front end microservice from frontend, you can talk to add service.
+
+10:58.420 --> 11:00.700
+You can talk to the card service checkout.
+
+11:00.900 --> 11:02.700
+You can talk to recommendations.
+
+11:02.820 --> 11:04.300
+Every microservice.
+
+11:04.300 --> 11:10.660
+So once we have all the containers up we will access the front end microservice.
+
+11:11.260 --> 11:14.660
+And from there we will access all the other things.
+
+11:15.460 --> 11:17.420
+So all the services are up and running.
+
+11:17.820 --> 11:20.180
+The front end service is also running.
+
+11:20.180 --> 11:24.780
+So we will go to our EC2 instance and take the public IP.
+
+11:26.740 --> 11:29.180
+Public IP colon 8080.
+
+11:31.620 --> 11:32.180
+Perfect.
+
+11:32.220 --> 11:34.660
+We have the front end application here.
+
+11:34.860 --> 11:41.100
+And because the front end microservice is connected to other containers, for example, if I click on
+
+11:41.100 --> 11:48.860
+currency right, I can see the currency service which is giving this results by as per the architecture
+
+11:48.860 --> 11:49.420
+diagram.
+
+11:49.940 --> 11:53.140
+Front end service is connected to the currency service.
+
+11:53.420 --> 11:53.820
+Right.
+
+11:53.910 --> 11:56.870
+So that's why you can see the output from currency.
+
+11:57.270 --> 12:00.510
+Similarly front end is connected to checkout.
+
+12:00.550 --> 12:03.150
+Front end is connected to the cart service.
+
+12:03.150 --> 12:06.550
+So you can go to the hotel demo front end.
+
+12:06.550 --> 12:09.550
+And you can actually add a product.
+
+12:09.550 --> 12:12.950
+And you can look at the cart service as well.
+
+12:14.150 --> 12:16.710
+So this is how Docker Compose is used.
+
+12:17.190 --> 12:22.550
+It's okay if your development team does not have a front end application.
+
+12:22.830 --> 12:24.590
+Still, you can use Docker Compose.
+
+12:24.830 --> 12:29.670
+Once the containers are up, they will perform the testing using the APIs.
+
+12:30.270 --> 12:36.470
+Fortunately for this demo application, we have Docker Compose and there is a UI so you can carry out
+
+12:36.470 --> 12:38.710
+the testing using user interface.
+
+12:40.350 --> 12:48.350
+In the next lecture we will understand what are the differences between or advantages of container orchestration
+
+12:48.590 --> 12:53.870
+over docker compose and the disadvantages of Docker and Docker compose.

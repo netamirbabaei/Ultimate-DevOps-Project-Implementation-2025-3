@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00.280 --> 00:01.120
+Hello everyone.
+
+00:01.440 --> 00:02.200
+Welcome back.
+
+00:02.920 --> 00:11.560
+In the previous lecture, I intentionally missed explaining the workflow of three services flag, DUI,
+
+00:11.600 --> 00:14.640
+image provider, and AD service.
+
+00:15.320 --> 00:23.080
+That is to tell you, in case I miss something or in case you don't understand about a component of
+
+00:23.080 --> 00:24.000
+this project.
+
+00:24.440 --> 00:28.120
+The project offers great documentation.
+
+00:28.120 --> 00:36.080
+You can find this documentation link in the description and this documentation covers everything about
+
+00:36.080 --> 00:37.000
+the project.
+
+00:37.320 --> 00:44.080
+For example, if you go to the services, you can see every service, right?
+
+00:44.120 --> 00:49.000
+Even I learned about this project by reading these services.
+
+00:49.160 --> 00:54.320
+What exactly is each service doing and going through the source code to some extent.
+
+00:55.080 --> 00:57.880
+For example, I missed ad service.
+
+00:58.320 --> 01:03.090
+So you can just click on Add Service and understand.
+
+01:03.330 --> 01:10.490
+This service determines appropriate ads to serve to users based on context keys.
+
+01:11.130 --> 01:20.650
+So basically to run ads on this project and there is also flagged right or fraud detection service.
+
+01:20.810 --> 01:27.290
+For example if you want to understand what exactly it is doing so you can go through the documentation.
+
+01:27.290 --> 01:32.490
+And there are also steps to explain more about this service.
+
+01:33.570 --> 01:39.450
+Overall, the documentation tells you about the demo application.
+
+01:39.450 --> 01:46.530
+Just click on the demo button in the link that you see in the description, and you can find architecture
+
+01:46.530 --> 01:47.410
+of the project.
+
+01:47.690 --> 01:51.210
+You can find, you know, the development status.
+
+01:51.210 --> 01:57.450
+What are the different programming languages that are used to develop this project?
+
+01:57.490 --> 01:58.170
+Right.
+
+01:58.210 --> 02:03.410
+DotNet programming language is used C plus plus go Java.
+
+02:03.450 --> 02:03.970
+Abhishek.
+
+02:04.380 --> 02:09.180
+Why so many programming languages are used for demo applications?
+
+02:09.300 --> 02:10.700
+People generally do that.
+
+02:10.820 --> 02:16.180
+Like if you look at the color representation, green is for dotnet.
+
+02:16.260 --> 02:21.620
+That means cart service and accounting service are developed in dotnet.
+
+02:22.340 --> 02:26.620
+You can also see JavaScript where payment service is written in JavaScript.
+
+02:26.820 --> 02:31.740
+So the demo applications are usually written in multiple programming languages.
+
+02:31.740 --> 02:39.340
+So that anybody who is using this demo application, they get a feel of working with multiple programming
+
+02:39.340 --> 02:40.100
+languages.
+
+02:40.900 --> 02:46.740
+In our case, we will learn containerizing different programming languages, which is good for us.
+
+02:47.140 --> 02:53.740
+We will learn deploying applications or microservices written in different programming languages, which
+
+02:53.740 --> 02:56.500
+is also good for us, right?
+
+02:56.580 --> 03:00.020
+So that's why there are multiple programming languages.
+
+03:00.900 --> 03:07.790
+Also, there is steps provided how to deploy this application using Docker compose how to deploy this
+
+03:07.790 --> 03:09.190
+application using Docker.
+
+03:11.270 --> 03:13.750
+How to deploy this application on Kubernetes.
+
+03:14.430 --> 03:16.630
+Of course I'm going to cover all of it.
+
+03:16.630 --> 03:25.190
+But still you have a very detailed documentation, just like something you get when you join your organization.
+
+03:26.110 --> 03:32.470
+Even when you join your organization, you will have a detailed documentation of each and every service
+
+03:32.470 --> 03:37.350
+which you follow as DevOps engineer to understand about the product.
+
+03:38.230 --> 03:42.510
+That's why I would highly recommend to go through the documentation.
+
+03:42.510 --> 03:51.190
+Not everything, just the section called demo, because other parts of the documentation covers about
+
+03:51.190 --> 03:57.190
+Opentelemetry, which is observability framework, which is out of scope of this project.
+
+03:57.310 --> 03:58.790
+So just focus on the.
+
+04:01.150 --> 04:03.310
+Demo page here or the demo button.
+
+04:03.310 --> 04:10.730
+Once you click on it, you will find everything that you need to know about this demo application and
+
+04:11.450 --> 04:13.530
+if you also want to explore the source code.
+
+04:13.730 --> 04:20.330
+So this is a fork of the official Opentelemetry demo GitHub repository.
+
+04:21.170 --> 04:30.570
+I would highly recommend to fork or to take a look at my repository, only because I have made some
+
+04:30.570 --> 04:35.810
+changes to the repository to make sure the application is deployed to Kubernetes.
+
+04:35.890 --> 04:42.370
+Or to make sure something that is not clear, I have updated in this GitHub repository.
+
+04:42.930 --> 04:43.370
+Right.
+
+04:43.530 --> 04:49.970
+So you can if you want, you can fork this repository or start this repository to make sure you are
+
+04:49.970 --> 04:53.010
+using the right one.
+
+04:53.050 --> 04:59.250
+Again, the complete source code of this application is put in this GitHub repository.
+
+04:59.650 --> 05:04.050
+If you are interested in going through the source code, you can do that.
+
+05:04.570 --> 05:09.780
+Of course, it's not mandatory if you understand application through the product documentation.
+
+05:09.980 --> 05:13.340
+That is fairly good still.
+
+05:14.340 --> 05:15.180
+The source code.
+
+05:15.340 --> 05:16.420
+If you want to explore.
+
+05:16.580 --> 05:25.820
+Just go to the src directory and within src directory you will find each and every microservice in real
+
+05:25.860 --> 05:26.540
+time.
+
+05:26.540 --> 05:33.340
+Each and every microservice can also be put in different GitHub repositories, depending upon the complexity
+
+05:33.340 --> 05:34.140
+of the code.
+
+05:35.380 --> 05:42.660
+For this demo application, they felt it's okay to have all the services within a single repository.
+
+05:42.660 --> 05:48.300
+So if you go to accounting service, you will find the source code of the accounting service.
+
+05:48.300 --> 05:53.820
+And if you go to payments you will find the source code of payments where it is written in JavaScript.
+
+05:54.420 --> 05:54.900
+Right.
+
+05:55.060 --> 05:58.940
+So this is how you can explore the source code.
+
+05:59.180 --> 06:02.540
+For now bookmark both of these links.
+
+06:02.980 --> 06:04.940
+One is the GitHub repository.
+
+06:05.620 --> 06:08.340
+Second is the documentation.
+
+06:08.900 --> 06:11.820
+Both the links are available in the description.

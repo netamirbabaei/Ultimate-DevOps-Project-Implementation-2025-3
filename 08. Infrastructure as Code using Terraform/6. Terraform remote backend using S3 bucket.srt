@@ -1,0 +1,224 @@
+1
+0.00 --> 6.32
+So in the last lecture we learnt about state file management and in this lecture we will
+
+2
+6.32 --> 9.52
+learn about remote backend.
+
+3
+9.52 --> 15.56
+So I told that we will learn about remote backend and state locking in the next lectures.
+
+4
+15.56 --> 21.46
+So in this lecture we will learn about remote backend.
+
+5
+21.46 --> 26.56
+Again it's a very simple problem which is solving the problem that I explained in the
+
+6
+26.56 --> 35.84
+previous lecture that is state file is local to the first DevOps engineers machine.
+
+7
+35.84 --> 39.46
+How remote backend solves this problem?
+
+8
+39.46 --> 45.92
+So if we put the same use case forward and if we understand with the concept of remote
+
+9
+45.92 --> 47.68
+backend.
+
+10
+47.68 --> 54.48
+So again Abhi is the DevOps engineer and as a DevOps engineer Abhi wrote this file
+
+11
+54.48 --> 67.88
+called main.tf and this main.tf has the code for creating EC2 instance and code for creating
+
+12
+67.88 --> 73.00
+S3 buckets.
+
+13
+73.00 --> 82.24
+After verifying terraform init, terraform plan what Abhi does is Abhi executes terraform
+
+14
+82.24 --> 90.80
+apply but one thing Abhi does differently this time is Abhi configures something called
+
+15
+90.80 --> 95.30
+as remote backend.
+
+16
+95.30 --> 102.36
+So in the main.tf or in a different file Abhi also write the configuration for remote
+
+17
+102.36 --> 103.54
+backend.
+
+18
+103.54 --> 105.04
+What does that mean?
+
+19
+105.04 --> 115.16
+That means Abhi tells terraform that ok apply the configuration create resources on AWS but
+
+20
+115.16 --> 122.32
+only thing that you do differently that is it asks terraform to store the state
+
+21
+122.32 --> 132.00
+file not on Abhi's local disk not on the git repository but in S3 bucket.
+
+22
+132.00 --> 134.80
+There are various remote backend.
+
+23
+134.80 --> 142.00
+So we call it remote backend because it is not on Abhi's machine and how Abhi tells
+
+24
+142.00 --> 144.08
+terraform this configuration?
+
+25
+144.08 --> 150.24
+Either Abhi can update main.tf or create another file called as backend.tf.
+
+26
+150.24 --> 159.68
+Don't worry we will learn writing all of these files but for now just understand.
+
+27
+159.68 --> 167.50
+So using backend.tf Abhi explains terraform that ok whatever is in the main.tf create
+
+28
+167.50 --> 176.84
+on AWS but after creating instead of storing the state file on my machine just store it
+
+29
+176.84 --> 181.28
+on a new S3 bucket not on this S3 bucket.
+
+30
+181.28 --> 188.40
+So here to make it easy assume EC2 and RDS.
+
+31
+188.40 --> 192.12
+So S3 is one of the remote backend.
+
+32
+192.12 --> 194.80
+Different cloud providers have different remote backend.
+
+33
+194.80 --> 198.96
+On AWS the popular one is S3.
+
+34
+198.96 --> 202.92
+So now the state file will be stored in S3 bucket.
+
+35
+202.92 --> 212.12
+So the advantage that you will get here next time after two days if developer or devops
+
+36
+213.12 --> 226.28
+dev clones the github repository and takes this main.tf file which has configuration
+
+37
+226.28 --> 237.74
+of EC2 and RDS along with that they will also take backend.tf from github along
+
+38
+237.74 --> 241.56
+with main.tf they will also clone backend.tf.
+
+39
+241.56 --> 248.28
+Now if dev updates some properties of EC2 or some properties of RDS and runs terraform
+
+40
+248.28 --> 258.88
+plan or apply this terraform will look at backend.tf and understand oh ok so the state
+
+41
+258.88 --> 263.16
+file is in the S3 bucket and that is my memory.
+
+42
+263.16 --> 268.16
+Now it looks at memory and says ok EC2 is already there RDS is already there dev is
+
+43
+268.16 --> 273.16
+just trying to update few things on AWS.
+
+44
+273.16 --> 280.12
+So this is how the backend.tf file the name can be anything or it can also be in main.tf
+
+45
+280.12 --> 286.60
+but just for your understanding this way the backend.tf file will help terraform
+
+46
+286.60 --> 293.24
+keep its memory updated across multiple devops internet or throughout the organization
+
+47
+293.24 --> 298.14
+anybody runs terraform they don't need to have the state file locally.
+
+48
+298.14 --> 304.82
+The centralized state file which is in S3 bucket will serve as the terraform memory
+
+49
+304.82 --> 309.86
+they just need to clone the repository and make sure they have the backend.tf and the
+
+50
+309.86 --> 316.98
+main.tf file which they will anyways get if they run git clone and because it is
+
+51
+316.98 --> 323.38
+in S3 right not everybody will have access to S3 what you can do is you can apply
+
+52
+323.38 --> 332.92
+a policy to S3 and say which AWS users can access this S3 bucket and S3 also comes
+
+53
+332.92 --> 340.62
+up with versioning life cycle management a lot of good features so having a remote backend
+
+54
+340.62 --> 347.54
+as S3 solves the big problem that is state file management of terraform.
+
+55
+348.14 --> 354.58
+So Abhishek if the problem is solved then why did you mention about other topic called
+
+56
+354.58 --> 359.86
+state locking so that we will learn in the next lecture.
+

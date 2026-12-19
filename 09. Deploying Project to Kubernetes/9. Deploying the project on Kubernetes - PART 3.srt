@@ -1,0 +1,368 @@
+1
+0.00 --> 8.22
+Hello everyone, welcome back, I hope you all have completed the assignment which is to
+
+2
+8.22 --> 16.10
+go through Kubernetes resource file of each and every microservice that I organized for
+
+3
+16.10 --> 21.30
+you in the Kubernetes folder of GitHub project.
+
+4
+21.30 --> 29.10
+To be honest I spent more than 3 hours to create folder wise deployment and service
+
+5
+29.10 --> 30.10
+files.
+
+6
+30.10 --> 35.14
+For example, if you go to checkout you will see deployment and service yaml file, your
+
+7
+35.14 --> 42.06
+assignment was to go through each and every deployment and service file, understand how
+
+8
+42.06 --> 49.34
+they are connected to each other and together how it solves the purpose of scaling, healing
+
+9
+49.34 --> 52.78
+and service discovery.
+
+10
+52.78 --> 59.94
+I hope you have completed that assignment, spent some 60 minutes on it, assuming that
+
+11
+59.94 --> 67.50
+let's go ahead and start deploying this project on EKS cluster.
+
+12
+67.50 --> 74.58
+So let's go back to our EC2 instance and let's do some real quick checks, first
+
+13
+74.58 --> 87.38
+check is to verify if you are connected to EKS cluster, kubectl config current context.
+
+14
+87.38 --> 93.18
+So you should be connected to the EKS cluster context, a lot of times people use both
+
+15
+93.18 --> 98.78
+minikube and EKS clusters switch between them for different demos and you know they
+
+16
+98.78 --> 102.06
+end up in a confusion which cluster am I connected to.
+
+17
+102.06 --> 109.26
+So to understand just run kubectl config current context, second check is to verify
+
+18
+109.26 --> 114.62
+by running kubectl get all, make sure none of your microservices, may be you are
+
+19
+114.62 --> 117.52
+doing this project second time or third time.
+
+20
+117.52 --> 123.58
+So always make sure kubectl get all in whichever namespace you want to, I will
+
+21
+123.58 --> 130.26
+be using default namespace so I said kubectl get all and there is no deployments
+
+22
+130.38 --> 136.02
+or there is no services that means I have cleanly deleted if I have executed this project
+
+23
+136.02 --> 139.30
+before.
+
+24
+139.30 --> 144.98
+If you are in namespace called demo go to that particular namespace and check.
+
+25
+144.98 --> 150.86
+Now as per the order of our resources, of course first we will switch our directory
+
+26
+150.86 --> 158.06
+to ultimate DevOps project and let's go to kubernetes.
+
+27
+158.06 --> 163.78
+Now as per what we have learnt, first thing what we need to create, we need to create
+
+28
+163.78 --> 172.86
+service account, if I do ls-ltra you will find a service account.yml file and if you
+
+29
+172.86 --> 178.42
+go to that it's very simple, you will just have the name of the service account rest
+
+30
+178.42 --> 184.66
+all are labels, labels are something that you can define according to you.
+
+31
+184.66 --> 189.78
+So now I will provide the name of the service account as open telemetry demo and we will
+
+32
+189.78 --> 196.14
+use that service account in each of this kubernetes resource manifest, for example
+
+33
+196.14 --> 202.04
+if you go to frontenddeployment.yml and if you search for service account name
+
+34
+202.04 --> 206.50
+you will find open telemetry demo.
+
+35
+206.50 --> 223.08
+So kubectl apply hyphen f service account dot yaml, now once this is applied, okay
+
+36
+223.08 --> 230.02
+so once this is applied you can verify kubectl get sa, you will find a service account
+
+37
+230.02 --> 232.26
+with name open telemetry demo.
+
+38
+232.26 --> 237.46
+If you don't create this kubernetes will by default start using this, but for that
+
+39
+237.46 --> 241.46
+you should remove the line from here, if you have this line and if you don't have
+
+40
+241.46 --> 245.34
+this service account your deployments will fail because it will not be able to find
+
+41
+245.34 --> 254.70
+the service account, okay now you can go to each and every folder and just run kubectl
+
+42
+254.70 --> 262.22
+apply hyphen f for example add slash star or just add slash, but it is going to take
+
+43
+262.22 --> 268.90
+a lot of time, for that what I have also done is I have created a complete hyphen
+
+44
+268.90 --> 276.38
+deploy dot yaml which is basically merging of all the files, right whatever you see
+
+45
+276.38 --> 283.02
+here deployment and service dot yaml of 20 microservices I just merged into mega
+
+46
+283.02 --> 290.74
+yaml file, if I just run escape colon set number you will see that this mega project
+
+47
+290.74 --> 297.78
+sorry mega yaml file has 19.07 lines which is just combination of all the yaml files
+
+48
+297.78 --> 303.54
+in each and every folder, this is just for simplicity I have created otherwise
+
+49
+303.54 --> 308.98
+if you want to run you can run kubectl apply hyphen f 20 times or just run a
+
+50
+309.18 --> 321.82
+loop as well, okay kubectl apply hyphen f complete deploy dot yaml, now this will start
+
+51
+321.82 --> 329.74
+creating see as you can see for add service it now first it started creating services
+
+52
+329.74 --> 336.42
+then it started creating deployments because you know I put the same way first bunch
+
+53
+336.42 --> 340.98
+of services then bunch of deployments just copy pasted everything from various
+
+54
+340.98 --> 351.78
+folders, let's verify kubectl get pods you need to wait till each and every pod
+
+55
+351.78 --> 357.02
+here like in the ready state you should see everything actually ready or in the
+
+56
+357.02 --> 363.42
+status you should see everything running till then please wait because if you
+
+57
+363.46 --> 368.54
+don't wait till that time and if you start accessing the project you will definitely see
+
+58
+368.54 --> 378.38
+the issues so please wait till all the pods are in the running state within like less than
+
+59
+378.38 --> 385.38
+one minute all the pods are in running state let's also see the services kubectl get
+
+60
+385.38 --> 394.26
+svc I should see the service for all the microservices at times okay at times you
+
+61
+394.26 --> 401.90
+will see if you run kubectl get pods you might see right because there are 20 microservices
+
+62
+401.90 --> 408.98
+here at least or sorry any one of these microservices might be in the pending state
+
+63
+408.98 --> 414.14
+because of resource issue or because of something so verify that everything is in
+
+64
+414.14 --> 419.66
+the running state I'm repeating this because sometimes you will overlook when one of the
+
+65
+419.66 --> 425.82
+service pod is in failed state or image pull back off or any state and rest all in running
+
+66
+425.82 --> 435.34
+state okay so now we got all the deployments right now we got all the services right so
+
+67
+435.34 --> 445.18
+it's time to access the project but how will you access the project right Abhishek as per the
+
+68
+445.18 --> 451.50
+architecture now I want to access the project I got all the services deployed and all of them
+
+69
+451.50 --> 457.46
+are connected to each other using service names environment variables in your interview
+
+70
+457.46 --> 463.66
+they might ask you how one service is connected to another you can explain if shipping has to
+
+71
+463.98 --> 470.78
+the code service in the shipping environment variables right in the pod of shipping environment
+
+72
+470.78 --> 477.42
+variable sorry in the environment variable of shipping pod I have the service name of the
+
+73
+477.42 --> 483.10
+code service and that service name with the concept of service discovery in kubernetes it
+
+74
+483.10 --> 489.74
+connects shipping to code service so typically it happens through environment variables or config
+
+75
+489.74 --> 497.34
+maps in our case we are using environment variables which is quite common going back
+
+76
+497.34 --> 504.46
+how will you access the project Abhishek it says I need to access front end proxy
+
+77
+504.46 --> 512.06
+or I need to access front end but if I look at the front end let's take front end proxy
+
+78
+512.46 --> 525.42
+so if I do kubectl get svc pipe grip front end proxy let's write it front end proxy
+
+79
+527.90 --> 535.18
+the IP address is local IP address like 172 is private IP address right public IP address you
+
+80
+535.18 --> 544.14
+usually don't start with 172 so it's a private IP address that means if I try to ping okay so
+
+81
+545.10 --> 553.82
+I can copy this and if I go to my browser colon 8080 as per what is mentioned here
+
+82
+553.82 --> 559.66
+and if I try to access I can't access it because I am not connected to EKS cluster
+
+83
+559.66 --> 566.22
+EKS cluster is within the VPC network right if you remember our architecture what we did
+
+84
+566.22 --> 574.54
+through terraform we created a VPC right and within the VPC we have the EKS cluster
+
+85
+575.74 --> 581.10
+now by default this EKS cluster the nodes of the EKS cluster are only connected with the
+
+86
+581.10 --> 587.58
+private there is a public subnet we have internet gateway public subway set up within
+
+87
+587.58 --> 596.30
+the VPC but how will my service with these within the EKS get access to the public network
+
+88
+596.30 --> 603.34
+or the public subnet so that I can access it from outside so that we will learn in the next
+
+89
+603.34 --> 610.62
+lecture when I explain you how to change the service type right now the service type is cluster
+
+90
+610.62 --> 617.02
+IP there are three different service types and with one of the service type
+
+91
+617.02 --> 622.94
+we can actually access the project from external network which I am going to show in the next
+
+92
+622.94 --> 629.26
+lecture
+

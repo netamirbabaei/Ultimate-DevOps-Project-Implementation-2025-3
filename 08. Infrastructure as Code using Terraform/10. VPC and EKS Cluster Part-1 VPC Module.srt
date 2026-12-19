@@ -1,0 +1,912 @@
+1
+0.00 --> 2.02
+Hello everyone.
+
+2
+2.02 --> 7.54
+So in the previous lectures, we learned how to set up Terraform, how to connect Terraform
+
+3
+7.54 --> 14.58
+with AWS, what is state file, what is state file management, remote backend, state locking
+
+4
+14.58 --> 15.58
+modules.
+
+5
+15.58 --> 21.38
+Now it's time to actually write the modules in Terraform.
+
+6
+21.38 --> 28.18
+That is we will write a EKS module, we will write VPC module and we will learn
+
+7
+28.34 --> 37.10
+how to invoke those modules so that we will create EKS cluster in AWS account.
+
+8
+37.10 --> 42.76
+For that first, I mean before we directly jump on to writing this Terraform code, let
+
+9
+42.76 --> 49.42
+me explain what we are going to write theoretically so that when we are writing this code, you
+
+10
+49.42 --> 52.78
+will find things much easier.
+
+11
+52.78 --> 58.46
+So what we are going to create as per the information that we have right now.
+
+12
+58.46 --> 66.52
+So we want to create a VPC module, module is end of the day a reusable code.
+
+13
+66.52 --> 75.42
+So we will write code for VPC and within that VPC, we will install EKS, assume
+
+14
+75.42 --> 80.50
+a group of Kubernetes nodes or the Kubernetes cluster.
+
+15
+80.50 --> 87.14
+Now if I just write the code for VPC or if I just write a simple VPC resource in the
+
+16
+87.14 --> 89.70
+module, will that be enough?
+
+17
+89.70 --> 99.94
+No, because just by creating VPC and not creating any of its components, what it
+
+18
+99.94 --> 105.66
+means that means there will be no traffic to the EKS cluster or there will not be
+
+19
+105.66 --> 109.46
+any traffic sent out of the EKS cluster.
+
+20
+109.46 --> 114.86
+So that's why along with VPC, you also need VPC components.
+
+21
+114.86 --> 116.74
+Let me give you an example.
+
+22
+116.74 --> 122.70
+So people within your AWS organization or people who have access to this VPC, it can
+
+23
+122.70 --> 127.60
+be your QE engineer or dev engineer, they should be able to access this Kubernetes
+
+24
+127.60 --> 132.44
+nodes right or they should be able to access the Kubernetes cluster.
+
+25
+132.44 --> 143.52
+So to access that, this Kubernetes cluster should be associated with a private subnet.
+
+26
+143.52 --> 149.92
+I am not talking about network within the Kubernetes cluster, but network which allows
+
+27
+149.92 --> 154.48
+the Kubernetes nodes to communicate with each other or people within your organization
+
+28
+154.48 --> 159.76
+to talk to the Kubernetes nodes, you need a private subnet just like when you create
+
+29
+160.52 --> 168.24
+instance, how you get a private IP and public IP using private subnet and public subnet.
+
+30
+168.24 --> 172.36
+But Abhishek, in this case, why do I need a public subnet?
+
+31
+172.36 --> 173.36
+That's a good question.
+
+32
+173.36 --> 180.24
+It is required because as you can see in the architecture diagram, the front end
+
+33
+180.24 --> 184.32
+application will be accessed from the internet.
+
+34
+184.32 --> 188.16
+For someone to access from the internet, what is required?
+
+35
+188.16 --> 192.08
+You need a public subnet.
+
+36
+192.08 --> 199.24
+However, just by creating a public subnet, the resources in the public subnet will not
+
+37
+199.24 --> 201.64
+be accessible from internet.
+
+38
+201.64 --> 208.32
+What you need is you should assign the public subnet with internet gateway.
+
+39
+208.32 --> 215.36
+Similarly, if this Kubernetes components or any of the application wants to talk to
+
+40
+215.36 --> 224.48
+the internet, then it is a good practice that you configure NAT gateway to your private
+
+41
+224.48 --> 225.48
+subnet.
+
+42
+225.48 --> 226.48
+Why?
+
+43
+226.48 --> 230.92
+Because NAT gateway will help you with network address translation.
+
+44
+230.92 --> 235.44
+People will not know, let's say you are accessing google.com or let's say you
+
+45
+235.44 --> 238.12
+are accessing a website.
+
+46
+238.12 --> 243.96
+Now if you use a NAT gateway, the network address will be translated and nobody will
+
+47
+243.96 --> 251.68
+know what is your private subnet address or the instance private IP address.
+
+48
+251.68 --> 255.24
+If you want to know more about these things like what is NAT gateway, what is internet
+
+49
+255.24 --> 260.44
+gateway, what is subnet, what is CIDR, you don't have to worry.
+
+50
+260.44 --> 266.16
+In our AWS zero to hero course, we have explained these things very detailed.
+
+51
+266.16 --> 269.06
+You can look at this video best VPC explanation.
+
+52
+269.06 --> 275.52
+This has 250k views because it explains VPC right from the basics.
+
+53
+275.52 --> 279.62
+Even if you don't understand anything in networking, you can go ahead and understand
+
+54
+279.62 --> 282.62
+from that.
+
+55
+282.62 --> 290.42
+So till now what all things we understood just for writing a VPC module.
+
+56
+290.42 --> 298.22
+First thing is you need to write a VPC resource, a VPC terraform resource I mean.
+
+57
+298.22 --> 307.66
+Then once you write a VPC terraform resource, we need a private subnet resource.
+
+58
+307.66 --> 316.52
+Similarly we need a public subnet resource and this private subnet resource or if you
+
+59
+316.52 --> 321.98
+start with the public subnet resource, the public subnet resource should be connected
+
+60
+321.98 --> 329.62
+to internet gateway and private subnet should be connected to NAT gateway.
+
+61
+329.62 --> 334.74
+So you should write terraform resource for private subnet, public subnet, terraform resource
+
+62
+334.74 --> 341.46
+for internet gateway, terraform resource for NAT gateway and then you should also write
+
+63
+341.46 --> 344.62
+the route tables.
+
+64
+344.62 --> 351.76
+Why because to associate public subnet with internet gateway, you should have a route
+
+65
+351.76 --> 354.08
+table.
+
+66
+354.08 --> 359.52
+So route table will be associated with internet gateway, route table will be associated with
+
+67
+359.52 --> 365.52
+NAT gateway and then you associate the route table with private subnet.
+
+68
+365.52 --> 371.92
+So step one, you will create private subnet, then you will create NAT gateway, route
+
+69
+371.92 --> 377.24
+table will be connected to the NAT gateway and then both the subnet and route table
+
+70
+377.24 --> 380.56
+will be associated.
+
+71
+380.56 --> 385.14
+For another brief explanation or if somebody did not understand this point here because
+
+72
+385.14 --> 387.96
+it's very important.
+
+73
+387.96 --> 393.68
+If you just create a subnet in AWS, assume this is the public subnet, even though the
+
+74
+393.68 --> 401.52
+network or the subnet is public, if you don't associate a internet gateway to it,
+
+75
+401.52 --> 405.12
+users will not be able to access instances in this subnet.
+
+76
+405.12 --> 409.02
+So you need to create internet gateway.
+
+77
+409.02 --> 415.26
+Now internet gateway cannot be directly attached to the subnet, every subnet has a route table
+
+78
+415.26 --> 419.30
+that is you need to create a route table for every subnet.
+
+79
+419.30 --> 425.62
+So first you will create route table, you will associate the route table with internet
+
+80
+425.62 --> 431.42
+gateway and then you will attach the route table to the subnet.
+
+81
+431.42 --> 438.66
+This is a usual process even if you try to do things manually from AWS user interface.
+
+82
+438.66 --> 444.74
+Now if you understand these steps, you can write the code for VPC module like it will
+
+83
+444.74 --> 445.74
+be a cakewalk.
+
+84
+445.74 --> 452.38
+In fact, I will tell you that if you just refer the AWS documentation and understand
+
+85
+452.38 --> 460.16
+these parts theoretically, you can write VPC module in 30 to 30 minutes to 1 hour.
+
+86
+460.16 --> 463.58
+Not more than that because you also need to take care of syntaxes.
+
+87
+463.58 --> 466.36
+That's why I said 30 minutes to 1 hour.
+
+88
+466.36 --> 472.72
+And as you keep writing this, the good part about Terraform, which I mentioned before also,
+
+89
+472.72 --> 477.72
+whether you are writing this VPC code in Amazon company, Amazon organization or you
+
+90
+477.72 --> 483.42
+are writing in let's say Flipkart or any startup, the code will still be the same
+
+91
+483.42 --> 490.48
+because Terraform is the same thing and Terraform resources are the same things.
+
+92
+490.48 --> 493.64
+The API call that Terraform makes is also the same thing.
+
+93
+493.64 --> 500.08
+So if you learn this once, you will write the same thing anywhere and components like
+
+94
+500.08 --> 501.92
+VPC are very common.
+
+95
+501.92 --> 508.12
+So end of the day, that's the reason why we are writing module as well because VPC
+
+96
+508.12 --> 511.20
+is a very usually created resource on AWS.
+
+97
+511.20 --> 516.24
+That's why we are creating VPC module and you can explain this in your interviews.
+
+98
+516.24 --> 519.12
+Okay, perfect.
+
+99
+519.12 --> 529.24
+So we will go to this VPC folder and we will create a file called main.tf along with that
+
+100
+529.24 --> 540.48
+we will also create file called variables.tf and outputs.tf so you might ask why simple
+
+101
+540.48 --> 547.20
+logic ignore you don't know Terraform as well and let's say you are writing a function
+
+102
+547.28 --> 555.56
+in shell script, which is a reusable function right functions are basically reusable codes
+
+103
+555.56 --> 562.36
+in Python in Golang anywhere and let's say you are writing a addition function.
+
+104
+562.36 --> 569.08
+Okay in the addition function, will you write 2 plus 3 if it's addition of two
+
+105
+569.08 --> 577.56
+numbers will you hard code the numbers or will you write addition and you will define
+
+106
+577.56 --> 582.56
+two variables called a plus b whoever wants to invoke this function.
+
+107
+582.56 --> 592.96
+They will say addition 2, 3 or somebody else will say add addition I mean 4, 5.
+
+108
+592.96 --> 599.04
+So if you write this way only then it will become reusable code.
+
+109
+599.04 --> 605.48
+So just writing a function does not make any code reusable unless they use variables.
+
+110
+605.48 --> 607.28
+It is not in Terraform.
+
+111
+607.28 --> 608.28
+It is in shell scripting.
+
+112
+608.28 --> 609.28
+It is in Python.
+
+113
+609.28 --> 611.00
+It is everywhere.
+
+114
+611.00 --> 615.72
+If you want to write the reusable code, you should make use of variables.
+
+115
+615.72 --> 620.64
+That's why everything that we write here we will use variables output.tf is to
+
+116
+620.64 --> 622.88
+just show what it created.
+
+117
+622.88 --> 623.88
+That's it.
+
+118
+624.72 --> 627.00
+In Terraform creates the resources in output.tf.
+
+119
+627.00 --> 633.08
+You can define that okay, just print on the terminal or on the console.
+
+120
+633.08 --> 639.70
+What is the VPC ID that got created or what is the subnet public subnet CIDR range
+
+121
+639.70 --> 643.76
+that got created cool.
+
+122
+643.76 --> 648.50
+So let's start writing in modules.
+
+123
+648.50 --> 655.88
+You don't have to write the provider configuration because modules are reusable.
+
+124
+655.88 --> 664.06
+So that will be used by somebody else where they will provide the provider configuration.
+
+125
+664.06 --> 670.58
+This code is used by someone and it is invoked and executed in their code.
+
+126
+670.58 --> 674.82
+So that's why you don't need to define provider configuration because this module
+
+127
+674.82 --> 678.26
+itself does not get executed directly.
+
+128
+678.26 --> 685.50
+The module has to be invoked by your main.tf or main.tf or some person in the US if you
+
+129
+685.50 --> 689.22
+push this to GitHub repository or someone else.
+
+130
+689.22 --> 695.94
+So that's why in modules you can directly start with resources blocks.
+
+131
+695.94 --> 702.06
+Just remember this architecture we are going to write exactly the same way or even
+
+132
+702.06 --> 705.02
+I have the code in this GitHub repository.
+
+133
+705.02 --> 712.60
+So you can also take a look at this while I am writing the code or while you are practicing.
+
+134
+712.60 --> 716.14
+This will be shared in the description.
+
+135
+716.14 --> 726.86
+Okay so first let's go to AWS or use copilot search for AWS underscore VPC.
+
+136
+726.86 --> 734.02
+And here they have example already which you can copy directly or Abhishek I don't
+
+137
+734.02 --> 740.22
+want to copy you can also use GitHub copilot which I explained in the previous videos.
+
+138
+740.22 --> 745.34
+You know it is not worth writing each and every line especially when I am talking about
+
+139
+745.34 --> 746.34
+the demo.
+
+140
+746.34 --> 750.46
+If you are writing at your end yeah you should be writing each and every line either
+
+141
+750.46 --> 754.20
+watching the video or looking at the AWS documentation.
+
+142
+754.20 --> 760.70
+But for the demo if I write 500 or thousands of lines of code then it will just waste
+
+143
+760.70 --> 762.34
+your 1 to 2 hours.
+
+144
+762.34 --> 767.50
+So what I will do is I will copy either from the documentation or I will use GitHub
+
+145
+767.50 --> 775.54
+copilot or I will copy from the GitHub repository that I already have the code.
+
+146
+775.54 --> 783.78
+Okay so first one is you can take it from AWS documentation but better I will take
+
+147
+783.78 --> 789.54
+from my GitHub repository and explain you what I wrote here.
+
+148
+789.54 --> 797.50
+So resource AWS underscore VPC we are creating VPC resource where we need CIDR block we need
+
+149
+797.50 --> 802.58
+to enable DNS hostnames and DNS support.
+
+150
+802.58 --> 809.92
+It doesn't matter if you don't define the tags it's totally cool but with AWS tags
+
+151
+809.92 --> 816.74
+play an important role in cost optimization or identifying the stale resources or for
+
+152
+816.74 --> 818.08
+cost grouping.
+
+153
+818.08 --> 822.00
+So that's why every company prefers having tags.
+
+154
+822.00 --> 829.52
+Abhishek where will I know which fields are mandatory or which fields terraform supports.
+
+155
+829.52 --> 834.60
+If you go to the documentation and scroll down you will find each and every field
+
+156
+834.60 --> 843.16
+here CIDR block IPv6 enable DNS support which I added and you know this is an
+
+157
+843.16 --> 844.48
+optional field.
+
+158
+844.48 --> 850.52
+If it is a required field you will also find the field name as required.
+
+159
+850.52 --> 855.40
+Nobody in the world will remember what are these fields either they have to copy from
+
+160
+855.40 --> 861.56
+documentation or they have to use copilot or something because there is no way you
+
+161
+861.56 --> 870.70
+are going to remember 10,000 fields that are related to AWS provided by terraform.
+
+162
+870.70 --> 876.84
+So don't think that in interview you will ask to write each and every field here.
+
+163
+876.84 --> 880.26
+What you need to explain in interview is the structure.
+
+164
+880.26 --> 884.78
+You should roughly tell them that ok this is how I will write the resource block and
+
+165
+884.78 --> 892.74
+in resource block I will define CIDR and something related to DNS.
+
+166
+892.74 --> 902.10
+So I could have hard coded the CIDR here but I could have said like 10.10.0.0.16
+
+167
+902.10 --> 910.66
+but then this module will not be reusable so that's why I have defined a variable.
+
+168
+910.66 --> 916.96
+You see the red line here because we did not define the variables or declare.
+
+169
+916.96 --> 921.66
+So here we are defining the variables but we did not declare the variables in the
+
+170
+922.02 --> 923.88
+variable.tf.
+
+171
+923.88 --> 929.50
+So first let me declare all the variables that I am going to use in this tf file so
+
+172
+929.50 --> 935.66
+that you don't find that red line and I can explain much better.
+
+173
+935.66 --> 940.18
+Cool, so this is the VPC block.
+
+174
+940.18 --> 947.78
+Once this is done as per our theory part we are going to create a private subnet.
+
+175
+947.78 --> 950.00
+Copilot is already giving me suggestions.
+
+176
+950.00 --> 956.44
+So this is the private subnet where you will provide the count.
+
+177
+956.44 --> 959.92
+You will provide the VPC ID.
+
+178
+959.92 --> 967.24
+If you don't provide VPC ID how will AWS know for which VPC or within which VPC
+
+179
+967.24 --> 968.90
+you are creating this subnet.
+
+180
+968.90 --> 976.72
+So that's why you will create VPC ID, CIDR block, availability zone and all of
+
+181
+976.72 --> 981.34
+these variables are defined in the variable.tf.
+
+182
+981.34 --> 983.48
+Declaring a variable is very simple.
+
+183
+983.48 --> 988.90
+First just like how we write a resource block write the variable block, provide the name
+
+184
+988.90 --> 993.68
+of the variable and provide description and type.
+
+185
+993.68 --> 1000.12
+Type can be string, list, int or anything.
+
+186
+1001.12 --> 1008.88
+After we write the private subnet, let's write the resource block for public subnet.
+
+187
+1008.88 --> 1012.46
+You can also copy this exact same thing from AWS documentation.
+
+188
+1012.46 --> 1018.32
+You will actually find almost the same.
+
+189
+1018.32 --> 1022.96
+In public subnet make sure you add this line, lot of people miss it and because
+
+190
+1022.96 --> 1030.88
+of it you sometimes might not get the public IP address.
+
+191
+1030.88 --> 1033.58
+Private subnet is done, public subnet is done.
+
+192
+1033.58 --> 1035.00
+What you need next?
+
+193
+1035.00 --> 1042.72
+You should create internet gateway as explained in the theory part and then once you have
+
+194
+1042.72 --> 1051.56
+the internet gateway what you need to do is you need to create a route table for
+
+195
+1051.56 --> 1062.24
+the public subnet and finally you should associate the route table with the public subnet.
+
+196
+1062.24 --> 1063.24
+Sounds good.
+
+197
+1063.24 --> 1066.00
+So let's associate the route table.
+
+198
+1066.00 --> 1071.04
+For that the resource block is very straight forward.
+
+199
+1071.04 --> 1076.84
+Provide the subnet ID, provide the route table ID and this resource block or terraform
+
+200
+1076.84 --> 1081.80
+will associate this subnet with the route table.
+
+201
+1081.80 --> 1083.88
+So in last few lines what we did?
+
+202
+1083.88 --> 1090.32
+We created internet gateway, we created route table, we attached internet gateway to the
+
+203
+1090.32 --> 1096.28
+route table with this line and finally we attached the route table to the public subnet.
+
+204
+1096.28 --> 1101.96
+Now we will do the same steps to private subnet as well.
+
+205
+1101.96 --> 1115.12
+So what we are going to do is we will create a NAT gateway and we will attach, sorry first
+
+206
+1115.12 --> 1122.52
+we will create a route table and then we will attach the NAT gateway to the route
+
+207
+1122.52 --> 1137.92
+table and finally we will associate the private subnet and the route table.
+
+208
+1137.92 --> 1143.12
+Just like what I explained in the theory part, first time you might find it confusing
+
+209
+1143.12 --> 1149.72
+but as I told you this code is same because VPC creation whether you do it one time,
+
+210
+1150.48 --> 1153.72
+in different companies everybody is going to do the same.
+
+211
+1153.72 --> 1159.60
+So just try to go through this file either from the github repo or from the video that
+
+212
+1159.60 --> 1162.76
+I am showing you.
+
+213
+1162.76 --> 1166.72
+You will find it easy as you keep doing it.
+
+214
+1166.72 --> 1178.44
+Okay so this is the VPC main.tf, variables.tf and in outputs.tf what we will do is
+
+215
+1178.44 --> 1185.52
+let's provide the output that we want to see when someone executes this terraform or the
+
+216
+1185.52 --> 1189.24
+VPC module, what are the outputs that they should see.
+
+217
+1189.24 --> 1193.88
+Typically people mention the VPC ID or things like that.
+
+218
+1193.88 --> 1204.56
+We will provide VPC ID as output, private subnet ID and public subnet ID.
+
+219
+1204.56 --> 1206.60
+How does terraform get that information?
+
+220
+1206.64 --> 1211.32
+Once it executes the complete terraform apply, it will look at your output where you are
+
+221
+1211.32 --> 1218.36
+asking VPC ID and you are providing the value as awsvpc.main.id.
+
+222
+1218.36 --> 1225.84
+So it will go to main.tf, it will go awsvpc main and ID, it will also get this information
+
+223
+1225.84 --> 1231.24
+from state file and it is going to print that on your terminal.
+
+224
+1231.24 --> 1239.32
+Similarly when you are asking for private subnet ID, aws subnet, all the private subnet
+
+225
+1239.32 --> 1244.96
+range or the different blocks that you have and within that the ID.
+
+226
+1244.96 --> 1249.32
+So this is going to print multiple values for us.
+
+227
+1249.32 --> 1252.80
+Okay so we are done with the VPC module.
+
+228
+1252.80 --> 1257.60
+In next lecture we will understand how to write the EKS module.
+

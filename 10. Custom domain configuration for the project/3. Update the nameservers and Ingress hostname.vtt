@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00.280 --> 00:07.120
+So in this lecture we will copy the name Server Records and we will paste that in GoDaddy.
+
+00:07.520 --> 00:15.640
+Then we will try to access Abhishek Shop to see if it routes the request to the load balancer.
+
+00:17.600 --> 00:25.960
+So what we will do, we will just copy it and go to the products.
+
+00:28.160 --> 00:41.480
+DNS and within DNS we should look for name servers and in the name servers just change the name servers.
+
+00:43.880 --> 00:44.360
+And.
+
+00:46.560 --> 00:53.560
+I will use my own name servers where you can paste for name servers that you have got.
+
+00:53.560 --> 00:54.840
+First is this.
+
+00:56.480 --> 00:57.320
+Let's put it here.
+
+00:57.880 --> 00:59.720
+Second is this.
+
+01:02.760 --> 01:08.120
+Third and finally the fourth name server.
+
+01:10.560 --> 01:10.920
+Okay.
+
+01:11.280 --> 01:18.710
+So once you do it, once you map the name services, just click on save and you have your name server
+
+01:18.710 --> 01:19.990
+details updated.
+
+01:28.710 --> 01:29.990
+Okay, click on continue.
+
+01:33.790 --> 01:39.430
+The result is in progress, so it will take some time for the name servers to be updated.
+
+01:39.830 --> 01:51.710
+In the meanwhile, what you need to do you need to go back to your terminal where go to the EC2 instance
+
+01:51.710 --> 01:56.550
+and update the ingress host name to Abhishek.
+
+01:56.590 --> 01:58.910
+Niramala shop by.
+
+01:59.190 --> 02:05.590
+In the previous example, the ingress host name that we choose was example.com.
+
+02:05.590 --> 02:08.950
+So ultimate DevOps Kubernetes.
+
+02:10.150 --> 02:11.230
+Front end proxy.
+
+02:14.830 --> 02:17.110
+And ingress dot YAML.
+
+02:20.750 --> 02:25.510
+Wim ingress dot YAML.
+
+02:26.110 --> 02:32.550
+So here we will just change the host name to Abhishek Baramulla dot shop.
+
+02:39.790 --> 02:49.590
+So let's save this file and run kubectl apply hyphen f ingress dot YAML.
+
+02:53.350 --> 02:59.430
+So ingress controller will process the ingress file one more time and it updates the details.
+
+02:59.790 --> 03:05.870
+You can check that if you do kubectl get pods hyphen n kube system and.
+
+03:07.990 --> 03:16.030
+Take one of the ingress controller pods kubectl logs hyphen n kube system.
+
+03:18.070 --> 03:22.030
+So we should see in the logs the new domain is being processed.
+
+03:22.710 --> 03:27.270
+If you just search for Abhishek v Ramallah.
+
+03:28.550 --> 03:29.030
+Yep.
+
+03:29.030 --> 03:32.510
+So you can see here Abhishek Baramulla shop is processed.
+
+03:32.630 --> 03:37.190
+That means the ingress resource is read by the ingress controller.

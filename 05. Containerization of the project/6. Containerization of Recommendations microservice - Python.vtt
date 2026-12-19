@@ -1,0 +1,415 @@
+WEBVTT
+
+00:00.240 --> 00:07.000
+In the previous lectures we learned containerization of Java and go based microservices.
+
+00:07.720 --> 00:15.840
+In this lecture, let's learn containerization of recommendation service, which is written in Python
+
+00:15.840 --> 00:16.920
+programming language.
+
+00:18.320 --> 00:25.960
+So to do that, just like the previous lectures, start with your EC2 instance.
+
+00:27.440 --> 00:30.320
+So make sure you are in the right directory.
+
+00:31.480 --> 00:35.720
+So right now I'm in ultimate DevOps project demo.
+
+00:35.760 --> 00:38.640
+This is the root of my GitHub repository.
+
+00:39.400 --> 00:41.960
+So I will switch to src.
+
+00:42.480 --> 00:51.640
+And then I will switch to recommendation service after making sure I am in the right directory.
+
+00:52.240 --> 01:00.560
+Now we will go back to the GitHub repository to see if there are any instructions provided by the developer.
+
+01:04.200 --> 01:05.440
+So okay.
+
+01:05.640 --> 01:09.800
+We will see here that there is the recommendation service.
+
+01:10.200 --> 01:12.280
+So this is the recommendation service.
+
+01:12.360 --> 01:14.800
+And this is the Readme file.
+
+01:16.720 --> 01:20.120
+There are no instructions provided by the developer this time.
+
+01:20.360 --> 01:28.640
+And I intentionally picked up this service because you know what to do when instructions are not provided
+
+01:28.640 --> 01:29.960
+by the developer.
+
+01:31.120 --> 01:35.040
+Of course, first thing is you can directly talk to the developer.
+
+01:35.720 --> 01:36.480
+Ask developer.
+
+01:36.720 --> 01:42.920
+Hey, can you share the steps on how to build this application locally?
+
+01:44.720 --> 01:51.760
+In the meanwhile, like while you write this email or while you try to get in touch with the developer,
+
+01:52.080 --> 01:56.120
+you can also try to understand the code by yourself.
+
+01:56.520 --> 02:01.320
+Typically for Python applications it is very straightforward.
+
+02:02.160 --> 02:03.360
+I'll try to try to explain.
+
+02:04.080 --> 02:13.560
+So here, if you look at the different files of this application, there is requirements.txt which is
+
+02:13.760 --> 02:16.480
+very important for us in Python.
+
+02:16.840 --> 02:26.680
+Requirements.txt is like pom.xml or go.mod in go, where all the dependencies for the application are
+
+02:26.680 --> 02:27.320
+defined.
+
+02:27.760 --> 02:31.120
+So these are the dependencies that we should first download.
+
+02:31.880 --> 02:32.320
+Okay.
+
+02:32.360 --> 02:34.520
+We understood that particular thing.
+
+02:35.120 --> 02:41.320
+Then you have the recommendation server.py according to the naming convention.
+
+02:41.520 --> 02:51.400
+I understood this is the main Python file of this program where the product recommendations are provided.
+
+02:51.440 --> 02:52.280
+Okay.
+
+02:52.320 --> 02:55.040
+Then there is metrics dot pi which is for metrics.
+
+02:55.120 --> 02:56.120
+I can ignore it.
+
+02:56.520 --> 02:57.680
+This is for observability.
+
+02:58.240 --> 02:59.320
+Logger dot pi.
+
+02:59.360 --> 03:00.800
+Again something that I can ignore.
+
+03:01.680 --> 03:04.320
+This is the protocol buffer A related file.
+
+03:05.000 --> 03:07.800
+And then we have the Readme file.
+
+03:08.200 --> 03:08.800
+That's it.
+
+03:10.240 --> 03:11.600
+We will delete the docker file.
+
+03:11.760 --> 03:18.320
+And let's see if we can actually write a Docker file for this application.
+
+03:20.240 --> 03:26.720
+So we will head here and let's do rm rf docker file.
+
+03:27.520 --> 03:31.680
+Don't worry I'm just deleting it deleting it from my local.
+
+03:32.320 --> 03:38.760
+In case you are stuck anywhere, you always have this GitHub repository where you can go and look for
+
+03:38.760 --> 03:44.080
+the docker files or anything that you really need related to the source code.
+
+03:46.480 --> 03:51.520
+Okay, now that it is deleted, let's start writing the docker file.
+
+03:54.720 --> 04:01.640
+Just like every time we will define a from statement where we will pull the base image.
+
+04:02.800 --> 04:08.800
+So let's pull a base image, which is Python 3.12.
+
+04:09.880 --> 04:16.920
+I'm just assuming this program works with 3.12 because you need to get this information from the developer.
+
+04:17.680 --> 04:23.320
+Usually Python applications are backward compatible, so they should be executable.
+
+04:23.920 --> 04:26.160
+So we will use 3.12.
+
+04:26.480 --> 04:34.840
+And let's use a slim image that is available on Docker Hub which is bookworm.
+
+04:34.880 --> 04:37.160
+If you're wondering how did I get this?
+
+04:37.320 --> 04:40.720
+Just go to Docker Hub and search for Python 3.12.
+
+04:41.040 --> 04:43.440
+You will find various base images.
+
+04:43.440 --> 04:49.640
+You can pick up one that you trust and let's call this as base.
+
+04:52.280 --> 04:52.920
+Perfect.
+
+04:53.560 --> 05:02.280
+Now what we will do is we will start with installing the dependencies in Python.
+
+05:03.200 --> 05:12.760
+Or first let's define the work directory just like every time work directory is user src app.
+
+05:15.760 --> 05:25.720
+And in Python, like I told you, the file that is holding the dependencies is requirements.txt.
+
+05:26.320 --> 05:28.840
+So let's say copy.
+
+05:32.000 --> 05:39.560
+Requirements dot txt to the docker file.
+
+05:41.120 --> 05:44.360
+And then how do we execute it.
+
+05:44.840 --> 05:49.160
+So for that we will use pip install.
+
+05:51.600 --> 05:55.000
+Hyphen r requirements.txt.
+
+05:57.880 --> 06:06.400
+But you know if you already worked with Python applications before, you first need to upgrade the pip
+
+06:06.670 --> 06:08.950
+before you like for the very first time.
+
+06:09.230 --> 06:17.630
+Even if you are installing Pip, you will run a command called pip install hyphen hyphen upgrade pip.
+
+06:18.030 --> 06:19.830
+So it's better to have this.
+
+06:20.670 --> 06:24.150
+Okay, I think even without this it would work.
+
+06:24.150 --> 06:28.630
+But just as a good practice I am adding it.
+
+06:28.630 --> 06:36.390
+So now all the dependencies will be installed and the next step is to execute this program.
+
+06:36.390 --> 06:39.830
+How will we execute the program in Python?
+
+06:39.830 --> 06:45.230
+You can just define the I mean to execute the program.
+
+06:45.230 --> 06:56.630
+The command is Python followed by the name of the file which is recommendation_server.py right.
+
+06:56.670 --> 07:01.750
+So what I'll do is I'll just put this in entry point.
+
+07:03.550 --> 07:10.990
+At this point I am not going with multistage stage docker build because I want to understand if this
+
+07:11.030 --> 07:11.870
+actually works.
+
+07:12.630 --> 07:13.470
+Right.
+
+07:13.510 --> 07:22.950
+So let's so this is the command Python recommendation server.py okay.
+
+07:22.990 --> 07:30.110
+So what I did till now I use this base image and I choose a working directory.
+
+07:30.310 --> 07:32.230
+I copied the requirements.txt.
+
+07:32.750 --> 07:39.230
+I downloaded the dependencies using requirements.txt and I just executed this file.
+
+07:40.190 --> 07:49.790
+However, I missed one step where we copy the source code that is copy dot space dot right.
+
+07:49.830 --> 07:52.270
+In Python you don't have to create the binary.
+
+07:52.270 --> 07:54.510
+You can directly execute the program.
+
+07:54.790 --> 08:03.350
+That's why within the entry point I just provided Python recommendation server.py, which is the command
+
+08:03.350 --> 08:05.150
+to execute the Python program.
+
+08:06.150 --> 08:20.350
+Okay, let's save this file and let's do docker build hyphen t Abhishek f5 recommendation service colon
+
+08:20.590 --> 08:23.990
+p one and the location of the docker file.
+
+08:26.750 --> 08:31.990
+Okay, so the base image is downloaded and it switched to the working directory.
+
+08:32.870 --> 08:41.710
+Now it is trying to see if there is Pip in that image and it is trying to upgrade pip.
+
+08:45.070 --> 08:45.510
+Cool.
+
+08:45.710 --> 08:48.990
+So it is trying to upgrade Pip which is good.
+
+08:50.190 --> 08:54.350
+And the next step would be to download the dependencies using pip.
+
+08:54.870 --> 08:55.910
+If this succeeds.
+
+08:57.470 --> 08:58.510
+Okay, that went well.
+
+08:58.990 --> 09:02.870
+Now pip install hyphen r requirements.txt.
+
+09:02.910 --> 09:04.150
+This is also working.
+
+09:06.990 --> 09:09.830
+And once the dependencies are downloaded.
+
+09:10.070 --> 09:14.430
+The final step is just to execute this Python file.
+
+09:14.790 --> 09:17.590
+recommendation_server.py.
+
+09:19.070 --> 09:26.190
+Now I could have updated the documentation here, but with the only intention that there are also cases
+
+09:26.190 --> 09:29.470
+where developers might not provide you the documentation.
+
+09:29.870 --> 09:37.590
+So if you have experience writing Docker files before, with that experience you can actually write
+
+09:37.590 --> 09:39.350
+the Docker files, right?
+
+09:41.230 --> 09:47.430
+Especially if the programming languages are like Python, go or even Java.
+
+09:48.070 --> 09:51.670
+The commands keep repeating within the docker file.
+
+09:51.750 --> 09:56.550
+The steps in the Docker file keep repeating so that you don't have to worry a lot.
+
+09:56.910 --> 10:00.550
+All that you need to do is you first understand the program.
+
+10:00.550 --> 10:07.350
+Where is the requirements.txt, which is the main file, and just run that file in the entry point.
+
+10:08.910 --> 10:11.270
+Now let's see if I just do LZ.
+
+10:14.270 --> 10:15.630
+Uh.
+
+10:15.670 --> 10:16.590
+Docker run.
+
+10:18.470 --> 10:25.750
+Abhishek F5 slash recommendation service colon v1.
+
+10:26.110 --> 10:27.590
+So this is what we provided.
+
+10:27.830 --> 10:30.910
+Let's see if the container runs successfully.
+
+10:32.310 --> 10:34.430
+So the application is running fine.
+
+10:34.510 --> 10:40.030
+It says hotel service name is not defined which is an environment variable.
+
+10:40.030 --> 10:47.670
+That is totally fine when we deploy this application on Kubernetes or whenever somebody runs this container,
+
+10:47.670 --> 10:53.390
+they can pass this environment variable or they can update the environment variable and pass.
+
+10:53.430 --> 10:59.150
+What is hotel service name which is completely out of context of this application?
+
+10:59.190 --> 11:03.670
+Hotel is Opentelemetry because we are using their demo application.
+
+11:03.910 --> 11:06.390
+So environment variable is missing.
+
+11:07.470 --> 11:13.710
+When we run this using Docker compose, this will be fixed automatically because we are going to pass
+
+11:13.710 --> 11:15.270
+this environment variable.
+
+11:17.070 --> 11:26.670
+So for this lecture we actually containerized even developer did not provide us the required information,
+
+11:26.670 --> 11:35.030
+but still we were able to containerize it because of our experience with Containerizing previous applications.
+
+11:35.590 --> 11:43.710
+So that's why if you come across Python Go or Java applications, it is very easy to containerize them.
+
+11:43.750 --> 11:50.790
+In fact, other programming languages as well, because most of the commands, most of the steps in
+
+11:50.790 --> 11:52.630
+the Docker file keep repeating.
+
+11:53.630 --> 12:01.470
+Now you learned how to containerize a Java application using Gradle, a Python application, a go application.
+
+12:01.750 --> 12:08.390
+Next time when you come across these programming languages, you will find Containerizing very simple.
+
+12:08.750 --> 12:10.510
+So that is all for this lecture.
+
+12:10.790 --> 12:12.950
+See you all in the next one.

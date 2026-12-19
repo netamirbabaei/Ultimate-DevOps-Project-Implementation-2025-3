@@ -1,0 +1,124 @@
+1
+0.00 --> 7.24
+So, in the last lecture we understood Docker versus Kubernetes or what are the drawbacks
+
+2
+7.24 --> 12.32
+with Docker which Kubernetes try to address.
+
+3
+12.32 --> 20.40
+In this lecture let's focus on another important thing where a lot of people have this question
+
+4
+20.40 --> 26.20
+that is Docker compose versus Kubernetes.
+
+5
+26.20 --> 33.60
+A lot of people have asked this question personally in the comment section of the YouTube channel.
+
+6
+33.60 --> 41.92
+So let me tell you Docker compose and Kubernetes are two complete different things.
+
+7
+41.92 --> 50.40
+Docker compose is basically used to run multiple containers along with the configuration.
+
+8
+50.40 --> 58.80
+So you can assume it as a runtime configuration platform or a runtime execution platform for
+
+9
+58.80 --> 67.12
+the containers or basically an automation that is provided by Docker where you define
+
+10
+67.12 --> 75.56
+the runtime environment of your multiple microservices in a single YAML file.
+
+11
+75.56 --> 82.84
+In layman terminology, let's say you have three containers in our case like the product
+
+12
+82.84 --> 92.88
+catalog, add microservice and recommendation microservice to run all of these microservices
+
+13
+92.88 --> 99.44
+in same network and if there is a volume a developer has to execute five to six
+
+14
+100.40 --> 108.08
+Whereas as DevOps engineer if you write a Docker compose dot YAML file and you define
+
+15
+108.08 --> 114.24
+all the configuration in the YAML file just like we did before running the containers
+
+16
+114.24 --> 115.56
+becomes simple.
+
+17
+115.56 --> 124.44
+It is just one command Docker compose up and you can also tear down the container
+
+18
+124.44 --> 129.80
+networks volumes just by running Docker compose down.
+
+19
+129.80 --> 135.68
+So compose in a nutshell is used to run multiple containers or to tear down multiple
+
+20
+135.68 --> 145.84
+containers in a single step whereas Kubernetes as I told you is a container orchestration
+
+21
+145.84 --> 147.60
+platform.
+
+22
+147.60 --> 155.44
+So the advantage that you get with container orchestration platform it address the critical
+
+23
+155.44 --> 169.84
+problems like service discovery and it comes with a clustering and container orchestration
+
+24
+169.84 --> 177.52
+solution like Kubernetes also comes with support for high availability allows load
+
+25
+177.52 --> 181.76
+balancing and multiple other things.
+
+26
+181.76 --> 187.04
+So this is the difference between container orchestration and Docker compose.
+
+27
+187.04 --> 194.40
+Container orchestration lets you run your containers in production by providing a solution
+
+28
+194.40 --> 202.04
+whereas Docker compose is used to run multiple containers when you have three four five
+
+29
+202.04 --> 205.12
+using a single command.
+
+30
+205.12 --> 208.32
+I hope you understood this clear.
+
+31
+208.32 --> 209.88
+See you all in the next lecture.
+

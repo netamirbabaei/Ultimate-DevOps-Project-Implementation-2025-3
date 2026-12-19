@@ -1,0 +1,196 @@
+1
+0.00 --> 7.64
+So, as you can see, after roughly 20 minutes, the VPC and EKS cluster got created.
+
+2
+7.64 --> 10.68
+I think it was roughly 15 minutes.
+
+3
+10.68 --> 15.04
+And this totally depends on network latency and multiple things.
+
+4
+15.04 --> 20.28
+So during plan, it said it is going to create 32 resources.
+
+5
+20.28 --> 26.60
+So you should verify after apply, it created the 32 instances or resources or not.
+
+6
+26.60 --> 33.12
+And you should also verify these particular things, what is changed and what is destroyed.
+
+7
+33.12 --> 36.44
+Because we are doing it for the first time, there will not be any changes.
+
+8
+36.44 --> 39.60
+Mostly the resources are just added.
+
+9
+39.60 --> 44.32
+And this information got printed from the outputs, right?
+
+10
+44.32 --> 48.84
+So the outputs.tf that we have that we mentioned.
+
+11
+48.84 --> 54.88
+So we asked for VPC ID, we asked for cluster name and we asked for cluster endpoint.
+
+12
+54.88 --> 63.36
+So it provided all the details, but let's double check by going to the AWS.
+
+13
+63.36 --> 68.56
+So this is my AWS, I'll just search for EKS.
+
+14
+68.56 --> 74.28
+And let's see in US West 2 region if I have a EKS cluster.
+
+15
+74.28 --> 82.12
+So Oregon, US West 2 and this is a cluster which just got created 12 minutes ago.
+
+16
+82.12 --> 87.44
+So it was 12 minutes ago because, you know, by the time I checked back if the cluster
+
+17
+87.44 --> 93.84
+got created, it was roughly 10 minutes, I checked late, cool.
+
+18
+93.84 --> 100.56
+So the version is 1.30 which we mentioned in the variables.tf.
+
+19
+100.56 --> 107.36
+If you go to networking, you will also see the VPC, so 08A9, which is exactly
+
+20
+107.36 --> 108.36
+the same thing.
+
+21
+108.36 --> 112.24
+You just copy it and search, right?
+
+22
+112.24 --> 119.32
+So we got the EKS cluster created, we got the VPC created.
+
+23
+119.32 --> 126.24
+And that got created, I mean, EKS cluster got created in the VPC that we mentioned.
+
+24
+126.24 --> 132.08
+Again if you go to the VPC, you can find all the things, the VPC components, which
+
+25
+132.08 --> 138.28
+you asked Terraform to create such as private subnet, public subnet, route tables.
+
+26
+138.28 --> 144.20
+If you just look at this, you will find everything that you asked it to create, subnets, route
+
+27
+144.20 --> 150.16
+tables, route table association, internet gateway and NAT gateway.
+
+28
+150.16 --> 154.72
+Make sure if you are not proceeding with the next videos today, right?
+
+29
+154.72 --> 159.16
+If you are going to take time for the next lectures, make sure you run Terraform
+
+30
+159.16 --> 163.76
+destroy because EKS cluster is going to cost you.
+
+31
+163.76 --> 170.32
+So make sure you delete the resources like EKS, NAT, internet gateway and everything
+
+32
+170.32 --> 177.10
+in the VPC just by running this one command Terraform destroy.
+
+33
+177.10 --> 178.10
+So this is it.
+
+34
+178.10 --> 187.24
+Now we are done with yet another section, which is infrastructure as code using Terraform.
+
+35
+187.24 --> 193.98
+And this was awesome section because we really learnt a lot of things about Terraform.
+
+36
+193.98 --> 198.32
+If you want to learn more about Terraform like Abhishek, I want to learn Terraform
+
+37
+198.32 --> 199.88
+from scratch.
+
+38
+199.88 --> 203.36
+So we have 10 videos Terraform zero to hero series.
+
+39
+203.36 --> 208.04
+I will put the link in the description where you will learn Terraform right from
+
+40
+208.04 --> 212.56
+zero and you will become a hero in Terraform.
+
+41
+212.56 --> 213.64
+Cool.
+
+42
+213.64 --> 215.72
+So this is for section 8.
+
+43
+215.72 --> 221.64
+In the next section, we will focus on how to access this EKS cluster, which is going
+
+44
+221.64 --> 227.04
+to be a short section where I will tell you how to access this EKS cluster from your
+
+45
+227.04 --> 232.00
+terminal using EKS CTL and CubeCTL.
+
+46
+232.00 --> 236.82
+Then we will proceed with deployment of this micro service architecture application
+
+47
+236.82 --> 239.04
+onto Kubernetes.
+
+48
+239.04 --> 240.04
+See you all in the next section.
+
+49
+240.04 --> 240.88
+Bye bye.
+

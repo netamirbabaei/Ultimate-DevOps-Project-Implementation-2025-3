@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00.320 --> 00:09.720
+In this lecture, we will learn how to create an EC2 instance and how to use this EC2 instance for implementing
+
+00:09.720 --> 00:10.560
+the project.
+
+00:11.200 --> 00:16.320
+However, you can also implement this project on your local machine.
+
+00:16.320 --> 00:23.240
+Because my local machine is Mac and a lot of people tend to use EC2 instance.
+
+00:23.480 --> 00:27.720
+This is what I noticed from my previous videos on YouTube.
+
+00:28.200 --> 00:36.760
+So this time I will be using an EC2 instance, so you can also use an EC2 instance and run exactly the
+
+00:36.760 --> 00:37.280
+same.
+
+00:37.480 --> 00:41.240
+So the first thing that you do is search for EC2.
+
+00:43.240 --> 00:50.320
+So EC2 is an AWS service for creating compute basically for creating a virtual machine.
+
+00:53.040 --> 00:57.600
+I'm using my IAM user, which I created in the previous lecture.
+
+00:58.120 --> 00:58.280
+Right.
+
+00:58.320 --> 01:03.400
+Instead of using root user I'm using this as it is a better practice.
+
+01:04.440 --> 01:08.330
+By default, the region is US West two for me.
+
+01:08.770 --> 01:12.090
+In your case, it could be US East one or anything.
+
+01:12.730 --> 01:16.890
+What I would recommend is pick up a region that is near to you.
+
+01:17.410 --> 01:20.770
+This will avoid latency as much as possible.
+
+01:22.810 --> 01:29.730
+Okay, so I have chosen the region as Asia Pacific Asia Pacific, Mumbai which is us.
+
+01:29.770 --> 01:36.370
+Sorry AP South one and it's time to create an instance which is a virtual machine.
+
+01:37.250 --> 01:38.490
+Click on launch instance.
+
+01:39.890 --> 01:44.450
+Let's call this as DevOps demo.
+
+01:45.570 --> 01:49.010
+And my favorite is ubuntu.
+
+01:49.010 --> 01:53.130
+So I'll use a ubuntu image.
+
+01:53.130 --> 01:56.370
+The latest one is 24.04.
+
+01:56.770 --> 02:00.970
+You can also use 22.04 which is quite popular.
+
+02:01.330 --> 02:04.970
+But let's go with the latest 124 .04.
+
+02:05.490 --> 02:10.090
+And I'm not messing up with any of any of the default architecture here.
+
+02:11.930 --> 02:19.570
+We can't use T2 micro because T2 micro just comes up with one CPU and one GB Ram, which is too less.
+
+02:19.570 --> 02:20.410
+For this project.
+
+02:20.410 --> 02:29.730
+We are going to install a lot of tools and softwares on the machine like terraform, docker, kubectl
+
+02:29.770 --> 02:31.170
+eksctl.
+
+02:31.170 --> 02:33.610
+And we are also going to install helm.
+
+02:33.890 --> 02:39.010
+So for all that at least I would need t2 medium or t2 large.
+
+02:40.050 --> 02:44.210
+In my case I have AWS credits, so I'll go for T2 large.
+
+02:44.610 --> 02:46.450
+You can try out T2 medium.
+
+02:46.810 --> 02:54.410
+The performance will be slow, but still if cost is a major concern for you, you can go for T2 medium
+
+02:54.490 --> 02:57.330
+and if it doesn't work you can come back to T2 large.
+
+02:59.530 --> 03:00.170
+Keeper.
+
+03:00.210 --> 03:01.730
+Let's create a new one.
+
+03:02.810 --> 03:07.890
+Let's call this Keypair as DevOps demo.
+
+03:08.890 --> 03:15.420
+And if you're using windows and if you're using putty, you should be using the dot ppk file.
+
+03:15.940 --> 03:24.340
+Whereas you know, if you are using something like git bash or if you're using, uh, maybe a Linux
+
+03:24.340 --> 03:30.860
+machine, or if you're using, uh, something like a Linux equivalent.
+
+03:31.020 --> 03:32.740
+So you can go with PEM file.
+
+03:34.460 --> 03:36.740
+Let's click on create key pair.
+
+03:37.260 --> 03:43.900
+And the PEM file is downloaded on my machine which I will use further to connect to this instance.
+
+03:45.300 --> 03:48.980
+Make sure allow ssh is clicked.
+
+03:49.540 --> 03:57.340
+And also you need to make sure in the network setting configuration auto assign public IP is enabled.
+
+03:57.620 --> 04:03.260
+Otherwise you will not be able to access this machine using a public IP address.
+
+04:04.780 --> 04:07.660
+Now it's time to click on Launch Instance.
+
+04:09.460 --> 04:17.580
+Sometimes you might see a error saying you don't have enough quota to create T2 large or T2 medium.
+
+04:17.940 --> 04:25.740
+That is mostly because you might have pending AWS bills, and probably you did not pay it for a couple
+
+04:25.780 --> 04:26.620
+of months.
+
+04:26.620 --> 04:29.220
+Your account is about to get suspended.
+
+04:29.300 --> 04:31.460
+In such cases, you might see that error.
+
+04:32.060 --> 04:35.460
+Either create a new account or clear the previous dues.
+
+04:35.780 --> 04:37.500
+These are the two options that you have.
+
+04:40.420 --> 04:42.300
+So the instance is created.
+
+04:42.300 --> 04:48.740
+But make sure in the status check the state is not initializing.
+
+04:48.740 --> 04:50.300
+You need to wait for it.
+
+04:50.300 --> 04:54.340
+And you know at least the state moves to the next level.
+
+04:55.780 --> 05:06.580
+Also, just like previous video, if you want to watch the EC2 service in detail like you are new to
+
+05:06.900 --> 05:15.540
+AWS, so you can go and check my AWS Zero to Hero course on YouTube, where I covered all the AWS services
+
+05:15.540 --> 05:23.870
+in detail, just like IAM in previous lecture EC2 x everything that one needs for DevOps and cloud roles.
+
+05:25.270 --> 05:27.030
+Okay, let me quickly refresh.
+
+05:27.790 --> 05:29.030
+It's still initializing.
+
+05:30.070 --> 05:33.870
+So while it's initializing let's take our terminal first.
+
+05:33.910 --> 05:36.190
+I will copy the IP address.
+
+05:36.830 --> 05:38.190
+So this is the public IP address.
+
+05:38.190 --> 05:40.070
+Just copy it and.
+
+05:44.030 --> 05:50.230
+Go to the download folder where you have your PEM file.
+
+05:51.030 --> 05:51.470
+Right.
+
+05:51.510 --> 05:55.110
+So the downloads folder in your case might be a different location.
+
+05:55.350 --> 05:58.310
+Make sure you go accordingly to the downloads folder.
+
+05:58.750 --> 06:02.430
+Maybe if you are a windows user probably you might do something like this.
+
+06:02.550 --> 06:05.990
+Users followed by the user name, followed by downloads.
+
+06:06.790 --> 06:16.510
+Yeah, just make sure you go to the downloads folder and then run this command ssh hyphen I name of
+
+06:16.510 --> 06:17.430
+the pem file.
+
+06:17.470 --> 06:19.310
+DevOps demo dot pem.
+
+06:20.590 --> 06:25.030
+Ubuntu is the username Name at the IP address.
+
+06:27.870 --> 06:30.910
+So it says, are you sure you want to continue connecting?
+
+06:30.950 --> 06:32.430
+Yes, I want to.
+
+06:32.870 --> 06:37.710
+And it failed saying that the PEM file permissions are too open.
+
+06:39.230 --> 06:42.350
+This is a common error because we just downloaded the PEM file.
+
+06:42.390 --> 06:50.350
+Just run the Mod command and grant either 400 or 600 permissions to the PEM file.
+
+06:51.630 --> 06:59.470
+So I just do chmod 400 and when I run it for the next time, I should be connected to the instance.
+
+06:59.990 --> 07:00.590
+Perfect.
+
+07:00.670 --> 07:03.750
+So now we are connected to the EC2 instance.
+
+07:04.110 --> 07:11.710
+If you don't want to do it this way, you can also use other options like if you go to the dashboard,
+
+07:11.870 --> 07:14.070
+click on the instance.
+
+07:14.390 --> 07:20.070
+AWS also allows you to connect to the instance through the management console.
+
+07:20.190 --> 07:27.120
+The one that you see here where you click on the instance and click on the on the connect button.
+
+07:27.280 --> 07:29.000
+You have session manager.
+
+07:29.080 --> 07:34.760
+You have EC2 Serial Console or EC2 Instance connect for example.
+
+07:35.560 --> 07:36.720
+Click on the session manager.
+
+07:36.840 --> 07:40.080
+Once the instance is initialized, you should see the button.
+
+07:40.520 --> 07:45.440
+Similarly, you can use EC2 instance Connect and also connect to the instance.
+
+07:46.080 --> 07:48.640
+However, I would not recommend this approach.
+
+07:48.920 --> 07:58.680
+I would recommend using the terminal if you are in windows, maybe use git bash, or you can install
+
+07:58.840 --> 08:02.800
+some Linux distribution on your windows machine, right?
+
+08:03.040 --> 08:06.880
+Or you can use EC2 instance just like me.
+
+08:14.200 --> 08:18.040
+Or if you are on Linux then you can use the default terminal.
+
+08:18.320 --> 08:20.080
+Same even with Mac.
+
+08:21.520 --> 08:23.600
+So now we are connected to the EC2 instance.
+
+08:23.720 --> 08:28.240
+In next lecture we will start with installations and configurations.

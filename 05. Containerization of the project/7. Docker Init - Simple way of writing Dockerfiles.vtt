@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00.480 --> 00:01.760
+Hello everyone.
+
+00:01.800 --> 00:02.520
+Welcome back.
+
+00:03.240 --> 00:06.320
+In this lecture we will learn about Docker.
+
+00:06.680 --> 00:11.480
+Init, which is a magical way of writing Docker files.
+
+00:12.680 --> 00:15.560
+So let's say you already learned Docker.
+
+00:15.920 --> 00:21.400
+Through our Docker zero to hero free YouTube course or from other sources.
+
+00:22.120 --> 00:23.360
+And you know.
+
+00:23.400 --> 00:28.400
+How to containerize a Java application go application Python.
+
+00:28.400 --> 00:30.320
+But you are given a task.
+
+00:30.640 --> 00:37.320
+To containerize a completely new programming language let's say rust, right?
+
+00:37.360 --> 00:40.400
+In this example we have a rust application as well.
+
+00:40.640 --> 00:44.200
+In the example project which is shipping service.
+
+00:45.000 --> 00:48.520
+So let's say you are given this service and asked to containerize.
+
+00:49.320 --> 00:57.800
+For that you have something called as Docker init which can magically write the Docker files for you.
+
+00:57.840 --> 01:08.910
+However, there is one important thing to note that is docker init does not work on your EC2 instance
+
+01:09.190 --> 01:18.910
+because docker init only comes with Docker desktop, so you can use docker init.
+
+01:19.070 --> 01:24.910
+But on your personal machine or, you know, on your organizational laptop as well.
+
+01:25.110 --> 01:29.270
+But only thing is that it should have Docker desktop installed.
+
+01:29.670 --> 01:35.550
+It doesn't matter if it's a Linux machine, windows machine, or even a mac OS.
+
+01:35.990 --> 01:39.830
+So you can actually use it with Docker Desktop.
+
+01:40.470 --> 01:48.110
+So on my EC2 instance, if I run docker init, it says init is not a docker command.
+
+01:48.470 --> 01:58.150
+So what I can do is I can go to my personal machine, which is my laptop, and I will switch to the
+
+01:58.150 --> 02:01.310
+directory src shipping service.
+
+02:02.590 --> 02:07.230
+Here I will write the docker init command.
+
+02:08.750 --> 02:15.250
+So it says hey, looks like a docker file already exists in the project because in the demo project
+
+02:15.250 --> 02:16.890
+we already have the docker files.
+
+02:17.210 --> 02:19.090
+I can just say override that.
+
+02:19.810 --> 02:20.250
+Okay.
+
+02:20.290 --> 02:23.010
+See how simple is writing Docker files?
+
+02:23.970 --> 02:25.490
+Do you want to override them?
+
+02:25.530 --> 02:25.810
+Yes.
+
+02:25.810 --> 02:26.330
+Let's say.
+
+02:27.570 --> 02:30.890
+So the first question it asks is what is the programming language.
+
+02:32.850 --> 02:37.050
+So it already detected that the programming language is rust.
+
+02:37.290 --> 02:40.250
+So it says do you want to select this option.
+
+02:40.370 --> 02:40.810
+Yes.
+
+02:40.930 --> 02:45.410
+Let me select what version of rust do you want to use.
+
+02:45.930 --> 02:51.130
+So here I can simply search for latest version of rust.
+
+02:51.610 --> 02:56.170
+So it says the latest version of rust is 1.86.
+
+02:56.610 --> 03:05.410
+So I can go back and say 1.86.0 or a previous version 1.85.0.
+
+03:07.570 --> 03:13.490
+Then it says that you know, the default one is src main.rs file.
+
+03:13.770 --> 03:14.170
+Okay.
+
+03:15.250 --> 03:18.560
+What port do you want to use for your server to listen on.
+
+03:19.120 --> 03:21.520
+Just like we provided in the previous examples.
+
+03:21.520 --> 03:24.520
+Let's provide one here 7077.
+
+03:25.680 --> 03:26.360
+That's it.
+
+03:26.840 --> 03:30.520
+Now we have the Docker file created right.
+
+03:30.960 --> 03:35.960
+So this is the Docker file that is created by docker init.
+
+03:36.280 --> 03:38.120
+If I do vim docker file.
+
+03:40.600 --> 03:40.800
+See.
+
+03:40.840 --> 03:46.120
+It also created a multi-stage docker file with all the best practices, right?
+
+03:46.160 --> 03:48.120
+We use the port 7077.
+
+03:48.240 --> 03:49.200
+It picked that up.
+
+03:49.520 --> 03:52.480
+And you know it says that this is the Docker file.
+
+03:53.400 --> 04:01.960
+However you need to have some prior experience with Docker or writing Docker files because in case you
+
+04:01.960 --> 04:12.720
+run into any issues while executing this, we can also try by running docker build to see if the application
+
+04:12.720 --> 04:13.520
+gets built.
+
+04:18.080 --> 04:18.440
+Cool.
+
+04:18.440 --> 04:23.880
+So the docker image is actually getting built with the docker file that is provided.
+
+04:24.500 --> 04:29.060
+Okay, we ran into an error saying the base image, the version that we provided.
+
+04:29.340 --> 04:32.020
+Rust 1.85 hyphen alpine.
+
+04:32.060 --> 04:32.860
+Not found.
+
+04:33.180 --> 04:38.980
+So what we will do is we will update the docker file and let's pick up a little older version.
+
+04:40.460 --> 04:49.100
+So what I'll do here is I will change the rust version maybe to 1.76.
+
+04:49.940 --> 04:53.180
+And we don't need any specific distribution here.
+
+04:53.300 --> 04:56.580
+So let's also get rid of alpine.
+
+04:56.580 --> 05:00.980
+So instead of directly defining the version it took an environment variable.
+
+05:01.340 --> 05:04.580
+Better practice and a Docker argument actually.
+
+05:07.700 --> 05:09.580
+Okay let's try it again.
+
+05:12.940 --> 05:19.740
+So after making a couple of more changes the Docker image was actually built successfully.
+
+05:19.740 --> 05:26.020
+But the intention is to tell you there is something called Docker init which can help you writing the
+
+05:26.060 --> 05:29.740
+Docker files for programming languages it supports.

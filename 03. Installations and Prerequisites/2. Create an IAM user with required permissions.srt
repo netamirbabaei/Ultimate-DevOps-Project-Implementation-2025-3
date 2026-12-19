@@ -1,0 +1,508 @@
+1
+0.00 --> 8.46
+In this lecture we will learn how to create a user in AWS and how to grant access to the
+
+2
+8.46 --> 10.28
+user.
+
+3
+10.28 --> 16.32
+In the previous lecture we learnt about the root user and we logged into the AWS account
+
+4
+16.32 --> 19.48
+using the root user.
+
+5
+19.48 --> 26.58
+However it is not recommended to use the root user because root user is like a super
+
+6
+26.58 --> 35.62
+user which has highest level of privileges, even a root user can delete the AWS account.
+
+7
+35.62 --> 43.86
+So that's why as DevOps engineers you create users per your developers, QA engineers and
+
+8
+43.86 --> 46.86
+also fellow DevOps engineers.
+
+9
+46.86 --> 53.58
+Nobody is supposed to use the root account, everyone should use the IAM users which we
+
+10
+53.58 --> 57.38
+are going to create in this video.
+
+11
+57.38 --> 64.02
+So to do that all that you need to do is go to the search bar and search for a service
+
+12
+64.02 --> 67.34
+called IAM.
+
+13
+67.34 --> 74.50
+In AWS anything that you try to do is using services.
+
+14
+74.50 --> 80.26
+For example if you want to create a virtual machine there is a service in AWS called
+
+15
+80.26 --> 81.70
+EC2.
+
+16
+81.70 --> 87.22
+If you want to create a Kubernetes cluster there is a service called EKS.
+
+17
+87.22 --> 95.66
+Similarly if you want to create a user in AWS there is a service called IAM which
+
+18
+95.66 --> 102.18
+is called as identity and access management.
+
+19
+102.18 --> 113.14
+However IAM is not only responsible for creating user accounts but using IAM one you can create
+
+20
+113.14 --> 117.02
+user accounts or user groups.
+
+21
+117.02 --> 125.58
+Second is you can also grant permissions to the created users.
+
+22
+125.58 --> 134.22
+In a nutshell IAM is typically used for two major things which is authentication and
+
+23
+134.22 --> 137.42
+authorization.
+
+24
+137.42 --> 145.70
+The concept is same for not only AWS IAM but across any cloud platform or even in
+
+25
+145.70 --> 154.10
+generic terms the concept of role-based access control or RBAC is to grant authentication
+
+26
+154.10 --> 157.18
+and authorization.
+
+27
+157.18 --> 163.82
+Let me explain with a real life use case so that you understand better.
+
+28
+163.82 --> 168.94
+Let's take a bank for example.
+
+29
+168.94 --> 175.30
+So within a bank there are different areas within the bank.
+
+30
+175.30 --> 182.50
+So first there is an entrance to the bank and then there is an area let's call this
+
+31
+182.50 --> 192.42
+as the area where bank employees sit and then there is a safe area where all the important
+
+32
+192.42 --> 202.38
+documents or the jewellery is stored and then there is a help desk area.
+
+33
+202.38 --> 210.58
+Now as an account holder of the bank when you try to enter the bank first there
+
+34
+210.58 --> 217.42
+is a security guard and the security guard just verifies if you are actually authenticated
+
+35
+217.42 --> 221.86
+like if you are eligible to get into the bank do you have an account.
+
+36
+221.86 --> 228.58
+Let's say you have the account then you enter the bank but as an account holder you
+
+37
+228.58 --> 233.50
+cannot go to the safe you will not have this access.
+
+38
+233.50 --> 239.54
+Probably you cannot even directly go to the bank employees area and use their machines
+
+39
+239.70 --> 244.86
+but the only thing you can do is you can go to the help desk.
+
+40
+244.86 --> 247.20
+This is the first thing that you can do.
+
+41
+247.20 --> 253.46
+So this is called as authentication that you are able to enter the bank and this
+
+42
+253.46 --> 260.74
+is called as authorization where once you enter the bank authentication is only to
+
+43
+260.74 --> 267.10
+enter the bank but authorization actually tells you what permissions you have within
+
+44
+267.10 --> 268.50
+the bank.
+
+45
+268.50 --> 273.82
+Now only permissions that you have is to go to the help desk area and then the help
+
+46
+273.82 --> 280.22
+desk person will authorize you further to go to a particular section.
+
+47
+280.22 --> 286.34
+Now imagine instead of you a bank manager is trying to enter the bank then the bank
+
+48
+286.34 --> 292.66
+manager will have the authentication to get into the bank and bank manager will
+
+49
+292.66 --> 296.86
+have authorization to go to the bank employee area.
+
+50
+296.86 --> 302.06
+Bank manager will also have the authorization to go to the help desk area and also have
+
+51
+302.06 --> 305.62
+the authorization to go to the safe area.
+
+52
+305.62 --> 315.22
+So authorization is the one that typically helps with the permissions.
+
+53
+315.22 --> 323.74
+Now if we go back to the AWS IAM example as I told you IAM takes care of authentication.
+
+54
+323.74 --> 333.58
+So if you create a user for any person in your organization let's say Dev, QE or SRE
+
+55
+333.58 --> 340.38
+or anyone they will be authenticated because they have a user for AWS.
+
+56
+340.38 --> 346.52
+So just like how you got into AWS they can also get into AWS here but because
+
+57
+346.52 --> 351.86
+you are using a root user you are authorized to use IAM service you are authorized to
+
+58
+351.86 --> 359.90
+use EKS service you are authorized to use 200 services that are available in AWS.
+
+59
+359.90 --> 367.78
+But when you create a user for a particular developer let's say now authorization is
+
+60
+367.78 --> 375.66
+something that defines if this developer can actually use the EC2 service if this
+
+61
+375.66 --> 381.32
+developer can actually use EKS service or not.
+
+62
+381.32 --> 393.40
+So simply speaking authentication in AWS is carried by users and user groups whereas
+
+63
+393.40 --> 403.12
+authorization in AWS both of these is taken care by the IAM service in AWS but if you
+
+64
+403.12 --> 408.76
+create a user for someone they are only authenticated.
+
+65
+408.88 --> 414.56
+Then using roles and policies.
+
+66
+414.56 --> 425.08
+So roles and policies typically permissions when assigned right when a role or policy
+
+67
+425.08 --> 432.52
+is assigned to the IAM user that is when they will be able to perform either read
+
+68
+432.52 --> 445.32
+or write or delete or update any AWS service that is in the AWS account.
+
+69
+445.32 --> 449.20
+Now when we do this practically you will understand this further.
+
+70
+449.20 --> 455.12
+Let's say you still don't understand this and you need further understanding on
+
+71
+455.12 --> 462.20
+this particular topic don't worry we already have a free AWS course on this
+
+72
+462.20 --> 468.08
+channel on the YouTube channel where you can learn all the AWS services that
+
+73
+468.08 --> 473.04
+are required to become a DevOps and cloud engineer as part of that we
+
+74
+473.04 --> 481.04
+already covered IAM this is a 46 minutes course or a video where on top
+
+75
+481.04 --> 488.12
+of this I have explained with few more examples perfect so now let's go to the
+
+76
+488.12 --> 495.48
+IAM dashboard and first we will start with the authentication that is
+
+77
+495.48 --> 503.36
+creating a user let's click on create user provide any username let's call it
+
+78
+503.36 --> 510.00
+as DevOps user in your organization you can create with email address or
+
+79
+510.00 --> 514.24
+you can follow a particular nominate nature according to your organizational
+
+80
+514.24 --> 520.24
+standards and this is important like you know when we click on this that is
+
+81
+520.24 --> 526.88
+when we are creating a IAM user that is this person will have authentication
+
+82
+526.88 --> 530.60
+to access the management console the one that we are seeing on the screen
+
+83
+530.60 --> 537.20
+and also access through the CLI so do you want to generate a password
+
+84
+537.40 --> 544.16
+auto-generate a password or use custom password let's use a custom password in
+
+85
+544.16 --> 548.64
+this case but in general in organizations you will create a
+
+86
+548.64 --> 554.12
+auto-generated password and you will ask them to change the password when
+
+87
+554.12 --> 559.52
+they log in the next time if you want to do that you can also go ahead
+
+88
+559.52 --> 564.68
+with it so user must create a new password in the next sign-in so this
+
+89
+564.72 --> 571.48
+is where like I mentioned you create a auto-generated password share that with
+
+90
+571.48 --> 575.56
+them on the email and select this option so that next time when they
+
+91
+575.56 --> 583.84
+sign in or log in ask to change the password so let's click on next now do
+
+92
+583.84 --> 588.44
+you want to add this user to a group in case in your organization you
+
+93
+588.44 --> 594.10
+already have a developer group or QE group and you want to add this user to
+
+94
+594.10 --> 599.02
+that fair enough you can do that so that the permissions that they already have
+
+95
+599.02 --> 604.94
+will be assigned to this user as well or you can copy permissions from any
+
+96
+604.94 --> 611.24
+other user or you can attach policies directly so this is what I was
+
+97
+611.24 --> 616.26
+talking about when you attach the policies you will authorize this user
+
+98
+616.26 --> 625.84
+to perform certain activities on the AWS account for example if you grant
+
+99
+625.84 --> 632.52
+administrator access to this user by default this user will have admin
+
+100
+632.52 --> 638.16
+privileges that means in our previous example this user will be like a bank
+
+101
+638.16 --> 644.04
+manager typically who can do anything within the bank or if you
+
+102
+644.04 --> 651.00
+want to just say EC2 so you can select EC2 container registry full access or
+
+103
+651.00 --> 657.28
+EC2 full access or let's say you want to go with EKS so you will provide
+
+104
+657.28 --> 664.28
+EKS full access in this demo project we are going to actually use a lot of
+
+105
+664.28 --> 671.20
+services and lot of people are starting new with AWS so initially we
+
+106
+671.20 --> 676.20
+will go with administrator access and once you are done with the project what
+
+107
+676.20 --> 681.94
+you will do is you will revoke the administrator access and after the
+
+108
+681.94 --> 687.40
+project you understand what permissions are required for this user so by
+
+109
+687.40 --> 693.76
+disabling the administrator access you can grant only the required access
+
+110
+693.76 --> 702.24
+this concept of you know first granting only the required access to the user
+
+111
+702.24 --> 708.48
+right initially you might grant more privileges to user and once you
+
+112
+708.48 --> 714.08
+understand what permissions are required to the user and you shrink down and
+
+113
+714.08 --> 719.60
+grant only required permissions to the user this process is called as
+
+114
+719.60 --> 728.60
+Of course you should not be granting admin access to the user but because
+
+115
+728.60 --> 733.60
+this is the very first time we are creating a IAM user I am granting
+
+116
+733.60 --> 748.32
+administrator access to it click on next click on create user so at this
+
+117
+748.32 --> 753.76
+point make sure you copy all of these things that you see here right you
+
+118
+753.76 --> 760.46
+should copy the console sign-in URL the username and the password because
+
+119
+760.46 --> 767.60
+these things will be used next time for you to sign into the AWS account
+
+120
+767.60 --> 773.12
+otherwise you can continue to use the root account as well only for the
+
+121
+773.12 --> 779.12
+demo purpose right either use the root account for the demo purpose or if you
+
+122
+779.12 --> 785.16
+want to do it in a way that you do in your organization copy the console
+
+123
+785.16 --> 792.04
+sign-in URL username and the console password so this is about I am user
+
+124
+792.04 --> 797.36
+creation and granting permissions to it in case you want to learn more
+
+125
+797.36 --> 803.40
+about this please go to day two of AWS zero to hero where you will learn
+
+126
+803.40 --> 811.80
+about users groups rules and policies in I am thank you so much for watching
+
+127
+811.80 --> 818.08
+this video in the next lecture you will learn more about this project
+

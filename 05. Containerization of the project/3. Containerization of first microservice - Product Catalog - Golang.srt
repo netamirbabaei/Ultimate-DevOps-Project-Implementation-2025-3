@@ -1,0 +1,1328 @@
+1
+0.00 --> 1.80
+So in the previous lecture,
+
+2
+1.80 --> 8.08
+we learned how to build the Go-based product catalog locally.
+
+3
+8.08 --> 10.64
+Now, let's go ahead and start writing
+
+4
+10.64 --> 15.12
+the Docker file for this service.
+
+5
+15.12 --> 21.04
+Let's go back to our terminal for this and make sure you are in
+
+6
+21.04 --> 23.68
+the directory where the source code
+
+7
+23.68 --> 27.04
+for product catalog is available.
+
+8
+27.04 --> 30.16
+If you go back, this is the location
+
+9
+30.16 --> 33.20
+where you have source code for all the microservices.
+
+10
+33.20 --> 36.32
+Just make sure that you go to
+
+11
+36.32 --> 43.80
+the product catalog microservice by doing LS.
+
+12
+43.80 --> 49.00
+Obviously, this repository already has the Docker file.
+
+13
+49.00 --> 53.76
+So what we will do is we will just remove this Docker file for
+
+14
+53.76 --> 60.16
+now, rm-RF Docker file.
+
+15
+60.16 --> 66.12
+Because we will write the Docker file instead of just executing it.
+
+16
+66.12 --> 67.88
+You already have the Docker file,
+
+17
+67.88 --> 70.16
+so you can just proceed with the next stage,
+
+18
+70.16 --> 71.44
+that is Docker image.
+
+19
+71.44 --> 75.92
+But I also want to explain how to write the Docker file.
+
+20
+75.92 --> 78.16
+If we do git diff,
+
+21
+78.16 --> 83.00
+you should see that or just do git status.
+
+22
+83.04 --> 87.52
+You should see that this particular file is deleted.
+
+23
+87.52 --> 90.04
+You can also delete the binary that you have
+
+24
+90.04 --> 93.88
+created in the previous stage or you can keep it.
+
+25
+93.88 --> 96.20
+It really doesn't matter.
+
+26
+96.20 --> 102.48
+Now, let's create this file called Docker file,
+
+27
+102.48 --> 106.32
+and let's start writing.
+
+28
+106.32 --> 108.24
+The very first thing,
+
+29
+108.24 --> 110.24
+because this is a Go application,
+
+30
+110.28 --> 115.60
+you need a base image that is of Golang.
+
+31
+115.60 --> 118.84
+So the popular base image is Golang.
+
+32
+118.84 --> 124.84
+We are using version 1.22-alpine.
+
+33
+125.12 --> 129.56
+We will try to write a multi-stage Docker build.
+
+34
+129.56 --> 133.40
+So let's call the first stage as builder.
+
+35
+133.40 --> 137.16
+So if you just want to write it as a single stage,
+
+36
+137.16 --> 138.48
+you don't need this.
+
+37
+138.52 --> 140.76
+You can execute this in a single stage,
+
+38
+140.76 --> 143.04
+but it's a better practice,
+
+39
+143.04 --> 145.20
+even a DevSecOps practice,
+
+40
+145.20 --> 148.20
+to create a multi-stage Docker build and
+
+41
+148.20 --> 152.32
+only copy the binary onto the second stage.
+
+42
+152.32 --> 155.28
+If you don't know what is multi-stage Docker build,
+
+43
+155.28 --> 157.12
+or if you're completely new to Docker,
+
+44
+157.12 --> 158.68
+you don't have to worry.
+
+45
+158.68 --> 162.36
+We have a complete Docker playlist on the channel,
+
+46
+162.36 --> 165.36
+where I have covered every important thing,
+
+47
+165.40 --> 168.00
+like Docker init, Docker compose,
+
+48
+168.00 --> 172.44
+multi-arch builds, and even the basics of Dockers.
+
+49
+172.44 --> 175.64
+So you have everything available on the channel.
+
+50
+175.64 --> 178.04
+You can check it out.
+
+51
+178.28 --> 183.16
+Going back to our terminal.
+
+52
+183.16 --> 186.52
+So we are using this base image, Golang.
+
+53
+186.52 --> 188.72
+If you're not sure how to find it,
+
+54
+188.72 --> 191.32
+just go to Docker Hub and search for Golang.
+
+55
+191.32 --> 194.76
+You will find this official image.
+
+56
+194.96 --> 199.04
+Then we should always choose a work directory.
+
+57
+199.04 --> 203.52
+It's a good practice, but it's not mandatory as well.
+
+58
+203.52 --> 208.12
+But it's a very good practice to select a work directory,
+
+59
+208.12 --> 212.16
+so that you know where your commands are being executed.
+
+60
+212.16 --> 214.04
+It's just like a directory for
+
+61
+214.04 --> 219.24
+the Docker file or the Docker commands execution.
+
+62
+219.64 --> 223.72
+Then when we try to build this,
+
+63
+223.72 --> 225.68
+what were the steps we followed?
+
+64
+225.68 --> 228.12
+We just followed two steps.
+
+65
+228.12 --> 233.80
+One, we downloaded the binaries.
+
+66
+233.80 --> 237.48
+So download happened with GoBuild itself.
+
+67
+237.48 --> 239.16
+But as I told you,
+
+68
+239.16 --> 242.00
+in Go there is a file called Go.mod.
+
+69
+242.00 --> 246.48
+You can explicitly download the binaries from Go.mod,
+
+70
+246.48 --> 252.72
+by running this command called Go.mod.download.
+
+71
+253.04 --> 256.52
+So this will be our first step,
+
+72
+256.52 --> 260.68
+Go.mod.download and as the second step,
+
+73
+260.68 --> 267.48
+we will just run GoBuild-O,
+
+74
+267.48 --> 269.52
+whatever is the name that we want to
+
+75
+269.52 --> 272.96
+provide followed by the source code.
+
+76
+272.96 --> 274.64
+Even if you don't provide dot,
+
+77
+274.64 --> 276.32
+it's okay because source code
+
+78
+276.32 --> 278.56
+is already available in the same directory.
+
+79
+278.56 --> 280.08
+So what do you need to do?
+
+80
+280.24 --> 284.08
+In Docker file, you just need to place these commands.
+
+81
+284.08 --> 295.08
+Run Go.mod.download and then run GoBuild-O.
+
+82
+295.08 --> 298.08
+Instead of putting it in the same directory,
+
+83
+298.08 --> 301.48
+let's just put that in a standard directory,
+
+84
+301.48 --> 303.80
+something like Gobin.
+
+85
+303.80 --> 306.16
+Gobin is the location where
+
+86
+306.16 --> 309.40
+the Go binaries are usually put.
+
+87
+309.44 --> 313.04
+You can also put it in any directory you want.
+
+88
+313.04 --> 314.40
+Just for the standardization,
+
+89
+314.40 --> 319.08
+we will use Gobin followed by product catalog.
+
+90
+319.08 --> 322.24
+Dot slash, to say that the code is
+
+91
+322.24 --> 326.88
+basically available in this directory.
+
+92
+327.88 --> 331.68
+But this won't work
+
+93
+331.68 --> 334.92
+because we are executing Go.mod.download.
+
+94
+334.92 --> 337.72
+We are also running GoBuild command.
+
+95
+337.76 --> 340.80
+But where did we copy the source code?
+
+96
+340.80 --> 343.80
+The very first thing that we should do is,
+
+97
+343.80 --> 346.56
+we should copy the source code.
+
+98
+346.56 --> 352.08
+For that, I will just provide copy.dot.
+
+99
+352.08 --> 353.88
+So what does this command do?
+
+100
+353.88 --> 357.04
+Basically, this is the location of the Docker file,
+
+101
+357.04 --> 361.12
+and we have all the files here,
+
+102
+361.12 --> 366.64
+the products where you have the product.json.
+
+103
+366.80 --> 369.80
+For example, if you do ls products,
+
+104
+369.80 --> 372.08
+so this is the file which feeds the information
+
+105
+372.08 --> 373.32
+to the product service.
+
+106
+373.32 --> 375.96
+You have main.go, you have go.mod.
+
+107
+375.96 --> 380.20
+Without this code, what will you execute?
+
+108
+380.20 --> 382.08
+Like when you run go.mod.download,
+
+109
+382.08 --> 385.36
+it will not find go.mod file and it will fail.
+
+110
+385.36 --> 388.28
+That's why we should first copy the source code
+
+111
+388.28 --> 390.84
+and then we should run these commands.
+
+112
+391.76 --> 396.44
+Now, this will create the binary.
+
+113
+396.44 --> 400.48
+What we can do is we can actually stop the Docker file here
+
+114
+400.48 --> 406.48
+by saying cmd or by using the entry point
+
+115
+406.48 --> 410.68
+and running this command at the entry point.
+
+116
+410.68 --> 413.84
+We can just run this binary at the entry point
+
+117
+413.84 --> 419.48
+or we can also use cmd and just say within the cmd
+
+118
+419.52 --> 421.92
+to execute this binary.
+
+119
+421.92 --> 423.76
+But what we wanted to do,
+
+120
+423.76 --> 427.12
+we want to follow the DevSecOps approach
+
+121
+427.12 --> 431.24
+and we want to use multistage Docker build
+
+122
+431.24 --> 434.08
+where in multistage Docker build,
+
+123
+434.08 --> 438.84
+what we will do is we will create a new stage, right?
+
+124
+438.84 --> 441.64
+Just to explain the approach on a very high level.
+
+125
+442.92 --> 444.76
+In multistage Docker build,
+
+126
+444.76 --> 448.60
+we have a very good project on multistage Docker build
+
+127
+449.60 --> 452.56
+a 30-minute video where I have shown
+
+128
+452.56 --> 457.00
+how to reduce Docker image size by 800%
+
+129
+457.00 --> 459.12
+using digitalized images.
+
+130
+459.12 --> 462.60
+So if you really want to learn about multistage Docker builds,
+
+131
+462.60 --> 464.48
+this is the video.
+
+132
+464.48 --> 468.60
+However, for a simple overview,
+
+133
+470.36 --> 473.40
+what you'll do is you will use the first stage.
+
+134
+474.88 --> 476.52
+It doesn't matter about the number of stages,
+
+135
+476.52 --> 478.88
+you can have 10 stages as well.
+
+136
+478.92 --> 483.92
+But in the initial stages, you will create the binary, right?
+
+137
+484.36 --> 486.32
+By downloading all the files,
+
+138
+486.32 --> 488.60
+by downloading all the dependencies,
+
+139
+488.60 --> 491.00
+you might also use the root user here,
+
+140
+491.00 --> 492.60
+anything that you want to do.
+
+141
+493.96 --> 495.44
+In the final stage,
+
+142
+495.44 --> 498.24
+in the last stage of your multistage Docker build,
+
+143
+498.24 --> 502.64
+you will use a distro-less image or a scatch image
+
+144
+502.64 --> 506.08
+which has very less number of binaries.
+
+145
+506.08 --> 509.88
+So this image is a very lightweight image
+
+146
+509.88 --> 514.52
+and it has almost zero unwanted binaries.
+
+147
+515.52 --> 518.32
+In Linux, when you reduce unwanted binaries,
+
+148
+518.32 --> 520.48
+when you reduce shared libraries,
+
+149
+520.48 --> 524.20
+the chance of vulnerabilities will significantly go down.
+
+150
+524.20 --> 528.60
+That's why in the last stage of your multistage Docker build,
+
+151
+528.60 --> 531.08
+you will use a very lightweight image
+
+152
+532.32 --> 535.40
+which just has the basic system dependencies,
+
+153
+535.40 --> 537.32
+no application dependencies,
+
+154
+537.32 --> 540.72
+and you will copy the binary that you have created
+
+155
+540.72 --> 543.64
+and you will just execute that binary, right?
+
+156
+543.64 --> 546.52
+You will not perform any build in this stage.
+
+157
+546.52 --> 547.96
+You will just copy the binary
+
+158
+547.96 --> 550.16
+that you have created in the previous stage
+
+159
+550.16 --> 552.96
+and put that in the final stage.
+
+160
+552.96 --> 557.96
+Now, this is the stage which is executed as the container.
+
+161
+560.40 --> 564.00
+So everything that you have here will be just removed.
+
+162
+564.00 --> 568.08
+This will be one layer and this will be your final layer.
+
+163
+569.48 --> 572.88
+So that's why I'm using Alpine image
+
+164
+572.88 --> 575.44
+which is a very lightweight image.
+
+165
+575.44 --> 578.44
+Again, let me choose work directory.
+
+166
+579.40 --> 582.24
+Always a best practice to choose the work directory.
+
+167
+585.32 --> 588.00
+We just need to copy.
+
+168
+588.00 --> 592.20
+So use the copy command just like regular copy command
+
+169
+592.20 --> 597.20
+but you will say hyphen hyphen from easy equals to builder.
+
+170
+598.76 --> 603.40
+That means you are saying to copy from the builder image.
+
+171
+603.40 --> 604.56
+What will you copy?
+
+172
+604.56 --> 608.88
+You will copy this particular thing, right?
+
+173
+608.88 --> 610.24
+From the builder image,
+
+174
+610.24 --> 613.36
+just copy the file in this location
+
+175
+613.36 --> 616.04
+and put it in this location.
+
+176
+617.40 --> 621.36
+And you will say expose, right?
+
+177
+621.40 --> 622.24
+If you remember,
+
+178
+622.24 --> 625.04
+when we try to build this application locally,
+
+179
+625.04 --> 630.04
+we exported a port called product catalog port.
+
+180
+634.48 --> 637.52
+So we should also expose it in the container
+
+181
+637.52 --> 641.72
+and finally in the entry point,
+
+182
+642.80 --> 647.80
+just say dot slash product hyphen catalog.
+
+183
+652.36 --> 657.52
+Which is we are just asking to execute the binary.
+
+184
+657.52 --> 658.68
+That's why I said,
+
+185
+658.68 --> 661.32
+it really doesn't matter what location
+
+186
+661.32 --> 663.76
+you put this binary in the previous stage.
+
+187
+663.76 --> 665.12
+That is in this stage
+
+188
+665.12 --> 668.00
+because we are just copying this binary
+
+189
+668.00 --> 670.52
+onto the next stage, right?
+
+190
+670.52 --> 673.24
+We are just copying the binary that we created
+
+191
+673.24 --> 676.76
+in the first stage to the second stage.
+
+192
+678.32 --> 681.12
+Now one important thing here,
+
+193
+681.12 --> 686.12
+this will fail because the product catalog binary,
+
+194
+687.84 --> 689.20
+if you look at the source code
+
+195
+689.20 --> 692.32
+or even if you look at the instructions, right?
+
+196
+692.32 --> 697.32
+If we go back and go to the product catalog service,
+
+197
+698.88 --> 702.24
+there is the binary once it is created,
+
+198
+702.24 --> 706.80
+it is reading products from the product dot JSON file,
+
+199
+706.80 --> 708.20
+right?
+
+200
+708.20 --> 710.44
+In the readme file also developer provided
+
+201
+710.48 --> 711.88
+once the binary started,
+
+202
+711.88 --> 714.44
+it should say loaded 10 products
+
+203
+714.44 --> 716.08
+from where is it loading?
+
+204
+716.08 --> 719.48
+It is loading from the product configuration
+
+205
+719.48 --> 723.16
+that is from this particular JSON file.
+
+206
+723.16 --> 726.20
+So that's why what we will do is
+
+207
+726.20 --> 729.88
+we will just copy that file as well.
+
+208
+729.88 --> 734.88
+Copy dot slash products to,
+
+209
+735.60 --> 737.28
+which folder we would like to copy?
+
+210
+737.28 --> 738.40
+The same thing, right?
+
+211
+738.40 --> 740.64
+Dot slash products.
+
+212
+740.64 --> 745.64
+So basically I am copying this particular folder,
+
+213
+747.00 --> 751.24
+dot slash products into the Docker image.
+
+214
+751.24 --> 754.04
+So that's why copy dot slash products,
+
+215
+754.04 --> 756.84
+just like how we copied the source code
+
+216
+756.84 --> 758.20
+in the previous stage,
+
+217
+758.20 --> 760.28
+I'm just copying dot slash products
+
+218
+760.28 --> 762.96
+to the dot slash products directory.
+
+219
+764.60 --> 766.84
+Now let's try to run this and see
+
+220
+766.84 --> 769.08
+in case we run into any issue,
+
+221
+769.08 --> 771.32
+we will try to fix the Docker file.
+
+222
+772.96 --> 777.96
+So for that, we will just run the Docker build command.
+
+223
+778.24 --> 781.40
+So just say Docker build,
+
+224
+784.12 --> 786.72
+let's provide a tag,
+
+225
+786.72 --> 788.56
+let's just call it as,
+
+226
+788.56 --> 793.56
+this is my Docker Hub user, right?
+
+227
+793.92 --> 797.92
+And I'll just provide the repository name
+
+228
+797.92 --> 802.56
+as hotel demo colon,
+
+229
+804.16 --> 807.60
+or we can just say product catalog, right?
+
+230
+807.60 --> 811.88
+The service that we are dealing with, colon V1.
+
+231
+811.88 --> 815.84
+Let's just say product catalog, colon V1,
+
+232
+815.84 --> 818.68
+and this is the location of the Docker file.
+
+233
+818.68 --> 823.68
+So let's see if it will pass.
+
+234
+825.12 --> 828.40
+So initially it copied, okay,
+
+235
+828.40 --> 831.44
+it also copied the dot slash products.
+
+236
+835.36 --> 838.40
+Okay, it is trying to run this command,
+
+237
+838.40 --> 841.76
+copy dot slash products to dot slash product.
+
+238
+841.76 --> 846.76
+Okay, if it creates the Docker image,
+
+239
+849.96 --> 853.60
+we will try to run the Docker image as well
+
+240
+853.60 --> 856.68
+because this step, we wrote the Docker file,
+
+241
+857.68 --> 859.44
+this one, right?
+
+242
+859.44 --> 862.76
+As per our Docker lifecycle,
+
+243
+862.76 --> 866.96
+we wrote the Docker file to verify if it is successful.
+
+244
+866.96 --> 869.76
+We are running the Docker build command
+
+245
+869.76 --> 871.12
+and if it is successful,
+
+246
+871.12 --> 873.32
+it will create the Docker image.
+
+247
+873.32 --> 874.96
+We will validate Docker image
+
+248
+874.96 --> 877.96
+by just using the Docker run command.
+
+249
+880.44 --> 882.24
+Okay, it is still extracting.
+
+250
+882.24 --> 884.72
+Now it is running, go mod download.
+
+251
+887.04 --> 889.48
+Every instruction in the Docker file
+
+252
+889.48 --> 891.88
+is executed step by step
+
+253
+891.88 --> 895.08
+and anything fails, we will go back
+
+254
+895.08 --> 898.40
+and we will try to fix that particular instruction.
+
+255
+901.52 --> 906.52
+So it is taking a lot of time to push to slash go bin.
+
+256
+906.60 --> 911.60
+What we will do is just go back to the Docker file
+
+257
+912.92 --> 915.92
+and change this location
+
+258
+915.92 --> 920.92
+because we installed go through the app packages.
+
+259
+922.72 --> 925.44
+I think this folder does not exist.
+
+260
+925.44 --> 927.64
+That's why it's taking a lot of time.
+
+261
+927.64 --> 930.52
+What I'll do is I'll just say product catalog,
+
+262
+930.56 --> 933.32
+just like how we built it locally.
+
+263
+933.32 --> 937.48
+So go build hyphen O product catalog.
+
+264
+937.48 --> 942.48
+And also here, I'll just say copy product catalog
+
+265
+947.12 --> 950.64
+from which location you should make sure
+
+266
+950.64 --> 952.68
+that you provide the complete location
+
+267
+952.68 --> 954.56
+because for this image,
+
+268
+954.56 --> 959.56
+the work directory is slash user slash SRC slash app.
+
+269
+959.68 --> 964.12
+That means the product catalog that you created
+
+270
+964.12 --> 966.48
+using this command will also be
+
+271
+966.48 --> 970.00
+in the slash user SRC app directory.
+
+272
+970.00 --> 972.76
+So that's why when I copy,
+
+273
+972.76 --> 977.76
+what I'll do is I'll just paste it here, right?
+
+274
+978.08 --> 981.24
+So from the builder image, that is this image,
+
+275
+981.24 --> 984.56
+from this folder, copy the product catalog
+
+276
+984.56 --> 987.96
+to this location and we will just execute that
+
+277
+987.96 --> 992.60
+as part of the entry point, okay?
+
+278
+992.60 --> 995.20
+Let me try it all over again.
+
+279
+998.96 --> 1000.52
+So I believe that was the reason
+
+280
+1000.52 --> 1002.24
+why it was taking a lot of time.
+
+281
+1002.24 --> 1004.20
+Let's see now.
+
+282
+1004.20 --> 1007.52
+So after taking a fair amount of time,
+
+283
+1007.52 --> 1011.84
+our Docker image is built successfully.
+
+284
+1011.84 --> 1016.36
+We can see that if we run Docker images, okay,
+
+285
+1018.04 --> 1023.04
+let me say Docker images, pipe, grep, Abhishek.
+
+286
+1025.96 --> 1030.56
+So this is the one that we just built, right?
+
+287
+1030.56 --> 1033.04
+Now if we try to execute this,
+
+288
+1033.04 --> 1035.48
+so we have written the Docker file,
+
+289
+1035.48 --> 1038.28
+we have created the Docker image.
+
+290
+1038.28 --> 1043.28
+Now we will validate if the created Docker image is right
+
+291
+1043.64 --> 1046.68
+by running the Docker run command.
+
+292
+1047.68 --> 1049.32
+And what should be the output?
+
+293
+1049.32 --> 1051.68
+Developer already shared that with us
+
+294
+1051.68 --> 1056.20
+that the expected output should be this.
+
+295
+1057.32 --> 1058.20
+Let's see.
+
+296
+1058.20 --> 1063.20
+So we will do Docker run
+
+297
+1065.48 --> 1070.48
+and we will just say the colon V1, right?
+
+298
+1076.68 --> 1081.68
+Okay, it says loaded 10 products,
+
+299
+1085.56 --> 1088.28
+but then there is an error which says
+
+300
+1088.28 --> 1090.48
+environment variable is not set.
+
+301
+1091.48 --> 1094.20
+We know why, right?
+
+302
+1094.20 --> 1095.20
+You can also guess,
+
+303
+1095.20 --> 1096.76
+probably you can pause the video
+
+304
+1096.76 --> 1099.16
+and try to guess why there is an issue
+
+305
+1099.16 --> 1101.20
+with environment variable.
+
+306
+1101.20 --> 1105.04
+That is because in our Docker file,
+
+307
+1105.04 --> 1107.08
+so environment variable,
+
+308
+1108.44 --> 1112.84
+let's say product catalog port
+
+309
+1112.84 --> 1116.36
+and we should set this to any value
+
+310
+1116.36 --> 1118.72
+like it doesn't matter,
+
+311
+1118.72 --> 1123.72
+you can either put it 8088 which we used previously
+
+312
+1124.40 --> 1129.40
+or we can also set that to any new port, right?
+
+313
+1129.68 --> 1133.16
+So what I'm going to do is I will use the same port,
+
+314
+1133.16 --> 1134.00
+8088.
+
+315
+1135.96 --> 1137.76
+Okay, let's try to save this.
+
+316
+1138.84 --> 1143.84
+And now what we'll do is we will just change the image.
+
+317
+1148.28 --> 1151.84
+So instead of V1, let's call it as V2.
+
+318
+1155.04 --> 1156.92
+We can also use V1,
+
+319
+1156.92 --> 1161.56
+that should be okay because Docker would override that,
+
+320
+1161.56 --> 1164.44
+but just to make sure nothing is cast,
+
+321
+1164.44 --> 1166.12
+you can just use V2.
+
+322
+1169.56 --> 1172.56
+Okay, now let's try Docker run
+
+323
+1176.92 --> 1180.28
+and this time we will run the version two.
+
+324
+1182.40 --> 1186.56
+Let's see if we have, yeah, perfect.
+
+325
+1186.56 --> 1190.28
+So loaded 10 products and product catalog,
+
+326
+1190.28 --> 1194.12
+gRPC server started on port 8088.
+
+327
+1195.04 --> 1197.80
+That is exactly what is mentioned in the documentation,
+
+328
+1197.80 --> 1198.96
+we should see that.
+
+329
+1198.96 --> 1203.96
+So that means we have successfully completed life cycle
+
+330
+1204.08 --> 1206.76
+for one of the microservice.
+
+331
+1206.76 --> 1208.28
+So we created the Docker file,
+
+332
+1208.28 --> 1211.84
+we build the Docker image and we executed the container.
+

@@ -1,0 +1,556 @@
+1
+0.00 --> 3.00
+Hello everyone, welcome back.
+
+2
+3.00 --> 10.52
+In this lecture, we will learn how to create VPC and EKS using the modules that we wrote
+
+3
+10.52 --> 13.40
+in the previous lecture.
+
+4
+13.40 --> 20.32
+Because we already wrote the modules, now writing this is just like some 15-20 lines
+
+5
+20.32 --> 27.58
+or little more than that because everything is already done as part of modules.
+
+6
+27.58 --> 32.70
+If your organization allows, you can also use public modules that are available in Github
+
+7
+32.70 --> 37.46
+where you don't have to write these hundreds of lines of code.
+
+8
+37.46 --> 43.22
+If your organization does not allow using the public modules as DevOps engineer, you
+
+9
+43.22 --> 49.54
+should write these modules as explained in the previous lecture.
+
+10
+49.54 --> 60.02
+Okay, so let's start with the actual code where we are creating VPC and EKS on AWS.
+
+11
+60.02 --> 68.20
+So first thing that we write is the backend configuration because we want to use remote
+
+12
+68.20 --> 74.50
+backend that is S3 bucket that we created using the backend configuration.
+
+13
+74.50 --> 83.94
+For that just say terraform block and within terraform block just say the backend configuration.
+
+14
+83.94 --> 91.98
+So if you just mention backend, copilot is populating for the recommended backend
+
+15
+91.98 --> 99.54
+but in my case, the backend configuration that I want to use is this.
+
+16
+100.50 --> 105.30
+Okay, so let's also provide this required provider.
+
+17
+105.30 --> 106.30
+Why?
+
+18
+106.30 --> 111.58
+Because this terraform script that we want to execute, we want to use the remote backend
+
+19
+111.58 --> 114.22
+concept that is S3 bucket.
+
+20
+114.22 --> 116.22
+Now what is the bucket name?
+
+21
+116.22 --> 120.16
+We already created that in one of our previous lectures.
+
+22
+120.16 --> 125.58
+So let's go to our AWS account and use that bucket.
+
+23
+125.58 --> 129.06
+You could have also created that bucket manually.
+
+24
+129.06 --> 130.62
+There is no problem.
+
+25
+130.62 --> 138.42
+Just to explain you, if you want to do it in AWS, I created using terraform.
+
+26
+138.42 --> 145.30
+Okay if I just search for S3 and the region that we choose was US wedge 2, yep.
+
+27
+145.30 --> 151.90
+So let's copy this bucket name and put it in the backend configuration.
+
+28
+151.90 --> 154.34
+Perfect.
+
+29
+154.34 --> 159.38
+And what should be the name of the terraform state file?
+
+30
+159.38 --> 162.34
+Let's keep it terraform.tf state itself.
+
+31
+162.34 --> 165.58
+This object will be stored in the S3 bucket that we created.
+
+32
+165.58 --> 172.50
+Right now it is empty as you see, but once we run this terraform, you will see
+
+33
+172.50 --> 177.94
+a file terraform.tf state will be created here.
+
+34
+177.94 --> 184.18
+And region let's continue to use US wedge 2 itself because of the VPN configuration
+
+35
+184.18 --> 185.18
+that I have.
+
+36
+185.18 --> 188.18
+US wedge 2 is very faster for me.
+
+37
+188.18 --> 189.50
+There will be less latency.
+
+38
+189.50 --> 192.34
+So that's why I am choosing US wedge 2.
+
+39
+192.34 --> 197.22
+In your case, you can pick up AP South 1 or anything.
+
+40
+197.22 --> 207.26
+And then we should also take a look at the DynamoDB that we created for state locking.
+
+41
+207.26 --> 214.02
+DynamoDB.
+
+42
+214.02 --> 220.46
+So here let's go to the tables and pick up the name.
+
+43
+220.46 --> 224.50
+Please understand one thing and this is very important.
+
+44
+224.50 --> 231.50
+The backend that we created, of course it is looking or I put this in the same
+
+45
+231.50 --> 237.14
+under EKS, but this backend is no way related to the code that we are writing.
+
+46
+237.14 --> 241.70
+So this backend can be in any other terraform project of yours.
+
+47
+241.70 --> 248.66
+Only thing is that with this backend we created the S3 bucket and we created the DynamoDB.
+
+48
+248.66 --> 253.58
+Otherwise you can remove this code from this particular project that we are writing as
+
+49
+253.58 --> 262.26
+well because we are not going to invoke anything in this backend repository.
+
+50
+262.26 --> 264.94
+So this configuration is good.
+
+51
+264.94 --> 270.50
+Now let's write the provider block, which is another important one.
+
+52
+270.50 --> 278.34
+Here is AWS and my region would be US West 2.
+
+53
+278.34 --> 284.50
+And then all that you should do to invoke a module is use the module block.
+
+54
+284.50 --> 290.02
+Okay, just say module, which module I want to use.
+
+55
+290.02 --> 297.34
+The name of the module will be VPC and within the brackets, the first thing that
+
+56
+297.34 --> 302.22
+you provide is where can I source this module from.
+
+57
+302.22 --> 306.26
+In my case, the module is in the same location.
+
+58
+306.26 --> 310.46
+So I'll just say dot modules VPC.
+
+59
+310.46 --> 316.94
+That is, I am telling terraform to use the module that is in the modules folder
+
+60
+316.94 --> 319.90
+and that is in the VPC folder.
+
+61
+319.90 --> 324.86
+If the module is in a remote git location, you will change the location here.
+
+62
+324.86 --> 328.66
+Let's say the module is in some other place in your organization.
+
+63
+328.66 --> 334.78
+So only thing that you have to change is the source line, which is invoking your module.
+
+64
+334.78 --> 340.50
+So I'm stressing a lot on module invocation because this is something your interviewers
+
+65
+340.50 --> 341.50
+will be interested.
+
+66
+341.50 --> 344.22
+Where are your modules stored?
+
+67
+344.22 --> 349.46
+So you can say as a DevOps engineer, we have a centralized repository within our
+
+68
+350.46 --> 356.78
+where we store all the modules like EKS, VPC and we source them.
+
+69
+356.78 --> 362.98
+If in ABC project that module is required, we source that module or invoke that module
+
+70
+362.98 --> 367.22
+using this particular line.
+
+71
+367.22 --> 369.34
+Location will change here.
+
+72
+369.34 --> 373.46
+My location is in the same directory that is in the modules directory.
+
+73
+373.46 --> 377.78
+If it was in a remote git repository, I would have mentioned something related
+
+74
+377.78 --> 381.14
+to the git.
+
+75
+381.14 --> 382.82
+Okay.
+
+76
+382.82 --> 391.14
+So in our case, the module configuration will be just five to six lines for VPC.
+
+77
+391.14 --> 398.06
+Where this is how invoked module and these are the variables that I need to pass.
+
+78
+398.06 --> 403.18
+If you are writing a module without any variables, your code would have been this.
+
+79
+403.18 --> 405.78
+That's it.
+
+80
+405.78 --> 410.46
+Just like in shell script, how you invoke a function with variables.
+
+81
+410.46 --> 415.02
+If you are invoking an addition function in shell script, which is written by someone,
+
+82
+415.02 --> 416.02
+what you do?
+
+83
+416.02 --> 422.50
+You would write add and pass variable A comma B or two comma three.
+
+84
+422.50 --> 429.14
+If it is integer of two numbers, similarly in Terraform also, when you want to invoke
+
+85
+429.14 --> 434.18
+a module, you will write where to source the module from, where to invoke it from
+
+86
+434.38 --> 441.18
+and what are the variables that you need to pass to the module.
+
+87
+441.18 --> 446.26
+And definitely either you can hard code it here, which I would not recommend.
+
+88
+446.26 --> 454.94
+Go to the variables.tf and just define what should be your variables.
+
+89
+454.94 --> 462.50
+Simple things like what is your region, what is your CIDR block and other things.
+
+90
+462.50 --> 471.70
+Just like the VPC, we will also invoke the module for EKS, where the code to invoke
+
+91
+471.70 --> 488.22
+the EKS module, again you will write is this.
+
+92
+488.22 --> 498.06
+So module EKS source the module from the module folder and pass these variables.
+
+93
+498.06 --> 507.10
+Finally if we define the outputs.tf, now we are good to execute this and see if Terraform
+
+94
+507.10 --> 509.90
+is going to create the resources for us.
+
+95
+509.90 --> 516.20
+We will just output VPC ID, cluster name and cluster input.
+
+96
+516.20 --> 519.28
+That is enough for us.
+
+97
+519.28 --> 521.16
+So that's it.
+
+98
+521.16 --> 523.04
+This is our Terraform code.
+
+99
+523.04 --> 529.72
+Now let's save this, go to our terminal.
+
+100
+529.72 --> 533.88
+Just to remind you, we are still using our terminal.
+
+101
+533.88 --> 536.16
+That is our local machine terminal.
+
+102
+536.16 --> 543.32
+It can be your git badge, it can be your probably your WSL or it can be your terminal
+
+103
+543.32 --> 545.72
+on Mac.
+
+104
+545.72 --> 552.72
+Once we are done with Terraform, then we will move back to the EC2 instance.
+
+105
+552.72 --> 556.16
+Because it does not support the Visual Studio code.
+
+106
+556.16 --> 562.20
+Okay, so this is where I have the code.
+
+107
+562.20 --> 568.84
+This is where I have the module, this is where I have main.tf, outputs.tf, variables.tf.
+
+108
+568.84 --> 572.40
+If you have not written this, Abhishek, you know it will take a lot of time for
+
+109
+572.40 --> 573.84
+me to write this.
+
+110
+573.84 --> 580.04
+In my case, how should I execute EKS, don't worry, just clone this repository and this
+
+111
+580.04 --> 587.84
+repository go to the EKS install and run the same commands that I am running Terraform
+
+112
+587.84 --> 592.64
+in it.
+
+113
+592.64 --> 598.60
+So what is it saying, initializing the backend S3 bucket.
+
+114
+598.60 --> 603.32
+So we have successfully used the remote backend.
+
+115
+603.32 --> 607.96
+That is the S3 bucket that we created in previous lectures.
+
+116
+607.96 --> 613.12
+So we are also solving the state locking and remote state management solve problem
+
+117
+613.12 --> 616.68
+with this project or for this project.
+
+118
+616.68 --> 622.28
+Okay, so now the Terraform in it is done only for the first time.
+
+119
+622.28 --> 623.88
+It will take more time.
+
+120
+623.88 --> 628.60
+So now let's run Terraform plan.
+
+121
+628.60 --> 635.48
+Terraform plan will tell you if you have any issues in the code that you have written.
+
+122
+635.48 --> 636.66
+Acquiring the state lock.
+
+123
+636.66 --> 639.32
+If you look at this line, this is what I was talking about.
+
+124
+639.32 --> 644.76
+When you run Terraform plan or Terraform apply, there it is going to show you that
+
+125
+644.76 --> 650.56
+okay you have acquired the lock and now DynamoDB is going to say or next time if
+
+126
+650.96 --> 655.64
+somebody is going to run plan or apply, they will be on hold because you are doing the
+
+127
+655.64 --> 659.20
+Terraform execution.
+
+128
+659.20 --> 660.20
+Everything is green.
+
+129
+660.20 --> 666.80
+It said 32 resources will be created which includes all the VPC components, EKS.
+
+130
+666.80 --> 670.56
+You can see everything in the plan in order what are the resources that are going
+
+131
+670.56 --> 674.02
+to be created.
+
+132
+674.02 --> 688.06
+So I will go ahead and run Terraform apply and I will also say yes.
+
+133
+688.06 --> 692.60
+Now my Terraform project that we have written.
+
+134
+692.60 --> 696.50
+So it will start first with creating the VPC components.
+
+135
+696.50 --> 699.38
+Then it will create EKS overall.
+
+136
+699.38 --> 703.06
+This is going to take more than 20 minutes.
+
+137
+703.06 --> 707.82
+So please be patient while the execution is going on.
+
+138
+707.82 --> 715.34
+And once it is done, we will go to the AWS UI and verify if VPC and EKS are created
+
+139
+715.34 --> 715.90
+or not.
+

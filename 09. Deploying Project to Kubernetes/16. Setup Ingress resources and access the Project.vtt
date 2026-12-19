@@ -1,0 +1,574 @@
+WEBVTT
+
+00:00.280 --> 00:01.120
+Hello everyone.
+
+00:01.440 --> 00:02.240
+Welcome back.
+
+00:02.720 --> 00:08.040
+In this lecture, let's access our front end proxy using ingress.
+
+00:08.360 --> 00:13.120
+And let's try to access our project as external user.
+
+00:14.480 --> 00:15.000
+Okay.
+
+00:15.040 --> 00:25.040
+So for that what we will do first is let's quickly verify the load balancer that we created using type
+
+00:25.400 --> 00:25.800
+service.
+
+00:25.800 --> 00:28.560
+Type load balancer is removed.
+
+00:29.480 --> 00:30.640
+How can you remove that.
+
+00:31.960 --> 00:47.640
+You can just run the command cube CTL edit SVC open telemetry demo front end proxy.
+
+00:48.560 --> 00:54.640
+We changed this service type to load balancer service type because of which a load balancer is created.
+
+00:54.880 --> 00:59.440
+What I did is I just changed the type back to Nodeport.
+
+01:00.000 --> 01:06.690
+I did this couple of lectures back because load balancer usually costs you, so change that as soon
+
+01:06.690 --> 01:08.050
+as you don't need it.
+
+01:09.050 --> 01:16.690
+Okay, so when I change the type to nodeport or even cluster IP that gets deleted automatically.
+
+01:18.290 --> 01:18.690
+Okay.
+
+01:18.930 --> 01:25.610
+So once you make sure that the load balancer is not no longer available, let's proceed with creating
+
+01:25.610 --> 01:27.130
+the ingress resource.
+
+01:28.490 --> 01:32.210
+We learned how to create ingress resource in the previous lectures.
+
+01:32.970 --> 01:37.250
+First let's go to ultimate DevOps project demo folder.
+
+01:38.410 --> 01:46.530
+Let's go to Kubernetes and Front end proxy because we are creating ingress for front end proxy.
+
+01:48.330 --> 01:50.970
+It already has deployment and service dot YAML.
+
+01:51.010 --> 01:57.490
+Let's create ingress dot YAML and let's start creating the resource.
+
+01:59.340 --> 02:01.220
+First API version.
+
+02:01.820 --> 02:03.740
+Quite commonly it is
+
+02:04.020 --> 02:09.140
+networking.k.io/v.
+
+02:09.180 --> 02:21.820
+One kind is ingress, and when you create any resource, you should put metadata at least the name of
+
+02:21.820 --> 02:22.940
+the resource.
+
+02:22.940 --> 02:24.420
+So let's call it.
+
+02:24.820 --> 02:25.700
+You can put anything.
+
+02:25.780 --> 02:29.380
+I'll call it frontend hyphen proxy.
+
+02:31.220 --> 02:31.700
+Okay.
+
+02:32.300 --> 02:41.740
+Now we can proceed with spec and start defining the rules where we can define the host.
+
+02:42.740 --> 02:44.380
+We want to do host based routing.
+
+02:44.380 --> 02:44.700
+Right.
+
+02:44.700 --> 02:53.540
+So we can just say host followed by uh sorry host followed by the name of the host.
+
+02:53.900 --> 02:58.340
+In our case let's use a dummy domain called example.com.
+
+02:59.510 --> 03:02.550
+So we don't have example.com.
+
+03:02.550 --> 03:04.270
+That is we did not buy this domain.
+
+03:05.070 --> 03:14.790
+But we will do a simple hack where we will update the DNS records of our local machine so that it will
+
+03:14.790 --> 03:19.830
+fool or it will get fooled that you know, you own that example.com.
+
+03:20.150 --> 03:27.110
+What we will do is we will bind the load balancer IP with the example.com in real time.
+
+03:27.110 --> 03:28.070
+You will not do this.
+
+03:28.190 --> 03:35.110
+What you will do is you will go to the domain or the domain provider and update the DNS records.
+
+03:35.670 --> 03:40.030
+If you bought the domain in, let's say GoDaddy, you will go to GoDaddy.
+
+03:40.270 --> 03:42.030
+You will go to the domain that you bought.
+
+03:42.030 --> 03:49.670
+And within the DNS records you will update the IP address of load balancer that got created because
+
+03:49.670 --> 03:53.630
+we did not buy example.com in your laptop.
+
+03:53.790 --> 03:55.550
+Also you have DNS records.
+
+03:55.550 --> 04:03.040
+So we will just update that DNS records so that it will assume example.com is your IP address of the
+
+04:03.280 --> 04:04.040
+load balancer.
+
+04:04.720 --> 04:13.200
+I will show you for now hosts as example.com and we will define further rules.
+
+04:14.760 --> 04:18.280
+We will define a path based route as well.
+
+04:18.520 --> 04:22.840
+So where I'll say HTTP paths.
+
+04:25.480 --> 04:26.600
+We just need one path.
+
+04:26.680 --> 04:29.640
+So I will mention the path as slash.
+
+04:32.760 --> 04:35.440
+You should have set up a path type as well.
+
+04:35.520 --> 04:37.960
+I will use the path type as prefix.
+
+04:39.960 --> 04:42.720
+And most importantly a back end.
+
+04:43.800 --> 04:44.320
+Right?
+
+04:44.320 --> 04:49.320
+As we learned when I explained the structure of ingress, this ingress has to forward the request to
+
+04:49.360 --> 04:51.080
+some service, right?
+
+04:51.360 --> 04:58.370
+In our case the service name is open Tele.
+
+04:58.410 --> 04:59.930
+Mitre.
+
+05:00.370 --> 05:01.370
+Hyphen demo.
+
+05:01.410 --> 05:02.090
+Hyphen.
+
+05:02.850 --> 05:05.370
+Front end proxy.
+
+05:06.170 --> 05:08.130
+And we should also provide the port.
+
+05:08.330 --> 05:15.490
+So I'll say port number 8080 which is the port of front end proxy.
+
+05:15.970 --> 05:17.850
+The service port right.
+
+05:18.650 --> 05:23.810
+Additionally, if you want to configure any rules, you know, this is the common thing that you put
+
+05:23.810 --> 05:26.810
+in ingress for host based and path based routing.
+
+05:27.370 --> 05:33.130
+Let's say you want to configure more things for load balancer Abhishek within a load balancer.
+
+05:33.170 --> 05:34.850
+There are so many things.
+
+05:34.850 --> 05:39.610
+But in ingress you said we are configuring host based routing path based routing.
+
+05:39.610 --> 05:40.330
+It is good.
+
+05:40.330 --> 05:42.530
+But what if I want to do more?
+
+05:42.530 --> 05:45.650
+I want to configure my load balancer as much as possible.
+
+05:46.530 --> 05:50.130
+In that case you can go to the load balancer.
+
+05:50.490 --> 05:57.820
+Sorry, the ingress controller documentation AWS Load Balancer controller which is our ingress controller.
+
+05:58.180 --> 06:01.540
+Within this documentation, just look out for annotations.
+
+06:03.300 --> 06:03.660
+Okay.
+
+06:04.020 --> 06:09.660
+So this annotations explains you how you can configure the load balancer.
+
+06:10.500 --> 06:14.100
+For example I want my load balancer to be internet facing.
+
+06:14.900 --> 06:17.540
+So if you search for internet facing it says okay.
+
+06:17.580 --> 06:22.820
+Abhishek just go to the ingress file, create annotations.
+
+06:23.620 --> 06:32.100
+And within the annotation just put this and place the value which is internet facing.
+
+06:34.580 --> 06:37.780
+And similarly you can add more annotations.
+
+06:38.460 --> 06:47.300
+One of the annotations that is used for accessing the target type is Alb ingress kubernetes.io target
+
+06:47.340 --> 06:48.540
+type is IP.
+
+06:50.660 --> 06:53.100
+I copied this from documentation itself.
+
+06:53.180 --> 06:55.460
+So you can choose instance or IP.
+
+06:55.820 --> 06:57.830
+And I choose the IP.
+
+06:59.630 --> 07:02.070
+Okay, so now this is done.
+
+07:02.390 --> 07:10.230
+One final thing that you have to configure in your ingress resource is ingress class name.
+
+07:11.750 --> 07:13.990
+What is this ingress class name.
+
+07:14.630 --> 07:23.310
+So basically in Kubernetes you can have multiple ingress controllers because your Kubernetes controller
+
+07:23.310 --> 07:25.990
+is used by multiple development teams.
+
+07:26.270 --> 07:32.670
+So it's quite possible that you can have multiple ingress controllers.
+
+07:32.790 --> 07:36.390
+One DevOps team might say we will use Alb.
+
+07:36.430 --> 07:40.470
+Other DevOps team might say we will use nginx ingress controller.
+
+07:40.830 --> 07:45.790
+So how will you define which ingress is read by which ingress controller?
+
+07:46.630 --> 07:56.960
+So simply when you create the ingress file, just provide ingress class name as a club.
+
+07:57.440 --> 08:02.520
+Now this means this ingress file should be read only by the Alb controller.
+
+08:02.720 --> 08:07.200
+If there is any other ingress controller, just ignore this ingress file.
+
+08:08.720 --> 08:10.120
+Okay, we are all set.
+
+08:10.520 --> 08:17.040
+Now it's time to run cube ctl apply hyphen f ingress dot YAML.
+
+08:18.360 --> 08:25.200
+Once you apply who is going to read this file or read this resource, it will be read by ingress controller.
+
+08:26.200 --> 08:28.840
+Okay, it says unknown field hosts.
+
+08:31.120 --> 08:38.520
+Uh, I think I just did a simple mistake where this has to be host, not hosts.
+
+08:41.320 --> 08:43.840
+Okay, let's reapply the configuration.
+
+08:46.040 --> 08:47.920
+It said ingress is created.
+
+08:48.040 --> 08:52.680
+If you quickly do cube CTL get ingress shortcut for ingress.
+
+08:53.120 --> 08:56.290
+So you can see that Seven seconds ago.
+
+08:56.810 --> 09:02.130
+As soon as you created your ingress controller, read the ingress resource.
+
+09:02.330 --> 09:06.130
+Within seven seconds and it created the load balancer.
+
+09:06.970 --> 09:08.130
+Let's see if it created.
+
+09:08.370 --> 09:10.530
+If you go to Load Balancers and refresh.
+
+09:12.530 --> 09:19.050
+Yes, it did create the load balancer, but it is still in the provisioning state till the time it is
+
+09:19.050 --> 09:20.130
+in provisioning state.
+
+09:20.170 --> 09:22.130
+We can't use it.
+
+09:22.130 --> 09:24.690
+But I want to show you one important thing.
+
+09:26.450 --> 09:31.730
+In case you don't see this address for any reason, you need to troubleshoot.
+
+09:32.170 --> 09:33.250
+How will you troubleshoot.
+
+09:34.010 --> 09:38.170
+Just do kubectl get pods hyphen n kube system.
+
+09:39.210 --> 09:42.730
+You will find both of the ingress controller pods.
+
+09:43.330 --> 09:43.970
+Just go to.
+
+09:44.690 --> 09:46.050
+Let's say I will go to this pod.
+
+09:47.050 --> 09:47.490
+Okay.
+
+09:47.530 --> 09:58.260
+And if you do the logs kubectl logs hyphen n kube system You know, one of these pods should actually
+
+09:58.260 --> 09:59.860
+process your ingress resource.
+
+10:00.140 --> 10:04.780
+And when it process, you can see in the logs see here.
+
+10:04.780 --> 10:07.940
+It processed our it created the load balancer.
+
+10:09.700 --> 10:14.340
+Here you can see in the logs that it created the load balancer registering the target groups.
+
+10:14.340 --> 10:22.340
+So if you don't see something like this and if you see some error in the ingress controller pod logs,
+
+10:22.460 --> 10:28.220
+that means your installation is wrong or there is some issue with your ingress resource according to
+
+10:28.220 --> 10:32.060
+the error, you should start fixing it.
+
+10:32.060 --> 10:33.020
+Okay, let's go back.
+
+10:37.260 --> 10:37.500
+Okay.
+
+10:37.500 --> 10:38.620
+It is still provisioning.
+
+10:39.020 --> 10:43.140
+Once it is provisioned, we will try to access on this DNS name.
+
+10:43.540 --> 10:52.820
+And from what we have learned in previous lectures, what should happen when you access this DNS name.
+
+10:52.820 --> 10:56.030
+Because in the ingress dot YAML file.
+
+10:56.350 --> 10:59.990
+We said only allow access on example.com.
+
+11:00.310 --> 11:03.750
+So if you try this DNS name it will fail.
+
+11:03.990 --> 11:07.390
+Just like you can access Amazon on Amazon.com.
+
+11:07.550 --> 11:19.030
+Not any on random DNS name or even if you perform NS lookup on this DNS name.
+
+11:20.310 --> 11:25.430
+And if you try any of these IP addresses, still, it should not work.
+
+11:27.950 --> 11:32.430
+Let's see if it got perfect.
+
+11:32.630 --> 11:34.830
+So the status is changed to active.
+
+11:35.350 --> 11:38.030
+Now let's try this IP address first.
+
+11:41.630 --> 11:45.870
+It did not work exactly what we saw with Amazon.com.
+
+11:46.070 --> 11:49.510
+When we try to access Amazon.com with IP it did not work.
+
+11:50.590 --> 11:53.840
+Okay let's try with the DNS name.
+
+11:54.480 --> 11:55.640
+Random DNS name.
+
+11:57.880 --> 11:59.040
+Again, it did not work.
+
+11:59.680 --> 12:01.680
+Okay, perfect.
+
+12:02.320 --> 12:06.200
+Now what we will do is we will take this IP address.
+
+12:06.560 --> 12:14.080
+And within our local DNS records there is a file called let's go to our local machine, not the EC2
+
+12:14.080 --> 12:19.280
+instance because we have to update DNS records on our laptop.
+
+12:21.160 --> 12:23.960
+If you are using windows the path is different.
+
+12:24.920 --> 12:32.840
+I provided the path in the documentation just it will be in system32, driver, slash, etc. slash hosts.
+
+12:34.600 --> 12:38.920
+Or you can also get that path from the internet because I'm using Mac.
+
+12:39.520 --> 12:45.360
+So this is the etc. host file where you can write your own DNS records.
+
+12:45.880 --> 12:47.880
+These are not public DNS records.
+
+12:47.880 --> 12:50.480
+These are your local machines DNS records.
+
+12:51.480 --> 12:55.090
+So here I will mention IP address.
+
+12:56.210 --> 12:57.810
+example.com.
+
+12:58.530 --> 13:03.450
+So now when you hit example.com request goes to the same IP address.
+
+13:03.450 --> 13:10.530
+But this time ingress allows you because you are trying to access example.com not the IP directly.
+
+13:11.970 --> 13:12.890
+Host based routing.
+
+13:14.930 --> 13:17.210
+So this sometimes takes time.
+
+13:17.530 --> 13:25.850
+And also what I have seen most of the times is that this also does not work with specific browser types.
+
+13:26.370 --> 13:29.010
+In my case I'm using Firefox.
+
+13:29.730 --> 13:32.850
+I can get it work if I update the Firefox settings.
+
+13:33.330 --> 13:45.850
+Instead, I can simply take a Chrome and here if I try to access example.com, see I was able to access
+
+13:46.170 --> 13:47.690
+example.com.
+
+13:47.690 --> 13:49.930
+You can see the URL here.
+
+13:50.610 --> 13:52.860
+And when I access example.com.
+
+13:53.500 --> 13:58.700
+It actually sent a request to my Opentelemetry demo project.
+
+13:59.540 --> 14:00.140
+Perfect.
+
+14:00.340 --> 14:02.900
+So cheer up for yourself.
+
+14:02.980 --> 14:11.500
+Take a pat because you have actually learned how to use Ingress Ingress controller to set up your project.
+
+14:12.420 --> 14:14.980
+So I hope this lecture was super exciting.
+
+14:15.380 --> 14:22.220
+And in the next lectures, instead of using this example.com, we will also use a real domain.
+
+14:22.220 --> 14:26.420
+But this is something that is great.
+
+14:26.500 --> 14:31.700
+We were able to access this entire project on the front end proxy.
+
+14:32.220 --> 14:39.100
+So as per this architecture we were able to deploy all the microservices and we were able to access
+
+14:39.100 --> 14:46.940
+the front end proxy from internet, for which we tried both service type load balancer as well as ingress
+
+14:46.940 --> 14:49.100
+resource.
+
+14:49.180 --> 14:52.220
+See you in the next lecture where we learn more things.

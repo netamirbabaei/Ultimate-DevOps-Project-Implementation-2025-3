@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00.520 --> 00:09.000
+In this lecture, let's try to understand Docker lifecycle and how Docker lifecycle affects the microservices.
+
+00:09.680 --> 00:16.200
+That is, as DevOps engineer, how do you implement Docker lifecycle on the microservices?
+
+00:18.600 --> 00:26.320
+In the project that we are dealing right now, the Opentelemetry demo application, there are more than
+
+00:26.840 --> 00:30.320
+20 microservices in real time.
+
+00:30.840 --> 00:32.640
+When you join organization.
+
+00:32.800 --> 00:36.600
+Similarly, you will have a lot of microservices.
+
+00:36.600 --> 00:41.560
+As a DevOps engineer, you will not be working on all the microservices.
+
+00:42.640 --> 00:50.960
+Typically, these microservices will be categorized and split into multiple development teams.
+
+00:51.880 --> 01:00.040
+For example, if you consider Amazon at Amazon, you will have multiple development teams where one
+
+01:00.040 --> 01:05.680
+team might be taking care of payments and transactions.
+
+01:06.840 --> 01:07.720
+What does that mean?
+
+01:08.270 --> 01:14.310
+they will take care of all the microservices that are related to payments and transactions?
+
+01:15.150 --> 01:23.830
+Even if you look at the demo application or if you look at the architecture, right, related to the
+
+01:23.870 --> 01:30.710
+payment service, there is checkout service which is dependent on payments and there is flag day.
+
+01:31.790 --> 01:38.830
+So there is a possibility that your organization assigns this development team to take care of all of
+
+01:38.830 --> 01:40.670
+those three microservices.
+
+01:41.510 --> 01:44.390
+Similarly, there will be another development team.
+
+01:44.390 --> 01:48.310
+Maybe this development team will only take care of UI.
+
+01:49.350 --> 01:52.830
+That is the reverse proxy as well as UI.
+
+01:52.870 --> 02:00.510
+There can be another development team which will take care of maybe the checkout service and few other
+
+02:00.510 --> 02:01.190
+services.
+
+02:01.750 --> 02:10.990
+So this way microservices are split within your organization and they are divided amongst the development
+
+02:11.030 --> 02:11.470
+teams.
+
+02:12.430 --> 02:21.460
+Now as a DevOps engineer, it is most likely you will work with 1 or 2 development teams at times.
+
+02:21.740 --> 02:29.100
+If you are working for a startup, this number might also go high, but in any case, you will not work
+
+02:29.100 --> 02:35.220
+with all the microservices in your organization unless your application is very simple.
+
+02:36.780 --> 02:40.540
+Now what does the DevOps engineer do with these microservices?
+
+02:41.220 --> 02:46.260
+The very first thing is to containerize, right?
+
+02:46.820 --> 02:54.660
+So to containerize these microservices as a DevOps engineer you should understand the Docker lifecycle.
+
+02:56.060 --> 02:59.820
+So typical Docker lifecycle happens in three stages.
+
+03:00.580 --> 03:05.540
+Let's say you are given a payments microservice right.
+
+03:05.660 --> 03:09.660
+Your first assignment is to containerize the payments microservice.
+
+03:10.340 --> 03:15.300
+So what you will do is you would implement this in three stages.
+
+03:16.220 --> 03:22.370
+The typical Docker lifecycle where the first stage is to set up a Docker file.
+
+03:25.010 --> 03:35.610
+The second stage is to create a Docker image, and the third stage is to create and run the Docker container.
+
+03:36.730 --> 03:41.210
+This is where development team and developers also collaborate, right?
+
+03:41.530 --> 03:49.690
+For DevOps engineers to create the Docker file, some information is required like how to build the
+
+03:49.690 --> 03:54.570
+application, how developer builds the application in the local machine.
+
+03:54.570 --> 04:02.130
+And this information is shared to the DevOps engineer, either through some documentation or if you
+
+04:02.130 --> 04:10.890
+look at our application today and let's say we go to the SRC and we go to one of the services.
+
+04:10.890 --> 04:18.370
+So there will be a Readme file or a confluence document or some document in your organization, which
+
+04:18.370 --> 04:22.450
+clearly explains that this is how you build the application.
+
+04:22.450 --> 04:29.010
+And these are some environment variables that are required, and these are some additional steps.
+
+04:30.280 --> 04:33.840
+So this information is shared by the developers.
+
+04:34.200 --> 04:38.640
+If the developers don't share this, you can work along with the developers.
+
+04:39.320 --> 04:42.960
+Tell them that you know I'm writing the Dockerfile.
+
+04:42.960 --> 04:47.720
+This I need some information to set up the docker file, right?
+
+04:47.960 --> 04:50.480
+So these are the three stages.
+
+04:50.640 --> 04:53.320
+Stage one is to set up the Dockerfile.
+
+04:53.800 --> 04:56.720
+Stage two is to create the Docker image.
+
+04:57.160 --> 05:00.480
+And stage three is to create the Docker container.
+
+05:01.800 --> 05:04.320
+This happens using the Docker build command.
+
+05:04.640 --> 05:08.000
+And this happens using the docker run command.
+
+05:08.960 --> 05:16.120
+In the next lectures what we will do is we will pick up some of the microservices, just like how a
+
+05:16.120 --> 05:21.040
+DevOps engineer would do in the real time organization, right?
+
+05:21.080 --> 05:26.960
+We will pick up some microservices and we will start creating the Docker files.
+
+05:26.960 --> 05:32.560
+We will build those images and we will execute them locally as containers.
+
+05:34.440 --> 05:35.880
+Excited about the next lecture.
+
+05:36.280 --> 05:36.920
+See you there.

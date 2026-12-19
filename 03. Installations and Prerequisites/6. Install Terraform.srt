@@ -1,0 +1,220 @@
+1
+0.00 --> 5.88
+In the previous lecture, we learned how to install kubectl.
+
+2
+5.88 --> 11.36
+In this lecture, we will learn how to install terraform.
+
+3
+11.36 --> 16.70
+Just to repeat, we need these installations because in the future sections, we are going
+
+4
+16.70 --> 20.40
+to create infrastructure such as kubernetes cluster.
+
+5
+20.40 --> 24.62
+We are going to set up terraform for infrastructure as code.
+
+6
+24.62 --> 29.08
+So we need these tools as prerequisites.
+
+7
+29.08 --> 37.08
+Just go to google, search for install terraform and always go with the official documentation
+
+8
+37.08 --> 39.36
+specially for installations.
+
+9
+39.36 --> 46.70
+Do not look out for medium blogs or hashnode blogs because they can be outdated whereas
+
+10
+46.70 --> 54.48
+official documentations always make sure that their installation page is up to date.
+
+11
+54.48 --> 55.48
+Perfect.
+
+12
+55.48 --> 63.80
+So, there are sections manual installation which can be same for different distributions
+
+13
+63.80 --> 70.60
+but they have different sections like homebrew on macOS.
+
+14
+70.60 --> 73.12
+This section is for people who are using mac.
+
+15
+73.12 --> 81.40
+This is for windows, chocolatea is the package manager and then you have Linux.
+
+16
+81.40 --> 85.40
+In Linux, we are using Ubuntu EC2 instance.
+
+17
+86.32 --> 93.68
+Let me pick this up and run this command on my terminal.
+
+18
+93.68 --> 94.68
+What is the first command?
+
+19
+94.68 --> 101.80
+It is updating the app repositories which is already updated but still it's fine and
+
+20
+101.80 --> 109.92
+then app get software properties common.
+
+21
+109.92 --> 110.92
+These got downloaded.
+
+22
+111.44 --> 123.36
+As the next step, we will install hashicorp-gpg-key and once this is done, we will just verify
+
+23
+123.36 --> 129.36
+the fingerprint just like how we did with kubectl as well.
+
+24
+129.36 --> 130.36
+Perfect.
+
+25
+130.36 --> 132.92
+Now, this is done.
+
+26
+132.92 --> 140.92
+Let's go to the next step where we will update the app repositories with hashicorp.
+
+27
+140.92 --> 143.44
+Cool.
+
+28
+143.44 --> 145.44
+Then we need to rerun apt-update.
+
+29
+145.44 --> 154.28
+Whenever you update anything to the apt-repos, you should always run the apt-update.
+
+30
+154.28 --> 159.80
+Now just run sudo apt-get install terraform.
+
+31
+159.80 --> 166.24
+If you are a beginner, you might run into a question that why can't I simply run apt-get
+
+32
+166.24 --> 169.24
+install terraform.
+
+33
+169.24 --> 170.80
+Understand something.
+
+34
+170.80 --> 177.56
+Out of the box Ubuntu, that is the Ubuntu instance that you get from AWS or even
+
+35
+177.56 --> 186.28
+if you download and install Ubuntu on your laptop, by default, there are only few repositories
+
+36
+186.28 --> 191.84
+that come as out of the box Ubuntu repos or the apt-repos.
+
+37
+191.84 --> 198.04
+So if you try to execute apt-get install terraform, what apt-get does?
+
+38
+198.04 --> 203.44
+It will go and search in its repositories if there is a package called terraform.
+
+39
+203.44 --> 206.40
+By default, terraform will not be available.
+
+40
+206.40 --> 213.52
+That's why in the previous command, what we did here is we are basically updating
+
+41
+213.52 --> 218.16
+the apt-repositories with hashicorp packages.
+
+42
+218.16 --> 222.08
+See it is updating etc apt-sources.
+
+43
+222.08 --> 227.64
+Once this is updated, once hashicorp packages are updated in the apt-repos, we can run
+
+44
+227.64 --> 230.80
+apt-get install terraform.
+
+45
+230.80 --> 234.36
+Okay now it says terraform is installed.
+
+46
+234.36 --> 242.88
+To verify the installation, what you can do is you can just run terraform-help or
+
+47
+242.96 --> 248.84
+you can also run terraform-version I believe.
+
+48
+248.84 --> 254.96
+Cool, so these commands tell us that terraform is installed.
+
+49
+254.96 --> 263.20
+Perfect, so we have terraform installed on our Ubuntu instance and previously we
+
+50
+263.20 --> 267.28
+also installed kubectl and docker.
+
+51
+267.28 --> 281.28
+This concludes our section 3 where we have installed all the dependencies and prerequisites.
+
+52
+281.28 --> 288.76
+That is we also setup AWS account, we setup IAM user, created EC2 instance, docker, kubectl
+
+53
+288.76 --> 290.48
+as well as terraform.
+
+54
+290.48 --> 294.68
+Perfect, so we are done with 3 sections till now.
+
+55
+294.68 --> 301.68
+In the next lecture, we will start with section 4 how to run the project locally without Kubernetes.
+

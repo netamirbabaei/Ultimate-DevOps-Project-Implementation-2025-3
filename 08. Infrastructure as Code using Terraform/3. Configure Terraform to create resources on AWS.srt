@@ -1,0 +1,300 @@
+1
+0.00 --> 6.90
+So Abhishek, in the last lecture, you mentioned that when you write the HCL files and when
+
+2
+6.90 --> 16.52
+you run Terraform apply, Terraform will make API calls with AWS and it will create the
+
+3
+16.52 --> 18.64
+resources.
+
+4
+18.64 --> 24.82
+But for Terraform to make API calls, you should authenticate with AWS, right?
+
+5
+24.82 --> 31.82
+That is, Terraform should be authenticated with AWS and it will need your AWS user or
+
+6
+31.82 --> 35.14
+credentials, right?
+
+7
+35.14 --> 42.02
+So only if Terraform has your user credentials or your IAM credentials, then it will be able
+
+8
+42.02 --> 45.02
+to make API calls and authenticate.
+
+9
+45.02 --> 47.22
+So how to do this?
+
+10
+47.22 --> 49.54
+It's super simple.
+
+11
+49.54 --> 53.14
+All that you need to do is we are going to do it.
+
+12
+53.14 --> 59.86
+But just to tell you, first we will go to our AWS account, that is, we will log in with the
+
+13
+59.86 --> 65.50
+IAM user or the root user, whatever you want to use for this project.
+
+14
+65.50 --> 72.50
+And once you are logged in, you will create the security credentials of the IAM user.
+
+15
+72.50 --> 79.42
+Then we will come back to our local machine and install AWS CLI.
+
+16
+79.42 --> 85.74
+And then we will run a couple of AWS CLI commands, which is AWS configure, and we will
+
+17
+85.74 --> 89.62
+pass the security credentials.
+
+18
+89.62 --> 97.58
+Once this is done, you are good to go because Terraform reads this AWS CLI created configuration
+
+19
+97.58 --> 98.58
+file.
+
+20
+98.58 --> 102.88
+So I'll also show you where is that configuration file or the credentials file.
+
+21
+102.88 --> 109.40
+So Terraform will read this and it will understand, OK, I need to use these credentials
+
+22
+109.60 --> 112.96
+to make API call with AWS.
+
+23
+112.96 --> 118.16
+So let's see how to do this particular thing.
+
+24
+118.16 --> 122.18
+So first we will go to our AWS account.
+
+25
+122.18 --> 128.56
+So this is my AWS account and I have signed in with IAM user.
+
+26
+128.56 --> 131.80
+If you're using root user, be very careful.
+
+27
+131.80 --> 135.44
+In your organization, you will not be using root user.
+
+28
+135.44 --> 141.14
+So let's click on security credentials.
+
+29
+141.14 --> 145.80
+And once you click on security credentials, just scroll down, you will find a section
+
+30
+145.80 --> 148.48
+called access keys.
+
+31
+148.48 --> 152.56
+Click on create access keys.
+
+32
+152.56 --> 159.20
+And in terms of access keys, just select command line, that is CLI, because we are
+
+33
+159.20 --> 164.60
+not going to do any local code or applications running here, applications running within
+
+34
+164.60 --> 168.46
+the AWS, we just need command line interface.
+
+35
+168.46 --> 176.44
+So you plan to use access keys to enable AWS CLI to your AWS account.
+
+36
+176.44 --> 178.86
+Just select next.
+
+37
+178.86 --> 185.72
+I don't need any description or tag, but if you want, you can just say Terraform.
+
+38
+185.72 --> 189.12
+And let's create the access keys.
+
+39
+189.12 --> 194.08
+Now make sure you store it somewhere because these are highly sensitive.
+
+40
+194.08 --> 200.84
+It will let's say this got leaked or this has become sensitive, then people can actually
+
+41
+200.84 --> 203.76
+access your AWS account.
+
+42
+203.76 --> 208.50
+If you're doing demo, the good practice is after doing this demo, just go back and
+
+43
+208.50 --> 211.52
+delete the access keys.
+
+44
+211.52 --> 220.80
+So for now, I will take this and the next step is to download AWS CLI.
+
+45
+220.80 --> 228.40
+So just say AWS CLI, and you will go to this page, right?
+
+46
+228.40 --> 240.62
+And here you can just say documentation, click on documentation, get started.
+
+47
+240.62 --> 244.48
+So there is a section for install, just click on that.
+
+48
+244.48 --> 249.72
+Depending upon your operating system, choose the selection.
+
+49
+250.60 --> 256.48
+In my case, I'm on Mac OS, so I'll just click on this and I have the steps here.
+
+50
+256.48 --> 258.96
+Do I want to use the GUI?
+
+51
+258.96 --> 264.28
+Do you want to use the command line or do I want to use the command line for current
+
+52
+264.28 --> 265.28
+user?
+
+53
+265.28 --> 271.32
+Okay, so once you run these commands, you will have AWS CLI on your machine.
+
+54
+271.32 --> 274.12
+In my case, I already have it.
+
+55
+274.12 --> 286.36
+If I log out of my EC2 instance, and let me just create a folder called EKS, switch
+
+56
+286.36 --> 294.72
+to EKS, and if I just run AWS hyphen, hyphen version.
+
+57
+294.72 --> 302.16
+So if you get this response, that means your AWS installation is successful, right?
+
+58
+302.20 --> 306.88
+I got this particular response, that means my CLI is installed.
+
+59
+306.88 --> 312.96
+If you don't have it, just go to this page, install and run these commands.
+
+60
+312.96 --> 321.68
+Perfect, now the final step of this lecture is to run AWS Configure.
+
+61
+321.68 --> 329.86
+Okay, I need to provide the access key here as the first step.
+
+62
+329.86 --> 337.06
+So this is my access key, and then I have to provide secret access key, which is this.
+
+63
+337.06 --> 345.20
+I will copy this, but I will pause the video as they are highly, okay.
+
+64
+345.20 --> 348.30
+After that, you will just have to prompt the region.
+
+65
+348.30 --> 354.14
+You can go for US East one, AP South one, whatever is the region.
+
+66
+354.14 --> 356.46
+Once that is done, right?
+
+67
+356.46 --> 363.92
+Once you have AWS CLI configured, then when you run the Terraform, as I have explained
+
+68
+363.92 --> 375.20
+here, once you configure the credentials using AWS CLI, so AWS just creates dot AWS, and
+
+69
+375.20 --> 378.80
+you will find the credentials file.
+
+70
+378.80 --> 384.80
+So this file has the sensitive information that is information related to your access
+
+71
+384.80 --> 386.56
+key and secret access key.
+
+72
+386.56 --> 396.12
+Now, when you run Terraform, apply or Terraform plan, so from this particular location dot
+
+73
+396.12 --> 401.60
+AWS credentials, Terraform will read your sensitive information that is your credentials
+
+74
+401.60 --> 406.16
+and apply the configuration on AWS.
+
+75
+406.16 --> 412.48
+So we are good with this part where we learned how to connect Terraform to AWS.
+

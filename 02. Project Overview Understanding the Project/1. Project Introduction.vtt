@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00.360 --> 00:01.200
+Hello everyone.
+
+00:01.760 --> 00:02.520
+Welcome back.
+
+00:03.440 --> 00:11.080
+In this lecture, we will take a look at overview of the project that we are going to use in this course.
+
+00:12.160 --> 00:19.640
+Typically we will learn practical DevOps implementation on this project.
+
+00:19.800 --> 00:25.960
+Now the big question is Abhishek, how did you end up choosing this project for the course?
+
+00:27.200 --> 00:28.160
+Let me explain.
+
+00:29.200 --> 00:35.320
+So to learn DevOps practically, you need an application.
+
+00:35.320 --> 00:37.240
+And there are two ways.
+
+00:37.720 --> 00:40.840
+One is we develop this application.
+
+00:40.840 --> 00:51.440
+That is we write this application or two, we can look out for open source projects where open source
+
+00:51.440 --> 00:59.840
+projects have demo applications, or even some companies open source their demo applications.
+
+01:01.080 --> 01:08.120
+So the first option is out of scope because as developers or even as DevOps engineers.
+
+01:08.520 --> 01:17.120
+When we try to build demo applications, we think of to do applications or simple 2 or 3 tier architecture
+
+01:17.120 --> 01:21.600
+applications to learn DevOps practically.
+
+01:21.760 --> 01:26.840
+And, you know, we are also planning to showcase this project in the resumes.
+
+01:26.840 --> 01:31.880
+So to do applications or simple web applications are out of scope.
+
+01:33.240 --> 01:40.800
+So we need to go for open source projects or at least companies who open source their demo applications.
+
+01:41.600 --> 01:48.120
+Now again you might ask, but Abhishek, why do companies open source their demo applications?
+
+01:48.480 --> 01:51.200
+Or why do they even prepare demo applications?
+
+01:52.360 --> 01:53.240
+It's very simple.
+
+01:53.560 --> 02:04.920
+If you take companies like AWS, for example, and assume that AWS has launched a new service, maybe
+
+02:04.920 --> 02:14.600
+something like ECS and one of the customers of AWS tells them that, hey, we want to try out this service,
+
+02:14.720 --> 02:21.160
+but can you just give us a demonstration of the service now to demonstrate?
+
+02:21.480 --> 02:23.840
+Even AWS needs a demo application.
+
+02:24.560 --> 02:30.680
+That's why companies like AWS, they also have GitHub organizations.
+
+02:30.680 --> 02:32.720
+For example, AWS has a GitHub.
+
+02:32.760 --> 02:36.000
+Org called AWS samples.
+
+02:37.320 --> 02:40.360
+In AWS samples you can find a bunch of demo applications.
+
+02:40.840 --> 02:44.440
+Similarly, Azure also has demo applications.
+
+02:44.520 --> 02:47.520
+Jenkins also has demo applications.
+
+02:47.560 --> 02:51.200
+Istio has demo application, Argo has demo application.
+
+02:51.200 --> 02:59.840
+So end of the day, whether it's a enterprise application or the service or open source companies,
+
+02:59.840 --> 03:01.760
+they need demo applications.
+
+03:02.880 --> 03:09.400
+So there are bunch of demo applications that we can actually use for learning DevOps practically.
+
+03:10.120 --> 03:17.410
+I also made a video on our YouTube channel where I Explained top ten demo applications that you can
+
+03:17.410 --> 03:20.850
+use out of which like out of.
+
+03:20.890 --> 03:23.210
+Bunch of demo applications that are out there.
+
+03:24.810 --> 03:27.410
+I picked up Opentelemetry.
+
+03:27.450 --> 03:28.530
+Demo application.
+
+03:30.610 --> 03:35.450
+Because, you know, we need to make sure few things are checked.
+
+03:35.890 --> 03:39.570
+Only then we can use that demo application for this course.
+
+03:40.130 --> 03:40.610
+One.
+
+03:41.370 --> 03:46.330
+The demo application has to be in the microservice architecture.
+
+03:47.970 --> 03:48.210
+Two.
+
+03:49.490 --> 03:52.490
+The demo application has to be very comprehensive.
+
+03:52.530 --> 03:54.810
+That is, it should be as.
+
+03:55.170 --> 03:56.890
+Real time as possible.
+
+03:59.050 --> 03:59.370
+Three.
+
+03:59.810 --> 04:06.610
+The demo application has very good documentation, just like the documentation.
+
+04:06.690 --> 04:14.490
+Of applications like Jenkins, which is a real application or documentation that you would work in your
+
+04:14.490 --> 04:17.450
+company of the product that you would work in your company.
+
+04:17.810 --> 04:20.730
+So a very elaborate documentation.
+
+04:21.690 --> 04:31.010
+And finally, the application also has to be very stable, because when you join a company or even during
+
+04:31.010 --> 04:36.370
+your interviews, these are the things that you would mainly focus on, right?
+
+04:36.650 --> 04:42.970
+So if you join a company as DevOps engineer, you would work on a microservice architecture application.
+
+04:43.090 --> 04:46.170
+Most likely you would work on the application.
+
+04:46.250 --> 04:47.930
+That is very real time.
+
+04:48.810 --> 04:55.170
+Your application will have a very good documentation and the applications will be as stable as possible.
+
+04:56.090 --> 05:04.730
+So all of these flags are checked by the Opentelemetry demo application, which is what we see here.
+
+05:06.250 --> 05:09.450
+In the next lecture I will talk more about the project workflow.
+
+05:09.610 --> 05:16.090
+That is how exactly this application is developed, what are the different components of this application.
+
+05:16.810 --> 05:22.170
+And then we will also cover the documentation part and useful links.
+
+05:22.890 --> 05:24.130
+See you all in the next lecture.

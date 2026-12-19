@@ -1,0 +1,1330 @@
+WEBVTT
+
+00:00.440 --> 00:08.600
+So now that we understand the structure of GitHub workflows, let's go ahead and write the GitHub workflow
+
+00:08.880 --> 00:11.840
+for our products catalog microservice.
+
+00:13.240 --> 00:19.240
+You can either go to your GitHub repository and click on dot.
+
+00:19.280 --> 00:24.360
+GitHub will provide you an integrated Visual Studio environment.
+
+00:24.840 --> 00:30.360
+You can also get this by just changing the github.com in your URL to github.dev.
+
+00:31.000 --> 00:40.360
+But what I would personally recommend is using Visual Studio code on your machine so that you can have
+
+00:40.360 --> 00:42.480
+the cool extensions.
+
+00:42.480 --> 00:49.160
+And of course you can install the extensions on integrated environment as well, but this feels more
+
+00:49.160 --> 00:50.840
+comfortable there.
+
+00:52.280 --> 00:54.160
+I would recommend some plugins.
+
+00:54.600 --> 01:02.740
+The first one is to have the YAML plugin or the extension provided by Red hat, because GitHub actions
+
+01:03.300 --> 01:04.540
+is written in YAML.
+
+01:05.460 --> 01:15.220
+And then I would recommend to have GitHub Copilot, which can increase the pace or your learning experience
+
+01:15.300 --> 01:16.620
+two times three times.
+
+01:17.420 --> 01:22.140
+Personally, if you are learning alone, I would definitely recommend this plugin.
+
+01:22.780 --> 01:28.660
+And finally, to have the plugin provided by GitHub actions itself.
+
+01:29.980 --> 01:31.140
+This is very powerful.
+
+01:31.340 --> 01:38.380
+If you are learning GitHub actions because it comes with auto suggestion, recommendation and auto correction
+
+01:38.380 --> 01:38.940
+as well.
+
+01:39.420 --> 01:42.060
+So these are the three plugins that you should have.
+
+01:42.700 --> 01:49.580
+Now that you have it, just clone the repository to your local machine to your laptop and open that
+
+01:49.580 --> 01:52.340
+in your VS code, which I did.
+
+01:53.540 --> 02:00.020
+And first thing that you do, as per what we learned in theory, create a GitHub folder.
+
+02:01.930 --> 02:03.530
+within that GitHub.
+
+02:03.690 --> 02:07.330
+Create a folder called workflows.
+
+02:09.050 --> 02:13.330
+And once you create this folder, just place a YAML file in it.
+
+02:13.930 --> 02:15.050
+You can call it anything.
+
+02:15.130 --> 02:19.010
+I will call it as ci dot YAML.
+
+02:20.250 --> 02:22.970
+But there are so many microservices.
+
+02:22.970 --> 02:24.610
+Which CI does it refer to?
+
+02:25.210 --> 02:30.610
+If you have that thing like you can also call it as products catalog ci dot YAML.
+
+02:30.650 --> 02:37.530
+But as I mentioned multiple times in your real time, you might not have all of these microservices
+
+02:37.530 --> 02:39.410
+within the same repository.
+
+02:39.690 --> 02:41.570
+So that's why it will be less confusing.
+
+02:42.890 --> 02:43.250
+Okay.
+
+02:43.770 --> 02:48.570
+We will start with adding a comment that CI file.
+
+02:49.290 --> 02:53.650
+CI for product catalog service.
+
+02:54.370 --> 02:55.970
+This is just a comment.
+
+02:55.970 --> 02:59.290
+But the first thing that you provide is the name.
+
+03:01.030 --> 03:03.150
+Let's call it as product catalog.
+
+03:03.430 --> 03:03.950
+Sigh.
+
+03:05.470 --> 03:07.310
+And what is the build trigger?
+
+03:08.350 --> 03:16.430
+So I want this project to run on pull request specially so that I can show you how the checks are.
+
+03:16.430 --> 03:17.710
+The checks working fine?
+
+03:17.710 --> 03:19.710
+Are they failing all that thing?
+
+03:20.710 --> 03:21.070
+Right.
+
+03:21.110 --> 03:26.030
+So pull request and on the main branch obviously.
+
+03:26.030 --> 03:29.190
+But if you want more branches, you can also select that.
+
+03:30.110 --> 03:31.270
+Then comes the jobs.
+
+03:33.030 --> 03:33.430
+Okay.
+
+03:33.750 --> 03:35.670
+So what are the jobs?
+
+03:36.550 --> 03:41.910
+Just to segregate the steps we will create simple jobs and place steps in it.
+
+03:42.310 --> 03:47.510
+The first job as what we learned in theory this is totally your choice.
+
+03:47.750 --> 03:55.190
+You can just say within the jobs you can just say build and you can run all of the steps in one job
+
+03:55.190 --> 03:56.750
+also, right?
+
+03:56.790 --> 04:02.700
+Whatever we see here, everything can be Can be placed into one single job as well.
+
+04:04.060 --> 04:11.460
+So I'll create a build job and I will first say which runner it has to run on.
+
+04:13.100 --> 04:14.740
+I will choose ubuntu.
+
+04:14.780 --> 04:23.460
+That is, I am requesting GitHub actions to provide a ubuntu runner so that all the steps can be executed.
+
+04:24.220 --> 04:29.780
+If you have your own runner which is called self-hosted runner, you can also configure it.
+
+04:29.900 --> 04:36.980
+But for public open source projects, the GitHub provider runner is free, so we will use it.
+
+04:38.500 --> 04:38.940
+Okay.
+
+04:39.700 --> 04:41.220
+And coming to the steps.
+
+04:43.340 --> 04:44.260
+What are the steps?
+
+04:45.780 --> 04:48.900
+First step that we will have is to check out the code.
+
+04:49.740 --> 04:52.220
+So to check out code will we write the code.
+
+04:52.260 --> 04:52.580
+No.
+
+04:52.780 --> 04:58.260
+We will use the GitHub actions and the name for it.
+
+04:58.300 --> 05:01.960
+Let me provide name for the step called checkout code.
+
+05:02.440 --> 05:05.440
+And let me use the action.
+
+05:06.320 --> 05:14.360
+So to refer any action, you will provide the field or the key name as uses and the value as actions
+
+05:14.840 --> 05:17.880
+followed by whatever action you want to select.
+
+05:18.760 --> 05:25.240
+So we will select the action provided by GitHub that is checkout and the version of checkout action
+
+05:25.240 --> 05:26.320
+is v4.
+
+05:28.000 --> 05:32.560
+Now Abhishek, how will I know what is the action for checking out code?
+
+05:32.560 --> 05:34.480
+What is the action for Docker?
+
+05:34.920 --> 05:35.880
+It's very simple.
+
+05:35.880 --> 05:43.280
+If you go to GitHub actions documentation, you will find all the actions they support, just like Terraform.
+
+05:43.320 --> 05:47.920
+How in Terraform you will find resource block for every resource they support.
+
+05:48.080 --> 05:49.640
+Similarly the same thing.
+
+05:50.160 --> 05:52.960
+But personally I'll tell you this comes with experience.
+
+05:53.040 --> 05:58.280
+As you keep writing more CI files, you will already know what actions you want to use.
+
+05:59.950 --> 06:01.790
+Okay, now the checkout is done.
+
+06:02.190 --> 06:03.150
+What is the next step?
+
+06:04.790 --> 06:07.110
+So GitHub Copilot is asking should I set up Java?
+
+06:07.150 --> 06:12.550
+No I want you to set up go.
+
+06:12.990 --> 06:15.750
+And with a specific version that is 1.22.
+
+06:16.390 --> 06:24.190
+So it already told that okay then this is the code and we want to use the action setup go itself.
+
+06:24.390 --> 06:26.430
+So I'm fine with this particular block.
+
+06:28.510 --> 06:30.350
+So this is how you use GitHub Copilot.
+
+06:30.550 --> 06:36.710
+It will suggest you some code if you like it keep it or if you need suggestion from it, take it or
+
+06:36.910 --> 06:37.830
+update the code.
+
+06:38.270 --> 06:40.750
+So this is called AI pair programming.
+
+06:41.150 --> 06:44.310
+You are actually working with AI as your peer.
+
+06:46.710 --> 06:55.110
+Then I want you to build the project so I will not use the command.
+
+06:55.230 --> 06:59.270
+So GitHub is asking like you want this command.
+
+06:59.270 --> 07:09.050
+comment, yes, but slightly different because my particular source code go build hyphen o.
+
+07:09.090 --> 07:11.490
+I will provide the name as product catalog service.
+
+07:11.490 --> 07:19.810
+Yes, but in my case the source code is in src product catalog folder.
+
+07:20.130 --> 07:20.570
+Right?
+
+07:21.970 --> 07:22.610
+Where is it?
+
+07:22.650 --> 07:27.610
+If you go to src within src, it is in product hyphen catalog.
+
+07:27.730 --> 07:30.210
+And there we have the main dot go file.
+
+07:30.530 --> 07:36.130
+So that's why I'll say src product hyphen catalog slash main dot go.
+
+07:39.610 --> 07:44.050
+And then run some unit test.
+
+07:47.050 --> 07:49.330
+Unit test.
+
+07:52.970 --> 07:55.650
+And where do we run the unit test.
+
+07:55.650 --> 07:57.410
+Just say run.
+
+07:58.130 --> 07:59.870
+Go test again.
+
+08:00.070 --> 08:02.230
+SK product catalog.
+
+08:02.390 --> 08:04.150
+And this is the location.
+
+08:04.950 --> 08:09.870
+So these are the different steps that I wanted to have in the build job.
+
+08:10.470 --> 08:12.110
+Now let's go for the other job.
+
+08:13.710 --> 08:14.110
+Okay.
+
+08:15.270 --> 08:20.230
+So I will call the name of this job as code quality for example.
+
+08:23.270 --> 08:25.590
+Where again we will use the runner.
+
+08:25.750 --> 08:26.550
+Without runner.
+
+08:26.630 --> 08:27.870
+You cannot run the jobs.
+
+08:28.070 --> 08:33.710
+So you always need a virtual machine that is provided by GitHub.
+
+08:33.750 --> 08:36.230
+Let's use ubuntu latest itself.
+
+08:39.110 --> 08:40.390
+And let's provide the steps.
+
+08:42.430 --> 08:43.550
+What do we need first?
+
+08:43.750 --> 08:45.790
+First we need to check out the code.
+
+08:45.950 --> 08:46.350
+Right.
+
+08:46.390 --> 08:47.790
+Obviously right.
+
+08:48.070 --> 08:54.350
+So to check out the code I will say name the same action which we used before.
+
+08:55.030 --> 08:56.830
+Abhishek why are we checking out code again?
+
+08:57.030 --> 09:02.100
+Because this block is running on a different virtual machine, and this block is running on a different
+
+09:02.100 --> 09:02.940
+virtual machine.
+
+09:04.780 --> 09:06.580
+Do we need Golang to be set up?
+
+09:06.820 --> 09:08.980
+No, I don't need it.
+
+09:08.980 --> 09:12.580
+But what I need is you to run.
+
+09:15.180 --> 09:16.860
+Golang CI lint.
+
+09:17.700 --> 09:18.580
+So Golang.
+
+09:18.620 --> 09:25.420
+Clint is a tool in go to run the linting in go.
+
+09:25.460 --> 09:25.900
+Right.
+
+09:26.100 --> 09:27.540
+So that's why it is asking.
+
+09:27.700 --> 09:28.060
+Okay.
+
+09:28.780 --> 09:29.700
+Uh, I can do that.
+
+09:29.900 --> 09:32.340
+So for that, you need to run these steps.
+
+09:34.460 --> 09:35.580
+Which is totally fine.
+
+09:35.820 --> 09:39.740
+So what I'm doing is.
+
+09:42.700 --> 09:45.660
+So we will use this run command and.
+
+09:48.300 --> 09:51.340
+Just let me fix the indentation here.
+
+09:51.900 --> 09:53.540
+Right now this looks good.
+
+09:53.900 --> 10:03.000
+So we will use the run command to install The version of goal in CI and run this command so that it
+
+10:03.000 --> 10:05.000
+will execute the static code.
+
+10:05.480 --> 10:10.600
+Basically, it will check if there are any unused variables or if there is any outdated packages.
+
+10:10.600 --> 10:11.440
+All that things.
+
+10:13.040 --> 10:16.600
+And let's not use a very old version of it.
+
+10:16.640 --> 10:22.640
+Uh, 56.2 is the latest version or the most used version.
+
+10:23.000 --> 10:23.640
+How do I know?
+
+10:23.640 --> 10:29.520
+Because I have containerized and executed ci CD on multiple Golang applications.
+
+10:29.720 --> 10:33.960
+Otherwise I will just go to internet and check for the latest version of it.
+
+10:33.960 --> 10:34.440
+That's it.
+
+10:34.440 --> 10:37.440
+There is no rocket science in it.
+
+10:37.440 --> 10:38.720
+Okay, this is good.
+
+10:40.680 --> 10:43.040
+Then we'll go with the next job.
+
+10:43.560 --> 10:46.760
+Okay, so the next job in my case is the docker job.
+
+10:47.520 --> 10:50.680
+Where in the docker job again you need a runner.
+
+10:51.240 --> 10:53.560
+Every time you create a job you need a runner.
+
+10:53.960 --> 10:56.920
+Without that, GitHub cannot execute the steps.
+
+10:58.830 --> 11:02.910
+And this Docker job has a dependency, right?
+
+11:02.950 --> 11:06.270
+It depends on the build process or the code quality process.
+
+11:06.350 --> 11:08.150
+Only then you should proceed with that step.
+
+11:08.630 --> 11:12.070
+So you can say needs build.
+
+11:12.870 --> 11:20.710
+This is exactly like depends on block in Docker compose or in Terraform where you can define the dependencies.
+
+11:22.830 --> 11:26.670
+Okay, then let's start with the steps as usual.
+
+11:27.510 --> 11:28.270
+The first step.
+
+11:29.510 --> 11:34.670
+By now you know what is the first step to check out the code without checking out the code, you cannot
+
+11:34.670 --> 11:35.790
+create the Docker image.
+
+11:35.990 --> 11:39.390
+You cannot run static code analysis, or you cannot run the build process.
+
+11:39.510 --> 11:42.070
+That's why the checkout stage is common.
+
+11:42.670 --> 11:46.550
+That step is common across all the jobs of your workflow.
+
+11:48.110 --> 11:54.310
+Now this virtual machine provided by GitHub or the runner provided by GitHub.
+
+11:54.710 --> 11:57.670
+Quite obviously it will not have Docker installed.
+
+11:58.210 --> 11:58.490
+So.
+
+12:02.090 --> 12:02.650
+Hyphen.
+
+12:02.650 --> 12:03.050
+Name.
+
+12:05.850 --> 12:07.250
+Install docker.
+
+12:08.530 --> 12:08.930
+Okay.
+
+12:09.090 --> 12:10.170
+For installing Docker.
+
+12:10.570 --> 12:14.050
+What we will do is we will use a native action.
+
+12:14.370 --> 12:24.450
+That is a action that is already provided by Docker Docker slash build x action v1.
+
+12:25.250 --> 12:31.490
+So this action will install Docker for you anytime everywhere you want to install you can just use this
+
+12:31.530 --> 12:32.090
+action.
+
+12:33.770 --> 12:36.450
+Then we need to login to Docker.
+
+12:37.210 --> 12:38.770
+So you just need to know the steps.
+
+12:39.010 --> 12:39.570
+Rest.
+
+12:39.570 --> 12:41.730
+You can simply write the workflows.
+
+12:41.730 --> 12:48.090
+And if you write these workflows for 2 to 3 times you know from next time what exactly to have in the
+
+12:48.130 --> 12:49.130
+CI file.
+
+12:49.130 --> 12:52.770
+And with some documentation help you can write the workflow.
+
+12:53.490 --> 13:00.720
+Nobody in interview will worry if there is any syntax issue here, or they will not worry if there is
+
+13:00.720 --> 13:04.480
+any typo in the action or if you don't remember the action name.
+
+13:04.840 --> 13:08.120
+What they want to understand is do you note the structure or not?
+
+13:09.680 --> 13:16.760
+So for docker login we will use a login action that is provided by Docker.
+
+13:17.960 --> 13:27.920
+So GitHub actions has this mechanism where let's say you don't I mean GitHub does not provide the action.
+
+13:28.040 --> 13:32.720
+Then it will also allow the companies to develop their own custom action.
+
+13:32.720 --> 13:36.760
+As an open source developer, you can also develop some GitHub action and contribute back.
+
+13:38.800 --> 13:40.680
+So what do we need for Docker login?
+
+13:40.760 --> 13:46.040
+You all know we need docker username and not password actually.
+
+13:46.040 --> 13:48.360
+But you need docker token.
+
+13:50.640 --> 13:51.840
+I can place them here.
+
+13:52.040 --> 13:54.000
+But the problem is that you all can see it.
+
+13:54.200 --> 13:58.180
+And the other problem is that anybody who reads this YAML file.
+
+13:58.220 --> 14:02.020
+They will know my Docker credentials, which is a big red flag.
+
+14:02.260 --> 14:07.740
+And this is called DevSecOps, right where you are securing your credentials.
+
+14:08.180 --> 14:13.460
+For that what you will use is the secrets in GitHub.
+
+14:14.500 --> 14:15.220
+Very simple.
+
+14:15.380 --> 14:18.580
+You just need to go to your GitHub repo, right?
+
+14:18.620 --> 14:19.820
+Just go to this repo.
+
+14:20.340 --> 14:22.460
+In your case your repo.
+
+14:22.460 --> 14:24.700
+Probably you might have forked it or anything.
+
+14:26.500 --> 14:29.380
+Go to the settings of it.
+
+14:29.380 --> 14:33.140
+And if you scroll down you will find secrets and variables.
+
+14:33.900 --> 14:41.260
+Click on actions and here you can create the repository secrets.
+
+14:41.300 --> 14:45.660
+Abhishek, how will I get my I know my Docker username right?
+
+14:45.660 --> 14:49.900
+So I can just place my docker username in my.
+
+14:49.940 --> 14:51.700
+In my case it's Abhishek f5.
+
+14:51.740 --> 15:00.240
+Abhishek I know this, but how do I actually put my another secret, which is Docker token.
+
+15:02.000 --> 15:05.400
+Because Abhishek, I don't know what is the Docker token.
+
+15:06.280 --> 15:07.280
+It's very simple.
+
+15:07.440 --> 15:08.560
+Just go to Docker Hub.
+
+15:10.720 --> 15:15.200
+Sign in to Docker Hub with your user and click on this.
+
+15:16.040 --> 15:23.320
+Click on the account settings and within your account settings, you need to go for Personal Access
+
+15:23.480 --> 15:24.080
+tokens.
+
+15:24.720 --> 15:32.200
+And from here you will generate the Personal Access Token and place that Personal Access token within
+
+15:32.200 --> 15:34.440
+the secrets value.
+
+15:34.480 --> 15:37.240
+It will be something like this which you will place it here.
+
+15:38.320 --> 15:44.400
+Right now I put some random value, but I am going to update it when I run the workflow by pausing the
+
+15:44.400 --> 15:44.920
+video.
+
+15:46.880 --> 15:53.680
+Okay, so you have the docker username and docker token passed using the GitHub secrets, which is a
+
+15:53.720 --> 15:54.760
+DevSecOps approach.
+
+15:56.000 --> 16:01.030
+Finally, we will push this Docker image again for that.
+
+16:01.430 --> 16:04.750
+By now you might have understood just like other things.
+
+16:06.790 --> 16:08.750
+Even for Docker push.
+
+16:11.230 --> 16:14.950
+There will be a actions that is provided by Docker.
+
+16:15.870 --> 16:20.830
+So push action and the latest version is version six.
+
+16:21.910 --> 16:26.310
+If you just search for this on the internet also you will find the latest version of it.
+
+16:29.030 --> 16:32.230
+Now the big thing is for it to push okay.
+
+16:32.350 --> 16:36.310
+So you said docker login and now you are asking to docker push.
+
+16:36.550 --> 16:39.630
+But to push first it needs to build.
+
+16:40.070 --> 16:44.550
+So it can perform build and push within the same action.
+
+16:44.670 --> 16:50.910
+All that you need to do is first you should provide the context, right?
+
+16:50.950 --> 16:53.190
+Context is nothing but the folder.
+
+16:53.630 --> 16:58.810
+So in my case the folder is src See slash product catalog.
+
+16:59.570 --> 17:02.330
+Then what is the name of the file?
+
+17:03.450 --> 17:05.930
+In my case, the name of the file is Docker file.
+
+17:06.330 --> 17:10.090
+So within product catalog we have this file called Docker file.
+
+17:10.570 --> 17:11.170
+Perfect.
+
+17:11.930 --> 17:20.570
+And push is true where you are saying once the image is built just push that to the Docker Hub.
+
+17:21.650 --> 17:22.690
+What should be the tag?
+
+17:23.170 --> 17:23.690
+Abhishek.
+
+17:24.170 --> 17:28.970
+If I remember or if we remember from previous lectures, we already have it.
+
+17:29.010 --> 17:29.410
+Abhishek.
+
+17:29.410 --> 17:30.530
+If I product catalog.
+
+17:30.890 --> 17:33.170
+So now how can we push with a different tag?
+
+17:34.090 --> 17:42.850
+Very simple and very common approach is that what you will do is you will create a tag with your Docker
+
+17:42.850 --> 17:46.570
+username that is Abhishek F5 slash.
+
+17:49.730 --> 17:51.170
+Product catalog service.
+
+17:51.330 --> 17:57.440
+And instead of latest, let's just use the build number or the GitHub run ID.
+
+17:59.680 --> 18:06.640
+So basically I'm creating a tag with Abhishek FFI product catalog service and my GitHub run ID and that
+
+18:06.640 --> 18:08.880
+will be pushed to this Docker Hub.
+
+18:10.360 --> 18:10.880
+Cool.
+
+18:10.880 --> 18:13.640
+So we are only left with one final stage.
+
+18:13.800 --> 18:21.760
+That is, if all of the above stages are successful then name update.
+
+18:25.200 --> 18:26.080
+K8's.
+
+18:28.440 --> 18:35.360
+Deployment manifest which is in the Kubernetes folder.
+
+18:35.800 --> 18:37.760
+So here I have the Kubernetes folder.
+
+18:38.120 --> 18:40.560
+Within this I have products catalog.
+
+18:40.800 --> 18:43.840
+So I'm just asking to update it.
+
+18:43.880 --> 18:47.760
+How can the GitHub actions do it first?
+
+18:48.600 --> 18:55.520
+Anytime you do anything first always start with runs because even this thing has to run on a GitHub
+
+18:55.520 --> 18:55.960
+runner.
+
+18:58.260 --> 18:59.660
+And then.
+
+19:00.460 --> 19:00.580
+Oh.
+
+19:00.620 --> 19:01.140
+My bad.
+
+19:01.500 --> 19:03.380
+Uh, here.
+
+19:04.900 --> 19:09.860
+I did not first select a job.
+
+19:10.140 --> 19:10.620
+Right.
+
+19:10.980 --> 19:20.980
+I should actually start with a job where I can say, update kids, this is the job name.
+
+19:20.980 --> 19:24.940
+And within that, I have to define the runs on.
+
+19:29.060 --> 19:29.620
+Ubuntu.
+
+19:32.900 --> 19:33.340
+Hyphen.
+
+19:33.340 --> 19:34.020
+Latest.
+
+19:34.220 --> 19:38.300
+Okay, so within this I will say if there is any dependencies.
+
+19:38.300 --> 19:38.740
+Yes.
+
+19:39.460 --> 19:41.420
+First the image has to be pushed.
+
+19:41.540 --> 19:44.380
+So this job is dependent on this job.
+
+19:48.460 --> 19:52.340
+Context access might be invalid Docker username.
+
+19:52.340 --> 19:58.450
+So because it does not know uh which uh usernames that I have which variables that I have and all.
+
+19:58.610 --> 20:01.970
+So that's why it is just throwing a warning, which is totally fine.
+
+20:03.330 --> 20:06.530
+Okay, so needs is good.
+
+20:06.930 --> 20:13.530
+Then we will start writing the steps where in the step you already know what is the first step right?
+
+20:13.570 --> 20:18.730
+Always check out the code and this time we will check out the code.
+
+20:18.890 --> 20:21.970
+But to update the manifest.
+
+20:22.010 --> 20:24.530
+Till now we were only pulling the code, right?
+
+20:24.570 --> 20:27.930
+We were only checking out the code, which is totally fine.
+
+20:28.250 --> 20:31.530
+You don't need access to the repo to check out the code.
+
+20:31.650 --> 20:36.610
+For example, you can go to Kubernetes repo and you can clone the Kubernetes code.
+
+20:36.610 --> 20:42.250
+But if you want to push the code, you need access to that repo, right?
+
+20:42.530 --> 20:50.730
+That's why what we will do is this time when we check out the code, we will also grant the permissions
+
+20:50.730 --> 20:51.250
+to it.
+
+20:52.250 --> 20:57.350
+Token secret dot secrets dot GitHub.
+
+20:57.390 --> 20:57.950
+Underscore.
+
+20:58.270 --> 20:58.790
+Token.
+
+20:59.430 --> 21:00.030
+Abhishek.
+
+21:00.070 --> 21:01.350
+What exactly is this?
+
+21:01.990 --> 21:02.910
+It's very simple.
+
+21:03.110 --> 21:05.910
+It's basically your personal access token.
+
+21:07.110 --> 21:07.950
+Go to the GitHub.
+
+21:10.150 --> 21:11.870
+Right click on your user.
+
+21:13.670 --> 21:15.030
+Click on settings.
+
+21:16.750 --> 21:26.630
+Click on Developer settings, personal access token tokens classic and just create a new token.
+
+21:27.430 --> 21:30.350
+Generate new token classic okay.
+
+21:30.390 --> 21:35.030
+If you have two factor authentication you also need to provide that.
+
+21:45.910 --> 21:47.190
+Just provide a name.
+
+21:47.230 --> 21:53.310
+Uh, in this case we will just call it as what was the name that we put?
+
+21:53.310 --> 21:56.110
+We put the name as token.
+
+21:56.940 --> 22:00.420
+So the name was just token, so I'll keep it the same way.
+
+22:01.540 --> 22:06.740
+We will create the secret access token and we will actually put this in the secrets.
+
+22:06.900 --> 22:14.420
+So let me call this as token expiry as per the time you want and grant permissions to the repo, which
+
+22:14.420 --> 22:15.260
+should be good enough.
+
+22:15.540 --> 22:21.220
+But you can also grant all permissions and delete that token as soon as you are done with the project.
+
+22:21.660 --> 22:30.540
+Okay, once you grant all permissions, create on click on Generate token, copy the token and go back
+
+22:30.540 --> 22:33.060
+to the repo which you are working on.
+
+22:35.620 --> 22:36.060
+Right.
+
+22:36.220 --> 22:37.900
+So this is the repository.
+
+22:38.420 --> 22:43.860
+And in this repository again go to the settings right.
+
+22:44.100 --> 22:52.580
+Just go to Secrets and Variables Actions Repository secrets and create a new secret this time.
+
+22:52.980 --> 23:00.360
+And this is with the name token Write and copy the GitHub token that you have created.
+
+23:00.800 --> 23:02.480
+I will update this later.
+
+23:03.920 --> 23:07.280
+So overall we have three tokens or three secrets.
+
+23:07.280 --> 23:16.240
+One is the Docker username, one is the docker password, and other is basically the token which is
+
+23:16.240 --> 23:20.840
+your GitHub credentials or your git credentials.
+
+23:22.040 --> 23:22.440
+Cool.
+
+23:22.960 --> 23:23.760
+Let's go back.
+
+23:24.480 --> 23:30.760
+We have checked out only reason why we are using the GitHub token this time.
+
+23:30.760 --> 23:33.880
+Unlike the previous stages where we were only pulling the code.
+
+23:34.320 --> 23:43.320
+Here in this job, we will also push the changes to update the Kubernetes manifest for product catalog.
+
+23:45.480 --> 23:46.120
+Showcase.
+
+23:46.800 --> 23:47.960
+Checkout is done.
+
+23:48.520 --> 24:00.420
+Then simply update tag in Kubernetes deployment manifest there.
+
+24:00.860 --> 24:04.700
+To do this we will run a SCD command.
+
+24:05.620 --> 24:09.820
+Abhishek, where can I get this command if I want to do this by myself?
+
+24:10.140 --> 24:17.300
+Don't worry, by the time the video is uploaded you will also see this in this GitHub repository.
+
+24:19.940 --> 24:20.500
+Right.
+
+24:20.540 --> 24:22.180
+Ultimate DevOps project demo.
+
+24:22.900 --> 24:24.700
+This is where we have the source code.
+
+24:24.820 --> 24:32.900
+And once this passes I will also push this GitHub uh ci GitHub actions ci the dot GitHub folder completely
+
+24:33.460 --> 24:34.940
+to this repository.
+
+24:35.260 --> 24:38.260
+So when you see this repository you will find GitHub folder.
+
+24:38.420 --> 24:40.260
+And you will find the complete code here.
+
+24:41.740 --> 24:46.020
+Okay so what we need to update we will update the run ID.
+
+24:48.060 --> 24:48.500
+Okay.
+
+24:48.860 --> 24:55.020
+So this is the SCD command where I am saying replace the tag okay.
+
+24:55.060 --> 24:58.050
+With the run ID and in which file.
+
+24:58.370 --> 25:01.610
+So that is basically in the file k8's.
+
+25:01.650 --> 25:02.050
+Sorry.
+
+25:02.090 --> 25:05.010
+Kubernetes slash.
+
+25:07.130 --> 25:08.410
+Product hyphen.
+
+25:09.530 --> 25:11.250
+Catalog slash.
+
+25:12.090 --> 25:13.450
+So there is no slash.
+
+25:13.490 --> 25:14.970
+My product catalog.
+
+25:17.810 --> 25:19.250
+Slash deploy.
+
+25:20.370 --> 25:20.850
+Dot.
+
+25:23.450 --> 25:24.010
+YAML.
+
+25:24.410 --> 25:28.610
+So using SCD we are basically updating product catalog.
+
+25:28.730 --> 25:30.290
+Slash deploy YAML.
+
+25:30.570 --> 25:33.770
+And what we are updating in it.
+
+25:33.770 --> 25:36.090
+If you open the deploy file we should be.
+
+25:36.210 --> 25:38.090
+Updating this particular tag.
+
+25:38.530 --> 25:41.370
+Or we can update the complete image itself.
+
+25:41.530 --> 25:43.330
+For that I'll just say.
+
+25:49.090 --> 25:51.170
+Write image colon slash dot star.
+
+25:51.410 --> 25:53.970
+So it will just search for image line.
+
+25:54.850 --> 25:57.590
+In this entire file, there will be only one image line.
+
+25:57.990 --> 25:58.430
+Right.
+
+25:59.350 --> 26:01.150
+So image colon dot slash.
+
+26:01.270 --> 26:02.230
+That's what I mentioned.
+
+26:02.350 --> 26:04.270
+So it will only find this one line.
+
+26:04.430 --> 26:08.750
+If you search for image colon there is only one line.
+
+26:08.870 --> 26:14.470
+So SD will replace this entire line because I provided dot star.
+
+26:14.510 --> 26:22.470
+So replace this entire line with image colon right.
+
+26:22.510 --> 26:25.270
+Whatever the tag that we are going to create.
+
+26:25.830 --> 26:28.590
+So for that I need to mention right.
+
+26:28.590 --> 26:32.390
+I just need to modify this accordingly where I will say.
+
+26:39.350 --> 26:39.750
+Right.
+
+26:39.750 --> 26:48.590
+I think this should be good because in the GitHub run ID we have oh my bad, it should be Abhishek F5
+
+26:49.190 --> 26:49.790
+slash.
+
+26:50.430 --> 26:51.270
+What is it here?
+
+26:53.950 --> 26:54.990
+Product catalog.
+
+26:57.740 --> 26:58.460
+in your case.
+
+26:58.540 --> 27:00.260
+Make sure you are providing the right one.
+
+27:00.540 --> 27:01.140
+Product.
+
+27:01.180 --> 27:01.860
+Hyphen.
+
+27:02.100 --> 27:02.740
+Catalog.
+
+27:03.340 --> 27:03.940
+Colon.
+
+27:04.220 --> 27:08.220
+This I think you can get this information from the push as well.
+
+27:08.540 --> 27:10.500
+See this is Abhishek F5.
+
+27:10.900 --> 27:13.140
+This is product catalog service.
+
+27:14.140 --> 27:18.300
+It's actually pushed this to product catalog itself, right?
+
+27:18.340 --> 27:25.340
+Abhishek F5 product catalog colon GitHub dollar run ID exactly the same.
+
+27:25.500 --> 27:32.700
+So whatever the tag that we created, we pushed that and same tag I am updating here also.
+
+27:32.740 --> 27:34.900
+Abhishek F5 product hyphen catalog.
+
+27:35.460 --> 27:37.660
+Just double check right?
+
+27:38.500 --> 27:38.860
+Dollar.
+
+27:38.900 --> 27:41.700
+This I don't need double quote as well I guess.
+
+27:42.460 --> 27:46.980
+So just dollar GitHub run underscore id.
+
+27:47.020 --> 27:52.860
+If you don't want to hardcode Abhishek, you can just copy this one from here and place it here.
+
+27:54.300 --> 28:02.280
+Okay so now we are perfectly good and this should actually update once it is updated.
+
+28:02.400 --> 28:04.720
+What we need to do right.
+
+28:04.760 --> 28:06.440
+We should also push those changes right.
+
+28:06.480 --> 28:09.800
+We need to run git push for that.
+
+28:12.920 --> 28:15.600
+Commit and push changes.
+
+28:17.320 --> 28:17.720
+Okay.
+
+28:18.160 --> 28:19.840
+How do we commit and push changes.
+
+28:20.200 --> 28:20.760
+Run.
+
+28:21.920 --> 28:22.160
+Okay.
+
+28:22.160 --> 28:28.720
+There are sequence of steps that we need to do that is first run the git config.
+
+28:28.840 --> 28:30.880
+Just update it okay.
+
+28:30.920 --> 28:33.560
+Your username and the email address.
+
+28:35.040 --> 28:36.880
+I updated the email address.
+
+28:37.040 --> 28:42.040
+Now the user ID same things which you have to do when you actually run this thing locally.
+
+28:42.880 --> 28:48.360
+So I'm saying git add kubernetes slash product catalog slash deploy dot YAML.
+
+28:49.320 --> 28:50.360
+I hope it's right.
+
+28:50.840 --> 28:51.600
+Kubernetes.
+
+28:52.080 --> 28:52.480
+Yeah.
+
+28:52.520 --> 28:54.990
+Product catalog deploy dot YAML.
+
+28:54.990 --> 28:55.390
+Yep.
+
+28:56.190 --> 29:01.470
+And we can just provide a comment update product catalog image tag.
+
+29:01.630 --> 29:09.110
+And you can also just say no just to make sure people understand this is done automatically.
+
+29:09.350 --> 29:13.350
+So you can say CI okay CI is doing it.
+
+29:15.470 --> 29:17.150
+And then finally git push.
+
+29:18.310 --> 29:19.030
+That's it.
+
+29:19.150 --> 29:28.510
+So this is our GitHub actions workflow that we have written to accomplish all the stages that we discussed
+
+29:28.510 --> 29:30.790
+in the theory part.
+
+29:30.830 --> 29:38.670
+First time you might have felt overwhelming if you watched my previous videos on the YouTube channel.
+
+29:38.670 --> 29:41.110
+You might have found it very easy overall.
+
+29:41.110 --> 29:47.070
+The only difference is that as you keep practicing this, make sure you use GitHub Copilot.
+
+29:47.430 --> 29:49.350
+You will find things much simpler.
+
+29:50.230 --> 29:55.070
+In the next lecture we will run this and see if it actually works.

@@ -1,0 +1,196 @@
+1
+0.00 --> 6.72
+Hello everyone, welcome back. In the previous lectures, we learned how to explain the project.
+
+2
+7.36 --> 14.48
+We learned how to explain day-to-day activities. In this lecture, let's learn about one more
+
+3
+14.48 --> 22.64
+important question that is how to explain the challenges. Again, this is a favorite question of
+
+4
+22.64 --> 31.28
+interviewers. So in this lecture, let's learn how to answer that. My explanation will be based on
+
+5
+31.28 --> 37.76
+the real-time project that we have implemented in this Udemy course so that you can relate more.
+
+6
+38.88 --> 46.08
+Let's get started. Assuming I am in that situation, this is how I would answer. So I
+
+7
+46.08 --> 53.36
+would say, as I explained you before, I work for multiple development teams and one of the
+
+8
+53.36 --> 60.00
+issues that was open there, different microservices had different CICD practices.
+
+9
+60.80 --> 67.44
+This was because there was no DevOps engineer before I joined and developers were basically
+
+10
+67.44 --> 75.12
+writing CICD to the best of their knowledge and that created a lot of gap. Some of the CICD
+
+11
+75.12 --> 82.48
+was incomplete, some of the services lacked a proper CI, some of the services were not being
+
+12
+82.48 --> 92.08
+deployed onto the K8 clusters. So once I joined, I learned about all the microservices, how they
+
+13
+92.08 --> 98.32
+are deployed currently, how CI is implemented currently and I have taken the initiative to
+
+14
+99.12 --> 108.40
+implement a robust CICD process where I have used GitHub actions for CI and I have used Argo
+
+15
+108.40 --> 114.80
+CD for CD. To convince the management and to convince the development team, I have taken two
+
+16
+114.80 --> 120.48
+weeks of time to go through a microservice which was a very critical microservice and
+
+17
+121.04 --> 129.20
+I implemented GitHub action CI and CD using Argo CD to demonstrate zero touch CI CD.
+
+18
+130.16 --> 136.32
+This was very well appreciated because it was a very big challenge to the development teams
+
+19
+136.32 --> 143.04
+and the management. Later, we took three to four months to propagate this to all the
+
+20
+143.04 --> 148.72
+microservices. At this point, all of the microservices are implemented using GitHub
+
+21
+148.72 --> 154.48
+actions as well as Argo CD. So this is one of the challenges that I faced and
+
+22
+154.48 --> 161.12
+I was really happy to solve this problem for my development teams. So simple, right? Just
+
+23
+161.12 --> 167.04
+explain what you have done in the project but put that in the right words. Let me explain
+
+24
+167.04 --> 174.48
+another scenario. So you can explain about state locking and you can explain about remote
+
+25
+174.48 --> 181.84
+backend in an efficient way. Let me show you how. When I joined this organization,
+
+26
+182.56 --> 188.88
+the development teams were creating infrastructure changes manually. Some people were doing it
+
+27
+188.88 --> 195.60
+through Terraform CLI. Fortunately, there was one particular microservice for which
+
+28
+195.60 --> 203.04
+they started creating infrastructure using Terraform. So what I have done, I have taken
+
+29
+203.04 --> 210.80
+up that microservice where infrastructure was implemented but it was lacking remote backend
+
+30
+210.80 --> 217.44
+and it was also lacking the state locking implementation because of which the developers
+
+31
+217.44 --> 223.52
+were confused. Sometimes the Terraform state was not updated because they lack the knowledge
+
+32
+223.52 --> 229.84
+of state locking. They were facing issues while running Terraform. So again, I did a
+
+33
+229.84 --> 236.40
+proof of concept to show how to set up remote backend and state locking and eventually I
+
+34
+236.40 --> 243.04
+transitioned the entire infrastructure, some of which was in AWS CLI, some of which was in
+
+35
+243.92 --> 251.36
+AWS cloud formation templates to Terraform. Now, all of the projects or all of the
+
+36
+251.36 --> 258.24
+microservices infrastructure is created through Terraform and right now I am working on
+
+37
+258.32 --> 264.64
+modularization of Terraform because the infrastructure is huge. I have already
+
+38
+264.64 --> 273.12
+implemented 80% of modularization where VPC module, EKC module, all of this is implemented.
+
+39
+273.12 --> 279.20
+Currently, I am working on the rest 20%. So this is one of the challenge and how I
+
+40
+279.20 --> 285.84
+addressed it for my organization. This way you can talk about anything that you have
+
+41
+285.84 --> 291.36
+learned during this project. We learned about digitalized images. We learned about
+
+42
+292.08 --> 297.36
+implementing security in the CI-CD pipelines. We learned about GitOps. You can talk about
+
+43
+297.36 --> 303.28
+all of these. Only when you learn and implement these things practically,
+
+44
+303.28 --> 309.44
+you get the confidence. I am able to speak this confidently because I did this multiple
+
+45
+309.44 --> 316.48
+times and I do it day in day out. You will also get this confidence if you do it multiple
+
+46
+316.48 --> 324.16
+times. I hope you enjoyed the Udemy course and I hope you got good insights on how to
+
+47
+324.16 --> 330.24
+present yourself during the interviews and also resume preparation. See you all on the other
+
+48
+330.24 --> 336.08
+side. If you have any questions, you can email me with your questions or you can put
+
+49
+336.08 --> 341.60
+that in the Udemy. Thank you so much for watching the course. See you all next time.
+

@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00.440 --> 00:01.320
+Hello everyone.
+
+00:01.640 --> 00:02.440
+Welcome back.
+
+00:03.160 --> 00:09.400
+In the previous lecture, we learned how to connect to an ECS cluster from command line.
+
+00:10.080 --> 00:13.240
+At the same time we also explored kubectl.
+
+00:14.080 --> 00:21.920
+In this lecture we will focus on understanding the Kubernetes implementation for this project.
+
+00:22.680 --> 00:29.480
+That means what are the Kubernetes related tasks that we would perform for this project?
+
+00:30.880 --> 00:38.280
+Although this is not a Kubernetes tutorial series, or this is not a Kubernetes zero to hero series.
+
+00:38.760 --> 00:49.080
+Still, I will go ahead and explain what is a service account in Kubernetes and why do you need a service
+
+00:49.080 --> 00:49.560
+account?
+
+00:49.600 --> 00:59.640
+If you are deploying projects in your organization, then I will talk about deployment and service in
+
+00:59.640 --> 01:00.360
+Kubernetes.
+
+01:01.040 --> 01:11.720
+To understand about scaling in Kubernetes and service discovery, Then we will also understand how to
+
+01:11.760 --> 01:14.360
+deploy this project to Kubernetes.
+
+01:15.160 --> 01:23.400
+Specially for this step, I made things very easy for you if you go to our GitHub repository ultimate
+
+01:23.400 --> 01:27.360
+DevOps project Demo, which is the source code for this repository.
+
+01:27.360 --> 01:35.480
+And if you go to Kubernetes folder for all the 20 microservices, I created folders.
+
+01:35.720 --> 01:38.560
+And if you go to any microservice.
+
+01:38.560 --> 01:45.440
+So if you go to, let's say add microservice, which we learned how to containerize in previous lectures.
+
+01:45.440 --> 01:51.200
+So if you go to this add service you will find a deployment file as well as service file.
+
+01:52.200 --> 01:59.080
+Similarly you can go to any of these services and you will find the deployment and service file that
+
+01:59.080 --> 02:00.320
+is required.
+
+02:01.400 --> 02:10.720
+We will also take few services to understand overview of what is written in Kubernetes deployment resources.
+
+02:10.720 --> 02:20.040
+What is written in Kubernetes service these resources, and then we will learn how to expose this project
+
+02:20.200 --> 02:24.520
+to the external world using load balancer service type.
+
+02:25.240 --> 02:31.680
+Here I'll also give an overview of what are different Kubernetes service types.
+
+02:33.400 --> 02:40.040
+Then we will understand what is the difference between load balancer type as well as ingress.
+
+02:41.400 --> 02:49.200
+And we will also deploy ingress ingress controller for this project.
+
+02:49.600 --> 02:55.120
+And we will try to access the project from the external world.
+
+02:55.160 --> 02:56.840
+So we will do it two times.
+
+02:56.840 --> 03:00.800
+One is using load balancer service type and one is using ingress.
+
+03:01.880 --> 03:06.400
+Also detailed steps will be provided for ingress and ingress controller.
+
+03:06.520 --> 03:08.640
+So you don't have to worry about it.
+
+03:09.400 --> 03:17.400
+Now once this is done, and once we learn how to access this project from the external world, this
+
+03:17.400 --> 03:21.320
+is not done yet because what I am also going to do.
+
+03:22.480 --> 03:29.120
+I will show you because when you work in a customer environment, you typically deal with a domain,
+
+03:30.280 --> 03:30.720
+right?
+
+03:30.840 --> 03:36.920
+You will not randomly access the applications with any domain, but your company will have a domain
+
+03:36.920 --> 03:39.520
+like Amazon.com or Flipkart.com.
+
+03:39.840 --> 03:43.960
+So we will also learn how to get a custom domain.
+
+03:44.640 --> 03:52.960
+We will learn for that custom domain how to integrate that with ingress using AWS route 53.
+
+03:52.960 --> 03:58.640
+And we will learn how to access the application using the custom domain.
+
+03:59.440 --> 04:04.280
+So this will also be covered in the Kubernetes implementation part.
+
+04:05.640 --> 04:10.000
+Overall it is going to be end to end Kubernetes implementation.
+
+04:10.440 --> 04:19.600
+When we look at CI CD there, we will also learn how to deploy the application to Kubernetes using CD
+
+04:19.640 --> 04:21.440
+that is Argo CD.
+
+04:22.080 --> 04:25.360
+So that is another section which we are going to cover.
+
+04:25.720 --> 04:31.200
+But outside Kubernetes section because this will be part of the ci CD section.
+
+04:31.440 --> 04:41.520
+However, task is on Kubernetes, so we will learn comprehensive end to end so that you can discuss
+
+04:41.520 --> 04:45.240
+about these things in your interview.
+
+04:45.360 --> 04:53.440
+Again, before I conclude this lecture, I want to tell you, please, if you are beginner in Kubernetes,
+
+04:53.960 --> 04:57.600
+we have a very well explained Kubernetes.
+
+04:57.640 --> 05:03.200
+Zero to hero series where you can learn things even if you don't know what is Kubernetes.
+
+05:03.280 --> 05:08.800
+If you have not heard about it before, you can start with our Docker series, and then you can go to
+
+05:08.800 --> 05:15.800
+our Kubernetes series where I try to cover Kubernetes services, then troubleshooting of Kubernetes
+
+05:16.040 --> 05:22.160
+projects on Kubernetes, simple projects, service mesh security on Kubernetes, whatever you need.
+
+05:22.640 --> 05:28.960
+So if you want to learn Kubernetes comprehensively outside the scope of this project, then this is
+
+05:28.960 --> 05:30.840
+the playlist that you are looking for.
+
+05:31.880 --> 05:33.680
+See you all in the next lecture.

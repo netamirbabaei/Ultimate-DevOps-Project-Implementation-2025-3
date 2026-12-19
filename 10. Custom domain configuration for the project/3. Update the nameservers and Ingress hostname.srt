@@ -1,0 +1,92 @@
+1
+0.00 --> 7.42
+So in this lecture we will copy the name server records and we will paste that in GoDaddy
+
+2
+7.42 --> 14.98
+then we will try to access abhishekveramala.shop to see if it routes the request to the load
+
+3
+14.98 --> 17.70
+balancer.
+
+4
+17.70 --> 34.14
+So what we will do, we will just copy it and go to the products, dns and within dns we
+
+5
+34.14 --> 46.74
+should look for name servers and in the name servers just change the name servers and I
+
+6
+46.74 --> 53.82
+will use my own name servers where you can paste four name servers that you have got.
+
+7
+53.82 --> 71.34
+First is this, put it here, second is this, third and finally the fourth name server.
+
+8
+71.34 --> 78.58
+So once you do it, once you map the name services just click on save and you have your name
+
+9
+78.58 --> 88.86
+server details updated.
+
+10
+88.86 --> 98.26
+Ok click on continue, the result is in progress so it will take some time for the name
+
+11
+98.26 --> 99.94
+servers to be updated.
+
+12
+99.94 --> 108.58
+In the meanwhile, what you need to do, you need to go back to your terminal where go
+
+13
+108.58 --> 119.32
+to the EC2 instance and update the ingress host name to abhishekveramala.shop, why?
+
+14
+119.32 --> 125.66
+In the previous example the ingress host name that we chose was example.com.
+
+15
+125.66 --> 146.16
+So ultimate devops, kubernetes, front-end proxy and ingress.yml, vim ingress.yml.
+
+16
+146.16 --> 159.88
+So here we will just change the host name to abhishekveramala.shop.
+
+17
+159.88 --> 173.44
+So let's save this file and run kubectl apply-f ingress.yml.
+
+18
+173.44 --> 179.92
+So ingress controller will process the ingress file one more time and it updates the details.
+
+19
+179.92 --> 189.04
+You can check that if you do kubectl get pods hyphen n kubesystem and take one of
+
+20
+189.04 --> 198.20
+the ingress controller pods kubectl logs hyphen n kubesystem.
+
+21
+198.20 --> 202.88
+So we should see in the logs the new domain is being processed.
+
+22
+202.88 --> 211.68
+If you just search for abhishekveramala.shop you can see here abhishekveramala.shop is
+
+23
+211.68 --> 217.08
+processed that means the ingress resource is read by the ingress controller.
+

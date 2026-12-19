@@ -1,0 +1,160 @@
+1
+0.00 --> 5.42
+So once you have the domain you can connect the domain to the load balance at DNS
+
+2
+6.28 --> 8.78
+either from GoDaddy itself or
+
+3
+9.76 --> 16.46
+You can actually do it from AWS using AWS service called route 53
+
+4
+17.16 --> 20.96
+So this AWS service deals with DNS
+
+5
+21.28 --> 26.64
+for example, you can register a domain or you can transfer a domain or
+
+6
+27.12 --> 33.98
+Or you can create hosted zone which we are going to use in this video. So what is a hosted zone?
+
+7
+34.56 --> 41.80
+Hosted zone tells route 53 how to respond DNS queries for a domain such as example.com
+
+8
+42.36 --> 48.94
+So it says that when someone hits the route 53 on the domain that we have configured
+
+9
+49.32 --> 51.32
+Abhishek Veeramala.shop
+
+10
+51.96 --> 57.72
+Then route 53 understands that this request has to be forwarded to the load balancer
+
+11
+58.52 --> 60.52
+Exactly what we need
+
+12
+60.62 --> 63.58
+So we will register the domain name
+
+13
+65.32 --> 68.28
+This is something that we have done locally when
+
+14
+69.62 --> 75.68
+We were demonstrating ingress in the last section, but that was local to our machine here
+
+15
+75.68 --> 78.12
+We are doing it in the public environment
+
+16
+78.24 --> 85.76
+So domain name Abhishek Veeramala.shop a demo e-commerce project
+
+17
+90.40 --> 98.48
+Make sure you keep the hosted zone public and click on create hosted zone now here just click on
+
+18
+99.16 --> 101.16
+create record and
+
+19
+101.16 --> 103.16
+And
+
+20
+103.60 --> 107.76
+The record name you can just keep the record name as
+
+21
+108.56 --> 114.28
+www so that you know, you can access www.abhishekveeramala.shop and
+
+22
+116.20 --> 123.44
+The route type or the route alias make sure you enable this and in your drop down
+
+23
+123.84 --> 125.68
+Just select
+
+24
+125.68 --> 132.88
+Load balancer so alias to application and classic load balancer choose the region in our case
+
+25
+133.76 --> 135.40
+us-west2
+
+26
+135.40 --> 137.52
+So, let's see. Where is it?
+
+27
+138.20 --> 140.20
+us-west2
+
+28
+142.08 --> 144.08
+Yep, it's here
+
+29
+144.60 --> 148.44
+Choose the load balancer. We will just have one load balancer here
+
+30
+149.04 --> 155.32
+Okay, so the load balancer is also selected make sure the routing policy is simple routing
+
+31
+156.68 --> 162.12
+Okay, so we have everything ready. So let's do create records
+
+32
+165.04 --> 167.82
+So now the record is also created
+
+33
+168.68 --> 171.84
+One final step that is left for us to do is
+
+34
+172.92 --> 174.92
+Basically take these records
+
+35
+175.16 --> 179.64
+okay, so we should be taking this name server details and
+
+36
+180.36 --> 188.36
+We should put the name server details within GoDaddy because right now our domain is owned by GoDaddy and
+
+37
+188.68 --> 195.92
+The details of it is updated in GoDaddy's name servers. So what we are going to do is we will copy this one
+
+38
+196.68 --> 200.84
+from Route 53 and put those name server details in
+
+39
+201.36 --> 207.56
+GoDaddy so that the ownership of your domain will be managed by Route 53
+
+40
+207.56 --> 210.40
+Let's do that in the next lecture
+

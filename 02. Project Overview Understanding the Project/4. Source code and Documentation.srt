@@ -1,0 +1,224 @@
+1
+0.00 --> 7.36
+Hello everyone, welcome back. In the previous lecture, I intentionally missed explaining the
+
+2
+7.36 --> 16.08
+workflow of three services, Flag-D UI, Image Provider and Ad Service. That is to tell you
+
+3
+16.72 --> 23.68
+in case I missed something or in case you don't understand about a component of this project,
+
+4
+24.32 --> 31.76
+the project offers great documentation. You can find this documentation link in the description
+
+5
+31.76 --> 39.68
+and this documentation covers everything about the project. For example, if you go to the services,
+
+6
+40.24 --> 49.04
+you can see every service. Even I learnt about this project by reading these services,
+
+7
+49.04 --> 54.00
+what exactly is each service doing and going through the source code to some extent.
+
+8
+54.96 --> 63.44
+For example, I missed Ad Service, so you can just click on Ad Service and understand this
+
+9
+63.44 --> 71.76
+service determines appropriate ads to serve to users based on context keys. So basically,
+
+10
+71.84 --> 80.72
+to run ads on this project and there is also Flag-D or Fraud Detection Service.
+
+11
+80.72 --> 84.40
+For example, if you want to understand what exactly it is doing,
+
+12
+85.12 --> 91.20
+so you can go through the documentation and there are also steps to explain more about
+
+13
+91.20 --> 100.40
+this service. Overall, the documentation tells you about the demo application. Just click
+
+14
+100.40 --> 105.92
+on the demo button in the link that you see in the description and you can find
+
+15
+105.92 --> 111.60
+architecture of the project. You can find the development status, what are the
+
+16
+112.40 --> 116.08
+different programming languages that are used to develop this project.
+
+17
+118.08 --> 125.28
+.NET programming language is used, C++, Go, Java. Abhishek, why so many programming
+
+18
+125.28 --> 131.76
+languages are used? For demo applications, people generally do that like if you look at
+
+19
+131.76 --> 139.76
+the color representation, green is for .NET that means card service and accounting service
+
+20
+139.76 --> 145.28
+are developed in .NET. You can also see JavaScript where payment service is written
+
+21
+145.28 --> 150.96
+in JavaScript. So the demo applications are usually written in multiple programming languages
+
+22
+151.60 --> 158.24
+so that anybody who is using this demo application, they get a feel of working with
+
+23
+158.24 --> 164.88
+multiple programming languages. In our case, we will learn containerizing different programming
+
+24
+164.88 --> 171.04
+languages, which is good for us. We will learn deploying applications or microservices
+
+25
+171.04 --> 175.20
+written in different programming languages, which is also good for us.
+
+26
+175.92 --> 182.64
+Right. So that's why there are multiple programming languages. Also, there is steps provided
+
+27
+182.64 --> 188.56
+how to deploy this application using Docker compose, how to deploy this application using
+
+28
+188.56 --> 195.84
+Docker, how to deploy this application on Kubernetes. Of course, I'm going to cover
+
+29
+195.84 --> 202.80
+all of it, but still you have a very detailed documentation, just like something you get
+
+30
+202.80 --> 208.56
+when you join your organization. Even when you join your organization, you will have
+
+31
+208.56 --> 214.88
+a detailed documentation of each and every service, which you follow as DevOps engineer
+
+32
+214.88 --> 221.20
+to understand about the product. That's why I would highly recommend to go through the
+
+33
+221.20 --> 229.04
+documentation, not everything, just the section called demo, because other parts of
+
+34
+229.04 --> 233.92
+the documentation covers about open telemetry, which is observability framework,
+
+35
+234.56 --> 238.64
+which is out of scope of this project. So just focus on the
+
+36
+241.04 --> 244.96
+demo page here or the demo button. Once you click on it, you will find
+
+37
+245.68 --> 248.40
+everything that you need to know about this demo application.
+
+38
+250.08 --> 256.48
+And if you also want to explore the source code. So this is a fork of the
+
+39
+256.48 --> 265.28
+official open telemetry demo GitHub repository. I would highly recommend to fork or to take a
+
+40
+265.28 --> 273.12
+look at my repository only because I have made some changes to the repository to make sure
+
+41
+273.12 --> 279.28
+the application is deployed to Kubernetes or to make sure something that is not clear,
+
+42
+279.36 --> 287.44
+I have updated in this GitHub repository. So if you want, you can fork this repository
+
+43
+287.44 --> 294.40
+or start this repository to make sure you are using the right one. Again, the complete source
+
+44
+294.40 --> 301.92
+code of this application is put in this GitHub repository. If you are interested in going
+
+45
+301.92 --> 307.60
+through the source code, you can do that. Of course, it's not mandatory. If you understand
+
+46
+307.60 --> 311.20
+application through the product documentation, that is fairly good.
+
+47
+312.72 --> 318.72
+Still, the source code. If you want to explore, just go to the SRC directory.
+
+48
+319.68 --> 323.92
+And within SRC directory, you will find each and every microservice.
+
+49
+325.28 --> 331.68
+In real time, each and every microservice can also be put in different GitHub repositories,
+
+50
+331.68 --> 336.56
+depending upon the complexity of the code. For this demo application,
+
+51
+336.56 --> 343.68
+they felt it's okay to have all the services within a single repository. So if you go to
+
+52
+343.68 --> 348.16
+accounting service, you will find the source code of the accounting service.
+
+53
+348.16 --> 352.80
+And if you go to payments, you will find the source code of payments where it is written in
+
+54
+352.80 --> 362.00
+JavaScript. So this is how you can explore the source code. For now, bookmark both of these
+
+55
+362.00 --> 370.32
+links. One is the GitHub repository. Second is the documentation. Both the links are available in
+
+56
+370.32 --> 371.84
+the description.
+

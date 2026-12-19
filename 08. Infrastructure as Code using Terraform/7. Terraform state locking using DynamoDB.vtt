@@ -1,0 +1,340 @@
+WEBVTT
+
+00:00.400 --> 00:09.000
+Okay, so the problem of state file management to some extent, or to the complete extent as per the
+
+00:09.000 --> 00:11.240
+problem statement is solved.
+
+00:11.360 --> 00:13.480
+If we use remote backend.
+
+00:13.920 --> 00:14.480
+Right.
+
+00:14.520 --> 00:22.560
+Abhishek, you said we should use a remote backend like S3 bucket and we write that configuration in
+
+00:22.560 --> 00:23.680
+the backend or tf.
+
+00:23.960 --> 00:25.200
+So the problem is solved.
+
+00:25.920 --> 00:32.760
+Now different DevOps engineers can use the same source code, and Terraform keeps its memory updated
+
+00:32.760 --> 00:34.600
+using a remote backend.
+
+00:35.320 --> 00:39.040
+So why do we need another concept called state locking?
+
+00:40.520 --> 00:43.840
+This is a very simple concept basically.
+
+00:44.480 --> 00:46.240
+Sometimes, right.
+
+00:46.600 --> 00:52.880
+Because you have your Terraform code in the git repository.
+
+00:53.760 --> 00:54.200
+Right.
+
+00:54.360 --> 00:57.440
+So you have your Terraform code in the git repo.
+
+00:58.720 --> 01:01.560
+There is a chance that a b.
+
+01:04.290 --> 01:12.770
+And Dave, both of them clones the Terraform repository at once.
+
+01:13.210 --> 01:13.610
+Okay.
+
+01:13.930 --> 01:18.410
+Both of them takes the Terraform code on their local machine at the same time.
+
+01:18.970 --> 01:22.570
+And both of them updates the Main.tf.
+
+01:23.610 --> 01:26.770
+Let's say both of them updated the EC2 instance.
+
+01:27.050 --> 01:32.890
+One of the property and both of them try to run Terraform.
+
+01:32.930 --> 01:34.770
+Apply at the same time.
+
+01:36.810 --> 01:47.170
+Now the problem is that the Terraform instance on Abhishek's machine and Terraform instance on Dave's
+
+01:47.170 --> 01:54.170
+machine will try to apply the same AWS configuration, which is EC2 instance.
+
+01:54.970 --> 02:02.650
+And both of them are making API calls at the same time and they are giving AWS different information.
+
+02:02.970 --> 02:11.130
+Probably Abhi is asking to update an EC2 instance property from 1 to 2, just for example.
+
+02:11.130 --> 02:20.850
+Or, you know, Abby is asking to change the volume size from 8 to 16, whereas Dave is asking to change
+
+02:20.850 --> 02:23.530
+the volume size from 8 to 30.
+
+02:24.250 --> 02:28.330
+Now which one should terraform apply that?
+
+02:28.330 --> 02:30.290
+Is this terraform or this terraform?
+
+02:30.610 --> 02:32.970
+Both of them are making API calls.
+
+02:32.970 --> 02:39.650
+So end of the day, what should the final change be on AWS?
+
+02:39.970 --> 02:44.010
+Should the volume be updated to 16 or should the volume be updated to 30?
+
+02:45.010 --> 02:53.850
+So this is kind of a race condition or this mechanism is called as a locking mechanism.
+
+02:53.850 --> 02:54.330
+Right.
+
+02:54.690 --> 02:58.450
+So both of them are trying to apply the same configuration.
+
+02:58.450 --> 03:04.970
+This can be avoided if you use a locking mechanism.
+
+03:05.890 --> 03:10.420
+That is if one person is running Terraform apply.
+
+03:11.500 --> 03:14.620
+You know they should lock the state file.
+
+03:15.700 --> 03:16.940
+If the state file is locked.
+
+03:17.100 --> 03:18.340
+Terraform will understand.
+
+03:18.340 --> 03:18.980
+Oh, okay.
+
+03:19.300 --> 03:21.060
+So currently the state file is locked.
+
+03:21.180 --> 03:29.940
+So somebody is using that or somebody is trying to execute Terraform apply or trying to execute the
+
+03:29.940 --> 03:31.260
+Terraform configuration.
+
+03:31.420 --> 03:33.220
+So let me wait for a while.
+
+03:34.420 --> 03:42.260
+So in this case if you implement state file locking then Abby tries to update the configuration and
+
+03:42.660 --> 03:46.300
+a fraction of seconds ahead if Abby tries to run terraform apply.
+
+03:46.580 --> 03:51.060
+So state file is logged on the name of Abby.
+
+03:52.100 --> 03:54.660
+And then when Dave tries to run Terraform, apply.
+
+03:55.060 --> 03:56.860
+Let's say fraction of seconds late.
+
+03:57.460 --> 04:00.340
+So Dave's apply will not be applied.
+
+04:00.340 --> 04:08.100
+And they will see that hey Terraform state file is currently logged Abby or somebody else is using it.
+
+04:08.100 --> 04:10.420
+So you need to wait for a while.
+
+04:11.540 --> 04:12.470
+Simple mechanism.
+
+04:12.470 --> 04:12.870
+Right.
+
+04:12.870 --> 04:16.390
+So locking is basically somebody keeps the lock.
+
+04:17.470 --> 04:23.790
+So if Abhi runs terraform apply first fraction of seconds or even milli fraction of seconds.
+
+04:24.190 --> 04:32.830
+So terraform immediately or you know, remote backend immediately logs the state file on the name of
+
+04:32.870 --> 04:33.270
+Abhi.
+
+04:33.750 --> 04:38.350
+Now Abhi has the lock only once abhi's configuration is applied.
+
+04:38.390 --> 04:41.830
+Abhi will release the lock and once the lock is released.
+
+04:41.950 --> 04:47.550
+Now they can proceed with executing his or her configuration.
+
+04:48.150 --> 04:51.870
+So this process is called as state file locking or.
+
+04:52.110 --> 04:54.670
+It also comes under state file management.
+
+04:55.830 --> 04:56.630
+Now for locking.
+
+04:56.830 --> 05:01.630
+The popular choice on AWS is DynamoDB.
+
+05:02.630 --> 05:09.910
+Very recently Terraform also supports the locking also using S3 bucket, but this is not very widely
+
+05:09.910 --> 05:11.350
+used at this point of time.
+
+05:11.550 --> 05:14.030
+Still, people use DynamoDB.
+
+05:15.590 --> 05:17.790
+It's very simple to use a DynamoDB, right?
+
+05:17.830 --> 05:25.630
+Because in the DynamoDB you can have a table where the table says what is the state file and who owns
+
+05:25.630 --> 05:26.470
+the state file.
+
+05:27.950 --> 05:30.110
+So it will create a lock in the DynamoDB.
+
+05:30.230 --> 05:34.430
+Once this execution is done, the lock is released.
+
+05:34.550 --> 05:42.390
+So now in the DynamoDB, somebody else can apply and say that, you know, they are locking the state
+
+05:42.390 --> 05:43.150
+file.
+
+05:43.150 --> 05:44.910
+So records are maintained.
+
+05:44.950 --> 05:47.750
+Who holds the lock is maintained in the DynamoDB.
+
+05:48.270 --> 05:54.870
+And Terraform will look at this DynamoDB to understand that, okay, somebody has locked the state file
+
+05:56.150 --> 06:00.430
+without DynamoDB or without having the state locking.
+
+06:00.670 --> 06:06.950
+The problem will be two people will try to, or three people will try to apply Terraform configuration
+
+06:07.030 --> 06:07.710
+at once.
+
+06:08.550 --> 06:13.550
+Now you might say, but Abhishek, why will people run within fraction of seconds?
+
+06:13.550 --> 06:14.030
+Right?
+
+06:14.670 --> 06:18.360
+Now imagine if your Terraform execution takes 30 minutes.
+
+06:19.800 --> 06:23.360
+If you try to create ECS cluster using VPC and all.
+
+06:23.680 --> 06:25.280
+Sometimes it might take 30 minutes.
+
+06:26.400 --> 06:28.920
+Now 30 minutes is a fair amount of time, right?
+
+06:29.040 --> 06:35.280
+So during Abhi's 30 minutes, it is quite possible that they might also update that configuration.
+
+06:35.920 --> 06:43.720
+So in that cases the concept of fraction of seconds does not come into picture, but it becomes minutes
+
+06:43.720 --> 06:44.280
+of time.
+
+06:44.720 --> 06:47.600
+So that's why state locking is important.
+
+06:48.280 --> 06:54.880
+When we see that practically you will understand things much better because you will see S3 bucket in
+
+06:54.880 --> 06:55.080
+live.
+
+06:55.080 --> 07:00.800
+You will see DynamoDB in live, and they are used as remote backend and state locking.
+
+07:01.680 --> 07:02.640
+So one final thing.
+
+07:03.640 --> 07:16.880
+S3 is used as remote backend and DynamoDB is popularly used as state locking resource.
+
+07:19.040 --> 07:22.640
+Recently state locking can also be implemented using S3 bucket.
+
+07:22.640 --> 07:30.760
+But, you know, still, DynamoDB is very widely used by remote backend because having state file locally
+
+07:31.000 --> 07:35.160
+will create a lot of confusion and Terraform's memory will not be updated.
+
+07:35.280 --> 07:37.280
+So remote backend is important.
+
+07:37.880 --> 07:44.760
+And why state locking two DevOps engineers might try to run same Terraform configuration at the same
+
+07:44.760 --> 07:48.440
+time, or during the execution of first DevOps engineer.
+
+07:48.480 --> 07:50.200
+Second DevOps engineer might run.
+
+07:50.560 --> 07:57.680
+So to avoid that, we should implement state locking where state file will be locked on the first DevOps
+
+07:57.680 --> 07:59.680
+engineers name.
+
+07:59.680 --> 08:05.880
+Only once the execution is done, the lock is released and other DevOps engineer can proceed with the
+
+08:05.920 --> 08:07.280
+Terraform apply.
+
+08:08.280 --> 08:13.280
+So this both of these things come under state file management.
+
+08:13.920 --> 08:21.880
+In the next lecture we will learn how to create this S3 bucket and how to create this DynamoDB not manually
+
+08:21.880 --> 08:23.680
+using Terraform itself.

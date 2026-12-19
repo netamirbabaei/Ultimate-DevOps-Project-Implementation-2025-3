@@ -1,0 +1,442 @@
+WEBVTT
+
+00:00.400 --> 00:09.040
+In this lecture, we will learn how to create a user in AWS and how to grant access to the user.
+
+00:10.120 --> 00:17.400
+In the previous lecture, we learned about the root user and we logged into the AWS account using the
+
+00:17.440 --> 00:18.120
+root user.
+
+00:19.120 --> 00:28.440
+However, it is not recommended to use the root user because root user is like a super user which has
+
+00:28.440 --> 00:30.320
+highest level of privileges.
+
+00:30.960 --> 00:34.720
+Even a root user can delete the AWS account.
+
+00:35.480 --> 00:45.000
+So that's why as DevOps engineers, you create users for your developers, QA engineers, and also fellow
+
+00:45.000 --> 00:46.120
+DevOps engineers.
+
+00:46.760 --> 00:49.440
+Nobody is supposed to use the root account.
+
+00:49.720 --> 00:55.560
+Everyone should use the IAM users, which we are going to create in this video.
+
+00:57.280 --> 01:04.750
+So to do that, all that you need to need to do is go to the search bar and search for a service called
+
+01:04.790 --> 01:08.190
+IAM in AWS.
+
+01:08.590 --> 01:13.270
+Anything that you try to do is using services.
+
+01:14.350 --> 01:21.510
+For example, if you want to create a virtual machine, there is a service in AWS called EC2.
+
+01:21.550 --> 01:26.310
+If you want to create a Kubernetes cluster, there is a service called EKS.
+
+01:26.990 --> 01:37.230
+Similarly, if you want to create a user in AWS, there is a service called IAM which is called as Identity
+
+01:37.470 --> 01:39.950
+and Access Management.
+
+01:42.070 --> 01:53.550
+However, IAM is not only responsible for creating user accounts but using IAM one using create user
+
+01:53.550 --> 01:55.990
+accounts or user groups.
+
+01:56.590 --> 02:03.930
+Second is you can also grant permissions to the created users.
+
+02:05.450 --> 02:06.250
+In a nutshell.
+
+02:06.650 --> 02:16.050
+IAM is typically used for two major things, which is authentication and authorization.
+
+02:17.290 --> 02:26.730
+The concept is same for not only AWS, IAM, but across any cloud platform or even in generic terms.
+
+02:27.050 --> 02:36.970
+The concept of role based access control, or Rbac is to grant authentication and authorization.
+
+02:37.010 --> 02:43.570
+Let me explain with a real life use case so that you understand better.
+
+02:43.610 --> 02:46.290
+Let's take a bank for example.
+
+02:48.850 --> 02:54.130
+So within a bank there are different areas within the bank.
+
+02:54.410 --> 02:54.890
+Right.
+
+02:55.240 --> 03:01.400
+So first there is an entrance to the bank and then there is a area.
+
+03:01.920 --> 03:07.680
+Let's call this as the area where bank employees sit.
+
+03:08.480 --> 03:15.400
+And then there is a safe area where all the important documents or the jewelry is stored.
+
+03:15.880 --> 03:18.600
+And then there is a help desk area.
+
+03:19.720 --> 03:20.160
+Right.
+
+03:22.280 --> 03:25.440
+Now as a account holder of the bank.
+
+03:26.080 --> 03:26.600
+Right.
+
+03:26.840 --> 03:31.720
+When you try to enter the bank, first there is a security guard.
+
+03:32.080 --> 03:39.280
+And the security guard just verifies if you are actually authenticated, like if you are eligible to
+
+03:39.280 --> 03:40.200
+get into the bank.
+
+03:40.240 --> 03:41.640
+Do you have an account?
+
+03:41.680 --> 03:43.200
+Let's say you have the account.
+
+03:43.200 --> 03:44.960
+Then you enter the bank.
+
+03:45.640 --> 03:50.160
+But as an account holder you cannot go to the safe.
+
+03:50.680 --> 03:52.200
+You will not have this access.
+
+03:53.080 --> 04:00.700
+Probably you cannot even directly go to the bank employees area and use their machines, but the only
+
+04:00.740 --> 04:04.260
+thing you can do is you can go to the help desk.
+
+04:04.700 --> 04:06.220
+This is the first thing that you can do.
+
+04:07.060 --> 04:12.340
+So this is called as authentication that you are able to enter the bank.
+
+04:12.780 --> 04:21.180
+And this is called as authorization where once you enter the bank authentication is only to enter the
+
+04:21.180 --> 04:21.900
+bank.
+
+04:21.900 --> 04:27.700
+But authorization actually tells you what permissions you have within the bank.
+
+04:28.460 --> 04:35.700
+The only permissions that you have is to go to the help desk area, and then the help desk person will
+
+04:35.740 --> 04:39.060
+authorize you further to go to a particular section.
+
+04:40.060 --> 04:44.260
+Now imagine instead of you, a bank manager is trying to enter the bank.
+
+04:44.780 --> 04:53.730
+Then the bank manager will have the authentication to get into the bank and bank manager will have authorization
+
+04:53.730 --> 04:56.210
+to go to the bank employee area.
+
+04:56.610 --> 05:03.090
+Bank manager will also have the authorization to go to the help desk area, and also have the authorization
+
+05:03.210 --> 05:05.010
+to go to the safe area.
+
+05:05.570 --> 05:12.650
+So authorization is the one that typically helps with the permissions.
+
+05:15.090 --> 05:22.930
+Now if we go back to the AWS IAM example, as I told you, I am takes care of authentication.
+
+05:23.650 --> 05:34.450
+So if you create a user for any person in your organization, let's say dev, QE or SRE or anyone,
+
+05:34.650 --> 05:39.570
+they will be authenticated because they have a user for AWS.
+
+05:40.250 --> 05:44.610
+So just like how you got into AWS, they can also get into AWS here.
+
+05:45.370 --> 05:51.070
+But because you are using a root user you are authorized to use Im service.
+
+05:51.070 --> 05:53.630
+You are authorized to use X service.
+
+05:53.750 --> 05:58.710
+You are authorized to use 200 services that are available in AWS.
+
+05:59.710 --> 06:08.950
+But when you create a user for a particular developer, let's say now authorization is something that
+
+06:08.950 --> 06:18.510
+defines if this developer can actually use the EC2 service, if this developer can actually use X service
+
+06:18.630 --> 06:19.870
+or not.
+
+06:21.230 --> 06:34.510
+So simply speaking, authentication in AWS is carried by users and user groups, whereas authorization
+
+06:34.670 --> 06:35.750
+in AWS.
+
+06:36.470 --> 06:41.990
+Both of these is taken care by the IAM service in AWS.
+
+06:41.990 --> 06:53.340
+But if you create a user for someone, they are only authenticated Authorization using roles and policies.
+
+06:54.540 --> 06:56.660
+So roles and policies.
+
+06:56.900 --> 07:01.100
+Typically permissions when assigned.
+
+07:01.740 --> 07:02.180
+Right.
+
+07:02.700 --> 07:07.300
+When a role or policy is assigned to the IAM user.
+
+07:07.660 --> 07:21.260
+That is when they will be able to perform either read or write, or delete or update any AWS service
+
+07:21.460 --> 07:25.260
+that is in the AWS account.
+
+07:25.300 --> 07:28.460
+Now, when we do this practically, you will understand this further.
+
+07:29.220 --> 07:36.260
+Let's say you still don't understand this and you need further understanding on this particular topic.
+
+07:36.780 --> 07:42.740
+Don't worry, we already have a free AWS course on this channel.
+
+07:42.980 --> 07:50.570
+On the YouTube channel where you can learn all the AWS services that are required to become a DevOps
+
+07:50.570 --> 07:51.890
+and Cloud engineer.
+
+07:51.930 --> 07:55.410
+As part of that, we already covered IAM.
+
+07:55.450 --> 08:04.410
+This is a 46 minutes course or a video where on top of this I have explained with few more examples.
+
+08:05.930 --> 08:06.530
+Perfect.
+
+08:06.730 --> 08:11.010
+So now let's go to the IAM dashboard.
+
+08:11.410 --> 08:17.130
+And first we will start with the authentication that is creating a user.
+
+08:17.890 --> 08:19.930
+Let's click on Create User.
+
+08:21.130 --> 08:22.610
+Provide any user name.
+
+08:22.770 --> 08:24.970
+Let's call it as DevOps user.
+
+08:25.810 --> 08:32.730
+In your organization you can create with email address or you can follow a particular nomenclature according
+
+08:32.730 --> 08:35.050
+to your organizational standards.
+
+08:36.810 --> 08:37.770
+And this is important.
+
+08:37.770 --> 08:42.970
+Like you know when we click on this, that is when we are creating a IAM user.
+
+08:43.370 --> 08:49.870
+That is this person will have authentication to access the management console, the one that we are
+
+08:49.870 --> 08:53.710
+seeing on the screen and also access through the CLI.
+
+08:54.870 --> 09:00.830
+So do you want to generate a password, auto generate a password or use custom password?
+
+09:02.270 --> 09:04.950
+Let's use a custom password in this case.
+
+09:05.070 --> 09:12.990
+But in general in organizations you will create a auto generated password and you will ask them to change
+
+09:12.990 --> 09:16.390
+the password when they log in the next time.
+
+09:17.710 --> 09:20.190
+If you want to do that, you can also go ahead with it.
+
+09:20.270 --> 09:23.750
+So user must create a new password in the next sign in.
+
+09:23.750 --> 09:30.030
+So this is where like I mentioned you create a auto generated password.
+
+09:30.190 --> 09:37.110
+Share that with them on the email and select this option so that next time when they sign in or login
+
+09:37.390 --> 09:39.110
+as to change the password.
+
+09:40.710 --> 09:42.070
+So let's click on next.
+
+09:43.100 --> 09:50.260
+Now, do you want to add this user to a group in case in your organization you already have a developer
+
+09:50.300 --> 09:54.540
+group or QA group and you want to add this user to that.
+
+09:55.020 --> 09:55.500
+Fair enough.
+
+09:55.500 --> 10:01.660
+You can do that so that the permissions that they already have will be assigned to this user as well.
+
+10:02.700 --> 10:09.260
+Or you can copy permissions from any other user or you can attach policies directly.
+
+10:10.420 --> 10:11.940
+So this is what I was talking about.
+
+10:11.940 --> 10:21.820
+When you attach the policies you will authorize this user to perform certain activities on the AWS account.
+
+10:22.580 --> 10:32.500
+For example, if you grant administrator access to this user by default, this user will have admin
+
+10:32.500 --> 10:33.220
+privileges.
+
+10:33.420 --> 10:40.860
+That means in our previous example, this user will be like a bank manager typically who can do anything
+
+10:41.000 --> 10:45.680
+within the bank or if you want to just say EC2.
+
+10:47.440 --> 10:52.800
+So you can select EC2 Container Registry Full Access or EC2 Full Access.
+
+10:53.200 --> 10:55.920
+Or let's say you want to go with ECS.
+
+10:56.480 --> 10:59.320
+So you will provide ECS full access.
+
+11:00.440 --> 11:08.240
+In this demo project, we are going to actually use a lot of services and a lot of people are starting
+
+11:08.240 --> 11:09.760
+new with AWS.
+
+11:10.120 --> 11:16.280
+So initially we will go with administrator access and once you are done with the project, what you
+
+11:16.280 --> 11:20.680
+will do is you will revoke the administrator access.
+
+11:20.680 --> 11:26.000
+And after the project you understand what permissions are required for this user.
+
+11:26.320 --> 11:33.440
+So by disabling the administrator access you can grant only the required access.
+
+11:34.600 --> 11:42.550
+This concept of you know first Granting only the required access to the user.
+
+11:43.190 --> 11:43.630
+Right.
+
+11:43.790 --> 11:46.910
+Initially, you might grant more privileges to user.
+
+11:47.230 --> 11:55.950
+And once you understand what permissions are required to the user, and you shrink down and grant only
+
+11:55.950 --> 12:01.230
+required permissions to the user, this process is called as zero privilege.
+
+12:03.030 --> 12:09.550
+Of course, you should not be granting admin access to the user, but because this is the very first
+
+12:09.550 --> 12:15.950
+time we are creating a IAM user, I am granting administrator access to it.
+
+12:17.870 --> 12:18.830
+Click on next.
+
+12:20.910 --> 12:23.590
+Click on create user.
+
+12:27.630 --> 12:33.470
+So at this point make sure you copy all of these things that you see here right.
+
+12:33.590 --> 12:42.650
+You should copy the console sign in URL the username and the password, because these things will be
+
+12:42.650 --> 12:47.530
+used next time for you to sign in to the AWS account.
+
+12:48.250 --> 12:55.250
+Otherwise, you can continue to use the root account as well only for the demo purpose, right?
+
+12:55.290 --> 13:02.410
+Either use the root account for the demo purpose, or if you want to do it in a way that you do in your
+
+13:02.410 --> 13:08.850
+organization, copy the console, sign in URL, username and the console password.
+
+13:10.130 --> 13:15.010
+So this is about IAM user creation and granting permissions to it.
+
+13:15.770 --> 13:23.250
+In case you want to learn more about this, please go to day two of AWS Zero to Hero where you will
+
+13:23.250 --> 13:30.650
+learn about users, groups, roles and policies in IAM.
+
+13:30.690 --> 13:32.650
+Thank you so much for watching this video.
+
+13:33.370 --> 13:36.530
+In the next lecture you will learn more about this project.

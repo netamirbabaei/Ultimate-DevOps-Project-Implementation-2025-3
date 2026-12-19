@@ -1,0 +1,924 @@
+1
+0.00 --> 1.80
+Hello, everyone.
+
+2
+1.80 --> 3.72
+Welcome back.
+
+3
+3.72 --> 8.76
+So before we get started, writing the Terraform HCL files
+
+4
+8.76 --> 12.00
+for creating S3 bucket and DynamoDB.
+
+5
+12.00 --> 16.32
+That is for state locking and remote backend.
+
+6
+16.32 --> 18.00
+Let me tell you one more time.
+
+7
+18.00 --> 21.04
+So this repository, ultimate DevOps project
+
+8
+21.04 --> 23.88
+AWS, which is currently private,
+
+9
+23.88 --> 27.08
+will be public once you see this course.
+
+10
+27.08 --> 29.88
+So this repository already has the code.
+
+11
+29.88 --> 32.80
+If you go to EKS install, you can
+
+12
+32.80 --> 35.16
+see the backend configuration.
+
+13
+35.16 --> 39.04
+And in that, the main.tf file already
+
+14
+39.04 --> 43.44
+has everything that we are going to write in this video.
+
+15
+43.44 --> 46.76
+So in case you are struck, you can use this video
+
+16
+46.76 --> 49.60
+as your reference.
+
+17
+49.60 --> 54.40
+So let's go to our Visual Studio code, which we
+
+18
+54.40 --> 57.64
+learned how to install and set up.
+
+19
+57.64 --> 64.12
+And let's open the folder, EKS, which we created again
+
+20
+64.12 --> 65.72
+in the previous lecture.
+
+21
+65.72 --> 68.68
+And let's start writing the code.
+
+22
+68.68 --> 71.48
+Like I told you, you can also create this manually.
+
+23
+71.48 --> 73.96
+You don't need Terraform to do this,
+
+24
+73.96 --> 79.96
+because this is not part of VPC and EKS creation.
+
+25
+79.96 --> 84.80
+However, just to get more hands-on of infrastructure
+
+26
+84.84 --> 89.12
+and support, or in future, in your organizations,
+
+27
+89.12 --> 93.12
+multiple teams might request creating S3 bucket and DynamoDB
+
+28
+93.12 --> 94.04
+as well.
+
+29
+94.04 --> 97.44
+So it's good to learn how to create backend also
+
+30
+97.44 --> 99.88
+using Terraform.
+
+31
+99.88 --> 104.52
+So first, we will create a folder called backend.
+
+32
+104.52 --> 108.56
+What we will do is we will create a new file.
+
+33
+108.56 --> 112.84
+And let's call it main.tf.
+
+34
+112.84 --> 115.32
+There are only four things that you
+
+35
+115.32 --> 119.48
+need to remember if you are writing Terraform files.
+
+36
+119.48 --> 126.08
+That is, start with a provider.
+
+37
+126.08 --> 129.00
+So provider is to tell Terraform
+
+38
+129.00 --> 131.12
+where it is creating resources.
+
+39
+131.12 --> 133.80
+Is it creating resources on AWS?
+
+40
+133.80 --> 137.04
+Or is it dealing with Azure, GCP?
+
+41
+137.04 --> 140.56
+That you will provide in the provider block.
+
+42
+140.56 --> 145.44
+Then in Terraform, you will write resource blocks.
+
+43
+145.44 --> 148.48
+Resource blocks is basically to tell which resource
+
+44
+148.48 --> 150.04
+you want to create.
+
+45
+150.04 --> 155.72
+So the code for that particular resource block, EC2 or S3,
+
+46
+155.72 --> 160.28
+you can have n number of resource block in single file.
+
+47
+160.28 --> 164.64
+Then you will create a variables file.
+
+48
+164.64 --> 168.72
+Variables.tf or Terraform.tfvars,
+
+49
+168.72 --> 171.04
+whatever is the naming of it.
+
+50
+171.04 --> 173.48
+That is to basically pass variables
+
+51
+173.48 --> 178.16
+to your resource blocks or your actual Terraform file.
+
+52
+178.16 --> 182.76
+And then you can define output.tf, a new file,
+
+53
+182.76 --> 185.44
+where in the output.tf file, you
+
+54
+185.44 --> 189.04
+will define what is the output that you
+
+55
+189.04 --> 193.60
+want to see if the Terraform execution is successful.
+
+56
+193.60 --> 197.44
+Maybe the EC2 instance IP address or things like that.
+
+57
+201.40 --> 205.80
+Reason why I told to have the AWS documentation handy
+
+58
+205.80 --> 211.60
+because in AWS documentation, you can actually
+
+59
+211.60 --> 220.16
+go and look out for something called Terraform AWS provider.
+
+60
+220.16 --> 223.88
+If you search this, you will get the source code,
+
+61
+223.88 --> 228.20
+the Terraform HCL file code for any AWS resource
+
+62
+228.20 --> 230.08
+that you're looking for.
+
+63
+230.08 --> 232.96
+Let's say you want to start writing
+
+64
+232.96 --> 235.48
+Terraform AWS related code.
+
+65
+235.48 --> 239.44
+It says, first start with a provider block.
+
+66
+239.44 --> 243.84
+So I can just copy and paste it.
+
+67
+243.84 --> 246.00
+I don't have to define the version, so let me just
+
+68
+246.00 --> 246.96
+remove it.
+
+69
+246.96 --> 249.80
+So here, I provided.
+
+70
+249.80 --> 251.28
+What is the provider?
+
+71
+251.28 --> 252.52
+Provider is AWS.
+
+72
+252.52 --> 258.12
+And region, let me choose US West 2.
+
+73
+258.12 --> 263.28
+Instead of US East 1, I'm going with US West 2.
+
+74
+263.28 --> 265.52
+And then, as I told you, the second thing
+
+75
+265.52 --> 267.44
+should be your resource block.
+
+76
+267.44 --> 270.40
+So I can just say, resource.
+
+77
+270.40 --> 272.40
+What is the resource that I want to create?
+
+78
+272.40 --> 273.76
+S3.
+
+79
+273.80 --> 279.24
+So I'll just search here, and I find a section for S3 bucket.
+
+80
+279.24 --> 282.96
+If I scroll down, I will find the code as well.
+
+81
+282.96 --> 286.48
+I can just copy and paste it here.
+
+82
+286.48 --> 288.68
+Abhishek, instead of copy pasting,
+
+83
+288.68 --> 290.56
+is there any other way?
+
+84
+290.56 --> 291.68
+Definitely.
+
+85
+291.68 --> 295.00
+Have this extension called GitHub Copilot,
+
+86
+295.00 --> 298.68
+which will help you write code almost two to three
+
+87
+298.68 --> 299.88
+times faster.
+
+88
+299.88 --> 303.92
+For example, if I just write resource,
+
+89
+303.92 --> 309.32
+see, Copilot started thinking, and it started helping me out.
+
+90
+309.32 --> 314.04
+So if I just say AWS underscore S3 underscore bucket
+
+91
+314.04 --> 319.20
+and close this, it will give me the code for S3 bucket.
+
+92
+319.20 --> 321.80
+So either go with AWS documentation
+
+93
+321.80 --> 323.84
+or go with GitHub Copilot.
+
+94
+323.84 --> 325.96
+Anything is fine.
+
+95
+325.96 --> 329.76
+As you keep writing, you will get ready for interviews.
+
+96
+329.76 --> 331.84
+Initially, nobody can write this code
+
+97
+331.84 --> 333.72
+without looking at documentation.
+
+98
+333.72 --> 337.00
+It is also foolish if you try to write.
+
+99
+337.00 --> 339.48
+As you keep doing this, you will get good at it.
+
+100
+339.48 --> 341.08
+And during your interviews, you
+
+101
+341.08 --> 344.12
+can explain what goes into the resource block.
+
+102
+347.12 --> 349.76
+However, I'll change a few things here.
+
+103
+349.76 --> 355.16
+The first one, I don't want to have the S3 bucket name
+
+104
+355.16 --> 363.12
+as my TF something, which is in the AWS documentation.
+
+105
+363.12 --> 369.52
+I put it relevant to our project, demo, Terraform, EKS
+
+106
+369.52 --> 373.28
+state bucket.
+
+107
+373.28 --> 379.96
+And again, I don't even need tags, so I'll remove it.
+
+108
+379.96 --> 384.32
+I'll provide the lifecycle of the bucket.
+
+109
+384.32 --> 390.52
+So I'll just say lifecycle and prevent destroy as false.
+
+110
+390.52 --> 393.12
+But Abhishek, how do you know you need lifecycle?
+
+111
+393.12 --> 396.00
+So this comes with practice.
+
+112
+396.00 --> 400.88
+So before you actually start writing the Terraform things,
+
+113
+400.88 --> 404.00
+you should have knowledge of the cloud provider.
+
+114
+404.00 --> 405.92
+That's why even in our DevOps roadmap,
+
+115
+405.92 --> 408.96
+first I explain people to learn cloud
+
+116
+408.96 --> 411.16
+and only then come to Terraform
+
+117
+411.16 --> 413.24
+because using Terraform, you try
+
+118
+413.28 --> 415.16
+to create resources on cloud.
+
+119
+415.16 --> 418.48
+So you need to know the properties of those resources.
+
+120
+418.48 --> 420.16
+In S3 bucket, you should know there
+
+121
+420.16 --> 421.76
+is something called lifecycle.
+
+122
+421.76 --> 423.40
+In S3 bucket, you should know there
+
+123
+423.40 --> 426.36
+is something called versioning.
+
+124
+426.36 --> 429.44
+Similarly, I'll say resource,
+
+125
+429.44 --> 433.04
+and I'll go back here, search for DynamoDB.
+
+126
+436.04 --> 438.96
+OK, for DynamoDB also, AWS has sample code.
+
+127
+438.96 --> 442.36
+So I'll just copy it and paste it here.
+
+128
+445.64 --> 449.52
+So in DynamoDB, you don't need actually all of these.
+
+129
+449.52 --> 452.84
+So I'll get rid of the tags, the CTL,
+
+130
+452.84 --> 454.88
+all that attributes is not needed.
+
+131
+454.88 --> 458.80
+I just need the attribute of type S.
+
+132
+458.80 --> 462.40
+That is to mention the locking or the lock ID.
+
+133
+465.16 --> 467.08
+Again, the read capacity, write capacity
+
+134
+467.08 --> 468.80
+are also optional parameters.
+
+135
+468.80 --> 471.12
+If you want, you can have them.
+
+136
+471.12 --> 476.44
+What is important is the name of DynamoDB.
+
+137
+476.44 --> 479.44
+Let's provide the name of DynamoDB
+
+138
+479.44 --> 488.12
+as Terraform state, sorry, Terraform EKS state.
+
+139
+488.12 --> 493.04
+I'm just trying to keep it in sync with S3 bucket
+
+140
+493.04 --> 495.88
+and locks.
+
+141
+495.88 --> 498.04
+One thing that you need to understand,
+
+142
+498.04 --> 500.64
+this is not the name of your bucket,
+
+143
+500.64 --> 503.80
+or this is not name of your DynamoDB.
+
+144
+503.80 --> 505.88
+Name of your bucket is this.
+
+145
+505.88 --> 508.48
+Name of your DynamoDB is this.
+
+146
+508.48 --> 512.80
+This is basically the name of the resource.
+
+147
+512.80 --> 514.64
+In the next lines of code, if you
+
+148
+514.64 --> 516.76
+want to call this resource, or if you
+
+149
+516.76 --> 518.92
+want to use something from this resource,
+
+150
+518.92 --> 521.96
+you will use the resource name.
+
+151
+521.96 --> 524.80
+Otherwise, resource name is not used,
+
+152
+524.80 --> 526.60
+but it is only required if you
+
+153
+526.60 --> 530.52
+want to call the resource in the future lines.
+
+154
+530.52 --> 534.12
+It is mandatory to put the resource name.
+
+155
+534.12 --> 538.64
+So again, billing method, it's not good to have provision.
+
+156
+538.64 --> 543.88
+Let's say pay per request.
+
+157
+543.88 --> 549.20
+And hash key, let's use lock ID as the hash key.
+
+158
+549.20 --> 551.88
+We don't need this as well.
+
+159
+551.88 --> 552.40
+Cool.
+
+160
+552.40 --> 556.80
+So this is the code for creating back end
+
+161
+556.80 --> 561.60
+configuration, both for state management and state locking.
+
+162
+561.60 --> 566.60
+Let's go to our terminal and make sure we have the files
+
+163
+566.60 --> 567.08
+here.
+
+164
+571.72 --> 577.92
+Let's just go back, CD, back end, LS, perfect.
+
+165
+577.92 --> 580.32
+So we have the main.tf here.
+
+166
+580.32 --> 587.16
+And what I'm going to do is I'm going to run Terraform init.
+
+167
+587.16 --> 589.36
+I can also run this from Visual Studio Code
+
+168
+589.36 --> 593.12
+by taking a terminal, but this is much more convenient.
+
+169
+596.12 --> 597.80
+So what is Terraform init doing?
+
+170
+597.80 --> 600.80
+First, it is getting the latest version of your provider.
+
+171
+600.80 --> 603.44
+It is trying to see if you have authentication
+
+172
+603.44 --> 605.92
+to the provider.
+
+173
+605.92 --> 609.08
+And if everything looks good, the Terraform init
+
+174
+609.12 --> 611.92
+will be successful.
+
+175
+611.92 --> 613.00
+Perfect.
+
+176
+613.00 --> 618.40
+Now let's go for Terraform plan to see
+
+177
+618.40 --> 622.60
+if both the resources are getting created.
+
+178
+622.60 --> 626.32
+It's always good to run Terraform plan before applying
+
+179
+626.32 --> 631.40
+so that you can see the configuration.
+
+180
+631.40 --> 634.68
+OK, it says it will create S3 bucket.
+
+181
+634.68 --> 638.28
+And in DynamoDB, it said all attributes
+
+182
+638.28 --> 642.80
+must be included, unused attribute, user ID.
+
+183
+642.80 --> 644.80
+I think I missed something here.
+
+184
+644.80 --> 646.20
+Let's see.
+
+185
+646.20 --> 649.56
+OK, this should be lock ID.
+
+186
+649.56 --> 654.32
+The attribute name should match the hash key.
+
+187
+654.32 --> 655.40
+Let's try it one more time.
+
+188
+659.24 --> 664.20
+This time it said, OK, it is going to create two resources.
+
+189
+664.20 --> 666.64
+So we will proceed with Terraform apply.
+
+190
+669.28 --> 675.60
+So this is where we will see if the resources will get created.
+
+191
+675.60 --> 679.96
+So it said creating DynamoDB, creating S3 bucket.
+
+192
+679.96 --> 685.96
+Right now, we don't have anything on the AWS account.
+
+193
+685.96 --> 690.32
+So it created the DynamoDB.
+
+194
+690.32 --> 693.32
+So it said creation complete for DynamoDB.
+
+195
+693.32 --> 696.24
+Whereas for S3 bucket, it said
+
+196
+696.24 --> 700.04
+there is already a bucket with same name.
+
+197
+700.04 --> 705.20
+OK, this might be created while I was doing previous example.
+
+198
+705.20 --> 711.08
+So what I'll do is I'll just go to my AWS account,
+
+199
+711.08 --> 712.04
+search for S3.
+
+200
+714.88 --> 719.56
+Probably, it is also the case that I did not
+
+201
+719.56 --> 722.00
+use a very unique S3 bucket name.
+
+202
+722.00 --> 725.08
+Yeah, so I don't have it in my account.
+
+203
+725.08 --> 729.76
+But the problem is I should choose a much unique S3 bucket
+
+204
+729.76 --> 731.00
+name.
+
+205
+731.00 --> 738.24
+So I'll say Terraform demo EKS followed by a B state bucket.
+
+206
+738.24 --> 746.84
+Or let's use state S3 bucket.
+
+207
+746.84 --> 749.84
+Let's try this time.
+
+208
+749.88 --> 751.64
+Terraform apply.
+
+209
+757.08 --> 761.68
+So again, it says it will create one resource.
+
+210
+761.68 --> 763.92
+This time only one resource because DynamoDB
+
+211
+763.92 --> 766.08
+is already created in the previous execution.
+
+212
+768.88 --> 771.96
+Now it is trying to create the S3 bucket.
+
+213
+771.96 --> 772.68
+Perfect.
+
+214
+772.68 --> 775.24
+It created S3 bucket in this execution
+
+215
+775.24 --> 778.20
+and DynamoDB in previous.
+
+216
+778.24 --> 781.00
+So if we look at the AWS console,
+
+217
+781.00 --> 784.80
+we can see S3 is created.
+
+218
+784.80 --> 791.28
+And we can also see the DynamoDB table is created.
+
+219
+791.28 --> 797.92
+So this is the DynamoDB table that just got created.
+
+220
+797.92 --> 799.36
+It's still loading.
+
+221
+799.36 --> 800.12
+Perfect.
+
+222
+800.12 --> 802.48
+And the partition key is lock ID,
+
+223
+802.48 --> 807.32
+which we provided in the Terraform code.
+
+224
+807.32 --> 812.96
+So this is how we create the S3 bucket for remote backend
+
+225
+812.96 --> 817.84
+and DynamoDB for locking using Terraform.
+
+226
+817.84 --> 821.04
+In next lecture, we will learn about modules.
+
+227
+821.04 --> 825.80
+And we will learn how to write Terraform code for VPC
+
+228
+825.80 --> 830.00
+and EKS cluster creation in the lecture after that.
+
+229
+830.00 --> 831.40
+So we will learn about modules.
+
+230
+831.40 --> 834.68
+And then we will write the actual Terraform code
+
+231
+834.68 --> 839.88
+using this S3 bucket and DynamoDB for state management.
+

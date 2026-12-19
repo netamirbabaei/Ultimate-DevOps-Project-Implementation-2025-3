@@ -1,0 +1,304 @@
+WEBVTT
+
+00:00.400 --> 00:01.240
+Hello everyone.
+
+00:01.600 --> 00:02.360
+Welcome back.
+
+00:03.040 --> 00:09.800
+In the previous lecture, we learned about service account and the significance of service account in
+
+00:09.800 --> 00:10.480
+real time.
+
+00:11.480 --> 00:19.760
+Before we deploy this project on our EKS cluster, we should learn about two important resources.
+
+00:20.560 --> 00:26.680
+The ones that we are going to use to deploy this project on EKS cluster.
+
+00:27.440 --> 00:29.880
+First is the deployment resource.
+
+00:30.480 --> 00:34.680
+Second is the service resource of Kubernetes.
+
+00:36.320 --> 00:46.360
+If you remember when we were implementing Docker or when we were implementing containerization for some
+
+00:46.360 --> 00:55.800
+services of this project, I clearly told you, if you want to deploy this application on local environment,
+
+00:56.080 --> 01:02.320
+containers are fine, but containers are ephemeral in nature.
+
+01:02.640 --> 01:05.360
+That means they are very short lived.
+
+01:05.640 --> 01:14.160
+And anytime if the container goes down and if it comes up, the IP address of containers is going to
+
+01:14.440 --> 01:14.920
+change.
+
+01:16.160 --> 01:24.120
+And that is one of the reasons why Kubernetes is used in your local environment.
+
+01:24.160 --> 01:27.320
+Higher environment as well as the staging environment.
+
+01:28.440 --> 01:30.640
+So I told two primary reasons.
+
+01:30.920 --> 01:37.640
+Of course there are n number of reasons why Kubernetes has become popular, but for the scope of this
+
+01:37.640 --> 01:41.200
+project, I told you there are two important reasons.
+
+01:41.800 --> 01:47.560
+One is the scaling feature of Kubernetes.
+
+01:49.280 --> 01:50.000
+Second.
+
+01:52.280 --> 01:56.200
+Is the service discovery of Kubernetes.
+
+01:58.400 --> 02:06.200
+And the scaling as well as healing, which I'm going to explain both the scaling and healing are taken
+
+02:06.200 --> 02:14.000
+care by deployment and service discovery is taken care by the service resource of Kubernetes.
+
+02:14.960 --> 02:19.760
+In this lecture, let's understand what is this scaling and healing?
+
+02:20.160 --> 02:27.920
+In the next lecture, let's understand what is service discovery and how it helps Kubernetes significantly.
+
+02:29.880 --> 02:35.840
+So when you deploy a container right.
+
+02:36.720 --> 02:41.920
+And let's say you deployed it through Docker or Podman.
+
+02:42.240 --> 02:42.760
+Right.
+
+02:42.800 --> 02:51.200
+By default if you don't have any restart policy, if the container goes down okay.
+
+02:51.240 --> 02:58.040
+Let's say you deployed a container and for some reason maybe it ran into memory issue or some thread
+
+02:58.280 --> 03:03.240
+in the container failed or some process failed in the container for any reason.
+
+03:03.240 --> 03:06.840
+Let's say the container goes down by default.
+
+03:06.920 --> 03:10.920
+If you don't have restart policy, the container does not come up.
+
+03:11.760 --> 03:18.320
+That is, there is no auto healing for containers by default.
+
+03:20.000 --> 03:20.440
+Right.
+
+03:20.440 --> 03:27.840
+And similarly, let's say you have deployed the container and you know, during the peak peak time,
+
+03:28.400 --> 03:31.600
+it can be because we are talking about e-commerce applications.
+
+03:31.760 --> 03:33.720
+Let's say there is a peak sale time.
+
+03:35.080 --> 03:39.200
+During that time you would need high availability for your containers.
+
+03:39.680 --> 03:44.000
+That means just one copy of your container will not be enough.
+
+03:44.600 --> 03:52.440
+You would need multiple copies of your container and you need a load balancer balancing the node.
+
+03:54.120 --> 03:58.120
+So if this container can handle ten requests right.
+
+03:58.240 --> 04:02.920
+And during your peak sale time, let's say you receive 40 requests.
+
+04:03.520 --> 04:09.960
+There should be a mechanism where I can scale this container rapidly to number four.
+
+04:11.360 --> 04:19.680
+And there should be a mechanism where each of these containers receive ten requests each, or at least
+
+04:19.720 --> 04:26.520
+like there should be a mechanism for me how to rapidly scale this container to four or 10 or 100.
+
+04:26.880 --> 04:37.290
+And if want, I should also be able to rapidly decrease the container count from 100 to 90 to 80 to
+
+04:37.290 --> 04:38.080
+10.
+
+04:38.120 --> 04:38.680
+Right?
+
+04:38.680 --> 04:40.560
+So we are talking about two things.
+
+04:41.040 --> 04:43.280
+One is the scaling.
+
+04:44.960 --> 04:47.800
+Second is the healing.
+
+04:49.880 --> 04:59.120
+These particular things are provided by a resource of Kubernetes which is called as deploy ment.
+
+05:02.840 --> 05:03.360
+Right.
+
+05:03.760 --> 05:13.490
+So deployment is a very popular resource of Kubernetes in fact, 90% of the times, or even more than
+
+05:13.490 --> 05:19.650
+that, you would deploy your microservices in Kubernetes using the deployment resource.
+
+05:21.010 --> 05:26.850
+So what exactly this deployment resource does to implement these things, right?
+
+05:26.890 --> 05:32.130
+Of course, you don't need this information for this project, but still I'm trying to provide you an
+
+05:32.130 --> 05:34.370
+overview.
+
+05:34.410 --> 05:40.050
+In Kubernetes there is the lowest level of deployment which is called as Pod.
+
+05:41.090 --> 05:49.330
+You can consider it as somewhat equivalent to a container in a world of Docker.
+
+05:49.730 --> 05:54.690
+However, a pod can be a single container or multiple containers as well.
+
+05:55.210 --> 06:01.330
+But just like how container holds your microservice, a pod is a resource in Kubernetes that actually
+
+06:01.330 --> 06:03.090
+holds your microservice.
+
+06:04.690 --> 06:10.890
+Now, what Kubernetes does is, you know, because a container goes down in the typical container environment
+
+06:10.890 --> 06:12.410
+because of multiple reasons.
+
+06:13.250 --> 06:17.210
+So what Kubernetes does is using.
+
+06:17.250 --> 06:22.810
+I mean, it will ask users to use a deployment resource called deployment.
+
+06:22.810 --> 06:23.250
+And.
+
+06:23.850 --> 06:27.810
+This resource called deployment will handle your pod.
+
+06:29.090 --> 06:29.570
+Right.
+
+06:29.970 --> 06:38.130
+So what it does is when you want to deploy a microservice, if you create that microservice as deployment,
+
+06:38.130 --> 06:42.050
+it will create an intermediate resource called replica set.
+
+06:42.690 --> 06:51.890
+And this replica set will spin up the containers or the pods in Kubernetes world in this deployment
+
+06:51.930 --> 06:52.570
+YAML file.
+
+06:52.850 --> 07:00.250
+If you say replica count as three, then the intermediate resource called replica set, it is going
+
+07:00.250 --> 07:05.050
+to make sure that all the time the pod count is three.
+
+07:05.410 --> 07:12.410
+That means for some reason, if this pod goes down, that is the microservice in this pod goes down.
+
+07:12.410 --> 07:18.530
+And because of that, if this pod goes down, replica set will immediately create a new pod.
+
+07:19.250 --> 07:25.730
+So it will always make sure that the count is as mentioned in the deployment.
+
+07:26.530 --> 07:27.970
+So what problem it is solving?
+
+07:28.290 --> 07:31.170
+It is solving the problem of auto healing.
+
+07:32.250 --> 07:41.370
+So in deployment, if you mention the replica count as four immediately it will create a replica set.
+
+07:41.610 --> 07:49.850
+And this replica set will ensure that always four copies of your container are running within the pods.
+
+07:51.970 --> 07:56.090
+Now imagine a situation where there is a peak load time.
+
+07:56.090 --> 07:59.130
+And you know, you mentioned four replicas.
+
+07:59.290 --> 08:02.890
+So this replica set is making sure there are four replicas.
+
+08:02.890 --> 08:05.730
+For some reason, this pod has gone down.
+
+08:07.090 --> 08:11.250
+Immediately it will create a new pod and it will connect that pod.
+
+08:11.850 --> 08:19.010
+Because of that, A auto healing is implemented, right?
+
+08:19.170 --> 08:22.970
+It will automatically heal the situation if something goes wrong.
+
+08:23.730 --> 08:29.370
+So a replica set is a controller in Kubernetes which is taking care of these things.
+
+08:29.370 --> 08:31.050
+And who creates the replica set?
+
+08:31.090 --> 08:33.010
+It is a deployment resource.
+
+08:33.610 --> 08:43.650
+So that's why overall a deployment resource is the one that takes care of healing and scaling in Kubernetes.
+
+08:44.610 --> 08:52.290
+Now when we try to deploy our application or our project microservices using deployment resource, you
+
+08:52.330 --> 08:53.970
+will understand a little more.
+
+08:54.610 --> 09:03.090
+But at this point, just remember that deployment is the resource which is taking care of scaling and
+
+09:03.330 --> 09:11.090
+healing in Kubernetes, because of which it is better than the typical container solutions like Docker.
+
+09:12.810 --> 09:17.250
+In the next lecture we will understand about services in Kubernetes.

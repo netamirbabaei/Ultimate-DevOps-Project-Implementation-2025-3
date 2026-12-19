@@ -1,0 +1,220 @@
+1
+0.00 --> 8.76
+Hello everyone, welcome back. I hope you really enjoyed the CI part of the section. In this
+
+2
+8.76 --> 17.14
+lecture we will start understanding the CD part using GitOps. So what did we learn
+
+3
+17.14 --> 26.20
+in the previous lecture? So we saw GitHub actions or we basically learnt CI running
+
+4
+26.20 --> 35.32
+multiple stages which are related to continuous integration such as the unit testing stage,
+
+5
+35.32 --> 44.64
+such as the build stage, static code analysis, docker image creation, docker image push and
+
+6
+44.64 --> 53.12
+finally the CI stage updating the Kubernetes Manifest. Now the Kubernetes Manifest are
+
+7
+53.12 --> 62.24
+updated, CI is successful, have a bot CD. So we learnt during the theory part that what
+
+8
+62.24 --> 72.52
+CD does is CD picks up these Kubernetes Manifest which are updated, that is the
+
+9
+72.52 --> 80.36
+updated version of the Kubernetes Manifest and deploys that on the Kubernetes cluster so that
+
+10
+80.36 --> 87.24
+the entire process is complete. Developer who pushed a new change, image is created for that
+
+11
+87.24 --> 93.64
+and the created image is also deployed on the Kubernetes cluster. Now developer can go to the
+
+12
+93.64 --> 99.32
+cluster and verify or QA engineer can go to the cluster and verify the changes that are
+
+13
+99.32 --> 107.44
+deployed and this entire thing usually takes place in 5 to 10 minutes typically or if your
+
+14
+107.44 --> 116.64
+CI is really efficient you can also do it in 2 to 3 minutes. Now which CD tool should we use?
+
+15
+116.64 --> 124.44
+Just like CI in CD space also you have a lot of things for example people use Ansible,
+
+16
+124.44 --> 134.16
+people also use shell scripting, people use Python to deploy their applications through
+
+17
+134.16 --> 141.60
+the Helmchats but one of the most common and very popular practice in the market is
+
+18
+141.60 --> 150.28
+to use GitOps. So GitOps is an approach where the Kubernetes Manifest which got
+
+19
+150.28 --> 157.56
+updated by the CI stage is stored in a version control system although the name says Git but
+
+20
+157.56 --> 166.16
+the fundamental principle is to store Kubernetes Manifest or the target Manifest in a version
+
+21
+166.16 --> 175.40
+control system like Git and the CI platform will, sorry the CD platform like Argo CD which is a
+
+22
+175.40 --> 183.12
+popular GitOps tool will read these changes and deploy them on to target platform. Again
+
+23
+183.12 --> 189.24
+for GitOps the target platform doesn't have to be Kubernetes but it is the most widely
+
+24
+189.24 --> 196.16
+used approach. So what GitOps is to pick changes from the version control system
+
+25
+196.16 --> 203.22
+and deploy that on to the target system but very popularly used version control system
+
+26
+203.22 --> 209.64
+being Git and very popularly used target platform being Kubernetes. So now the definition
+
+27
+209.64 --> 216.28
+of GitOps is kind of changed to using Git as version control system and deploying them
+
+28
+216.28 --> 221.60
+on to the Kubernetes cluster although this is not the principle of GitOps, this is not the
+
+29
+221.60 --> 228.48
+only principle of GitOps I should say. Now but Abhishek are there any other benefits that I
+
+30
+228.48 --> 234.42
+would get if I take this approach or is it just a GitOps tool monitoring Git repository
+
+31
+234.42 --> 243.70
+for the new image and deploying that? Yes, first the advantage that you get is you know it will
+
+32
+243.70 --> 252.74
+automatically deploy that is constant monitoring of the version control system to verify if there
+
+33
+252.74 --> 257.38
+is a new image and if there is a new image this platform will automatically deploy to your
+
+34
+257.38 --> 269.62
+cluster. Second is reconciliation that means or reconciliation of state what does that mean?
+
+35
+269.62 --> 278.54
+That means in case somebody goes to your Kubernetes cluster and modifies you know
+
+36
+278.54 --> 285.02
+GitOps deployed let's say version called V1 and some developer or some DevOps engineer who has
+
+37
+285.02 --> 291.82
+access to the cluster they changed version 1 to version 2. Now Argo CD or GitOps immediately
+
+38
+291.82 --> 298.70
+looks at this change and overrides that to the previous state because in the concept of GitOps
+
+39
+298.70 --> 307.62
+version control system is the source of truth. People usually say Git is the source of truth
+
+40
+307.62 --> 315.78
+but in general it is version control system is the source of truth. So if and only if CI
+
+41
+315.78 --> 322.58
+updates the version or Argo image updater there are various things which can update the Git with
+
+42
+322.58 --> 332.98
+new version. However let's say if CI updates the image to a particular new version from V1
+
+43
+332.98 --> 340.50
+to V2 only then Argo or GitOps will pick up this new version and deploy that to K8s. Any
+
+44
+340.50 --> 347.94
+manual changes onto the cluster or anything changing abruptly the state is maintained by
+
+45
+347.94 --> 357.62
+Argo and it will deploy again the existing version in version control system. More than
+
+46
+357.62 --> 366.90
+that this process is continuous that means every three minutes or every a certain amount of time
+
+47
+366.90 --> 372.90
+that you configure this particular sync takes place. So you don't have to instruct Argo or
+
+48
+372.90 --> 378.90
+you don't have to monitor Argo it is a continuous process. Similarly there are many
+
+49
+378.90 --> 386.90
+other advantages which I explained in the GitOps and Argo CD playlist. I also explained
+
+50
+386.90 --> 393.14
+how to perform multi cluster Kubernetes deployment with GitOps in the step-by-step approach.
+
+51
+393.94 --> 397.54
+So if you want to get your hands on more on GitOps and if you want to
+
+52
+398.26 --> 404.26
+really understand the technicalities and principles of GitOps you can watch that video
+
+53
+404.26 --> 411.30
+but for this project this information is more than enough. In the next lecture we will learn
+
+54
+411.30 --> 417.22
+how to install Argo CD and then we will try to see if Argo CD can
+
+55
+418.02 --> 426.74
+update the version by configuring it to the Git repository. See you all in the next lecture.
+

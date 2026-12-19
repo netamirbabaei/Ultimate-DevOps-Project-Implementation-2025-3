@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00.560 --> 00:00.880
+Well.
+
+00:01.280 --> 00:10.040
+So I know you are all super excited to start with the infrastructure as code that is to start writing
+
+00:10.040 --> 00:11.240
+the CL files.
+
+00:11.680 --> 00:24.280
+But before that you should understand a very important concept of Terraform that is state file management.
+
+00:24.760 --> 00:31.400
+Or first you need to understand what exactly is state file in Terraform.
+
+00:31.720 --> 00:40.240
+And then you need to understand how to manage the state file before writing any Terraform project or
+
+00:40.240 --> 00:47.040
+before writing any Terraform files, you should have a very clear understanding of state file.
+
+00:47.840 --> 00:52.400
+It's a very simple concept in Terraform, right?
+
+00:52.720 --> 00:59.720
+Let's say you have written some Terraform code, and let's call this file as main.tf and assume this
+
+00:59.720 --> 01:03.140
+is creating S3 bucket in AWS.
+
+01:04.100 --> 01:05.460
+So you run the Terraform apply.
+
+01:05.740 --> 01:11.780
+It goes to AWS and it creates the S3 bucket.
+
+01:12.500 --> 01:14.500
+Right now.
+
+01:16.700 --> 01:24.580
+Terraform keeps a complete track of this information that is Terraform's heart or the Terraform memory
+
+01:24.900 --> 01:28.340
+is a file called state file.
+
+01:29.580 --> 01:29.940
+Okay.
+
+01:30.260 --> 01:39.780
+So when you write the Terraform code, Terraform will remember that it executed S3 bucket.
+
+01:40.020 --> 01:44.340
+Or when you run Terraform apply it creates some resources on AWS.
+
+01:44.500 --> 01:51.380
+Immediately it updates the state file saying hey, I created a S3 bucket with this particular name on
+
+01:51.420 --> 01:53.500
+the AWS account.
+
+01:53.940 --> 01:55.900
+Now why is this important?
+
+01:55.980 --> 01:58.500
+Like why Terraform records this information?
+
+01:58.820 --> 02:03.080
+Because next time, if someone runs the same code.
+
+02:03.360 --> 02:10.040
+Terraform will not go and apply again because it will look at the state file and understand oh, I already
+
+02:10.040 --> 02:11.640
+created this.
+
+02:11.640 --> 02:19.640
+So this is just like a record that Terraform keeps for its memory to understand what all it created.
+
+02:19.640 --> 02:26.720
+And also maybe the S3 bucket is created using this main.tf file.
+
+02:28.240 --> 02:36.120
+After two days developer has modified this Main.tf and developer added two more lines to the S3 bucket
+
+02:36.120 --> 02:36.560
+code.
+
+02:37.000 --> 02:40.840
+Probably disabled versioning or enabled versioning, let's say.
+
+02:42.000 --> 02:44.440
+Now when you write Terraform apply.
+
+02:44.520 --> 02:51.200
+And when you try to run this terraform, instead of creating S3 bucket, or instead of trying to create
+
+02:51.240 --> 02:56.080
+S3 bucket one more time, it will only see what is the difference, right?
+
+02:56.120 --> 02:58.440
+By looking at the state file, it understands.
+
+02:58.600 --> 03:04.300
+Oh, I have created S3 bucket, but developer made a small change that is.
+
+03:04.580 --> 03:12.140
+Developer updated two lines of code to create life cycle of S3 bucket or to create versioning of S3
+
+03:12.140 --> 03:12.620
+bucket.
+
+03:12.820 --> 03:18.740
+So now I will make an API call to just update that life cycle.
+
+03:20.220 --> 03:26.540
+And once it updates that life cycle again, it writes two more lines or any number of lines to the state
+
+03:26.540 --> 03:26.900
+file.
+
+03:27.860 --> 03:38.740
+So just understand this as Terraform keeps a record of its execution, or the heart and mind of Terraform
+
+03:38.820 --> 03:42.900
+is state file and within this file called state file.
+
+03:43.420 --> 03:43.660
+Right.
+
+03:43.700 --> 03:51.620
+Within this file called state file, Terraform has the complete information of what it created on AWS,
+
+03:51.660 --> 03:53.580
+Azure or any platform.
+
+03:54.460 --> 04:01.340
+If you delete any resources using Terraform again Terraform will remove those entries from state file.
+
+04:02.780 --> 04:06.040
+Initially you created EC2 instance and S3 bucket.
+
+04:06.160 --> 04:11.640
+So Terraform updated state file for EC2 and S3 bucket that this is the EC2 name.
+
+04:11.840 --> 04:12.840
+This is the region.
+
+04:12.920 --> 04:14.400
+This is the S3 bucket name.
+
+04:14.800 --> 04:16.480
+This is the configuration of S3.
+
+04:17.320 --> 04:19.680
+And then you use Terraform.
+
+04:20.160 --> 04:28.480
+That is, you removed some files from Main.tf or you just removed one S3 bucket using Terraform.
+
+04:29.680 --> 04:35.040
+So Terraform will remove it and instantly go to state file and remove these lines as well.
+
+04:36.360 --> 04:41.720
+So that is how it keeps track of everything that it created using state file.
+
+04:42.680 --> 04:45.720
+So this is about state file.
+
+04:46.080 --> 04:49.880
+Now let's try to see how to manage this state file.
+
+04:50.760 --> 04:54.000
+You might say but Abhishek why do I need to manage the state file?
+
+04:54.280 --> 04:56.280
+Terraform created the state file.
+
+04:56.480 --> 05:00.760
+It is available on my machine because I'm executing Terraform from my machine.
+
+05:01.080 --> 05:02.640
+So why do I need to manage that?
+
+05:03.280 --> 05:05.640
+We will learn that in next lecture.

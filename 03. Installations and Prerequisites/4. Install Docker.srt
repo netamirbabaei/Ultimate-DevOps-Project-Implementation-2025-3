@@ -1,0 +1,328 @@
+1
+0.00 --> 8.86
+Now that we learnt how to connect to the EC2 instance, the next step is to install Docker
+
+2
+8.86 --> 10.60
+on this machine.
+
+3
+10.60 --> 15.26
+Now why are we going to install Docker?
+
+4
+15.26 --> 20.62
+So if you look at the course syllabus, what we are going to do in this section that is
+
+5
+20.62 --> 29.50
+section 3 is we will install Docker, kubectl and terraform because that will help us
+
+6
+29.50 --> 30.94
+going forward.
+
+7
+30.94 --> 38.98
+That is in section 4 when we want to run this project locally, when we want to containerize
+
+8
+38.98 --> 48.34
+this project or when we want to create infrastructure for this project, we need some tools as prerequisites.
+
+9
+48.34 --> 55.46
+That's why we are going to learn how to install Docker, kubectl as well as terraform.
+
+10
+55.46 --> 59.16
+Let's start with Docker in this lecture.
+
+11
+59.16 --> 71.04
+So for that, we can search for Docker, install, get Docker and if you just scroll down, you
+
+12
+71.04 --> 78.40
+have Docker desktop for Mac, Docker desktop for Windows and Docker desktop for Linux.
+
+13
+78.40 --> 84.70
+But we are not using a Linux machine or a Linux computer but what we are using is
+
+14
+84.70 --> 87.28
+actually an EC2 instance.
+
+15
+87.28 --> 93.22
+So that's why what I will do is I will just install the Docker engine.
+
+16
+93.22 --> 100.40
+So for the Docker engine, let's select Ubuntu and you have the steps on how to install
+
+17
+100.40 --> 103.14
+Docker on Ubuntu.
+
+18
+103.14 --> 108.42
+So set up Docker using the app trepos and these are the commands that we need
+
+19
+108.42 --> 110.98
+to execute.
+
+20
+110.98 --> 118.82
+So first, let's run sudo apt-get update, right install using the apt-repository.
+
+21
+118.82 --> 123.54
+So this is the steps.
+
+22
+123.54 --> 130.16
+So this is my terminal back again, let's run sudo apt-update.
+
+23
+130.16 --> 133.30
+So this will update the apt-repositories.
+
+24
+133.30 --> 139.10
+Again if you are on Windows laptop or if you are on Mac laptop, you can go for
+
+25
+139.34 --> 143.06
+Docker desktop installation.
+
+26
+143.06 --> 145.72
+Docker desktop installation is fairly simple.
+
+27
+145.72 --> 153.26
+If you just go back and search for Docker desktop install.
+
+28
+153.26 --> 160.42
+So click on this button whether you are on AMD or ARM and it will just install executable.
+
+29
+160.42 --> 163.10
+Just double click and follow the steps.
+
+30
+163.10 --> 170.26
+Again with macOS, you will download a DMG and when you just double click the DMG or
+
+31
+170.26 --> 174.78
+just move that to the application section, you can install Docker through the Docker
+
+32
+174.78 --> 176.50
+desktop.
+
+33
+176.50 --> 178.30
+Perfect.
+
+34
+178.30 --> 186.86
+So this particular command is complete, which is apt-update.
+
+35
+186.86 --> 190.86
+And what is the next step in this entire thing?
+
+36
+190.86 --> 195.10
+You can also take a look at the github repository for the steps.
+
+37
+195.10 --> 199.10
+In case you don't follow the exact links that I am sharing here, you can also look
+
+38
+199.10 --> 204.42
+at the github repository which will have the steps.
+
+39
+204.42 --> 209.90
+So let's run this command next, perfect.
+
+40
+209.90 --> 217.42
+Then let's install the keyrings.
+
+41
+217.74 --> 226.02
+The next command which will download few things for us and update the permissions.
+
+42
+226.02 --> 229.82
+Now add the repository to apt-packages.
+
+43
+229.82 --> 239.18
+So this is the important step where the Docker packages are updated to the apt-repos.
+
+44
+239.18 --> 246.02
+After that, we will just run this command which will install if we take a look at
+
+45
+246.02 --> 247.02
+this command.
+
+46
+247.02 --> 254.10
+So this is installing Docker community edition, Docker CLI, containerd, the buildx plugin
+
+47
+254.10 --> 255.58
+and Docker compose.
+
+48
+255.58 --> 257.78
+We will need all of this.
+
+49
+257.78 --> 268.30
+So make sure you install using the same steps docs.docker.com engine slash install
+
+50
+268.30 --> 272.02
+slash ubuntu.
+
+51
+272.02 --> 278.18
+Now this command might take little time because it is installing the plugins and all the
+
+52
+278.18 --> 283.46
+required things, CLI as well.
+
+53
+283.46 --> 287.58
+Processing the triggers, running and that's it.
+
+54
+287.58 --> 290.50
+Now we have Docker installed.
+
+55
+290.50 --> 298.74
+To verify the Docker installation, just run this command sudo docker run hello world
+
+56
+298.74 --> 304.42
+and you should see that it is able to pull an image and you can also just run Docker
+
+57
+304.42 --> 305.42
+ps.
+
+58
+305.42 --> 311.90
+Now the Docker ps if you observe carefully, it says permission denied because I did not
+
+59
+311.90 --> 312.90
+use sudo.
+
+60
+312.90 --> 320.50
+When I use sudo, it executes and it tells me that there are no running processes.
+
+61
+320.50 --> 322.90
+Important thing is how to address this.
+
+62
+322.90 --> 326.18
+Abhishek, I don't want to use sudo all the time.
+
+63
+326.18 --> 330.54
+How can I grant access for my Docker to ubuntu?
+
+64
+330.54 --> 340.84
+Just follow these steps sudo user mod hyphen a g Docker ubuntu.
+
+65
+340.84 --> 346.06
+So what we are doing here is we are just adding ubuntu user to the Docker group.
+
+66
+346.06 --> 352.62
+When ubuntu user is added to the Docker group, now the expectation is that you should
+
+67
+352.62 --> 354.78
+be able to run without sudo.
+
+68
+355.74 --> 360.98
+Now when I do Docker ps, so it still says permission denied.
+
+69
+360.98 --> 370.34
+Let's try to restart the Docker service or we can simply logout and login back.
+
+70
+370.34 --> 376.34
+Because the user configuration has to be updated, I simply logged out of the EC2
+
+71
+376.34 --> 378.30
+instance and logged in back.
+
+72
+378.30 --> 385.62
+Now if I check Docker ps, perfect or if I run Docker images, there is an image that
+
+73
+385.62 --> 387.70
+we downloaded.
+
+74
+387.70 --> 394.06
+It is absolutely working fine without the root user as well.
+
+75
+394.06 --> 397.70
+You don't have to use the root user all the time, so it is better you grant
+
+76
+397.70 --> 401.18
+the required users permissions to the Docker CLI.
+
+77
+401.18 --> 410.02
+That is by running this command called user mod hyphen a g where we are modifying the
+
+78
+410.02 --> 415.74
+user and adding the user to a group called Docker.
+
+79
+415.74 --> 420.10
+So group name followed by the user name, perfect.
+
+80
+420.10 --> 422.90
+So this is about Docker installation.
+
+81
+422.90 --> 425.58
+Now we have installed Docker on this machine.
+
+82
+425.58 --> 429.86
+So let's proceed with the next installation in the next lecture.
+

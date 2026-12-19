@@ -1,0 +1,440 @@
+1
+0.00 --> 7.92
+Hello everyone welcome back. I hope you really enjoyed the previous sections in this section
+
+2
+7.92 --> 18.28
+we will focus on CICD. Before we go ahead and implement CICD for a micro service. Let's
+
+3
+18.28 --> 28.00
+first get a quick overview of what is CICD and why CICD. As the name suggests CICD
+
+4
+28.00 --> 41.32
+is two parts broadly where CI deals with continuous integration and CI stands for continuous delivery.
+
+5
+41.32 --> 48.62
+In layman language or in very rough words CI operates around the build process and
+
+6
+48.62 --> 56.70
+CICD operates around the deployment process. But Abhishek why do we need CICD like what
+
+7
+56.70 --> 67.90
+is the use case of it. So let's imagine the world before CICD or IT before CICD where
+
+8
+67.90 --> 74.90
+let's say there is a Git repository and a lot of developers collaborate on this
+
+9
+74.90 --> 84.70
+Git repository and assume there is a developer called Ram. The usual process that these
+
+10
+84.70 --> 93.30
+people have is if Ram or any developer creates a pull request that is an intention to merge
+
+11
+93.30 --> 98.32
+a commit. Let's say this is calculator application. Now Ram has made some changes
+
+12
+98.32 --> 104.24
+to the addition functionality. So what Ram does Ram creates a pull request to the
+
+13
+104.24 --> 111.80
+repository and any other developer one of the colleagues of Ram basically reviews
+
+14
+111.80 --> 119.28
+the pull request that is the code changes made by Ram and if this developer let's
+
+15
+119.28 --> 127.60
+call as X. If this developer thinks the Ram code changes are good then the developer
+
+16
+127.60 --> 135.06
+merges the code change or the pull request. So Ram's change goes into the repository.
+
+17
+135.06 --> 140.92
+As I told you this repository is basically used by multiple other developers in the
+
+18
+140.92 --> 151.58
+organization. Now if the pull request created by the Ram is not well tested by the developer
+
+19
+151.58 --> 159.70
+X. So X might be reviewing multiple other PRs, multiple other code changes and because
+
+20
+159.70 --> 164.78
+Ram is a very good developer what X thought is okay let me quickly go through the code
+
+21
+164.78 --> 170.74
+changes and I feel the code changes looks good so let me merge it. But because this
+
+22
+170.74 --> 178.26
+is merged and there is some assumed security issue with the code which this X person
+
+23
+178.34 --> 183.98
+could not identify because there is security issue or because there is some vulnerability
+
+24
+183.98 --> 189.22
+or because Ram was using very old version of the package or there is compilation issue
+
+25
+189.22 --> 197.08
+itself what happens all the other developers are impacted because every day or very
+
+26
+197.08 --> 203.00
+often these developers pull the latest code changes and once they get this code changes
+
+27
+203.00 --> 210.46
+from Ram all of them are impacted. Now you can say but Abhishek Ram is a good developer
+
+28
+210.46 --> 218.32
+so Ram must have verified the changes locally. So it is just a possibility. Now you cannot
+
+29
+218.32 --> 226.16
+actually know if Ram ran the build process locally. Ram verified if there is any security
+
+30
+226.16 --> 232.16
+issue with the code. We do not know if Ram actually created a docker image and you
+
+31
+232.16 --> 238.72
+know try to deploy that docker image locally and test the code. All of these are assumptions
+
+32
+238.72 --> 243.16
+because Ram is a good developer but you know this is not how the process works.
+
+33
+243.16 --> 251.96
+So that's why what DevOps engineers said is okay we understand there is a lot of
+
+34
+251.96 --> 258.80
+manual effort here because one is the manual effort that Ram has to do test all of this
+
+35
+258.80 --> 265.96
+locally build it and second is this person here also should do a secondary review because
+
+36
+265.96 --> 270.20
+you never know if Ram followed this process or not so this person also has to do all
+
+37
+270.20 --> 277.58
+of it which is too much of operations effort. So because there is a lot of manual effort
+
+38
+277.58 --> 284.56
+here and manual effort is always a very bad practice because you can never trust
+
+39
+284.56 --> 292.16
+if people will follow a lot of manual steps and if they don't follow the code that is
+
+40
+292.16 --> 298.52
+pushed to the repo is impacted. So that's why DevOps engineers said we can help you
+
+41
+298.52 --> 305.84
+with this operations effort that is we can either reduce or totally eliminate
+
+42
+305.84 --> 315.56
+the manual effort by introducing something called as CICT where as I told you it is broadly
+
+43
+315.56 --> 324.60
+two parts in the CI part what DevOps engineers do on every pull request that is created
+
+44
+324.60 --> 332.24
+by Ram or even on every commit that is created by Ram DevOps engineers run the
+
+45
+332.24 --> 339.76
+CI pipeline okay I will talk about the tools but right now focus on what is the process
+
+46
+339.76 --> 347.36
+so DevOps engineers run you can assume like an automation where a CI pipeline first
+
+47
+347.36 --> 355.04
+automatically checks out the code where this checkout is done on a virtual machine let's
+
+48
+355.04 --> 361.00
+say okay so DevOps engineers through some automation checks out code on a new virtual
+
+49
+361.16 --> 367.08
+machine which is not Ram's machine or X developers machine a new virtual machine
+
+50
+368.48 --> 375.40
+and this is done automatically for example there is a CI tool called GitHub actions okay it can
+
+51
+375.40 --> 381.84
+actually create a virtual machine and check out the code on it or DevOps engineers can keep
+
+52
+381.84 --> 389.48
+some standard virtual machines just like how we do in Jenkins irrespective of that so first
+
+53
+389.52 --> 398.72
+DevOps engineers check out the code then on the checked out code they run unit tests
+
+54
+400.72 --> 410.00
+on the changes from Ram they run static code analysis okay so what is static code analysis
+
+55
+410.00 --> 417.00
+basically to check if Ram declared any unused variables or if there is any syntax issues
+
+56
+417.00 --> 424.76
+or let's say if there is any very outdated version of packages or any such static code
+
+57
+424.76 --> 433.76
+related issues and then this automation or the CI workflow will also run the build
+
+58
+433.76 --> 446.44
+that is build the application then it will also create a docker image if possible this
+
+59
+446.44 --> 453.32
+will also scan the docker image to just verify if the docker image or the changes
+
+60
+453.32 --> 463.56
+of this person introduced any security related issues and finally push the newly created docker
+
+61
+463.56 --> 474.60
+image and update kubernetes manifest so within this repository just like in our repository if
+
+62
+474.60 --> 483.20
+you go to DevOps project demo repository where there is source code and there is also kubernetes
+
+63
+483.20 --> 490.72
+manifest the last stage of the CI pipeline does is as it checks out runs the unit test static
+
+64
+490.72 --> 497.24
+code analysis build docker image scan the docker image push the docker image and also update the
+
+65
+497.24 --> 504.16
+new image let's say the new image tag is version 2 so this last stage of CI goes to
+
+66
+504.16 --> 510.44
+the github repository right let's say we are talking about the product battle catalog service
+
+67
+510.44 --> 517.16
+so it goes to the deployment.yml file and it will update the image that you see here with
+
+68
+517.64 --> 527.20
+the new image ok so these are different stages of CI and there are multiple ways to do this
+
+69
+527.20 --> 534.12
+practices but the process is the same ok so this is the process that is followed as
+
+70
+534.12 --> 543.24
+part of CI now what happens with this entire CI this particular person called X who is
+
+71
+543.24 --> 551.04
+reviewing RAM changes will be very confident if all of these checks are passed imagine how
+
+72
+551.04 --> 558.40
+much time is saved for both RAM as well as the person X so RAM can create a pull request
+
+73
+558.40 --> 565.32
+wait for all of these checks to pass and once this checks pass then RAM can say the
+
+74
+565.32 --> 571.80
+developer X hey CI is passing I am confident about my changes can you just review the
+
+75
+571.84 --> 579.56
+code right on a high level as a peer can you just review and say everything looks good so
+
+76
+579.56 --> 586.20
+that I can merge the code to the gate repo so overall it brings a lot of efficiency and
+
+77
+586.20 --> 596.32
+also it brings a good quality to your code right efficiency that is both time efficiency
+
+78
+596.32 --> 604.16
+and also the manual effort efficiency reduction of manual effort ok Abhishek this is all good
+
+79
+604.16 --> 612.80
+then what is CD then right so we just discussed about continuous integration what is CD so
+
+80
+612.80 --> 621.40
+CD is very simple once CI is done and once the kubernetes manifest is updated CD there
+
+81
+621.40 --> 629.80
+are tools again just like how CD has CI has github action or other tools CD also has tools
+
+82
+629.80 --> 641.24
+like Argo CD or any github tools and deploy that new image to the kubernetes cluster
+
+83
+641.24 --> 648.20
+so that any test engineer now this developer wants the QE team or the test engineers
+
+84
+648.20 --> 654.36
+to actually run some integration testing regression testing so if it is deployed to a kubernetes
+
+85
+654.36 --> 661.80
+cluster now the QE people or even this developer can run some tests on the application deployed
+
+86
+661.80 --> 671.76
+on kubernetes cluster now this process right this entire process of CI CD CI plus
+
+87
+671.76 --> 683.52
+CD is run on every single commit right or every single pull request wherever you want to configure
+
+88
+683.52 --> 689.52
+it you know some people also do both some people configure CI CD on every pull request
+
+89
+689.52 --> 697.12
+and every commit so it's totally up to your organization what I want to tell is you should
+
+90
+697.20 --> 707.92
+have the pull request CI CD for sure so that before merging right if you have CI CD for the
+
+91
+707.92 --> 715.44
+pull request the advantage that you get is that before you merge your PR you will have all of
+
+92
+715.44 --> 721.84
+these checks done and you can ensure the code that goes into the repository is perfectly fine
+
+93
+721.84 --> 723.68
+so that's why
+
+94
+726.32 --> 732.72
+what CI CD does is on every pull request and every commit it runs all of these checks
+
+95
+733.52 --> 737.20
+and it also deploys the new image onto the kubernetes cluster
+
+96
+737.84 --> 744.08
+so because this process is done continuously so this process is called as continuous
+
+97
+744.08 --> 754.88
+integration integration is all of these stages right the code checkout stage the unit testing
+
+98
+754.88 --> 761.36
+stage static code analysis stage build stage docker image creation docker scan push and
+
+99
+761.36 --> 769.04
+kubernetes manifest updation so this is called continuous integration and continuous delivery
+
+100
+769.04 --> 778.24
+where you continuously deploy each version of your code or every commit onto the kubernetes
+
+101
+778.24 --> 785.44
+cluster and CI CD as I told you brings a lot of efficiency for the organization and
+
+102
+785.44 --> 793.36
+it rapidly increases the software development life cycles speed in the next lecture we will
+
+103
+793.36 --> 800.56
+take one of the microservice right what a lot of people think is you will implement
+
+104
+800.56 --> 808.16
+CI CD for all the microservices in your organization no you will only implement CI
+
+105
+808.16 --> 815.60
+CD for the development teams that you are working for at the beginning of this
+
+106
+815.60 --> 821.20
+particular project and in the previous sections we worked on products catalog microservice the
+
+107
+821.20 --> 828.80
+build and containerization of it we worked on ad service and recommendation service we will pick
+
+108
+828.80 --> 835.84
+up one of these service let's say product catalog service and learn how to implement CI
+
+109
+835.84 --> 842.96
+and how to implement CD it's going to be interesting so make sure you follow the
+
+110
+842.96 --> 844.72
+next lectures
+

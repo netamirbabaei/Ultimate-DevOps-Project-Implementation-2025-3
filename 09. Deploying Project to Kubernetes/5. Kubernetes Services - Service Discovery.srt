@@ -1,0 +1,452 @@
+1
+0.00 --> 5.88
+So, in the previous lecture we learnt about deployment resource and the problem that it
+
+2
+5.88 --> 7.24
+is solving.
+
+3
+7.24 --> 13.44
+In this lecture, let's learn about another important resource in Kubernetes which is
+
+4
+13.44 --> 16.16
+service.
+
+5
+16.16 --> 24.16
+So service solves a very critical problem in the world of containers that is service
+
+6
+24.16 --> 27.16
+discovery.
+
+7
+27.36 --> 34.36
+This is one of the most important reasons why container orchestration solutions like
+
+8
+34.36 --> 38.28
+Kubernetes have become very popular.
+
+9
+38.28 --> 42.96
+Let's take example to understand better.
+
+10
+42.96 --> 49.68
+In the world of containers just using Docker or something, let's say there are two containers.
+
+11
+49.68 --> 56.92
+One is the front-end container and one is the back-end container.
+
+12
+56.92 --> 62.68
+And assume in your staging environment you deployed your front-end and back-end and the
+
+13
+62.68 --> 68.44
+front-end container as you deployed it using Docker, let's assume it got the IP address
+
+14
+68.44 --> 85.80
+10.10.2.3 and your back-end got the IP address 10.10.4.6 and in your front-end
+
+15
+85.80 --> 90.08
+configuration you mentioned the IP address of the back-end.
+
+16
+90.08 --> 94.60
+It can be through environment variable or it can be through command line argument whatever
+
+17
+94.60 --> 96.12
+it is.
+
+18
+96.12 --> 99.32
+You mentioned and it was able to connect to the back-end.
+
+19
+99.32 --> 109.24
+Now this was going absolutely fine but after 24 hours for some reason your back-end
+
+20
+109.24 --> 117.24
+went down and you mentioned the restart policy as true in containers or one of your DevOps
+
+21
+117.24 --> 126.68
+engineers has realized that back-end has gone down and they instantly restarted it.
+
+22
+126.68 --> 131.40
+You will assume that your front-end will connect to the back-end again but the
+
+23
+131.40 --> 137.48
+problem with service discovery of containers is that next time when this comes up the
+
+24
+137.48 --> 145.20
+IP address might change to 10.10.5.4.
+
+25
+145.20 --> 148.12
+You can try this on your local machine as well.
+
+26
+148.12 --> 152.12
+First create a container, look at the IP address of it then restart.
+
+27
+152.12 --> 156.48
+You will notice that the IP address may or may not be the same.
+
+28
+156.48 --> 162.12
+You cannot guarantee that the IP address will be the same again.
+
+29
+162.12 --> 164.36
+Now what problem does it create?
+
+30
+164.36 --> 166.04
+So the back-end is up.
+
+31
+166.04 --> 171.08
+Because the front-end environment variable tells that this is the back-end IP address
+
+32
+171.08 --> 177.56
+it will continuously keep looking for the back-end at this IP address and user who
+
+33
+177.56 --> 182.76
+tries to access the front-end it was working fine for them yesterday but today it's
+
+34
+182.76 --> 185.92
+not working fine.
+
+35
+185.92 --> 190.24
+The only solution is that you will have to go to the front-end container, update
+
+36
+190.24 --> 194.72
+the environment variable and also restart the front-end container.
+
+37
+194.72 --> 200.08
+This will be fine until and unless the back-end is restarted one more time.
+
+38
+200.08 --> 208.32
+So this problem is called as service discovery problem because this is about discovery
+
+39
+208.32 --> 212.44
+of microservices or monoliths.
+
+40
+212.44 --> 217.56
+The discovery will fail if you are just using containers.
+
+41
+217.56 --> 227.44
+Now how Kubernetes address this problem is using services which is the topic that we are
+
+42
+227.44 --> 228.92
+going to learn.
+
+43
+228.92 --> 232.20
+Abhishek how does that happen?
+
+44
+232.20 --> 239.00
+In last lecture I told you in Kubernetes you deploy your microservices using a resource
+
+45
+239.00 --> 244.88
+called deployment resource and what it does is it will create an intermediate resource
+
+46
+244.88 --> 247.48
+called replica set.
+
+47
+247.48 --> 253.72
+So let's assume for front-end you created a deployment and that deployment created replica
+
+48
+253.72 --> 263.76
+set and the replica set controller let's assume it created one copy of front-end similarly
+
+49
+263.76 --> 272.28
+for back-end also you will create a deployment which will in turn create a replica set
+
+50
+272.28 --> 279.40
+and which in turns creates a back-end service one copy of the back-end service.
+
+51
+279.40 --> 284.44
+Now these might look too many for you but what you are only writing or deploying is
+
+52
+284.44 --> 287.92
+just one resource that is a deployment file.
+
+53
+287.92 --> 288.92
+Nothing more than that.
+
+54
+288.92 --> 292.88
+All of these are created as by-products.
+
+55
+292.88 --> 297.76
+Now how does discovery problem is solved in this case because Abhishek if you are
+
+56
+298.00 --> 303.12
+using deployment and you are creating a front-end and a back-end.
+
+57
+303.12 --> 308.88
+Now in front-end if you let's say hard-code the back-end IP address just like the container
+
+58
+308.88 --> 317.12
+case again the problem is same right a back-end goes down probably in this case DevOps engineer
+
+59
+317.12 --> 322.24
+might not have to involve because replica set automatically creates one more copy
+
+60
+322.24 --> 327.44
+of the back-end but like you mentioned even in this case the IP address will change
+
+61
+328.00 --> 334.96
+so it might have changed to 10.10.5.4 but front-end is trying to connect to some other IP address.
+
+62
+335.92 --> 342.72
+Yes this would have been a problem if Kubernetes just had the deployment resources
+
+63
+342.72 --> 347.68
+because deployment is only solving the problem of scaling and healing.
+
+64
+348.56 --> 356.16
+So what Kubernetes has done is Kubernetes goes a level beyond and says that
+
+65
+356.16 --> 366.48
+hey we will implement or we have something called as a service resource where now the front-end pod
+
+66
+370.00 --> 372.72
+will not directly communicate to the back-end.
+
+67
+374.08 --> 382.24
+So back-end will have some IP address let's say 10.10.5.4 instead of front-end talking to
+
+68
+382.24 --> 390.08
+the back-end it will talk to a proxy or a simple load balancer you can assume it as a proxy which
+
+69
+390.08 --> 399.52
+is service and this service will talk to the back-end but Abhishek if the IP address changes
+
+70
+399.52 --> 403.20
+how service will know what is the new IP address of the back-end.
+
+71
+404.80 --> 409.68
+So the magic of the service is that it does not operate with the IP addresses
+
+72
+409.68 --> 416.96
+at all so what a service operates with is a concept called as labels and selectors
+
+73
+418.48 --> 427.68
+right so a service looks at a particular label on the back-end so it doesn't matter if the IP
+
+74
+427.68 --> 433.44
+address is changed so this label has to be unique across your different services of
+
+75
+433.52 --> 440.72
+organization so that when this back-end goes down it might come up with a new IP address
+
+76
+440.72 --> 446.80
+but still the label will be the same right let's say you have a it's like a tattoo let's say
+
+77
+446.80 --> 452.96
+right so it does not recognize the person using the IP address but it recognizes using
+
+78
+452.96 --> 460.00
+that label so no matter if the pod is going down one time two times ten times or even
+
+79
+460.00 --> 464.96
+hundred times every time the service will be able to identify the back-end
+
+80
+466.72 --> 472.40
+so you will you will give unique label names for b you you might be giving something like
+
+81
+472.40 --> 478.80
+amazon.b and for a you might be giving something like amazon.a just for example
+
+82
+479.52 --> 482.96
+when we deploy the project you will see the real labels and selectors so
+
+83
+483.68 --> 490.88
+for now just understand so the problem of service discovery in kubernetes is solved
+
+84
+490.88 --> 497.36
+by the back-ends because the back-end pod and the front-end pod which are created by the
+
+85
+497.36 --> 503.76
+deployment they don't communicate with each other directly if front-end has to talk to back-end
+
+86
+503.76 --> 510.96
+in kubernetes the ideal behavior is that the front-end developer will have an environment
+
+87
+510.96 --> 516.88
+variable for back-end but that environment variable will be the name of the service
+
+88
+518.00 --> 524.80
+right it is not even ip address of the service it is the name of the service because this is
+
+89
+524.80 --> 532.72
+just a proxy right or you can assume it is just like a pile resource which updates your ip
+
+90
+532.72 --> 539.52
+tables so it will not go down it is not a resource or it is not a microservice right it's
+
+91
+539.52 --> 545.68
+just a proxy and front-end will talk to the service service will constantly keep looking
+
+92
+546.24 --> 553.60
+okay did b go down if it went down what is the new location of b it will identify using the
+
+93
+554.56 --> 560.56
+label and then then front-end connects to service it will help front-end to connect to the
+
+94
+560.64 --> 568.56
+new ip address of the service b so this is how the problem of service discovery
+
+95
+568.56 --> 576.88
+is solved in kubernetes so both deployment and resource services are two important concepts of
+
+96
+576.88 --> 584.08
+kubernetes where deployment is solving the problem of scaling and healing and service
+
+97
+584.08 --> 591.68
+is solving the problem of service discovery now how do you create a service all that we will
+
+98
+591.68 --> 598.96
+see when we go to the practical implementation right and using service just one more point
+
+99
+598.96 --> 606.56
+before i conclude this lecture a service is not only for internal communication that is
+
+100
+606.56 --> 612.88
+not only if your front-end wants to talk to back-end using service you can also allow your
+
+101
+612.88 --> 620.72
+external users let's assume there is a case where you have a pod called b and this pod
+
+102
+621.84 --> 628.88
+is something that the users have to access assume something like a front-end pod right
+
+103
+628.88 --> 634.16
+if it has to be accessed by the users even for that you can create a service
+
+104
+635.60 --> 642.40
+right and this service provides an external url or a public url so users will talk to
+
+105
+642.40 --> 648.88
+the service the fqdn or the domain name of the service and this service using the same
+
+106
+648.88 --> 655.20
+concept of service discovery will help the users to connect to b so this is one type of service
+
+107
+655.20 --> 661.68
+this is another type of service there are three different types which we will learn in
+
+108
+661.68 --> 668.48
+the next lectures i hope you found this lecture useful if you want to understand
+
+109
+668.56 --> 675.20
+more about deployments and services abhishek i want to also try some simple practicals not
+
+110
+675.20 --> 680.24
+on the project that we are going to do don't worry in our kubernetes zero to hero series
+
+111
+680.80 --> 688.88
+i have explained about pods for 35 minutes deployment for 30 minutes services per more
+
+112
+688.88 --> 695.04
+than two to three lectures where everything is explained from the sketch so you can take a
+
+113
+695.04 --> 701.60
+look at that zero to hero series specific lectures see you all in the next lecture
+

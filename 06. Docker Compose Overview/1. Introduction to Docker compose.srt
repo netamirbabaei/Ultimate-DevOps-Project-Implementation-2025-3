@@ -1,0 +1,244 @@
+1
+0.00 --> 8.86
+So in the previous lectures, we learned containerization of multiple microservices, especially we saw
+
+2
+8.86 --> 17.38
+how to containerize the products catalog, we learned about ad microservice and we also
+
+3
+17.38 --> 21.92
+learned about recommendation microservice.
+
+4
+21.92 --> 28.60
+We assumed that these three microservices are developed by a single development team
+
+5
+28.60 --> 35.90
+and we assumed that we are the DevOps engineers or you are the DevOps engineer for that particular
+
+6
+35.90 --> 38.00
+project or the development team.
+
+7
+38.00 --> 40.12
+Now this is all fine.
+
+8
+40.12 --> 46.16
+The development team is very happy that you have containerized the microservices and
+
+9
+46.16 --> 51.40
+even it's good for the organization because you can just share these images.
+
+10
+51.40 --> 58.20
+That is, you push these images to a registry and anybody in the organization, it can
+
+11
+58.20 --> 64.16
+be this development team or it can be another development team if they have access or it
+
+12
+64.16 --> 66.88
+can be QE engineers.
+
+13
+66.88 --> 70.40
+They can pull these container images.
+
+14
+70.40 --> 77.68
+They can run them using Docker run and they can verify if the changes made by the developers
+
+15
+77.68 --> 79.24
+are valid or not.
+
+16
+79.24 --> 82.52
+I mean are the tests passing or not.
+
+17
+82.52 --> 91.48
+So this is absolutely perfect, but one of the developer came to you and raised a concern
+
+18
+91.48 --> 97.48
+that maybe instead of three microservices, let's say there are five microservices.
+
+19
+97.48 --> 101.64
+So this developer came to you and said there is one DB and let's say there is
+
+20
+101.64 --> 106.06
+one UI or any other component.
+
+21
+106.06 --> 113.02
+So this developer said hey DevOps engineer, I'm glad that you containerize the services,
+
+22
+113.02 --> 115.14
+but I have a problem.
+
+23
+115.14 --> 123.18
+That is, even though you created the container images, I still have to execute 10 to 15
+
+24
+123.18 --> 129.74
+commands to just have all of these services running, you know, even my QE member has
+
+25
+129.74 --> 135.70
+to run all this 10-15 commands only then they are able to test these microservices
+
+26
+135.90 --> 139.86
+together or individually these microservices.
+
+27
+139.86 --> 141.86
+Now you ask why?
+
+28
+141.86 --> 149.10
+Developer said see first I need to create a Docker network, right?
+
+29
+149.10 --> 153.90
+Because I want to put all these microservices in the same network only then one container
+
+30
+153.90 --> 155.94
+can talk to the other container.
+
+31
+155.94 --> 156.94
+You said yes.
+
+32
+156.94 --> 157.94
+Okay.
+
+33
+157.94 --> 162.50
+And then I also need to create some volumes, let's say there is a database.
+
+34
+162.50 --> 169.90
+So you need to create a volume, okay, and then you have to run or pull the container
+
+35
+169.90 --> 175.98
+images first and then run the containers using Docker run and even while running
+
+36
+175.98 --> 181.26
+the containers, we need to make sure that first we run the DB container only then
+
+37
+181.26 --> 187.26
+we run the product catalog because without DB container, maybe product catalog won't
+
+38
+187.26 --> 188.26
+work.
+
+39
+188.26 --> 189.94
+Just a use case.
+
+40
+189.94 --> 193.94
+So to get all of these first to create Docker network, I need to run the Docker
+
+41
+193.94 --> 198.34
+network command then to create volumes, I need to run the Docker volumes command
+
+42
+198.34 --> 202.30
+then I need to pull the images then I need to run the images.
+
+43
+202.30 --> 210.70
+Is there something that you can do where I just run one command and this one command
+
+44
+210.70 --> 213.42
+does all of it for me.
+
+45
+213.42 --> 221.18
+So that is where as a DevOps engineer, you started exploring Docker Compose.
+
+46
+221.18 --> 226.22
+There is a very good video tutorial on Docker Compose in case you did not understand
+
+47
+226.22 --> 229.80
+the reason or why Docker Compose is important.
+
+48
+229.80 --> 234.74
+If you just go to our Docker zero to hero, I have a one hour video on Docker Compose
+
+49
+234.74 --> 236.30
+using monstack.
+
+50
+236.30 --> 242.46
+However, I believe this explanation is good enough for you to move forward.
+
+51
+242.50 --> 250.62
+So now you said, okay, I have a solution where I will create a Docker Compose file
+
+52
+250.62 --> 256.18
+with something like Docker Compose dot yaml.
+
+53
+256.18 --> 262.38
+That means you will write a yaml file as a DevOps engineer and this yaml file
+
+54
+262.38 --> 273.74
+will have all the steps to run the containers right or to run the environment.
+
+55
+273.74 --> 277.78
+Now the big question is, but how do we write this Docker Compose file?
+
+56
+277.78 --> 279.14
+It's very simple.
+
+57
+279.14 --> 284.98
+It's a yaml file and you only need to remember three things, right?
+
+58
+284.98 --> 288.86
+If you remember the three things that I'm going to mention, you can write
+
+59
+288.86 --> 291.86
+Docker Compose file like a pro.
+
+60
+291.90 --> 296.74
+Let's see what are the three things and how to write Docker Compose file for this
+
+61
+296.74 --> 299.18
+entire project in the next step.
+

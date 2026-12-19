@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00.800 --> 00:01.720
+Hello everyone.
+
+00:02.000 --> 00:02.800
+Welcome back.
+
+00:03.400 --> 00:07.840
+I hope you really enjoyed the CI part of the section.
+
+00:08.480 --> 00:14.280
+In this lecture we will start understanding the CD part using GitOps.
+
+00:15.320 --> 00:18.800
+So what did we learn in the previous lecture?
+
+00:19.280 --> 00:30.240
+So we saw GitHub actions or we basically learned CI running multiple stages which are related to continuous
+
+00:30.240 --> 00:39.880
+integration, such as the unit testing stage such as the build stage, static code analysis, Docker
+
+00:39.880 --> 00:49.720
+image creation, Docker image push, and finally the CI stage updating the Kubernetes manifests.
+
+00:51.320 --> 00:53.960
+Now the Kubernetes manifests are updated.
+
+00:54.040 --> 00:55.920
+CI is successful.
+
+00:55.960 --> 00:57.400
+How about CD?
+
+00:58.160 --> 01:01.560
+So we learned during the theory part that.
+
+01:02.150 --> 01:10.590
+What KD does is KD picks up these Kubernetes manifests which are updated.
+
+01:11.390 --> 01:11.790
+Right.
+
+01:11.830 --> 01:17.870
+That is the updated version of the Kubernetes manifest and deploys that on the.
+
+01:17.910 --> 01:22.950
+Kubernetes cluster so that the entire process is complete.
+
+01:23.230 --> 01:25.550
+Developer who pushed a new change.
+
+01:25.990 --> 01:27.550
+Image is created for that.
+
+01:27.630 --> 01:31.950
+And the created image is also deployed on the Kubernetes cluster.
+
+01:32.430 --> 01:38.270
+Now developer can go to the cluster and verify or queue engineer can go to the cluster and verify.
+
+01:38.470 --> 01:40.830
+The changes that are deployed.
+
+01:40.830 --> 01:44.510
+And this entire thing usually takes place in 5 to 10 minutes.
+
+01:44.910 --> 01:51.550
+Typically, or if your CI is really efficient, you can also do it in 2 to 3 minutes.
+
+01:53.030 --> 01:57.630
+Now which CD tools should we use?
+
+01:57.670 --> 01:59.950
+Just like CI in CD space.
+
+02:00.030 --> 02:01.430
+Also, you have a lot of things.
+
+02:01.750 --> 02:04.660
+For example, people use Ansible.
+
+02:07.020 --> 02:09.420
+People also use shell scripting.
+
+02:10.060 --> 02:15.020
+People use Python to deploy their applications through the helm charts.
+
+02:16.220 --> 02:23.860
+But one of the most common and very popular practice in the market is to use git ops.
+
+02:25.540 --> 02:33.140
+So GitOps is an approach where the Kubernetes manifests, which got updated by the CI stage, is stored
+
+02:33.220 --> 02:35.460
+in a version control system.
+
+02:36.020 --> 02:37.260
+Although the name says git.
+
+02:37.420 --> 02:41.380
+But the fundamental principle is to store.
+
+02:41.500 --> 02:47.900
+Kubernetes manifests or the target manifests in a version control system like git.
+
+02:48.620 --> 02:51.580
+And the CI platform will.
+
+02:51.620 --> 02:51.860
+Sorry.
+
+02:51.860 --> 03:00.180
+The CD platform like Argo CD, which is a popular GitOps tool, will read these changes and deploy them
+
+03:00.300 --> 03:04.170
+onto target platform Again for GitOps.
+
+03:04.290 --> 03:10.450
+The target platform doesn't have to be Kubernetes, but it is the most widely used approach.
+
+03:11.610 --> 03:12.330
+So what?
+
+03:12.370 --> 03:20.810
+GitOps says to pick changes from the version control system and deploy that onto the target system.
+
+03:20.810 --> 03:27.090
+But very popularly used version control system being git and very popularly used target platform being
+
+03:27.290 --> 03:27.970
+Kubernetes.
+
+03:28.290 --> 03:36.090
+So now the definition of GitOps is kind of changed to using git as version control system and deploying
+
+03:36.090 --> 03:38.410
+them onto the Kubernetes cluster.
+
+03:38.610 --> 03:40.970
+Although this is not the principle of GitOps.
+
+03:41.010 --> 03:45.850
+This is not the only principle of GitOps, I should say now.
+
+03:45.850 --> 03:50.290
+But Abhishek, are there any other benefits that I would get if I take this approach?
+
+03:50.490 --> 03:57.690
+Or is it just a GitOps tool monitoring git repository for the new image and deploying that?
+
+03:57.970 --> 03:58.410
+Yes.
+
+03:59.050 --> 04:05.840
+First, the advantage that you get is, you know, it will automatically deploy.
+
+04:05.840 --> 04:13.960
+That is constant monitoring of the version control system to verify if there is a new image, and if
+
+04:13.960 --> 04:18.080
+there is a new image, this platform will automatically deploy to your cluster.
+
+04:19.080 --> 04:22.280
+Second is reconciliation.
+
+04:23.680 --> 04:28.120
+That means or reconciliation of state.
+
+04:28.920 --> 04:29.840
+What does that mean?
+
+04:30.400 --> 04:39.920
+That means in case somebody goes to your Kubernetes cluster and modifies, you know, GitOps deployed,
+
+04:39.960 --> 04:46.160
+let's say version called v1 and some developer or some DevOps engineer who has access to the cluster.
+
+04:46.480 --> 04:48.240
+They changed version one to version two.
+
+04:49.120 --> 04:56.760
+Now Argo CD or GitOps immediately looks at this change and overrides that to the previous state because
+
+04:56.760 --> 05:03.760
+in the concept of GitOps, version control system is the source of truth.
+
+05:04.990 --> 05:09.270
+People usually say git is the source of truth, but in general it is.
+
+05:09.390 --> 05:12.150
+Version control system is the source of truth.
+
+05:13.470 --> 05:19.510
+So if and only if CI updates the version or Argo image updater.
+
+05:19.550 --> 05:24.030
+There are various things which can update the git with new version.
+
+05:24.070 --> 05:35.710
+However, let's say if CI updates the image to a particular new version from v1 to v2, only then Argo
+
+05:35.710 --> 05:40.270
+or GitOps will pick up this new version and deploy that to k8's.
+
+05:40.310 --> 05:46.190
+Any manual changes onto the cluster or anything changing abruptly.
+
+05:46.710 --> 05:54.750
+The state is maintained by Argo and it will deploy again the existing version in version control system.
+
+05:55.950 --> 06:00.270
+Okay, and more than that, this process is continuous.
+
+06:00.590 --> 06:09.100
+That means every three minutes or every a certain amount of time that you configure this particular
+
+06:09.100 --> 06:10.420
+sync takes place.
+
+06:11.060 --> 06:14.580
+So you don't have to instruct Argo or you don't have to monitor Argo.
+
+06:14.860 --> 06:16.980
+It is a continuous process.
+
+06:17.740 --> 06:24.700
+Similarly, there are many other advantages, which I explained in the GitOps and Argo CD playlist.
+
+06:25.340 --> 06:32.780
+I also explained how to perform Multi-cluster Kubernetes deployment with GitOps in the step by step
+
+06:32.780 --> 06:33.300
+approach.
+
+06:34.060 --> 06:40.580
+So if you want to get your hands on more on GitOps, and if you want to really understand the technicalities
+
+06:40.860 --> 06:44.020
+and principles of GitOps, you can watch that video.
+
+06:44.380 --> 06:48.260
+But for this project, this information is more than enough.
+
+06:49.060 --> 06:56.740
+In the next lecture, we will learn how to install Argo CD, and then we will try to see if Argo CD
+
+06:57.060 --> 07:02.740
+can update the version by configuring it to the git repository.
+
+07:04.220 --> 07:06.340
+See you all in the next lecture.

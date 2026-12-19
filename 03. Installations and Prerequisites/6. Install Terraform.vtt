@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00.520 --> 00:05.040
+In the previous lecture we learned how to install cube CTL.
+
+00:05.800 --> 00:09.800
+In this lecture we will learn how to install Terraform.
+
+00:11.160 --> 00:18.680
+Just to repeat, we need these installations because in the future sections we are going to create infrastructure
+
+00:18.680 --> 00:20.200
+such as Kubernetes cluster.
+
+00:20.320 --> 00:24.560
+We are going to set up Terraform for infrastructure as code.
+
+00:24.560 --> 00:28.800
+So we need these tools as prerequisites.
+
+00:28.840 --> 00:37.720
+Just go to Google, search for install Terraform and always go with the official documentation specially
+
+00:37.720 --> 00:39.280
+for installations.
+
+00:39.280 --> 00:48.120
+Do not look out for medium blogs or hashnode blogs because they can be outdated, whereas official documentations
+
+00:48.520 --> 00:54.400
+always make sure that their installation page is up to date.
+
+00:54.440 --> 00:55.160
+Perfect.
+
+00:55.160 --> 01:03.900
+So there are sections manual installation which can be same for, you know, different distributions,
+
+01:03.900 --> 01:09.180
+but they have different sections like homebrew on Mac OS.
+
+01:09.180 --> 01:12.660
+So this is this section is for people who are using Mac.
+
+01:12.940 --> 01:15.220
+This is for windows.
+
+01:15.260 --> 01:17.820
+Chocolate is the packet Mac package manager.
+
+01:18.460 --> 01:20.380
+And then you have Linux.
+
+01:21.260 --> 01:25.340
+In Linux we are using ubuntu EC2 instance.
+
+01:25.340 --> 01:32.300
+So let me pick this up and run this command on my terminal.
+
+01:33.380 --> 01:34.740
+So what is the first command.
+
+01:34.740 --> 01:41.540
+It is updating the APT repositories which is already updated, but still it's fine.
+
+01:41.540 --> 01:46.060
+And then apt get software properties common.
+
+01:48.020 --> 01:51.020
+Okay, so these got downloaded.
+
+01:51.580 --> 01:57.700
+As the next step we will install HashiCorp GPG key.
+
+01:58.820 --> 01:59.260
+Right?
+
+01:59.540 --> 02:07.640
+And once this is done, we will just verify the fingerprint, just like how we did with cube CTL as
+
+02:07.640 --> 02:08.000
+well.
+
+02:09.320 --> 02:09.960
+Perfect.
+
+02:10.320 --> 02:12.040
+Now this is done.
+
+02:12.680 --> 02:20.040
+Let's go to the next step where we will update the apt repositories with HashiCorp.
+
+02:22.320 --> 02:22.720
+Cool.
+
+02:23.240 --> 02:25.600
+Then we need to rerun apt update.
+
+02:25.880 --> 02:34.120
+Whenever you update anything to the apt repos you should always run the APT update.
+
+02:34.160 --> 02:38.240
+Now just run sudo apt get install terraform.
+
+02:39.640 --> 02:43.360
+If you're a beginner, you might run into a question that Abhishek.
+
+02:43.440 --> 02:52.200
+Why can't I simply run apt get install terraform understand something out of the box ubuntu.
+
+02:52.240 --> 02:56.440
+That is the ubuntu instance that you get from AWS.
+
+02:56.440 --> 03:05.190
+Or you know, even if you download and install ubuntu on your laptop by default, there are only few
+
+03:05.190 --> 03:11.750
+repositories that come as out of the box ubuntu repos or the APT repos.
+
+03:11.750 --> 03:19.670
+So if you try to execute apt get install terraform, what apt get does it will go and search in its
+
+03:19.670 --> 03:22.750
+repositories if there is a package called Terraform.
+
+03:23.350 --> 03:25.750
+By default Terraform will not be available.
+
+03:26.150 --> 03:34.110
+That's why in the previous command what we did here is, you know, we are basically updating the APT
+
+03:34.110 --> 03:36.750
+repositories with HashiCorp packages.
+
+03:38.070 --> 03:41.190
+See it is updating etc. apt sources.
+
+03:41.790 --> 03:48.910
+Once this is updated, once HashiCorp packages are updated in the apt repos we can run apt get install
+
+03:49.110 --> 03:49.710
+terraform.
+
+03:50.830 --> 03:53.990
+Okay, now it says Terraform is installed.
+
+03:54.270 --> 04:01.570
+To verify the installation, what you can do is you can just run Terraform Form hyphen help.
+
+04:02.250 --> 04:07.970
+Or you can also run terraform hyphen hyphen version, I believe.
+
+04:09.810 --> 04:10.250
+Cool.
+
+04:10.450 --> 04:14.810
+So these commands tell us that Terraform is installed.
+
+04:16.130 --> 04:16.690
+Perfect.
+
+04:16.810 --> 04:21.970
+So we have Terraform installed on our ubuntu instance.
+
+04:21.970 --> 04:26.250
+And previously we also installed kubectl and docker.
+
+04:27.130 --> 04:31.530
+This concludes our section two I believe.
+
+04:33.010 --> 04:41.050
+Now this concludes our section three where we have installed all the dependencies and prerequisites.
+
+04:41.170 --> 04:43.730
+That is we also set up AWS account.
+
+04:43.730 --> 04:50.570
+We set up IAM user created EC2 instance docker kubectl as well as Terraform.
+
+04:51.490 --> 04:52.090
+Perfect.
+
+04:52.090 --> 04:54.210
+So we are done with three sections till now.
+
+04:54.570 --> 04:57.650
+In the next lecture we will start with section four.
+
+04:58.090 --> 05:01.490
+How to run the project locally without Kubernetes.

@@ -1,0 +1,568 @@
+1
+0.00 --> 8.32
+Hello everyone, welcome back. With this lecture, we will kick start our journey with section
+
+2
+8.32 --> 16.84
+4 that is run the project locally. When I say locally that is either the personal machine
+
+3
+16.84 --> 23.28
+that you are using or an EC2 instance that you are using as your local machine for this
+
+4
+23.28 --> 30.64
+project. So we will run the project locally using docker compose. I will explain the steps
+
+5
+30.64 --> 37.20
+you don't have to worry about it. But a big question is but Abhishek we learnt about
+
+6
+37.20 --> 43.80
+the project in section 2 as well. Why do we need to run it locally? That is because
+
+7
+43.80 --> 50.02
+in section 2 when I explained the complete overview of the project, I ran this project
+
+8
+50.02 --> 58.02
+on my machine. So you also need to gain understanding of how to run this project, how to access
+
+9
+58.02 --> 64.14
+this project on your browser and you need to get a very good hands on or at least
+
+10
+64.14 --> 70.70
+you should play with the project to understand the project workflow by your own. It is important
+
+11
+70.70 --> 76.30
+for any project that you are dealing with whether project in your organization or a
+
+12
+76.30 --> 83.14
+demo project, it is always important to understand how to set that project in a demo environment
+
+13
+83.14 --> 92.66
+or your local environment. So we will go back to our EC2 instance. So this is the
+
+14
+92.66 --> 99.82
+instance I am already connected to the instance through my terminal and in one
+
+15
+99.82 --> 107.14
+of the previous lectures we installed docker compose. Just a quick check docker compose
+
+16
+107.14 --> 116.50
+hyphen H. Perfect. So we have docker compose available on this machine. You might ask
+
+17
+116.50 --> 123.30
+but Abhishek why docker compose? So it is important to understand why docker compose
+
+18
+123.42 --> 138.62
+as well. Then you are dealing with multiple services. So in this project this is an e-commerce
+
+19
+138.62 --> 151.18
+project and we have front end, back end and database where within front end we can have
+
+20
+151.18 --> 156.90
+couple of services, back end we might have few services and there can be couple of databases
+
+21
+156.90 --> 164.70
+as well. Now when you want to run such huge projects locally the preferred approach
+
+22
+164.70 --> 172.30
+in the market or followed by organizations is to use docker compose. Of course we
+
+23
+172.30 --> 177.46
+did not understand how to containerize this project yet but to run it locally
+
+24
+177.46 --> 183.50
+at least at this point even if you do not know docker compose it is ok you just need
+
+25
+183.50 --> 189.70
+to run one command which I am going to explain. But what I am trying to explain you at this
+
+26
+189.70 --> 196.14
+point is docker compose is the preferred approach to run the projects locally even
+
+27
+196.14 --> 205.14
+in the organizations because docker compose can run multiple containers at once and
+
+28
+205.22 --> 212.58
+it can also establish the dependencies between the containers. That is you can say that
+
+29
+212.58 --> 219.70
+my database containers should start first and then my back end containers should start
+
+30
+219.70 --> 226.98
+and then my front end containers should start. Using docker compose you can build
+
+31
+226.98 --> 234.54
+these images, you can run the containers, you can create the network, you can create
+
+32
+234.54 --> 241.10
+the volumes everything that you need in a typical docker life cycle. So that's why
+
+33
+241.10 --> 245.70
+when you are dealing with such huge projects docker compose is the preferred
+
+34
+245.70 --> 251.66
+approach to run the project locally. Sometimes it is also extensively used in
+
+35
+251.66 --> 257.74
+the dev CICD pipelines. It's ok if you don't understand docker compose at this
+
+36
+257.74 --> 262.86
+point once we containerize this entire project you will find docker compose
+
+37
+262.86 --> 270.86
+much simpler. So for now you can just learn how to execute the docker compose.
+
+38
+270.86 --> 279.02
+Later I will come back and explain you about the docker compose file. So going
+
+39
+279.02 --> 283.72
+back to our terminal we have docker compose already. Let's see if we have
+
+40
+283.72 --> 292.14
+git on this machine because we need to download the source code. This is our
+
+41
+292.14 --> 299.02
+project ultimate devops project demo. I am Veeramalla ultimate devops project
+
+42
+299.02 --> 304.26
+demo. You will find the link in description as well. Click on the green
+
+43
+304.26 --> 315.74
+button, copy the HTTPS URL and just run git clone project URL. Once it is
+
+44
+315.74 --> 322.98
+cloned just change the directory to ultimate devops project demo and run ls.
+
+45
+322.98 --> 331.26
+You will see a file called docker compose dot yaml which is doing the
+
+46
+331.26 --> 336.26
+complete magic. Again at this point if you don't understand you don't have to
+
+47
+336.26 --> 341.78
+worry at all. So this this file defines the networking, this file
+
+48
+341.82 --> 347.02
+defines the services, how to build the services that is the containers and how
+
+49
+347.02 --> 352.82
+to run those containers in the proper order. We have a detailed lecture of
+
+50
+352.82 --> 359.06
+docker compose as well on our YouTube channel. If you are interested you
+
+51
+359.06 --> 362.66
+can search for docker compose Abhishek Veeramalla and you will find
+
+52
+362.66 --> 370.86
+end-to-end docker compose lecture. Okay so going back to our terminal we
+
+53
+370.86 --> 380.70
+just need to run docker compose up. What it does is it will start pulling the
+
+54
+380.70 --> 386.40
+images right if the images are available because this project is you
+
+55
+386.40 --> 391.82
+know a demo project that is used by open telemetry. The container images are
+
+56
+391.82 --> 396.18
+already available so they are already pushed to docker hub that's why it is
+
+57
+396.18 --> 402.38
+trying to pull otherwise we can also provide our images like we can build
+
+58
+402.38 --> 406.74
+the image and ask the docker compose to use the images that we
+
+59
+406.74 --> 413.22
+have built. Just to run this project locally I am totally fine whatever
+
+60
+413.22 --> 422.74
+images it pulls. Okay so these are the different containers as you see
+
+61
+422.74 --> 430.62
+checkout, accounting, currency, cart, product catalog, recommendation, quote,
+
+62
+430.62 --> 436.18
+front-end proxy, shipping, payment. So we are dealing with multiple
+
+63
+436.18 --> 442.58
+microservices and the workflow of the multiple microservices.
+
+64
+443.18 --> 454.66
+Okay it says write varlib docker so basically docker is trying to pull
+
+65
+454.66 --> 461.86
+the images but there is no space left on the device. To be honest I know we
+
+66
+461.86 --> 466.54
+will run into this issue because I already ran this project and you know
+
+67
+466.54 --> 471.70
+I explained the complete project overview. Back then I ran into this
+
+68
+471.70 --> 477.30
+issue and I addressed it. The reason why I have it I have this error here
+
+69
+477.30 --> 484.18
+because even when you are working in real time you will face issues such
+
+70
+484.18 --> 491.18
+as no disk left on device when you are dealing with EC2 instances. The
+
+71
+491.18 --> 496.58
+EC2 instance that we created if you look at it so this is the EC2
+
+72
+496.58 --> 506.46
+instance and the storage is only of size 8 GB but when you are working with
+
+73
+506.46 --> 510.86
+real-time applications or real applications sometimes there can be
+
+74
+510.86 --> 517.90
+databases there can be volumes and you need volume of larger sizes so 8
+
+75
+517.90 --> 522.94
+GB is not enough. So we ran into the same issue no space left on the
+
+76
+522.94 --> 528.70
+device when you know docker is trying to pull the images. How do we deal with
+
+77
+528.70 --> 535.62
+this? So what we need to do is we need to resize the volume and we need to
+
+78
+535.62 --> 543.82
+resize the file system as well. That is if you look at df-h okay we
+
+79
+543.82 --> 548.42
+are running into this error because slash dev slash root which is
+
+80
+548.42 --> 555.42
+mounted on the slash so this is our mount point where the images are getting
+
+81
+555.42 --> 562.62
+downloaded and 92% is already used so there is no space left more on this
+
+82
+562.62 --> 569.22
+disk that's why we are running into error. So step one is to go back to
+
+83
+569.22 --> 579.86
+the instance right this is our instance we will go to the volume it's here yeah
+
+84
+579.86 --> 585.30
+so we will go to this volume that is attached and step one we will increase
+
+85
+585.30 --> 591.82
+the size of the volume. Step two we will come back and we will resize this
+
+86
+591.82 --> 600.10
+file system. So let's start with step one select the volume and click on the
+
+87
+600.10 --> 606.42
+actions or you directly have here modify the volume change the size to
+
+88
+606.42 --> 615.90
+30 GB and click on modify. Now just modifying it here does not mean
+
+89
+615.90 --> 621.66
+anything you have only modified the volume the instance is already in use
+
+90
+621.66 --> 628.42
+so once the volume state also become in use right now it's grayed out right
+
+91
+628.42 --> 634.86
+this will turn into green in 10-15 minutes once this turns green we will
+
+92
+634.86 --> 641.42
+run few commands on the ec2o instance to basically resize this file system as
+
+93
+641.42 --> 653.50
+well. So after some time we will see the volume state is changed to in use
+
+94
+653.50 --> 659.78
+right so the step one is done where we updated the volume size but still if we
+
+95
+659.78 --> 668.02
+go back and look at df-h still the file system slash dev slash root
+
+96
+668.02 --> 676.98
+mounted on slash is 91% used and there is no change in the available disk space.
+
+97
+676.98 --> 684.14
+If I run ls blk to take a look at you know what are the different blocks
+
+98
+684.14 --> 691.06
+available on this machine we can see this one here xvda this typically is
+
+99
+691.06 --> 701.78
+used when the virtualization of type zen is used aws uses that so xvda is
+
+100
+701.78 --> 710.50
+30 GB which is good like the volume that we have increased to but this one
+
+101
+710.50 --> 717.30
+here xvda1 which is mounted on slash the one that we are using is not
+
+102
+717.30 --> 725.26
+updated it is still 7 GB right 6.8 GB it's still the same so what we need to do
+
+103
+725.26 --> 733.42
+is we need to grow this partition of the file system to as much as 30 GB
+
+104
+733.42 --> 740.38
+for that we will run few commands first is we need to install cloud guest
+
+105
+740.38 --> 747.18
+utils right don't worry three simple steps and you will learn how to resize
+
+106
+747.18 --> 753.30
+your file system okay cloud guest utils is already there so even if you don't
+
+107
+753.30 --> 761.90
+run this command it's totally fine then you run sudo grow partition right
+
+108
+761.90 --> 772.90
+we want to grow this partition so grow partition slash dev xvda space 1 okay
+
+109
+772.90 --> 782.46
+now that it is done if you run ls blk again you can see xvda1 which is
+
+110
+782.46 --> 788.10
+the first partition of this particular thing which is mounted on slash is
+
+111
+788.10 --> 795.26
+changed to 29 GB however we are yet to run one more command because the file
+
+112
+795.26 --> 805.94
+system is not updated for that you can just run sudo resize to file system
+
+113
+805.94 --> 816.10
+slash dev slash xvda1 that's it once you run this and df-h you will
+
+114
+816.10 --> 823.26
+see available disk is changed to 22 GB this is how even in real time you will
+
+115
+823.26 --> 830.14
+update the volume of your ec2o instance and update the file system so that the
+
+116
+830.14 --> 839.58
+size of the volume is used df-h you can see that now if I run docker
+
+117
+839.58 --> 845.50
+compose up hyphen D so I'll just run it in background so that I don't see
+
+118
+845.50 --> 850.78
+the logs of the containers that are started because I just want to make sure
+
+119
+850.78 --> 858.74
+the project is running and I can access the project on my browser right so
+
+120
+858.74 --> 869.74
+docker compose up hyphen D let's see now if all the containers are running
+
+121
+870.50 --> 877.78
+so the total number of tasks this docker compose is performing 118 I think it was
+
+122
+877.78 --> 882.02
+more than that because we stopped docker compose in between now the
+
+123
+882.02 --> 887.98
+leftover tasks are 118 so you can imagine the advantage that it brings to
+
+124
+887.98 --> 892.98
+run the project locally every time if you want to run each and every
+
+125
+892.98 --> 897.74
+container let's say you containerize this entire project as well as DevOps
+
+126
+897.74 --> 902.30
+engineer you have containerized all the containers in the project but still if
+
+127
+902.30 --> 907.22
+you want to run each and every container if you want to build each and
+
+128
+907.22 --> 911.66
+every container and you want to define the dependencies that is order of
+
+129
+911.66 --> 916.78
+running containers it will still take a lot of time so that's why docker
+
+130
+916.78 --> 922.46
+compose is used in real time as I told you it is also used at times in
+
+131
+922.46 --> 926.14
+CICD where you know you just need to quickly start the containers and
+
+132
+926.30 --> 933.34
+perform a simple test it's very useful okay looks like we are good now running
+
+133
+933.34 --> 940.58
+118 and all of the images seems to be pulled except for this container open
+
+134
+940.58 --> 947.18
+search it is still in the waiting stage once that is done I think we
+
+135
+947.18 --> 952.42
+will be good to access the project locally that is again when I say
+
+136
+952.42 --> 954.90
+locally it is the easy to instance
+
+137
+958.18 --> 965.98
+okay so all the containers 26 out of 26 are in the running state so we
+
+138
+965.98 --> 971.94
+successfully ran this project locally on our machine or if you are using easy
+
+139
+971.94 --> 978.30
+to instance now it's time to access the project on the browser because we
+
+140
+978.34 --> 984.58
+are using easy to instance by default the ports are not open so in the next
+
+141
+984.58 --> 989.58
+lecture we will learn how to modify the security group and access the
+
+142
+989.58 --> 991.10
+project on the browser
+

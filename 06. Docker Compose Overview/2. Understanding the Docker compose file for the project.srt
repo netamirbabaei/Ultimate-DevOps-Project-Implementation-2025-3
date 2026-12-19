@@ -1,0 +1,444 @@
+1
+0.00 --> 7.24
+So as I explained we will learn how to write Docker compose in three simple steps in this
+
+2
+7.24 --> 9.60
+lecture.
+
+3
+9.60 --> 17.40
+So first thing is you will create a yaml file a file with dot yaml extension and within
+
+4
+17.40 --> 27.88
+this file there are three parent objects first object is services object second object
+
+5
+27.88 --> 37.84
+is networks object and third object is volumes object of course there are other things but
+
+6
+37.84 --> 43.84
+these are the primary and the important ones.
+
+7
+43.84 --> 53.36
+In the services what you will do is you will define your microservices that is how to
+
+8
+53.36 --> 62.64
+pull and run these microservices in our case one for product catalog one for ads and one
+
+9
+62.64 --> 68.80
+for recommendation whereas if you are dealing with this entire project you know as I told
+
+10
+68.80 --> 75.04
+you typically as devops engineer you will work with one or two development teams so
+
+11
+75.04 --> 81.40
+for every development team you will create a file like this the Docker compose but
+
+12
+81.44 --> 86.80
+end of the day for the demo project we want to set up a single Docker compose file so
+
+13
+86.80 --> 94.44
+that we can run this entire project using Docker compose.
+
+14
+94.44 --> 98.72
+But you need to remember in real time you will not write for all the services in
+
+15
+98.72 --> 106.44
+your organization that means Amazon has a e-commerce right amazon.com but all the
+
+16
+106.48 --> 113.16
+microservices of Amazon are not executed using a single Docker compose file the payments
+
+17
+113.16 --> 120.28
+team of Amazon will have a devops engineer and that devops engineer will be responsible
+
+18
+120.28 --> 127.32
+for writing Docker compose of only payments related microservices in this case I mean
+
+19
+127.32 --> 134.64
+in our case the three microservices and then a network in the Docker compose file
+
+20
+134.64 --> 140.72
+you will write simple lines for network which will create network for all of these
+
+21
+140.72 --> 147.56
+microservices that is all of these microservices will be placed in the common network and
+
+22
+147.56 --> 153.48
+in case you need any volumes for a particular container you will also define how to create
+
+23
+153.48 --> 159.12
+those volumes that's it if you know these three things you can write Docker compose
+
+24
+159.12 --> 168.00
+file for any project now we will look at our Docker compose file the compose file
+
+25
+168.00 --> 174.56
+this entire project that is for 20 microservices you will understand how this is written and
+
+26
+174.56 --> 181.66
+how this is executed like I told the name of the project file is Docker compose dot
+
+27
+181.66 --> 191.56
+yaml which is at root of this entire project if we open this in the raw mode we can see
+
+28
+191.56 --> 198.78
+so there is a parent object for networks where using this yaml lines or couple of
+
+29
+198.78 --> 205.54
+lines you will define a default object where you will say the driver the network driver
+
+30
+205.70 --> 212.30
+for Docker is bridge that means this section will tell Docker compose to create a bridge
+
+31
+212.30 --> 218.74
+network with name open telemetry demo no matter which Docker compose file you write
+
+32
+218.74 --> 223.58
+for this company for other company this section will not change only thing in this
+
+33
+223.58 --> 228.98
+section you need to change is the name of the network and the type of the network
+
+34
+228.98 --> 235.26
+it can be bridge network it can be host network or anything else then like I mentioned
+
+35
+235.26 --> 242.74
+in the services you will define a section for each microservice so this is a section
+
+36
+242.74 --> 249.82
+for accounting microservice this is a section for services microservice add service this
+
+37
+249.82 --> 257.30
+is a section for cart microservice and so on for all the 20 microservices which
+
+38
+257.30 --> 263.86
+is exactly something that I explained here one section for each microservice but Abhishek
+
+39
+263.86 --> 270.98
+what do we write in this section again it's very simple you will write the first thing
+
+40
+270.98 --> 280.14
+within services let's say you are writing for add microservice so in the add microservice
+
+41
+280.14 --> 287.02
+first you will define what is the name of the image if the image is already available
+
+42
+287.02 --> 293.42
+locally what Docker compose will do it will directly run this image or it can also
+
+43
+293.42 --> 300.18
+pull the image from container registry if it is not available you can also build the
+
+44
+300.18 --> 307.62
+image so you can say build and provide the location of the Docker file but mostly
+
+45
+307.62 --> 314.18
+you run the image which is available in the Docker hub or the image that is available
+
+46
+314.18 --> 321.58
+on your local machine because you already created the image using Docker I mean Docker
+
+47
+321.58 --> 328.42
+run you already created the image then there is a section for defining environment variables
+
+48
+328.42 --> 337.62
+and most importantly there is a section for depends on this depends on is very important
+
+49
+337.62 --> 343.86
+because this is the one which tells which container this particular microservice is
+
+50
+343.86 --> 351.66
+is dependent on if add service is dependent on flag D so you will write flag D here which
+
+51
+351.66 --> 356.86
+tells Docker compose that it should start this microservice first and then it should
+
+52
+356.86 --> 363.90
+start the ads microservice now knowing this three steps and understanding what goes
+
+53
+363.90 --> 370.42
+into the service you can understand this complete Docker compose file I'm not joking
+
+54
+370.50 --> 377.62
+you can start with one of the service let's start with cart so within the services you
+
+55
+377.62 --> 384.38
+have a cart microservice where you defined image what is the name of the image if
+
+56
+384.38 --> 392.14
+you have the image you can say abhishek fi colon you know cart microservice followed
+
+57
+392.14 --> 396.82
+by tag if you want to provide the tag what should be the name of the container when
+
+58
+396.82 --> 403.90
+you run it this is an optional field like I said you can also build the container from
+
+59
+403.90 --> 410.34
+the Docker file you can build the image for that you have the build context deploy
+
+60
+410.34 --> 416.54
+is to tell how to run the container this is also optional so if you want to limit
+
+61
+416.54 --> 421.42
+the container with memory then you provide this or limit with CPU then you provide
+
+62
+421.42 --> 428.10
+it you define port for your microservice environment variables and finally depends
+
+63
+428.10 --> 433.82
+on so this cards microservice depends on wall key which is like a key value pair
+
+64
+433.82 --> 441.50
+right and then it depends on hotel collector and flag D only for this section you need
+
+65
+441.50 --> 447.34
+to have understanding of the dependency between your containers right you can also
+
+66
+447.34 --> 451.82
+get this information from developer like you know if cart service is dependent on
+
+67
+451.82 --> 460.14
+it or if you download the project if you run the project locally like we did in lecture
+
+68
+460.14 --> 465.62
+number four you can also understand the dependency between the services or you can
+
+69
+465.62 --> 471.06
+refer the architecture diagram which clearly explains that cart microservice is dependent
+
+70
+471.06 --> 476.08
+on wall key right you can see here this is the cart microservice is it is dependent
+
+71
+476.12 --> 482.88
+on wall key and it is also dependent on flag D so that's why they are mentioned in the
+
+72
+482.88 --> 489.52
+dependency section you can just go over this complete docker compose file you will
+
+73
+489.52 --> 494.84
+not find anything different if you know how to write one microservice within the docker
+
+74
+494.84 --> 501.44
+compose you can write hundred or you can even write thousand microservices within
+
+75
+501.44 --> 507.00
+a single docker compose file because the syntax remains the same only thing that you
+
+76
+507.00 --> 516.90
+have to change is the field names now let's go to our instance because fortunately we
+
+77
+516.90 --> 522.60
+have docker compose file for the entire project in the github repository so we
+
+78
+522.60 --> 528.16
+will try to run the docker compose and see if it can start all the twenty microservices
+
+79
+528.28 --> 538.56
+with network and if we can access the project so cd ultimate devops so here we have the
+
+80
+538.56 --> 547.60
+docker compose file let's try our luck by running docker compose one thing that I have to
+
+81
+547.60 --> 554.00
+mention I already have these container images before so first I will do docker compose down
+
+82
+554.08 --> 561.48
+which is to remove all the networks to remove all the containers again there is a single
+
+83
+561.48 --> 568.52
+command called docker compose down see it is deleting the containers in the same order
+
+84
+568.52 --> 575.24
+that it has created before for lecture four where I explained the project overview I
+
+85
+575.24 --> 581.68
+actually created this using docker compose so I'm just removing all the containers networks
+
+86
+581.68 --> 589.56
+and volumes the order of creating is same as order of deleting because there are dependencies
+
+87
+589.56 --> 597.96
+okay so I deleted the network and it deleted the containers now we will try our luck by
+
+88
+597.96 --> 610.00
+running docker compose up perfect it actually ran all the containers if you can see and
+
+89
+610.56 --> 618.36
+what it did is it started running all of the containers if you don't want to see this log
+
+90
+618.36 --> 629.28
+it's fairly simple what you can do is docker compose up hyphen D that is to run the
+
+91
+629.28 --> 637.16
+containers in the background so that you will not see the logs okay so once these
+
+92
+637.16 --> 645.60
+containers are up how do you access the project you access the project using user interface yeah
+
+93
+645.60 --> 654.32
+you can see there is one parent micro service for all of these services so if you access the
+
+94
+654.32 --> 659.12
+front-end micro service from front-end you can talk to add service you can talk to the
+
+95
+659.12 --> 667.08
+card service checkout you can talk to recommendations every micro service so once we have all the
+
+96
+667.08 --> 673.64
+containers up we will access the front-end micro service and from there we will access
+
+97
+673.64 --> 679.72
+all the other things so all the services are up and running the front-end service is also running
+
+98
+679.72 --> 692.00
+so we will go to our easy to instance and take the public IP public IP colon 8080 perfect
+
+99
+692.00 --> 697.84
+we have the front-end application here and because the front-end micro service is connected
+
+100
+697.84 --> 704.52
+to other containers for example if I click on currency right I can see the currency service
+
+101
+704.52 --> 710.96
+which is giving this results by as per the architecture diagram front-end service is
+
+102
+710.96 --> 716.68
+connected to the currency service right so that's why you can see the output from currency
+
+103
+716.68 --> 723.32
+similarly front-end is connected to checkout front-end is connected to the card service so
+
+104
+723.32 --> 730.92
+you can go to the hotel demo front-end and you can actually add a product and you can look at
+
+105
+730.92 --> 739.92
+the card service as well so this is how docker compose is used it's okay if your development
+
+106
+739.92 --> 745.24
+team does not have a front-end application still you can use docker compose once the
+
+107
+745.24 --> 751.40
+containers are up they will perform the testing using the APIs fortunately for this
+
+108
+751.40 --> 756.64
+demo application we have docker compose and there is a UI so you can carry out the
+
+109
+756.64 --> 763.28
+testing using user interface in the next lecture we will understand what are the
+
+110
+763.28 --> 770.22
+differences between or advantages of container orchestration over docker compose and the
+
+111
+770.22 --> 773.66
+disadvantages of docker and docker compose
+

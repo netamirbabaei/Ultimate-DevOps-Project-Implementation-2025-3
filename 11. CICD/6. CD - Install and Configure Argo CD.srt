@@ -1,0 +1,256 @@
+1
+0.00 --> 5.14
+So, in the previous lecture we learnt about keytops and Argo CD.
+
+2
+5.14 --> 10.20
+In this lecture let's go ahead and install Argo CD.
+
+3
+10.20 --> 18.34
+So we will go to our terminal that is our EC2 instance and we will run the commands
+
+4
+18.34 --> 23.66
+to install Argo CD on the Kubernetes cluster.
+
+5
+23.66 --> 29.70
+So for that we need steps just go to Argo CD docs.
+
+6
+29.70 --> 38.66
+So, in the Argo CD docs you have clear instructions on how to install using a Helm chat or how
+
+7
+38.66 --> 44.80
+to install using plain Kubernetes Manifest and there are also steps to install it as
+
+8
+44.80 --> 47.92
+Kubernetes Operator.
+
+9
+47.92 --> 56.62
+For now let's deploy it using the plain manifest first we will create a namespace called Argo
+
+10
+56.62 --> 64.98
+CD and within that namespace we will run this YAML file provided by Argo CD.
+
+11
+64.98 --> 73.48
+So Argo CD is one of the complex controllers out there because there are multiple services
+
+12
+73.48 --> 79.98
+within Argo CD one that is keeping state with the gate repository one that keeps the
+
+13
+80.14 --> 88.14
+state of all APIs within the Kubernetes cluster one that is hosting the Argo CD UI and one
+
+14
+88.14 --> 90.58
+that is taking care of your OIDC.
+
+15
+90.58 --> 96.64
+So overall it's a very complex controller that's why you have lot of resources that
+
+16
+96.64 --> 99.04
+are getting deployed.
+
+17
+99.04 --> 104.30
+As an end user you don't have to worry about it because as an end user you just
+
+18
+104.50 --> 111.30
+have to use Argo CD in that perspective the user experience is very simple.
+
+19
+111.30 --> 117.94
+I have also covered all of that in the GitOps and Argo CD playlist even if you want to
+
+20
+117.94 --> 125.50
+learn from developer point of view or understand the architecture of Argo CD.
+
+21
+125.50 --> 132.18
+However that is not very relevant to this lecture now let's see if Argo CD is installed
+
+22
+132.18 --> 143.78
+kubectl get pods hyphen n Argo CD just wait for all the pods to be in the running state
+
+23
+143.78 --> 154.70
+and also verify kubectl get svc hyphen n Argo CD there you have different services
+
+24
+154.70 --> 156.18
+of Argo CD.
+
+25
+156.18 --> 165.98
+Our primary focus is this one Argo CD server which hosts the user interface of Argo CD.
+
+26
+165.98 --> 175.92
+Now what we will do is we will just run kubectl edit svc Argo CD server hyphen n
+
+27
+175.92 --> 184.98
+Argo CD and what we will do is we will just change the type to load balancer.
+
+28
+184.98 --> 191.74
+Abhishek can I go ahead and create ingress as what we learnt in the previous sections
+
+29
+191.74 --> 198.22
+for sure you can also create ingress because we already have ALB controller installed on
+
+30
+198.22 --> 203.66
+this kubernetes cluster if you are interested you can do that with interest of time I
+
+31
+203.66 --> 208.52
+am exposing it as load balancer service type.
+
+32
+208.52 --> 221.82
+So kubectl get svc hyphen n Argo CD the load balancer service type is created however
+
+33
+221.82 --> 229.28
+we know it will take some time initially for the load balancer to come up.
+
+34
+229.28 --> 237.00
+So we will just wait for one to two minutes and once Argo CD user interface is accessible
+
+35
+237.90 --> 244.18
+we will then proceed with configuring it with our get repository and automatically
+
+36
+244.18 --> 249.52
+deploying the new version to k hits cluster.
+
+37
+249.52 --> 257.70
+So after two minutes roughly I can see that now if I go to the advanced section I am
+
+38
+257.70 --> 262.94
+able to access the Argo CD user interface.
+
+39
+262.94 --> 267.64
+As the final step we will learn how to log into it.
+
+40
+267.64 --> 277.22
+So to log into Argo CD just go back to your terminal and run kubectl get secrets hyphen
+
+41
+277.22 --> 291.26
+n Argo CD and you should see a secret called Argo CD initial admin secret just a fun fact
+
+42
+291.26 --> 298.94
+I implemented this feature in Argo CD right I contributed this back long back to Argo
+
+43
+298.94 --> 307.62
+CD where the initial admin secret was set up so yeah that was just a fun fact.
+
+44
+307.62 --> 317.74
+So now let's do kubectl so we got the secret name so let's just do kubectl edit
+
+45
+317.74 --> 327.30
+secret or you can also do kubectl describe secret the secret name followed by hyphen
+
+46
+327.30 --> 334.10
+n Argo CD okay doesn't show up in describe my bad.
+
+47
+334.10 --> 345.98
+So you just have to do kubectl edit secret right and here copy this this one and you
+
+48
+345.98 --> 358.38
+know secrets are base 64 encoded so you can just run echo hyphen n or echo base 64 hyphen
+
+49
+358.38 --> 361.62
+hyphen decode.
+
+50
+361.62 --> 368.18
+So this is the password do not copy ubuntu or you can just provide echo hyphen n but
+
+51
+368.18 --> 374.02
+yeah that's okay just ignore ubuntu here and just copy it till the point.
+
+52
+374.02 --> 383.34
+Now username is admin and password is this sign in that's it you are logged into the
+
+53
+383.34 --> 389.34
+Argo CD one thing that I have to explain you Argo CD does not have to be on the
+
+54
+389.34 --> 395.86
+same cluster only we are creating in the same cluster because you know we just have
+
+55
+395.86 --> 401.10
+one cluster but in your organization if you have multiple clusters you can keep
+
+56
+401.42 --> 408.62
+Argo CD in a centralized cluster or at a centralized location and deploy that version to multiple
+
+57
+408.62 --> 414.94
+other clusters Argo CD is capable of that using one Argo CD you can deploy the change
+
+58
+414.94 --> 421.02
+to multiple clusters that's what I explained in this video.
+
+59
+421.02 --> 428.66
+So and this model is called hub spoke model so now that we have everything ready in
+
+60
+428.66 --> 436.18
+the next lecture that is final lecture of CICD let's see how to configure Argo CD to
+
+61
+436.18 --> 442.70
+this gate repository the one that we have here and if Argo CD can automatically pick
+
+62
+442.70 --> 449.58
+up the new image because we have old image on this kubernetes cluster the new image
+
+63
+449.58 --> 455.30
+that is created is Abhishek F5 so let's see if Argo CD can pick up the new image
+
+64
+455.30 --> 460.78
+and deploy that to this cluster so that is part of our next lecture
+

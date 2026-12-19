@@ -1,0 +1,1411 @@
+WEBVTT
+
+00:00.520 --> 00:09.560
+Okay, so in this lecture let's see how to build resume for experienced DevOps engineers right from
+
+00:09.560 --> 00:10.000
+scratch.
+
+00:10.640 --> 00:14.920
+That is right from selecting a plain word document.
+
+00:14.920 --> 00:23.520
+I will show you how to build the resume according to this project and tasks performed as per this project.
+
+00:23.520 --> 00:27.120
+So first thing is you can use a plain Google document.
+
+00:27.560 --> 00:35.320
+A lot of people ask me about resume template, so to be honest, you can use any resume template.
+
+00:35.400 --> 00:40.320
+It doesn't matter as long as it is plain, neat and clear.
+
+00:41.800 --> 00:44.200
+So I will use Google Word document.
+
+00:44.200 --> 00:49.840
+And in the past I have seen lot of my followers who used plain Google document.
+
+00:49.880 --> 00:56.760
+They did very well with eight score and also getting their profile shortlisted.
+
+00:56.760 --> 01:04.640
+So first we will start with the header section where we populate all the important details such as name
+
+01:04.640 --> 01:08.200
+of the candidate you need to provide the full name.
+
+01:08.800 --> 01:10.800
+Always make sure you provide the full name.
+
+01:11.040 --> 01:16.880
+And then what is the current designation I mentioned as cloud and DevOps engineer.
+
+01:16.920 --> 01:23.680
+You can probably mention senior DevOps engineer, junior DevOps engineer, or you can also just say
+
+01:23.720 --> 01:30.560
+software engineer because in some companies, DevOps engineers are still called as senior software engineer
+
+01:30.600 --> 01:33.600
+or principal software engineer, things like that.
+
+01:35.000 --> 01:40.560
+So once you populate this, basic details get a simple horizontal line.
+
+01:41.720 --> 01:49.360
+I'll also share the resume template, so I'll upload a sample so you don't have to worry a lot about
+
+01:49.600 --> 01:51.000
+the format of the resume.
+
+01:51.760 --> 01:59.530
+So you will find the format of this resume and you can modify the details But I want to show you things
+
+01:59.530 --> 02:00.410
+from scratch.
+
+02:01.730 --> 02:06.250
+Okay, so once you have these details, make sure you provide your LinkedIn.
+
+02:06.930 --> 02:10.610
+If you don't have a LinkedIn profile, please create one.
+
+02:10.610 --> 02:18.370
+Because these days recruiters focus a lot on your LinkedIn profile and they also see your activities
+
+02:18.370 --> 02:19.130
+on the LinkedIn.
+
+02:19.770 --> 02:25.450
+So if you're not active on LinkedIn, try to post something and make sure you create a LinkedIn profile.
+
+02:27.810 --> 02:28.210
+Okay.
+
+02:28.370 --> 02:34.770
+And then write a few lines which, uh, defines your, uh, passion.
+
+02:34.770 --> 02:38.130
+And why do you want to, uh, get into DevOps and all?
+
+02:38.410 --> 02:44.530
+So something that I have prepared, which is very standard, and I highly recommend you to change this
+
+02:44.530 --> 02:53.250
+accordingly according to your nature dedicated and result driven DevOps professional with, let's say,
+
+02:53.290 --> 02:54.450
+five years experience.
+
+02:54.610 --> 03:00.970
+Let's prepare this resume for a five years experience candidate who worked in two companies, let's
+
+03:00.970 --> 03:01.210
+say.
+
+03:02.530 --> 03:09.410
+So dedicated and result driven DevOps professional with five years of hands on experience in optimizing
+
+03:09.410 --> 03:11.850
+and streamlining IT operations.
+
+03:13.010 --> 03:22.450
+So again, some people ask me, Abhishek, I have total experience of 11 years and most of my experience
+
+03:22.490 --> 03:23.330
+is into development.
+
+03:23.330 --> 03:25.570
+But now I want to get into DevOps.
+
+03:25.930 --> 03:29.170
+So in my resume, how to show the experience.
+
+03:29.250 --> 03:32.650
+That is, how many years of DevOps experience should I show?
+
+03:33.090 --> 03:37.810
+Although I did not work on DevOps, I have practiced a lot of such projects.
+
+03:38.010 --> 03:44.530
+Now, I watched this entire series, so I want to show 3 to 4 years experience or five years experience
+
+03:44.530 --> 03:50.890
+because I'm confident that I can answer the questions of five years experience level.
+
+03:51.650 --> 03:53.850
+So how to show this experience?
+
+03:54.250 --> 04:00.450
+It's very simple if you have learned from the projects, if you have watched videos, done practicals,
+
+04:00.610 --> 04:05.210
+and if you believe you can clear interviews of five years of experience level.
+
+04:05.610 --> 04:11.970
+So put the five years experience into DevOps and put the rest of experience into development.
+
+04:11.970 --> 04:18.610
+And you can explain that while you switched between the companies or while you are in a company, you
+
+04:18.610 --> 04:21.650
+got a good opportunity and you transitioned into DevOps.
+
+04:22.330 --> 04:28.610
+So it's totally according to you because you have only put five years of experience into DevOps.
+
+04:28.610 --> 04:31.890
+That doesn't mean your experience will be calculated as five years.
+
+04:31.890 --> 04:35.490
+You will still be 11 years experience candidate.
+
+04:37.410 --> 04:45.050
+Okay, so going back since this is done now, a very important section.
+
+04:45.090 --> 04:47.370
+Personally I love this section.
+
+04:47.370 --> 04:49.690
+That is technical skills.
+
+04:51.410 --> 04:54.610
+Often people ignore this, but this is one of my favorites.
+
+04:54.810 --> 05:02.530
+And if I interview a candidate, I first look at this section, because sometimes going through a two
+
+05:02.530 --> 05:04.810
+page resume is difficult.
+
+05:04.970 --> 05:10.770
+First, I focus on this section to understand what are the core skills of the candidate.
+
+05:11.010 --> 05:17.170
+And then I will go ahead and look at the day to day tasks that candidate has performed.
+
+05:18.770 --> 05:24.610
+Okay, so if you look at the technical skills like what should I put in here?
+
+05:25.410 --> 05:30.850
+So as a candidate, let's say I am applying for opportunities outside.
+
+05:31.170 --> 05:39.610
+What I usually do is I research for the trending or the recruiters favorite platforms or the tools.
+
+05:40.730 --> 05:45.170
+At this point, every recruiter will be searching for experience on cloud.
+
+05:45.410 --> 05:47.570
+So I put AWS.
+
+05:47.570 --> 05:51.570
+If you have experience of Azure, you can also put Azure or just Azure.
+
+05:51.660 --> 05:53.420
+You can also change it accordingly.
+
+05:53.740 --> 05:59.020
+But because this project is completely focused on AWS.
+
+05:59.020 --> 06:03.420
+So I'll stick to AWS because I can answer the questions.
+
+06:04.420 --> 06:07.140
+Then the build tools we used a lot, right?
+
+06:07.180 --> 06:09.300
+We used Gradle.
+
+06:10.620 --> 06:19.380
+We used uh, we also used uh for example, the build language uh for Python we used uh npm right.
+
+06:19.420 --> 06:22.420
+That is node package manager for downloading the dependencies.
+
+06:22.620 --> 06:29.900
+But you can just say Gradle so that you can explain one one build language effectively.
+
+06:29.900 --> 06:31.420
+And that's totally fine.
+
+06:32.380 --> 06:33.620
+Container technologies.
+
+06:33.980 --> 06:36.180
+Basically Docker and Kubernetes.
+
+06:36.820 --> 06:39.620
+Kubernetes comes under container orchestration.
+
+06:39.620 --> 06:40.940
+But it's okay.
+
+06:41.020 --> 06:43.380
+You can put it as container technologies.
+
+06:44.620 --> 06:45.460
+Then scripting.
+
+06:45.660 --> 06:49.380
+Shell scripting and Python version control system.
+
+06:49.620 --> 06:52.260
+Very important configuration management.
+
+06:52.420 --> 06:58.900
+Infrastructure as code CI CD where a lot of people ask me is Jenkins still relevant?
+
+06:59.180 --> 07:01.540
+Yes, it is very relevant.
+
+07:01.540 --> 07:02.700
+If you are hesitant.
+
+07:02.740 --> 07:10.020
+You can put GitHub actions and Jenkins or GitHub actions.
+
+07:10.420 --> 07:13.340
+Jenkins and Argo CD.
+
+07:15.020 --> 07:19.700
+If you don't want to put Jenkins, it's totally fine, but I would highly recommend to have.
+
+07:19.740 --> 07:26.580
+GitHub Actions and Argo CD, because these are the two things that are currently very widely used in
+
+07:26.580 --> 07:28.700
+the market, right?
+
+07:28.860 --> 07:31.620
+So GitHub actions, Jenkins and Argo CD.
+
+07:31.660 --> 07:38.780
+If you are comfortable with any other platforms, any other tools, make sure you add that to the list.
+
+07:39.580 --> 07:48.380
+Now once the technical skills part is done, I have the professional summary section which I usually.
+
+07:49.820 --> 07:51.820
+prefer in my resumes, right?
+
+07:51.980 --> 07:58.220
+People also go for highlights and achievements at this point of time, but I usually prefer having the
+
+07:58.220 --> 08:00.500
+highlights and achievements at the end.
+
+08:00.900 --> 08:07.380
+So first I will start with professional summary and this resume which we are preparing.
+
+08:07.940 --> 08:08.700
+What are we doing?
+
+08:08.900 --> 08:16.020
+We are basically preparing for a candidate who has five years of experience, and assuming the candidate
+
+08:16.060 --> 08:24.700
+wants to show three years of experience into DevOps and two years of experience as a developer previously,
+
+08:25.100 --> 08:31.940
+or as a non-it candidate previously, anything three years experience into DevOps and two years of prior
+
+08:31.980 --> 08:36.300
+experience into non-it or development anything.
+
+08:37.380 --> 08:37.620
+So.
+
+08:39.980 --> 08:42.700
+We will split this five year experience into two companies.
+
+08:42.980 --> 08:49.940
+In the first company, sorry, in the latest company Candidate is working as DevOps engineer.
+
+08:50.420 --> 08:52.340
+That is what we will show in the profile.
+
+08:54.300 --> 09:02.020
+Although the five years original experience of candidate, let's say into development QE or Non-it.
+
+09:02.060 --> 09:10.700
+But we want to show the latest experience that is three years into DevOps and the first company candidate
+
+09:10.700 --> 09:16.860
+worked on development QE or Non-it, right.
+
+09:16.900 --> 09:24.460
+So we will make this very generic so that everybody can adopt this section, right.
+
+09:25.820 --> 09:29.940
+In the first company or in the previous experience, we will keep the points quite generic.
+
+09:30.060 --> 09:35.740
+That is not too much into DevOps or not too much into Non-it or dev.
+
+09:35.780 --> 09:41.460
+Whereas in the latest company we will show all the day to day activities as DevOps engineer.
+
+09:46.350 --> 09:54.630
+Going back to the professional summary, first you have to update your project or company related information
+
+09:54.790 --> 09:56.710
+or the client related information.
+
+09:56.830 --> 09:59.590
+This is where a lot of people do things wrong.
+
+10:00.350 --> 10:04.910
+So they go through the projects like this where they learn a lot.
+
+10:04.950 --> 10:09.550
+Obviously, if you have gone through this entire Udemy course, you have definitely learned a lot.
+
+10:09.750 --> 10:18.030
+So what people do mistake is they put open telemetry demo app.
+
+10:18.830 --> 10:24.430
+So this is where your profile gets rejected because by looking at it resume interviewer will understand
+
+10:24.430 --> 10:27.270
+that okay, you don't have real experience.
+
+10:27.270 --> 10:32.830
+You just worked on a demo project and you want to show 2 to 3 years of experience, right?
+
+10:32.870 --> 10:39.910
+So what you need to do always the name of the project should be the client that you are working for,
+
+10:40.510 --> 10:44.230
+or the company that you are working for because you are not a not a fresher.
+
+10:44.750 --> 10:45.990
+If you are a fresher then.
+
+10:46.030 --> 10:52.750
+Yeah, the project can be open telemetry demo application or multi microservice architecture e-commerce
+
+10:52.750 --> 10:53.750
+demo application.
+
+10:54.510 --> 11:00.310
+In this case what you are trying to do, you are learning from projects on the internet.
+
+11:00.550 --> 11:07.790
+You are learning from projects on Udemy because you can go back and you can show that experience as
+
+11:07.790 --> 11:12.630
+2 to 3 years experience DevOps engineer or to 4 to 5.
+
+11:12.670 --> 11:18.270
+So what you need to do, you should keep the project name as the name of your company.
+
+11:18.670 --> 11:20.590
+Let's say your company is Nike.
+
+11:21.950 --> 11:27.270
+Okay, so you will put the client or the project as Nike.
+
+11:28.030 --> 11:32.190
+Whichever location you are in and you are currently working as DevOps engineer.
+
+11:32.830 --> 11:36.830
+So let's say from 2022 to 2025, almost three years.
+
+11:38.510 --> 11:38.910
+Abhishek.
+
+11:38.910 --> 11:41.390
+But my company is completely non I.T. company.
+
+11:42.350 --> 11:45.270
+See, even your company is a non-it company.
+
+11:45.430 --> 11:54.310
+Still, there will be opportunity where your company has a website or your company sells something through
+
+11:54.310 --> 11:55.070
+e-commerce.
+
+11:55.270 --> 12:00.070
+So when interviewer asks you, you can say, I work on the IT side of the company.
+
+12:01.030 --> 12:06.710
+Let's say you're working for Walmart and you're working in non IT background or you're working for Amazon
+
+12:06.710 --> 12:07.990
+in the non IT background.
+
+12:08.270 --> 12:11.950
+So you can actually showcase because you have learned a lot right.
+
+12:12.310 --> 12:16.750
+You spent a lot of time learning things and you really want to get into DevOps.
+
+12:17.150 --> 12:24.950
+So you can say that my past three years experience is into the IT background of this company.
+
+12:24.950 --> 12:28.350
+And you will write the points accordingly.
+
+12:28.390 --> 12:28.550
+Right.
+
+12:28.550 --> 12:37.110
+You will define the items accordingly or the day to day tasks accordingly, which makes the recruiter
+
+12:37.150 --> 12:41.800
+as well as interviewer believe that you actually worked on this project as a as DevOps engineer.
+
+12:43.280 --> 12:48.080
+For example, we can add a point where we can say.
+
+12:50.160 --> 12:52.360
+Streamlined CI CD process.
+
+12:52.760 --> 13:00.280
+Okay, so one of the point can be streamlined CI CD process for Java based application.
+
+13:00.280 --> 13:08.160
+Or you can simply say microservice architecture application or if your favorite programming language.
+
+13:08.520 --> 13:14.440
+In our demo application we learned how to containerize go based application.
+
+13:14.480 --> 13:17.760
+Java based application and Python based application.
+
+13:17.760 --> 13:19.480
+And we also learned how to deploy.
+
+13:19.720 --> 13:22.080
+We learned about Argo CD GitHub actions.
+
+13:22.360 --> 13:31.320
+So whatever is your favorite make sure you put the point like streamline the CI CD pipeline for some
+
+13:31.640 --> 13:40.320
+programming language based application using Gradle, let's say resulted in 20% reduction in build and
+
+13:40.320 --> 13:42.000
+deployment times.
+
+13:42.640 --> 13:43.000
+Okay.
+
+13:43.240 --> 13:49.560
+So you're basically saying that you have a strong experience in setting up the CI CD, which resulted
+
+13:49.560 --> 13:53.520
+in reduction in the build and deployment time?
+
+13:55.800 --> 14:04.160
+Always make sure you put the points that are very trending in the market and the points that recruiters
+
+14:04.160 --> 14:04.680
+love.
+
+14:04.720 --> 14:09.880
+For example, right now CI, CD Kubernetes.
+
+14:11.640 --> 14:13.360
+Docker or containers.
+
+14:15.080 --> 14:15.800
+Terraform.
+
+14:18.360 --> 14:18.680
+AWS.
+
+14:19.360 --> 14:22.720
+So these are very widely used.
+
+14:22.720 --> 14:25.160
+And recruiters often look at these things.
+
+14:25.320 --> 14:30.760
+So we will make sure the day to day activities as a DevOps engineer sound like that.
+
+14:31.720 --> 14:32.000
+Okay.
+
+14:32.040 --> 14:36.640
+So in the resume till now we showcased that this is the project that you're working for.
+
+14:36.840 --> 14:38.000
+And in the in the project.
+
+14:38.000 --> 14:44.640
+This is one of your day to day activity, which helped the organization to achieve 20% reduction in
+
+14:44.640 --> 14:46.880
+build and deployment times.
+
+14:47.720 --> 14:58.400
+Then you can say strong experience in Containerizing Micro-service.
+
+15:00.600 --> 15:01.600
+Architecture.
+
+15:04.000 --> 15:16.160
+So there is a typo containerization of microservice architecture applications where.
+
+15:18.280 --> 15:20.840
+I have containerized.
+
+15:23.080 --> 15:28.240
+Services of three development teams.
+
+15:29.240 --> 15:29.520
+Okay.
+
+15:29.520 --> 15:35.960
+So you can say you have worked on containerization for 1 or 2 development teams or even more than that.
+
+15:37.280 --> 15:38.000
+then you can say.
+
+15:41.560 --> 15:50.240
+Pioneered the Kubernetes adoption in the organization.
+
+15:50.320 --> 15:55.520
+That means in your organization you have pioneered the Kubernetes adoption.
+
+15:55.520 --> 15:58.520
+That means you started the Kubernetes adoption.
+
+15:58.520 --> 15:58.960
+And.
+
+16:01.320 --> 16:06.640
+Which helped the organization achieve.
+
+16:09.480 --> 16:12.440
+20% efficiency.
+
+16:15.080 --> 16:18.240
+In terms of cost.
+
+16:18.640 --> 16:19.000
+Okay.
+
+16:19.000 --> 16:27.400
+So you basically migrated the existing microservices or previously the application was in monolithic
+
+16:27.400 --> 16:28.080
+architecture.
+
+16:28.480 --> 16:33.160
+Your developers migrated the application to microservice architecture.
+
+16:33.360 --> 16:39.650
+And as a As a DevOps engineer, you have containerized those microservices and deployed those microservices
+
+16:39.650 --> 16:40.850
+onto Kubernetes.
+
+16:41.290 --> 16:44.050
+Even if your interviewer asks you how did you do it?
+
+16:44.130 --> 16:46.650
+You can say the same things that we did here.
+
+16:47.130 --> 16:55.450
+You can say, I first learned Terraform and I created the Kubernetes clusters using Terraform using
+
+16:55.450 --> 16:57.730
+the concept of infrastructure as code.
+
+16:58.130 --> 17:06.930
+And then on the created Kubernetes cluster, I did a lot of proof of concepts related to ingress service
+
+17:06.970 --> 17:07.890
+type load balancer.
+
+17:08.330 --> 17:15.610
+I did proof of concept related to ingress Controller, and I helped organization to decide upon these
+
+17:15.610 --> 17:16.250
+factors.
+
+17:16.610 --> 17:20.970
+And finally I have deployed the applications onto Kubernetes.
+
+17:21.410 --> 17:27.650
+So overall it helped organization in achieving the efficiency which is 20%.
+
+17:27.770 --> 17:28.970
+This is just an example.
+
+17:31.050 --> 17:40.210
+Implemented Infra structure as code for the.
+
+17:43.530 --> 17:45.850
+Microservices and.
+
+17:47.890 --> 17:52.210
+The Kubernetes infrastructure
+
+17:54.210 --> 17:55.730
+on AWS.
+
+17:56.890 --> 18:00.850
+Then you can mention about AWS which is very important.
+
+18:00.930 --> 18:08.970
+So what you will do is strong experience in AWS and.
+
+18:11.290 --> 18:20.410
+AWS networking such as VPC load balancing which you have learned in this project.
+
+18:20.410 --> 18:22.170
+VPC load balancing.
+
+18:22.810 --> 18:33.610
+You can talk about let's say compute that is EC2 related thing, and IAM am, which we have learned
+
+18:33.610 --> 18:34.570
+in this project.
+
+18:34.730 --> 18:40.690
+If you have experience with more services, make sure you frame a good sentence related to those services
+
+18:40.890 --> 18:43.290
+and put that in the resume.
+
+18:45.090 --> 18:50.890
+Then you can mention the point about collaboration, which is very important.
+
+18:50.890 --> 18:55.690
+So developer and DevOps engineer collaboration is very important.
+
+18:55.690 --> 19:03.930
+So I usually add a point to the resume where introduced version control best practices with git improving
+
+19:04.050 --> 19:06.330
+code collaboration and traceability.
+
+19:06.850 --> 19:17.410
+So basically you have helped your organization with like you can say helped teams with branching strategy.
+
+19:17.610 --> 19:24.130
+Although we did not cover branching strategy in this project, you can go to the YouTube channel and
+
+19:24.130 --> 19:27.810
+you can watch the videos on branching strategy, which we have on the channel.
+
+19:28.570 --> 19:34.580
+Help teams with branching strategy and webhook configuration.
+
+19:34.860 --> 19:38.580
+Just as an example, you can add any points related to GitHub.
+
+19:39.020 --> 19:45.580
+What I'm trying to do is I'm trying to cover all the important points that the recruiters love.
+
+19:45.580 --> 19:50.620
+So I covered ci, CD, I covered K8's, I covered Docker, Terraform, and AWS.
+
+19:51.020 --> 19:57.140
+Now let's try to add more points about the same topic, right?
+
+19:57.340 --> 20:03.300
+So I just have one point related to Kubernetes, so I can add few more points where.
+
+20:05.380 --> 20:18.980
+Helped in educating the junior DevOps engineers or other development teams.
+
+20:21.980 --> 20:24.220
+In onboarding.
+
+20:26.860 --> 20:31.980
+Kubernetes Is by performing proof of concepts.
+
+20:32.300 --> 20:34.340
+So here interviewer will definitely ask you.
+
+20:34.380 --> 20:36.500
+What proof of concept did you perform?
+
+20:36.980 --> 20:39.900
+You can exactly explain what we have done.
+
+20:39.980 --> 20:46.380
+In this project, right from creating EKS cluster, using Terraform to understanding.
+
+20:46.660 --> 20:49.020
+The difference between load balancer service type.
+
+20:49.020 --> 20:51.220
+You can say I did a proof of concept to.
+
+20:51.260 --> 20:56.260
+Understand what are the drawbacks of using load balancer service type and how to.
+
+20:56.420 --> 20:59.140
+Overcome those drawbacks using ingress.
+
+20:59.540 --> 21:01.940
+And then I did a proof of concept.
+
+21:01.980 --> 21:04.140
+Evaluating different ingress controllers.
+
+21:04.300 --> 21:07.780
+Finally I came up with the ELB ingress controller.
+
+21:07.900 --> 21:11.940
+Which seemed perfect because we are already on AWS.
+
+21:12.420 --> 21:13.740
+You can say something like that.
+
+21:14.540 --> 21:21.940
+Always important to add points related to knowledge sharing because it will make you sound like.
+
+21:21.980 --> 21:23.100
+A team player.
+
+21:23.420 --> 21:29.140
+That's why you can say LED knowledge sharing sessions on CI, CD and automation.
+
+21:29.780 --> 21:34.980
+Empowering the teammates or team members to take ownership of their workflows.
+
+21:35.380 --> 21:42.260
+This is a quite generic line that anybody can have, and this is to just show that you are a team player.
+
+21:43.700 --> 21:54.580
+Also, one of the major things people usually look at from experienced engineers is critical issues
+
+21:54.860 --> 21:58.300
+or customer obsession.
+
+21:59.300 --> 22:02.660
+So this is a very popular thing that people look at.
+
+22:03.060 --> 22:05.140
+That is your customer obsession.
+
+22:05.500 --> 22:11.580
+How obsessed are with your customer and how quickly you resolve issues of your customers?
+
+22:11.740 --> 22:17.100
+Whether you are working in a product based company or in a service based company, you have customers.
+
+22:17.340 --> 22:22.100
+And as DevOps engineers, you directly or indirectly interact with them.
+
+22:22.540 --> 22:24.860
+So you can just add a point where.
+
+22:24.860 --> 22:24.940
+Their.
+
+22:27.380 --> 22:28.100
+Result.
+
+22:28.140 --> 22:29.700
+Critical production incidents.
+
+22:29.700 --> 22:34.700
+Promptly maintaining system availability and maximizing business impact.
+
+22:35.500 --> 22:44.180
+We have Observability Zero to Hero playlist on our channel where I explained about metrics logging tracing.
+
+22:44.220 --> 22:48.100
+At least watch first two videos of Observability playlist.
+
+22:48.100 --> 22:55.060
+Or you know, you can instead just say that you have your inbuilt observability platform, not the external
+
+22:55.060 --> 23:03.460
+ones like Prometheus, and you have knowledge of that where you proactively track the incidents.
+
+23:03.460 --> 23:09.980
+And one of the incident was, you know, the Kubernetes cluster was running out of resources and you
+
+23:09.980 --> 23:14.820
+promptly fix it, addressing a very critical business impact.
+
+23:15.260 --> 23:16.660
+So you can say something like that.
+
+23:19.740 --> 23:25.710
+And also, um, like I can add one more point, which is related to Kubernetes.
+
+23:25.830 --> 23:33.350
+Or we can add one point related to AWS, where a lot of companies are interested in cloud these days.
+
+23:33.430 --> 23:41.030
+So you can say received an appreciation for resolving critical AWS VPC issues.
+
+23:41.030 --> 23:47.550
+Or if you are not confident with VPC, you can just say resolve critical AWS issues with respect to
+
+23:47.550 --> 23:52.310
+load balancer or route 53 or hosted zones, right?
+
+23:52.350 --> 23:54.070
+Whatever you learned in this project.
+
+23:54.750 --> 24:02.310
+So basically you should add the projects that are related at the points that are related to this project.
+
+24:02.430 --> 24:08.990
+And along with that you should also add generic points which helps your profile become strong.
+
+24:09.750 --> 24:13.070
+Now let's add few projects a few points related to the project.
+
+24:13.070 --> 24:30.950
+For example experience integrating route 53 Our experience working with route 53 and hosted zones where
+
+24:32.670 --> 24:40.510
+I have integrated or where I have orchestrated.
+
+24:43.790 --> 24:57.270
+Route 53 and Alb integration for custom domain implementation in Kubernetes.
+
+24:58.390 --> 24:59.030
+Okay.
+
+24:59.030 --> 25:02.230
+And we did a lot related to Kubernetes ingress.
+
+25:02.350 --> 25:05.550
+So you can also add a point explaining.
+
+25:08.990 --> 25:26.030
+Mastered Kubernetes ingress and implementation of Kubernetes Ingress for multiple micro services.
+
+25:26.710 --> 25:32.510
+Okay, so this resume is now covering or addressing the most important points.
+
+25:32.670 --> 25:37.230
+If somebody comes here and let's say if somebody search for Kubernetes.
+
+25:37.230 --> 25:40.350
+So they will find a lot of points related to Kubernetes.
+
+25:40.350 --> 25:46.350
+Or if they search for AWS, let's say, or if they search for Terraform, we can add one more point
+
+25:46.390 --> 25:48.190
+related to Terraform as well, right?
+
+25:48.230 --> 25:48.790
+We did.
+
+25:51.230 --> 25:59.670
+Set up a Terraform remote backend and locking mechanism.
+
+26:01.710 --> 26:03.950
+For the organization.
+
+26:06.110 --> 26:08.870
+Using AWS.
+
+26:08.910 --> 26:16.150
+I'm intentionally writing aws S3 because it helps a lot when recruiters looks for the keywords AWS,
+
+26:16.430 --> 26:20.550
+S3, bucket and DynamoDB.
+
+26:23.710 --> 26:24.070
+Okay.
+
+26:24.470 --> 26:28.430
+And you can also add one more point where you mention.
+
+26:33.310 --> 26:35.430
+Experience with.
+
+26:37.830 --> 26:38.550
+Terraform.
+
+26:40.870 --> 26:45.430
+Remote state management for.
+
+26:48.030 --> 26:48.910
+Multiple.
+
+26:51.590 --> 26:55.190
+Development teams which we did in this project.
+
+26:55.390 --> 26:58.670
+So I added good number of points related to Terraform.
+
+26:58.670 --> 27:02.030
+Good number of points related to Kubernetes AWS.
+
+27:02.030 --> 27:03.790
+If you want you can keep adding more.
+
+27:03.990 --> 27:11.030
+But make sure that are related to the project and you can explain during the interview.
+
+27:11.070 --> 27:16.070
+Now I will also explain how to explain about this project during your interviews.
+
+27:16.470 --> 27:17.560
+Don't worry about that.
+
+27:17.560 --> 27:19.840
+That will be covered in the next section.
+
+27:20.160 --> 27:23.400
+Right now we are focused on preparing the resume.
+
+27:25.240 --> 27:25.640
+Okay.
+
+27:26.560 --> 27:30.320
+So this is about the current organization.
+
+27:30.520 --> 27:34.280
+Similarly you should also update the second organization.
+
+27:34.400 --> 27:39.000
+So we will just copy this from here.
+
+27:39.520 --> 27:45.160
+And let's just paste it where you can put your second company.
+
+27:45.720 --> 27:48.920
+Uh assume you worked for Walmart.
+
+27:49.840 --> 27:50.520
+Okay.
+
+27:50.560 --> 27:53.120
+And you worked as a non-it engineer, let's say.
+
+27:54.480 --> 27:59.240
+And this was from 2020 to 2022.
+
+28:01.240 --> 28:02.360
+Okay.
+
+28:02.400 --> 28:04.800
+Although you worked as non-it engineer.
+
+28:04.840 --> 28:10.760
+What you can do is you can add few points related to Non-it.
+
+28:10.800 --> 28:18.840
+At the same time, you can add few points where you learn DevOps or you started gaining interest on
+
+28:18.840 --> 28:20.880
+DevOps so that you can explain.
+
+28:21.200 --> 28:23.920
+Why did you transition from Non-it to DevOps?
+
+28:24.440 --> 28:24.960
+Right.
+
+28:24.960 --> 28:27.480
+So this two years, let's say you are a developer.
+
+28:27.840 --> 28:28.680
+You can say you.
+
+28:28.720 --> 28:32.360
+Worked on development related activities while working on DevOps.
+
+28:32.360 --> 28:32.680
+You.
+
+28:33.840 --> 28:36.960
+Started looking at DevOps and you felt it is very interesting.
+
+28:37.200 --> 28:40.800
+That's why in the next company you transitioned as a DevOps engineer.
+
+28:42.720 --> 28:46.440
+So let me add some points so that you understand.
+
+28:47.480 --> 28:54.160
+So assume you are a developer because if you are a non-it engineer, that will be too technical.
+
+28:54.200 --> 28:58.200
+Let's say you are a Non-it engineer who is working as a sales expert.
+
+28:58.360 --> 29:01.240
+So that will be too technical for other people.
+
+29:01.440 --> 29:06.720
+So we will understand from a developer point of view.
+
+29:07.720 --> 29:11.920
+So let me copy one point and paste it here.
+
+29:14.600 --> 29:17.760
+This time I'm trying to format the file accordingly.
+
+29:19.160 --> 29:25.920
+Okay, so now if you are a developer you can say experience.
+
+29:28.160 --> 29:30.440
+With spring Boot.
+
+29:32.520 --> 29:33.240
+Framework.
+
+29:35.800 --> 29:41.520
+For developing Java based microservices.
+
+29:41.520 --> 29:42.440
+Just as an example.
+
+29:42.480 --> 29:42.800
+Okay.
+
+29:42.840 --> 29:50.800
+Assume you are a Java developer and you are working on Spring Boot Framework for developing Java based
+
+29:50.800 --> 29:52.040
+microservices.
+
+29:52.040 --> 29:57.880
+Or if you are a queue engineer, just say experience testing.
+
+30:00.080 --> 30:03.280
+Java microservices based on spring boot.
+
+30:03.320 --> 30:08.200
+Okay, just change the point accordingly because the stress is not on this particular point.
+
+30:08.240 --> 30:13.690
+The stress is to just add few points related to your past experience.
+
+30:14.050 --> 30:19.410
+If you are not an engineer, just write one point related to Non-it or two three points and then we
+
+30:19.410 --> 30:25.090
+will add points related to DevOps itself and that will not be too technical.
+
+30:25.090 --> 30:26.490
+I will show you how to write that.
+
+30:27.490 --> 30:27.890
+Okay.
+
+30:28.250 --> 30:29.770
+And you can say.
+
+30:32.210 --> 30:40.810
+Experience with developing monolithic applications.
+
+30:40.810 --> 30:44.810
+Or you can say experience working with.
+
+30:48.370 --> 30:52.330
+Multiple programming languages.
+
+30:54.810 --> 30:56.690
+Such as Java.
+
+30:58.810 --> 31:01.130
+Python and Node.js.
+
+31:01.730 --> 31:03.690
+Okay, you can update the point accordingly.
+
+31:03.770 --> 31:08.650
+Now let's add the point related to DevOps where you can explain the interviewer that.
+
+31:08.850 --> 31:17.650
+See, initially my experience was on development, but while working on it, I learned that there are
+
+31:17.650 --> 31:18.290
+Ansible.
+
+31:18.450 --> 31:26.250
+There is a scripting language called Ansible, or there is a configuration management tool called Ansible.
+
+31:26.250 --> 31:33.650
+And there I have written Ansible YAML scripts to configure the remote servers, which is quite believable
+
+31:33.650 --> 31:38.050
+that initially you are a developer or QA engineer.
+
+31:38.090 --> 31:43.810
+Then you explored Ansible where you learned about Ansible for configuration management.
+
+31:45.090 --> 31:51.730
+Then you can also say, uh, for example, one more point related to Ansible, because we did not cover
+
+31:51.730 --> 31:53.290
+that in the previous section.
+
+31:54.010 --> 31:57.890
+Infrastructure patch management for all unique servers using Ansible.
+
+31:58.450 --> 31:59.490
+Very much believable.
+
+31:59.570 --> 32:06.050
+You can just say using Ansible, you patched a httpd service or using Ansible.
+
+32:06.210 --> 32:13.730
+You deployed some mandatory files onto the Linux systems or upgraded version of some packages, which
+
+32:13.730 --> 32:18.930
+is very straightforward not even 3040 lines of Ansible YAML.
+
+32:21.050 --> 32:25.290
+Also, you can say develop some simple shell scripts, right?
+
+32:25.290 --> 32:28.570
+This is where your interest into DevOps started.
+
+32:28.570 --> 32:30.770
+That's why I'm not writing complicated things.
+
+32:31.010 --> 32:36.490
+I'm just writing small things like developed shell script for automation of node check CPU.
+
+32:37.170 --> 32:40.970
+And you can also say during that time I was not aware of observability.
+
+32:41.330 --> 32:46.410
+When I transitioned into DevOps engineer role there, I learned about observability.
+
+32:47.450 --> 32:53.930
+Even if you are non-it engineer, you can say these points are very much believable as a non-it engineer.
+
+32:53.970 --> 32:59.290
+You know, starting with Ansible, starting with shell script is something that your recruiters will
+
+32:59.330 --> 32:59.730
+believe.
+
+32:59.890 --> 33:06.730
+Okay, so this person started as Non-it engineer, worked in sales or worked in support, and then he
+
+33:06.730 --> 33:07.890
+came to know about Ansible.
+
+33:08.130 --> 33:13.730
+He did something with Ansible, then with shell scripting and things like that.
+
+33:15.650 --> 33:16.090
+Okay.
+
+33:16.130 --> 33:20.690
+Then also you can add points related to continuous integration.
+
+33:20.690 --> 33:27.370
+And if you want one more point where you talk about collaboration with other developers.
+
+33:27.810 --> 33:28.410
+That's it.
+
+33:28.770 --> 33:29.210
+Okay.
+
+33:29.250 --> 33:37.010
+Simple points like this where you can confidently explain your experience in the previous background
+
+33:37.010 --> 33:41.210
+and how you transitioned, started transitioning into DevOps.
+
+33:42.010 --> 33:49.410
+Now, this is fairly good about your work experience, even if you have, let's say eight nine years
+
+33:49.410 --> 33:50.130
+experience.
+
+33:51.010 --> 33:53.130
+What is the only thing that will change?
+
+33:53.970 --> 33:56.210
+Just you will add one more section, right?
+
+33:56.250 --> 33:58.210
+Or you might have worked for one more company.
+
+33:58.210 --> 34:05.130
+So two companies you might show as DevOps engineer and one company you might show as a developer maybe,
+
+34:05.170 --> 34:06.740
+or Non-it Nonattainment.
+
+34:08.300 --> 34:14.460
+If you have very good education qualification, you can also put a point related to education.
+
+34:15.180 --> 34:23.180
+Probably, you know, if you just have BTec as your highest level of qualification, just add one point.
+
+34:23.580 --> 34:27.540
+Otherwise let's say you went to IITs or Iim or any reputed college.
+
+34:27.700 --> 34:31.380
+You can also put that because that adds a lot of value.
+
+34:32.420 --> 34:37.660
+Now personally towards the end I prefer adding the highlights.
+
+34:39.300 --> 34:43.380
+So a lot of people put languages and all that's not of that important.
+
+34:43.580 --> 34:49.300
+So add highlights here where some of your highlights can be.
+
+34:49.900 --> 35:00.020
+For example, you can say always write about the appreciations received star of the month award.
+
+35:00.020 --> 35:01.780
+Every company has such things.
+
+35:01.820 --> 35:05.260
+Okay you can say received star of the month award for.
+
+35:07.860 --> 35:16.540
+Implementing 20% cost reduction using.
+
+35:18.820 --> 35:21.020
+Terraform and Kubernetes.
+
+35:21.860 --> 35:23.060
+Okay.
+
+35:23.100 --> 35:25.300
+It it doesn't have to be cost all the time.
+
+35:25.420 --> 35:31.100
+It can also be, uh, reduction in the time, improvement in the efficiency of the processes.
+
+35:31.100 --> 35:37.380
+It can be anything like you can say, received star of the month award for improving the efficiency
+
+35:37.540 --> 35:43.340
+of infrastructure and container management using Terraform and Kubernetes.
+
+35:45.540 --> 35:46.460
+And then you can say.
+
+35:48.500 --> 35:52.300
+One hackathon, something like that.
+
+35:52.300 --> 36:05.780
+Or if you want to keep it focused to DevOps, you can say participated and presented at Various local
+
+36:06.060 --> 36:06.740
+meetups.
+
+36:09.340 --> 36:10.820
+For sharing.
+
+36:13.060 --> 36:18.660
+Knowledge to the community or learning things from the community.
+
+36:19.020 --> 36:24.740
+Okay, this is not 100% well phrased, but what I am trying to show you is how you can add the points.
+
+36:24.780 --> 36:30.460
+Participated and presented at various local meetups for sharing knowledge to the community.
+
+36:30.500 --> 36:32.460
+For sharing and learning knowledge.
+
+36:38.620 --> 36:41.340
+Learning from the community.
+
+36:42.140 --> 36:46.820
+Okay, and you can add any other highlight like if you have a certification.
+
+36:46.820 --> 36:49.060
+So you can just say certified.
+
+36:51.260 --> 36:53.700
+Kubernetes administrator.
+
+36:54.060 --> 36:59.060
+And some people also put the number like the unique number that you get.
+
+36:59.060 --> 37:03.420
+Or let's say you have any other certification, you can add those points.
+
+37:03.940 --> 37:07.020
+So typically your resume is done in two pages.
+
+37:07.580 --> 37:10.340
+If you have a lot of experience you can go till three pages.
+
+37:10.580 --> 37:15.300
+Or you can just reduce the font size and stick it to two pages itself.
+
+37:15.660 --> 37:16.420
+It's up to you.
+
+37:16.420 --> 37:21.620
+But do not go beyond two pages, is my suggestion, or at least three pages.
+
+37:21.820 --> 37:30.060
+If you have a lot of experience now this resume, I'm 100% sure this will perform very good in terms
+
+37:30.060 --> 37:39.300
+of ATS and whether it performs with ATS or not, but it will do very good in terms of your Naukri and
+
+37:39.660 --> 37:42.180
+LinkedIn profiles or any job portal.
+
+37:42.180 --> 37:49.500
+If you upload this resume because it has all the keywords that people look for, and that is what is
+
+37:49.700 --> 37:51.460
+good thing about the resume.
+
+37:51.500 --> 37:56.700
+Now, if you want to prepare your, let's say, LinkedIn profile, what you can do, you can copy the
+
+37:56.700 --> 38:04.430
+same points in your LinkedIn when you provide your job details within the company about section of your
+
+38:04.430 --> 38:04.950
+LinkedIn.
+
+38:05.030 --> 38:06.270
+Or what did you do?
+
+38:06.590 --> 38:09.030
+LinkedIn asked you in that company.
+
+38:09.310 --> 38:10.950
+Just copy paste these points.
+
+38:11.510 --> 38:19.510
+So if you prepare a good resume, half of your job for LinkedIn optimization and now optimization is
+
+38:19.510 --> 38:20.350
+already done.
+
+38:21.270 --> 38:26.910
+I hope you enjoyed this experienced DevOps engineer resume.
+
+38:26.950 --> 38:29.670
+I will also upload this like.
+
+38:29.670 --> 38:36.030
+You can find this in the resources section of the Udemy lecture with the name experienced.
+
+38:38.070 --> 38:41.390
+DevOps resume okay.
+
+38:41.430 --> 38:48.350
+You can add more points, but my intention was to show you how to prepare the experienced DevOps resume.
+
+38:48.390 --> 38:51.030
+This format will do good for you.
+
+38:51.030 --> 38:56.510
+In the next lecture, we will see how to prepare fresher DevOps resume.
+
+38:56.950 --> 38:59.390
+If you are interested, watch the next lecture.

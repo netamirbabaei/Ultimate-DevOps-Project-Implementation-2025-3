@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.400 --> 00:08.120
+So once you have the domain, you can connect the domain to the load balancer DNS, either from GoDaddy
+
+00:08.160 --> 00:16.720
+itself, or you can actually do it from AWS using AWS service called route 53.
+
+00:17.600 --> 00:21.160
+So this AWS service deals with DNS.
+
+00:21.640 --> 00:29.840
+For example, you can register a domain or you can transfer a domain or you can create hosted zone which
+
+00:29.840 --> 00:31.880
+we are going to use in this video.
+
+00:32.520 --> 00:34.640
+So what is a hosted zone.
+
+00:34.680 --> 00:38.280
+Hosted zone tells route 53 how to respond.
+
+00:38.440 --> 00:42.000
+DNS queries for a domain such as example.com.
+
+00:42.760 --> 00:51.360
+So it says that when someone hits the route 53 on the domain that we have configured Abhishek dot shop,
+
+00:52.280 --> 00:57.840
+then route 53 understands that this request has to be forwarded to the load balancer.
+
+00:58.560 --> 00:59.800
+Exactly what we need.
+
+01:01.040 --> 01:05.680
+So we will register the domain name.
+
+01:05.680 --> 01:13.270
+This is something that we have done locally when we were demonstrating ingress in the last section,
+
+01:13.590 --> 01:15.350
+but that was local to our machine.
+
+01:15.430 --> 01:18.430
+Here we are doing it in the public environment.
+
+01:19.910 --> 01:21.230
+So domain name.
+
+01:21.270 --> 01:21.910
+Abhishek Verma.
+
+01:22.230 --> 01:28.070
+Shop a demo e-commerce project.
+
+01:30.630 --> 01:36.150
+Make sure you keep the hosted zone public and click on Create Hosted Zone.
+
+01:36.710 --> 01:41.790
+Now here just click on Create Record and.
+
+01:44.030 --> 01:45.670
+The domain record name.
+
+01:45.830 --> 01:53.030
+You can just keep the record name as W-w-w so that you know you can access W-w-w, dot, Abhishek,
+
+01:53.590 --> 01:59.950
+dot shop and the route type or the route alias.
+
+02:00.230 --> 02:06.910
+Make sure you enable this and in your drop down just select Load Balancer.
+
+02:07.510 --> 02:11.750
+So alias to application and Classic Load Balancer choose the region.
+
+02:12.390 --> 02:14.870
+In our case US West two.
+
+02:15.790 --> 02:17.790
+So let's see where is it.
+
+02:18.470 --> 02:19.590
+US West two.
+
+02:22.470 --> 02:22.870
+Yep.
+
+02:23.230 --> 02:23.750
+It's here.
+
+02:24.950 --> 02:25.950
+Choose the load balancer.
+
+02:26.070 --> 02:28.630
+We will just have one load balancer here.
+
+02:29.310 --> 02:29.670
+Okay.
+
+02:29.950 --> 02:32.350
+So the load balancer is also selected.
+
+02:32.510 --> 02:35.430
+Make sure the routing policy is simple routing.
+
+02:36.950 --> 02:37.510
+Okay.
+
+02:37.510 --> 02:39.870
+So we have everything ready.
+
+02:40.070 --> 02:42.430
+So let's do create records.
+
+02:45.390 --> 02:48.030
+So now the record is also created.
+
+02:49.030 --> 02:55.430
+One final step that is left for us to do is basically take these records.
+
+02:55.470 --> 02:56.030
+Okay.
+
+02:56.030 --> 02:59.670
+So we should be taking this name server details.
+
+03:00.030 --> 03:04.870
+And we should put the name server details within GoDaddy.
+
+03:04.870 --> 03:12.830
+Because right now our domain is owned by GoDaddy and the details of it is updated in GoDaddy name servers.
+
+03:13.190 --> 03:20.830
+So what we are going to do is we will copy this one from route 53 and put those name server details
+
+03:20.830 --> 03:27.750
+in GoDaddy so that the ownership of your domain will be managed by route 53.
+
+03:28.310 --> 03:30.590
+Let's do that in the next lecture.

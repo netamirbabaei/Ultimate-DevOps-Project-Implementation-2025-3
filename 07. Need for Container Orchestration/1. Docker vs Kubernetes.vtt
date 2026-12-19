@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00.400 --> 00:01.240
+Hello everyone.
+
+00:01.720 --> 00:02.440
+Welcome back.
+
+00:03.200 --> 00:09.680
+In the last section we focused on Docker practical implementation on a real time project.
+
+00:10.200 --> 00:15.520
+Now it's time to understand what is the difference between Docker and Kubernetes.
+
+00:16.120 --> 00:19.880
+Before we proceed with Kubernetes implementation.
+
+00:21.200 --> 00:24.600
+So this is also a big question a lot of people have.
+
+00:25.280 --> 00:32.080
+What is the difference between Docker and Kubernetes?
+
+00:32.120 --> 00:39.480
+Of course we covered this in our free Kubernetes course or even DevOps zero to Hero course on the channel.
+
+00:39.480 --> 00:47.880
+But because we are learning through a project, a real time project, let's spend five minutes to understand
+
+00:47.880 --> 00:48.280
+this.
+
+00:49.600 --> 00:51.480
+So Docker is actually good.
+
+00:51.640 --> 00:53.320
+It solves the problem.
+
+00:53.320 --> 00:58.840
+That is it works on my machine.
+
+00:59.480 --> 01:08.910
+So before Docker that is before containerization became popular, there was a major problem in the ID
+
+01:08.950 --> 01:11.830
+that is, you know, developer writes the code.
+
+01:11.990 --> 01:19.790
+Developer verifies the code on the developer machine, and developer shares the steps to the QA team.
+
+01:21.350 --> 01:29.150
+And now when QA team or the person tries to execute the same steps to build and deploy the application
+
+01:29.270 --> 01:33.350
+that is shared by the developer, it might fail on the QE machine.
+
+01:33.990 --> 01:34.910
+Reason is simple.
+
+01:35.150 --> 01:40.870
+Developer might be using a windows machine, and QE might be using a mac machine or a mac server.
+
+01:41.230 --> 01:45.630
+Or they might be using two different versions of the same operating system.
+
+01:46.190 --> 01:47.270
+The reasons are endless.
+
+01:47.670 --> 01:52.070
+So this was the problem where developer says it works on my machine.
+
+01:52.750 --> 01:56.670
+So it's up to you to take a look why it doesn't work on the machine.
+
+01:56.670 --> 01:58.710
+And QE says it's not my problem.
+
+01:58.910 --> 01:59.870
+Please fix it.
+
+02:00.510 --> 02:08.470
+So this is where Docker came into existence and it solved one of this major problem.
+
+02:09.230 --> 02:11.310
+We're using Docker now.
+
+02:11.350 --> 02:18.930
+Either developer or DevOps engineer creates a Docker image and anybody.
+
+02:18.930 --> 02:21.050
+It can be another developer or QE.
+
+02:21.290 --> 02:25.370
+They just take the image and run it on their machine.
+
+02:26.810 --> 02:27.010
+Right.
+
+02:27.010 --> 02:33.610
+If the machine is compatible with a operating system that the QE is using these days, you also have
+
+02:33.650 --> 02:34.650
+Multi-arch builds.
+
+02:34.730 --> 02:40.290
+So end of the day QE just runs this image and it works absolutely fine.
+
+02:41.610 --> 02:50.930
+So you might say but Abhishek, if Docker solves this problem then what is the need to use Kubernetes.
+
+02:51.970 --> 02:52.490
+Right.
+
+02:53.890 --> 02:55.930
+So Docker definitely works fine.
+
+02:56.090 --> 02:58.890
+But in general containers.
+
+02:59.410 --> 02:59.930
+Right.
+
+03:00.530 --> 03:03.530
+Containers are ephemeral in nature.
+
+03:04.930 --> 03:07.610
+Ephemeral means in layman terminology.
+
+03:08.050 --> 03:09.570
+Short lived.
+
+03:10.690 --> 03:14.890
+So a container can go down for several reasons.
+
+03:15.490 --> 03:16.530
+Imagine this scenario.
+
+03:17.250 --> 03:25.040
+Let's say there is a UI container which is talking to the cart container, right?
+
+03:25.080 --> 03:27.200
+In our case, this is very common.
+
+03:27.360 --> 03:29.760
+So a UI container is talking to the cart container.
+
+03:30.360 --> 03:33.440
+Now, for some reason, the cart container went down.
+
+03:33.840 --> 03:37.040
+Maybe because of memory issue, because of CPU throttling.
+
+03:37.360 --> 03:39.600
+For some reason it went down.
+
+03:39.600 --> 03:46.160
+And next time when this container comes up in Docker you have restart policy.
+
+03:46.360 --> 03:50.640
+So let's say you have set up the restart policy and the container came up.
+
+03:52.920 --> 03:55.400
+The IP address of the container changes.
+
+03:55.880 --> 04:01.160
+If previously the IP address was ten .1.2. 16.
+
+04:01.480 --> 04:04.920
+Next time when it came up the IP address can be 2.20.
+
+04:05.880 --> 04:13.160
+So the biggest problem is that if UI container relies on the IP address because containers are short
+
+04:13.200 --> 04:14.920
+lived, they are ephemeral.
+
+04:15.400 --> 04:20.720
+The IP address changes and the connection from the UI to the CART service fails.
+
+04:21.560 --> 04:27.040
+So this problem in technical terms is called as service discovery.
+
+04:28.680 --> 04:36.870
+So a major problem that is created because of the ephemeral nature of containers is the service discovery,
+
+04:37.830 --> 04:40.630
+and Kubernetes aims to solve this problem.
+
+04:41.310 --> 04:42.670
+How Kubernetes does that?
+
+04:42.830 --> 04:45.950
+We will learn in the next section, right?
+
+04:45.990 --> 04:51.110
+But now one of the major problems with Docker was service discovery.
+
+04:51.870 --> 04:57.350
+And another problem if you want to use these containers right.
+
+04:57.390 --> 05:00.790
+Let's say you want to deploy these containers in production.
+
+05:00.790 --> 05:06.590
+You need a lot of capabilities like high availability load balancing.
+
+05:07.310 --> 05:13.070
+You need capabilities like integration with API gateway, right.
+
+05:13.110 --> 05:17.230
+All the things that are required for your enterprise application.
+
+05:17.990 --> 05:22.790
+So if you want to run your containers in production, you need a lot of capabilities like this.
+
+05:23.670 --> 05:27.310
+And also you need a strong disaster recovery mechanism.
+
+05:27.310 --> 05:33.030
+Everything which you know Docker does not provide to that extent.
+
+05:33.590 --> 05:38.570
+So this is where you need a container orchestration engine.
+
+05:39.850 --> 05:43.290
+So there were a lot of container orchestration solutions.
+
+05:43.690 --> 05:45.810
+Kubernetes was not the first one.
+
+05:46.290 --> 05:51.570
+So there were things like Mesos, marathon, Cloud Foundry.
+
+05:51.610 --> 05:58.090
+When I started working, these were the popular ones back in 2016 when I started with Kubernetes.
+
+05:58.210 --> 06:04.210
+There was Mesos, there was marathon, there was Cloud Foundry, there was Kubernetes.
+
+06:04.570 --> 06:09.010
+But Kubernetes came out as a strong one.
+
+06:09.410 --> 06:11.970
+We will learn why in our next classes.
+
+06:12.450 --> 06:21.170
+But now I hope you understood why you cannot run your workloads as containers in production if your
+
+06:21.170 --> 06:23.290
+containers or non-critical ones.
+
+06:23.370 --> 06:25.330
+Let's say you want to run some batch jobs.
+
+06:25.690 --> 06:30.850
+In such cases, you can still go for containers even if it is a production use case.
+
+06:30.850 --> 06:39.330
+But for your microservices, using just containers without orchestration solution is not a good option.
+
+06:40.250 --> 06:44.570
+In the next lecture, we will focus on compose versus Kubernetes.

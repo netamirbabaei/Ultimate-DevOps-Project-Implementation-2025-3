@@ -1,0 +1,430 @@
+WEBVTT
+
+00:00.320 --> 00:01.200
+Hello everyone.
+
+00:01.560 --> 00:02.320
+Welcome back.
+
+00:03.080 --> 00:12.880
+I hope you all have completed the assignment, which is to go through Kubernetes resource file of each
+
+00:12.880 --> 00:20.400
+and every microservice that I organized for you in the Kubernetes folder of GitHub project.
+
+00:21.200 --> 00:29.760
+To be honest, I spent more than three hours to create folder wise deployment and service files.
+
+00:30.280 --> 00:34.440
+For example, if you go to checkout you will see deployment and service YAML file.
+
+00:34.920 --> 00:42.440
+Your assignment was to go through each and every deployment and service file, understand how they are
+
+00:42.440 --> 00:51.600
+connected to each other and together how it solves the purpose of scaling, healing, and service discovery.
+
+00:52.720 --> 00:55.880
+I hope you have completed that assignment.
+
+00:55.880 --> 00:59.720
+Spent some 60 minutes on it, assuming that.
+
+00:59.960 --> 01:05.960
+Let's go ahead and start deploying this project on ECS cluster.
+
+01:07.400 --> 01:13.280
+So let's go back to our EC2 instance and let's do some real quick checks.
+
+01:14.320 --> 01:19.800
+First check is to verify if you are connected to ECS cluster.
+
+01:20.680 --> 01:26.480
+Kubectl config current context.
+
+01:27.280 --> 01:30.920
+So you should be connected to the ECS cluster context.
+
+01:30.960 --> 01:38.440
+A lot of times people use both minikube and ECS cluster switch between them for different demos and
+
+01:38.480 --> 01:39.680
+you know they end up in a confusion.
+
+01:39.680 --> 01:41.240
+Which cluster am I connected to?
+
+01:41.920 --> 01:46.920
+So to understand just run kubectl config current context.
+
+01:46.960 --> 01:51.120
+Second check is to verify by running kubectl get all.
+
+01:51.680 --> 01:53.960
+Make sure none of your microservices.
+
+01:54.200 --> 01:56.960
+Maybe you are doing this project second time or third time.
+
+01:57.440 --> 02:02.640
+So always make sure kubectl get all in whichever namespace you want to.
+
+02:03.280 --> 02:04.760
+I will be using default namespace.
+
+02:04.760 --> 02:11.760
+So I So I said okay kubectl get all and there is no deployments or there is no services.
+
+02:11.840 --> 02:16.880
+That means I have cleanly deleted if I have executed this project before.
+
+02:19.160 --> 02:23.160
+If you're in namespace called demo, go to that particular namespace and check.
+
+02:24.880 --> 02:33.680
+Now as per the order of our resources of course, first we'll switch our directory to ultimate DevOps
+
+02:33.680 --> 02:34.320
+project.
+
+02:34.560 --> 02:37.080
+And let's go to Kubernetes.
+
+02:37.960 --> 02:45.360
+Now as per what we have learned, first thing what we need to create we need to create service account.
+
+02:45.400 --> 02:45.640
+Right.
+
+02:45.680 --> 02:51.560
+If I do hyphen ltra you will find a service account dot YAML file.
+
+02:52.000 --> 02:55.400
+And if you go to that it's very simple.
+
+02:55.840 --> 02:58.120
+You will just have the name of the service account.
+
+02:58.160 --> 02:58.440
+Rest.
+
+02:58.440 --> 02:59.320
+All are labels.
+
+03:00.000 --> 03:02.880
+Labels are something that you can define according to you.
+
+03:04.560 --> 03:10.560
+So now I'll provide the name of the service account as Opentelemetry demo, and we will use that service
+
+03:10.560 --> 03:15.560
+account in each of this Kubernetes resource manifests.
+
+03:15.640 --> 03:22.120
+For example, if you go to front end deployment YAML and if you search for service account name, you
+
+03:22.120 --> 03:23.840
+will find Opentelemetry demo.
+
+03:25.480 --> 03:34.240
+Okay so kubectl apply hyphen f service account dot YAML.
+
+03:36.080 --> 03:37.480
+Now once this is applied.
+
+03:42.680 --> 03:43.040
+Okay.
+
+03:43.120 --> 03:47.720
+So once this is applied you can verify kubectl get s a.
+
+03:48.560 --> 03:51.880
+You will find a service account with name opentelemetry demo.
+
+03:52.120 --> 03:55.800
+If you don't create this Kubernetes will by default start using this.
+
+03:56.840 --> 03:59.080
+But for that you should remove the line from here.
+
+03:59.560 --> 04:04.200
+If you have this line and if you don't have this service account, your deployments will fail because
+
+04:04.200 --> 04:06.760
+it will not be able to find the service account.
+
+04:08.040 --> 04:16.440
+Okay, now you can go to each and every folder and just run kubectl apply hyphen f.
+
+04:16.440 --> 04:20.640
+For example add slash star or just add slash.
+
+04:21.320 --> 04:24.400
+But it is going to take a lot of time for that.
+
+04:24.600 --> 04:32.640
+What I have also done is I have created a complete hyphen deployed YAML, which is basically merging
+
+04:32.640 --> 04:34.360
+of all the files.
+
+04:35.040 --> 04:35.520
+Right.
+
+04:35.720 --> 04:43.160
+Whatever you see here, deployment and service dot YAML of 20 microservices I just merged into mega
+
+04:43.160 --> 04:43.960
+YAML file.
+
+04:45.120 --> 04:52.400
+If I just run escape colon set number, you will see that this mega project sorry, mega YAML file has
+
+04:52.440 --> 04:59.280
+19, not seven lines, which is just combination of all the YAML files in each and every folder.
+
+05:00.520 --> 05:01.720
+This is just for simplicity.
+
+05:01.840 --> 05:02.800
+I have created.
+
+05:02.920 --> 05:09.360
+Otherwise, if you want to run, you can run kubectl apply hyphen f 20 times or just run a for loop
+
+05:09.360 --> 05:09.920
+as well.
+
+05:11.280 --> 05:11.760
+Okay.
+
+05:11.880 --> 05:18.560
+Kubectl apply hyphen f complete deploy dot YAML.
+
+05:20.320 --> 05:27.400
+Now this will start creating c as you can see for add service it.
+
+05:27.440 --> 05:29.720
+Now first it started creating services.
+
+05:29.720 --> 05:32.440
+Then it started creating deployments.
+
+05:32.440 --> 05:38.360
+Because you know I put the same way first bunch of services then bunch of deployments.
+
+05:38.520 --> 05:41.560
+Just copy pasted everything from various folders.
+
+05:44.000 --> 05:47.680
+Let's verify kubectl get pods.
+
+05:48.560 --> 05:54.000
+You need to wait till each and every pod here like in the ready state.
+
+05:54.000 --> 06:00.000
+You should see everything actually ready or in the status you should see everything running.
+
+06:00.040 --> 06:01.760
+Till then, please wait.
+
+06:02.240 --> 06:08.360
+Because if you don't wait till that time and if you start accessing the project, you will definitely
+
+06:08.360 --> 06:09.200
+see the issues.
+
+06:09.720 --> 06:14.370
+So please wait till all the pods are in the running state.
+
+06:16.490 --> 06:21.490
+Within like less than one minute, all the pods are in running state.
+
+06:22.370 --> 06:26.850
+Let's also see the services kubectl get svc.
+
+06:27.050 --> 06:31.690
+I should see the service for all the microservices at times.
+
+06:32.330 --> 06:41.890
+Okay, at times you will see if you run kubectl get pods you might see right because there are 20 microservices
+
+06:41.890 --> 06:42.250
+here.
+
+06:44.410 --> 06:45.130
+At least.
+
+06:45.170 --> 06:50.410
+Or sorry, any one of these microservices might be in the pending state because of resource issue or
+
+06:50.410 --> 06:51.690
+because of something.
+
+06:51.690 --> 06:55.010
+So verify that everything is in the running state.
+
+06:55.010 --> 07:02.370
+I am repeating this because sometimes you will overlook when one of the service pod is in failed state
+
+07:02.370 --> 07:06.370
+or image pull back off or any state and rest are in running state.
+
+07:08.450 --> 07:12.370
+Okay, so now we got all the deployments.
+
+07:12.370 --> 07:14.850
+Right now we got all the services right.
+
+07:15.210 --> 07:18.970
+So It's time to access the project.
+
+07:19.530 --> 07:22.130
+But how will you access the project?
+
+07:23.330 --> 07:24.530
+Right, Abhishek?
+
+07:24.690 --> 07:26.010
+As per the architecture.
+
+07:26.610 --> 07:28.650
+Now I want to access the project.
+
+07:28.650 --> 07:34.770
+I got all the services deployed and all of them are connected to each other using service names.
+
+07:34.810 --> 07:35.970
+Environment variables.
+
+07:36.610 --> 07:40.290
+In your interview, they might ask you how one service is connected to another.
+
+07:40.610 --> 07:47.090
+You can explain if shipping has to connect to the code service in the shipping environment.
+
+07:47.090 --> 07:48.090
+Variables.
+
+07:48.130 --> 07:51.290
+Write in the port of shipping environment variable.
+
+07:52.170 --> 07:52.930
+Sorry in the environment.
+
+07:52.930 --> 07:54.330
+Variable of shipping port.
+
+07:54.930 --> 08:01.610
+I have the service name of the code service and that service name with the concept of service discovery
+
+08:01.610 --> 08:02.450
+in Kubernetes.
+
+08:03.010 --> 08:05.290
+It connects shipping to code service.
+
+08:06.130 --> 08:10.210
+So typically it happens through environment variables or config maps.
+
+08:11.290 --> 08:15.010
+In our case we are using environment variables which is quite common.
+
+08:16.610 --> 08:19.850
+Going back how will you access the project?
+
+08:19.890 --> 08:20.450
+Abhishek?
+
+08:21.090 --> 08:26.890
+It says I need to access front end proxy or I need to access front end.
+
+08:27.570 --> 08:32.090
+But if I look at the front end, let's take front end proxy.
+
+08:32.130 --> 08:32.570
+Okay.
+
+08:32.610 --> 08:42.970
+So if I do cube ctl get svc pipe grep front end proxy let's write it.
+
+08:43.250 --> 08:45.690
+Front end proxy.
+
+08:48.050 --> 08:52.970
+The IP address is local IP address like 172 is private IP address.
+
+08:53.010 --> 08:53.810
+Right?
+
+08:53.850 --> 08:54.810
+Uh, public IP address.
+
+08:54.850 --> 08:57.090
+You usually don't start with 172.
+
+08:57.610 --> 09:00.730
+So it's a private IP address.
+
+09:00.810 --> 09:03.170
+That means if I try to ping.
+
+09:03.650 --> 09:04.050
+Okay.
+
+09:04.050 --> 09:06.450
+So I can copy this.
+
+09:07.890 --> 09:13.730
+And if I go to my browser colon 8080 as per what is mentioned here.
+
+09:13.890 --> 09:19.410
+And if I try to access I can't access it because I'm not connected to ECS cluster.
+
+09:19.770 --> 09:23.170
+ECS cluster is within the VPC network.
+
+09:23.210 --> 09:23.410
+Right.
+
+09:23.410 --> 09:28.930
+If you remember our architecture, what we did through Terraform, we created a VPC.
+
+09:30.130 --> 09:30.610
+Right.
+
+09:31.010 --> 09:34.690
+And within the VPC we have the EKS cluster.
+
+09:35.850 --> 09:41.810
+Now by default this EKS cluster the nodes of the EKS cluster are only connected with the private.
+
+09:42.770 --> 09:44.050
+There is a public subnet.
+
+09:44.290 --> 09:48.690
+We have Internet Gateway public subnet set up within the VPC.
+
+09:48.770 --> 09:57.610
+But how will my service with this within the EKS get access to the public network or the public subnet
+
+09:57.770 --> 10:00.450
+so that I can access it from outside?
+
+10:01.290 --> 10:03.890
+So that we will learn in the next lecture.
+
+10:04.130 --> 10:08.090
+When I explain you how to change the service type.
+
+10:08.690 --> 10:11.530
+Right now the service type is cluster IP.
+
+10:11.570 --> 10:13.930
+There are three different service types.
+
+10:14.290 --> 10:21.330
+And with one of the service type we can actually access the project from external network, which I
+
+10:21.370 --> 10:23.610
+am going to show in the next lecture.

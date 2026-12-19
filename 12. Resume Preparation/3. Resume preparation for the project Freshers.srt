@@ -1,0 +1,984 @@
+1
+0.00 --> 7.68
+Hello everyone, welcome back. In the previous lecture, we learned how to create an experienced
+
+2
+7.68 --> 14.80
+DevOps engineer resume or experienced engineer who wants to get into DevOps to put it right
+
+3
+14.80 --> 22.74
+way. In this lecture, we will focus on creating fresher resume. Freshers who are interested
+
+4
+22.74 --> 32.74
+to get into DevOps. Last time, we used a Word document to prepare this. For fresher resume
+
+5
+32.74 --> 39.14
+also, you can use the Word document. In fact, you can use the same template as well because
+
+6
+39.14 --> 43.94
+this section remains the same, this section remains the same, this section remains the
+
+7
+43.94 --> 50.78
+same. Only thing that will change is, you know, if it comes to a fresher resume,
+
+8
+50.78 --> 59.18
+all that you can do is just get rid of the professional summary and you just need to
+
+9
+59.18 --> 65.86
+change this to projects and write about the project that you have worked on. So
+
+10
+65.86 --> 71.58
+this will be one project. Similarly, you can showcase multiple projects. What I am
+
+11
+71.58 --> 79.30
+going to do is just to keep it different and to learn more, I am going to use
+
+12
+79.30 --> 87.38
+a resume template for this video. Usually fresher resumes are single-pager resumes,
+
+13
+87.38 --> 93.26
+so you will have a lot of templates. So let's go to Canva where you can find
+
+14
+93.26 --> 99.02
+three templates and I just search for resume and I can see one resume here,
+
+15
+99.06 --> 107.42
+which looks pretty good. So I'll just say customize this template and just
+
+16
+107.42 --> 112.18
+increase the font size. We can get started and prepare the fresher resume.
+
+17
+112.18 --> 120.66
+So first update the name. So let's call it as Abhishek. Make sure you update the
+
+18
+120.66 --> 135.54
+full name and you can just say aspiring DevOps engineer or fresher DevOps
+
+19
+135.54 --> 140.22
+looking for job opportunities, anything. So aspiring DevOps engineer and in the
+
+20
+140.22 --> 145.94
+contact section, make sure you update the contact. In the description, I'll
+
+21
+145.94 --> 153.10
+also put the resume link, sorry, the template link and also the resume that
+
+22
+153.10 --> 158.22
+I'm going to prepare in the resource section. So after the end of this video,
+
+23
+158.22 --> 163.38
+you can actually download the template if you want. Okay, so aspiring DevOps
+
+24
+163.38 --> 168.94
+engineer, this section is good and in the context, make sure you update your
+
+25
+168.94 --> 172.98
+contact accordingly and also make sure you update the profile picture
+
+26
+172.98 --> 178.10
+accordingly. If you take the same resume template, you can actually update the
+
+27
+178.10 --> 186.90
+profile picture. Okay, and this, you can just provide which location, like let's
+
+28
+186.90 --> 190.94
+say you're in Bangalore, for example. So you can say Bangalore or if you're
+
+29
+190.94 --> 194.50
+looking out for opportunities in Bangalore or Hyderabad, you can put
+
+30
+194.54 --> 197.78
+Bangalore, Hyderabad or in any part of the world that you're in.
+
+31
+197.90 --> 203.38
+Instead of website, go for your LinkedIn profile and in fact, instead of here, I
+
+32
+203.38 --> 209.94
+would highly recommend having it in the main section. So you can actually take
+
+33
+209.94 --> 217.06
+this and put it in the header section itself. So if you just change
+
+34
+217.06 --> 222.22
+the color, like if you think that I don't need all these complexities, you
+
+35
+222.78 --> 231.42
+can also use the Word document which we used in the experienced resume section.
+
+36
+231.66 --> 236.06
+You can download this resume if you go to the previous lecture in the
+
+37
+236.66 --> 242.98
+resources section. Okay, let's focus on this resume now. So you can put your
+
+38
+243.50 --> 248.62
+LinkedIn URL here so that people can go to your LinkedIn and check what
+
+39
+248.62 --> 249.18
+you have done.
+
+40
+252.34 --> 257.74
+Education, you can update your education details. You can just update your
+
+41
+257.74 --> 263.14
+latest education details and it's super fine. But if you have like two
+
+42
+263.14 --> 267.42
+education, highest level of education, like probably you have done
+
+43
+268.98 --> 272.62
+graduation and post graduation, you can update those details as well. Or if
+
+44
+272.62 --> 276.66
+you have any significant education qualifications, you can update that
+
+45
+276.86 --> 283.78
+here. In the skills, now this is important. Okay, so for the experienced
+
+46
+284.14 --> 289.74
+DevOps engineer resume, we use this table format, but this resume template
+
+47
+289.74 --> 296.94
+does not support that format. So we will add the skills here. So I will
+
+48
+297.10 --> 304.30
+update Terraform. Right, all the things that are important. Kubernetes,
+
+49
+306.54 --> 319.38
+CICD, let's say GH or add GitHub actions, Argo CD. If you just pull
+
+50
+319.38 --> 328.46
+this and you can AWS, Azure or any one of them, whatever you have the
+
+51
+328.46 --> 333.42
+skill. And another important thing that you can put in your resume,
+
+52
+333.42 --> 339.62
+which is quite popular is Docker. So people appreciate these skills.
+
+53
+339.62 --> 352.42
+AWS, Azure and Ansible Linux. Okay, you can have these skills or
+
+54
+352.46 --> 359.90
+scripting language such as Shell and Python scripting. Okay, make sure
+
+55
+359.90 --> 369.62
+you use the right formatting. Right now, I'm not too much looking into
+
+56
+369.62 --> 373.94
+the formatting. I might be using lowercase and uppercase. You make
+
+57
+373.94 --> 377.70
+sure you use it accordingly. And here, as freshers these days,
+
+58
+377.74 --> 380.66
+people have a lot of certifications. Or if you have any
+
+59
+380.66 --> 387.10
+highlights, so you can just update that here. Let's say CKA. And you
+
+60
+387.10 --> 393.14
+have CKAD, for example, or AWS Solutions Architect Associate or
+
+61
+393.18 --> 397.06
+AWS Cloud Practitioner. You don't need to have all of these
+
+62
+397.06 --> 406.70
+certification, just for example. Okay, Cloud Practitioner. And
+
+63
+406.74 --> 409.14
+anything that you want to add, if you don't have
+
+64
+409.14 --> 413.50
+certifications, just change this to highlights. And in your
+
+65
+413.50 --> 417.14
+college, you might have some highlight, for example, you
+
+66
+417.14 --> 422.46
+might have one certification, and you might have one hackathon.
+
+67
+422.98 --> 431.26
+So you can just mention one hackathon at any place like you
+
+68
+431.26 --> 434.10
+know, you can say your college or any theme that you have for
+
+69
+434.10 --> 437.38
+your hackathon. So basically, in this section, focus on the
+
+70
+437.42 --> 440.30
+highlights. So towards your left, you have the skills,
+
+71
+440.30 --> 444.02
+highlights, education details and your contact details. And
+
+72
+444.02 --> 447.26
+you also have your profile picture here. So which covered
+
+73
+447.70 --> 452.42
+all this of the resume. So this section, this section, and
+
+74
+452.46 --> 459.14
+this section. Now, going back, so just write a few lines.
+
+75
+460.46 --> 466.78
+Probably you can just define yourself as aspiring DevOps
+
+76
+467.22 --> 475.62
+engineer who is currently in fourth year or who is currently
+
+77
+475.66 --> 488.18
+in the final semester of the college. Okay, so and you can
+
+78
+488.18 --> 495.14
+define you can probably call yourself as very passionate
+
+79
+495.54 --> 502.10
+about DevOps and cloud engineering. Just a couple of
+
+80
+502.10 --> 505.58
+lines, which talks about your profile. Or if you want to add
+
+81
+505.58 --> 510.62
+more, you can also add more. Now, as a fresher, you will
+
+82
+510.62 --> 513.98
+not have work experience. So what you will do is you will
+
+83
+513.98 --> 518.70
+just mention as projects. Okay, projects experience, you
+
+84
+518.70 --> 521.30
+can mention something like that, or you can just mention
+
+85
+521.58 --> 524.98
+projects that you have worked on. So what will be the
+
+86
+524.98 --> 528.94
+projects? In your case, the project should be unlike
+
+87
+528.98 --> 532.42
+experienced people where they provide the project name as a
+
+88
+532.42 --> 534.90
+client or the company that you're working for, they're
+
+89
+534.90 --> 539.42
+working for. In your case, you will mention the project
+
+90
+539.42 --> 546.14
+name as let's say, three tier architecture application or
+
+91
+547.10 --> 556.58
+eCommerce DevOps implementation. Okay, so you can
+
+92
+556.58 --> 559.70
+mention your project name as eCommerce DevOps implementation.
+
+93
+559.98 --> 564.90
+And within the points, you can simply this is not required.
+
+94
+564.98 --> 569.30
+Right. And if I just pull this up, and here you will
+
+95
+569.30 --> 572.98
+write what you have learned in this project. And as a
+
+96
+572.98 --> 575.26
+fresher, you should keep at least two to three projects,
+
+97
+575.42 --> 578.66
+not more than that. So one of the project is what we have
+
+98
+578.66 --> 581.86
+learned, which is a huge one, we have learned a lot of
+
+99
+581.86 --> 585.34
+things. So we will keep it as our primary project, and we
+
+100
+585.34 --> 590.62
+will add more points. Okay, so I will add the points like
+
+101
+591.46 --> 597.42
+just copy this, paste it here. And let's start adding. So
+
+102
+597.46 --> 606.18
+my first point would be implemented DevOps practices,
+
+103
+606.66 --> 620.34
+such as containerization, container orchestration,
+
+104
+622.02 --> 626.70
+whatever we did in the project, infrastructure as code,
+
+105
+627.42 --> 637.86
+and CICD. Of course, we did much more but just and CICD per
+
+106
+639.54 --> 650.34
+a demo eCommerce project. Okay, and then you can mention
+
+107
+651.10 --> 661.94
+experience implementing DevOps practices for or on
+
+108
+663.02 --> 669.74
+multi micro service architecture. Again, please
+
+109
+669.78 --> 674.62
+ignore the typos. So multi micro micro service
+
+110
+674.94 --> 683.94
+architecture applications. Okay, then then you can
+
+111
+683.94 --> 686.10
+mention other things that you have implemented. For
+
+112
+686.10 --> 699.30
+example, strong knowledge on infrastructure as code using
+
+113
+700.06 --> 719.58
+Terraform implemented and EKS cluster creation within VPC
+
+114
+719.82 --> 726.22
+using Terraform modules. Okay, so you can add another good
+
+115
+726.22 --> 728.78
+point like this, whatever we did in the project, I'm just
+
+116
+728.78 --> 739.02
+writing that implemented CICD per a Java based, just for
+
+117
+739.02 --> 745.74
+example, Java based micro service using GitHub actions
+
+118
+746.22 --> 756.30
+and Argo CD to achieve a single touch end to end
+
+119
+759.70 --> 767.34
+automation. Okay, and single touch end to end automation.
+
+120
+767.86 --> 771.54
+And then you can add more points, which we have
+
+121
+771.62 --> 775.10
+implemented the first project, make sure that is the
+
+122
+775.10 --> 777.90
+project that you are very confident about it. And it's a
+
+123
+777.90 --> 781.54
+very good project. So that's why I'm adding this as a first
+
+124
+781.54 --> 784.50
+project. Next ones we can take from our YouTube channel,
+
+125
+784.50 --> 787.78
+which I'm going to take one and show you how to write
+
+126
+787.78 --> 792.94
+that as well. Okay, so implemented CICD based CICD.
+
+127
+793.34 --> 796.14
+That is one point that we have added. And then you can
+
+128
+796.14 --> 816.90
+say good understanding of AWS cloud and experience using AWS
+
+129
+817.90 --> 837.34
+networking concepts like VPC and load balancers. And within
+
+130
+837.34 --> 840.34
+this project, another good thing that you have done is
+
+131
+840.34 --> 853.22
+exposing the front end securely to the external users by
+
+132
+853.22 --> 867.22
+integrating or by mapping the route 53 DNS name servers with
+
+133
+867.86 --> 876.18
+with the domain provider. Right, so something that we have done
+
+134
+876.26 --> 880.18
+in this project as well. So we will add some points like
+
+135
+880.18 --> 883.14
+this and add two to three points more which you like
+
+136
+883.14 --> 886.94
+about the project. I just tried to give an overview. And
+
+137
+886.94 --> 890.82
+then in the next project, make sure you pick up as a
+
+138
+890.82 --> 896.82
+fresher something like Python. Okay, so one example
+
+139
+896.82 --> 899.94
+that I would suggest, which is on our YouTube channel, I'll
+
+140
+899.94 --> 903.98
+also try to put the link in the description. GitHub
+
+141
+904.34 --> 914.74
+Jira automation using Python. Okay, so this is a very good
+
+142
+914.74 --> 919.02
+project to pick up because as a fresher, we have showed and
+
+143
+919.02 --> 922.34
+demonstrated the skills, the DevOps skills, code DevOps
+
+144
+922.34 --> 925.42
+skills in the first project. And in the second project, you
+
+145
+925.42 --> 928.42
+can go with something like Python, where you can explain,
+
+146
+929.38 --> 933.70
+for example, about the project that we have done in one of
+
+147
+933.70 --> 939.10
+our YouTube videos. That is, what we did is we tried to
+
+148
+939.62 --> 947.14
+basically create. Sorry, let me just copy the format. Yeah,
+
+149
+947.38 --> 952.14
+so we basically tried to use GitHub webhooks. And when
+
+150
+952.14 --> 956.18
+someone comments on a GitHub issue, immediately a Jira
+
+151
+956.18 --> 961.82
+ticket is created using Python. So for that, set up
+
+152
+963.14 --> 967.58
+GitHub webhooks, or you can instead of saying set up
+
+153
+967.82 --> 978.18
+strong understanding of GitHub webhooks and how they can be
+
+154
+978.86 --> 987.98
+integrated with Python, Django, or you can say Python Flask
+
+155
+988.14 --> 992.70
+application. Okay, so which we did in that video, and then
+
+156
+992.70 --> 1001.18
+you can write a point where experience using the Python
+
+157
+1001.62 --> 1015.02
+Python API's to invoke or to trigger Jira API's and create
+
+158
+1015.06 --> 1020.34
+a Jira ticket. Okay, so using Python API's and the best
+
+159
+1020.34 --> 1024.02
+practices, you can explain that you have invoked the Jira
+
+160
+1024.06 --> 1028.46
+API's experience using Python to trigger Jira API's is also
+
+161
+1028.46 --> 1035.30
+fine. And to create a Jira ticket upon the webhook
+
+162
+1035.86 --> 1039.14
+invocation. So your webhook will invoke the Python
+
+163
+1039.14 --> 1042.30
+program and that Python program will go ahead and create
+
+164
+1042.30 --> 1045.22
+the Jira ticket. This is just a sample project, you can
+
+165
+1045.22 --> 1048.18
+pick up any Python project that you have done. And
+
+166
+1048.18 --> 1058.54
+finally, you can say achieved efficiency to reduce the
+
+167
+1059.38 --> 1065.74
+manual Jira ticket creation. Okay, so this is another
+
+168
+1065.74 --> 1069.46
+project that you can add. First project is basically the
+
+169
+1069.46 --> 1072.82
+one that we did. And second project is something unique
+
+170
+1073.66 --> 1076.50
+outside the regular DevOps activities something related
+
+171
+1076.50 --> 1079.78
+to the scripting so that you can add more weightage to
+
+172
+1079.78 --> 1083.78
+your resume. If you want to add another point, probably
+
+173
+1083.90 --> 1087.38
+another project, maybe you can add one related to shell
+
+174
+1087.38 --> 1091.22
+scripting, or you can add one related to cost optimization.
+
+175
+1092.10 --> 1095.54
+Right, very, very important projects. As an experienced
+
+176
+1095.54 --> 1098.82
+person, you cannot do like this, like your project cannot
+
+177
+1098.82 --> 1102.18
+be e commerce DevOps implementation, which I explained
+
+178
+1102.46 --> 1105.38
+in the previous lecture also. If you are experienced
+
+179
+1105.38 --> 1108.74
+engineer, your project will be the client that you're working
+
+180
+1108.74 --> 1112.34
+for. And you need to add the points. Okay, if you're in a
+
+181
+1112.34 --> 1115.02
+product based company, still, it will be the development
+
+182
+1115.02 --> 1119.86
+teams that you're working for. Okay, instead of Nike,
+
+183
+1119.86 --> 1124.02
+probably that would be a project within the Nike, but
+
+184
+1124.02 --> 1128.30
+still, it cannot be the multi micro service or e commerce
+
+185
+1128.30 --> 1131.54
+DevOps implementation that cannot be your project. Okay,
+
+186
+1132.54 --> 1138.26
+cool. And then if you have, like, reference, you can add
+
+187
+1138.26 --> 1140.74
+the reference, but it will become too specific to your
+
+188
+1140.74 --> 1145.06
+company. Right, what you can do is you can add
+
+189
+1146.90 --> 1149.78
+no any other things that you have, we have already got
+
+190
+1149.78 --> 1152.02
+the highlights here. Let's say you have more highlights,
+
+191
+1152.02 --> 1156.26
+you can do it here. Or you can these days, what people
+
+192
+1156.26 --> 1161.46
+usually prefer is community participation. So you can add
+
+193
+1161.46 --> 1165.62
+you can say community participation, and you can
+
+194
+1165.62 --> 1167.74
+provide the different communities that you have
+
+195
+1167.74 --> 1172.18
+participated, either as a speaker, or, you know, or a
+
+196
+1172.18 --> 1175.54
+panel discussion member or just you have attended, you
+
+197
+1175.54 --> 1179.06
+can provide the details. Let's say you have attended
+
+198
+1179.14 --> 1182.34
+KubeCon, which is a good thing, right? So you can add
+
+199
+1182.34 --> 1185.78
+KubeCon and you can put any details like when did you
+
+200
+1185.94 --> 1189.26
+attend the KubeCon? What did you learn there? Something
+
+201
+1189.26 --> 1193.18
+like that. Right? Or let's say you are attending
+
+202
+1193.30 --> 1201.26
+regular meetups. So you can say CNCG Hyderabad meetups.
+
+203
+1201.86 --> 1208.62
+Okay, or you can just provide any let's say you
+
+204
+1208.62 --> 1212.86
+have presented at an event, right? So you can also
+
+205
+1212.86 --> 1215.22
+talk about that. Yes, this is an additional section.
+
+206
+1215.54 --> 1217.54
+You can also move your highlights to this section
+
+207
+1217.58 --> 1219.86
+showcase your highlights, because this is a very small
+
+208
+1219.86 --> 1223.66
+space, right? So better utilization of space, or just
+
+209
+1223.66 --> 1228.02
+remove all of these things. And what you can do is
+
+210
+1228.14 --> 1231.38
+you can add one more project that is also a very
+
+211
+1231.38 --> 1234.06
+good thing. Right? If you can just add one more
+
+212
+1234.06 --> 1240.30
+project here, it also adds a lot of weightage. In
+
+213
+1240.30 --> 1242.78
+Canva, it's not difficult to prepare the resumes
+
+214
+1242.78 --> 1246.62
+because it's mostly drag and drop. If you want to
+
+215
+1246.66 --> 1250.02
+move this entire section, you can just select all
+
+216
+1250.02 --> 1254.90
+of it like I'm doing right now. And you can just
+
+217
+1255.26 --> 1259.06
+pull that entire thing to here. And now you
+
+218
+1259.06 --> 1262.14
+have additional space left, which you can use
+
+219
+1262.14 --> 1265.10
+for your third project, but do not go beyond
+
+220
+1265.98 --> 1268.10
+three projects, for example, like some people
+
+221
+1268.10 --> 1271.06
+have seen they put a lot of projects, which
+
+222
+1271.06 --> 1273.58
+will make things complicated. Like when you have
+
+223
+1273.58 --> 1275.98
+more projects, you can expect more questions
+
+224
+1275.98 --> 1278.54
+from the interviewer. Sometimes with the
+
+225
+1278.54 --> 1280.78
+pressure of adding more projects, you add
+
+226
+1280.82 --> 1283.42
+something that you have not done. Right? So
+
+227
+1283.42 --> 1287.54
+that's why. And indentation, like I said,
+
+228
+1287.58 --> 1290.50
+you can just fix the indentation and make
+
+229
+1290.50 --> 1294.10
+sure your resume is also looking easy to
+
+230
+1294.10 --> 1296.74
+read. I'm not saying your resume is good
+
+231
+1296.74 --> 1299.90
+looking, but it should be pretty easy to read
+
+232
+1299.94 --> 1302.94
+and understand. Nobody should look at your
+
+233
+1302.94 --> 1305.26
+resume and say that, Hey, this looks very
+
+234
+1305.26 --> 1308.30
+complicated. I don't want to take a look
+
+235
+1308.30 --> 1310.66
+at this resume. Right? That should not
+
+236
+1310.66 --> 1312.70
+happen. So that's why I'm just trying to
+
+237
+1312.70 --> 1316.78
+format it and share it with you. I'll
+
+238
+1316.78 --> 1319.06
+download this resume and I'll also put
+
+239
+1319.06 --> 1320.86
+this in the resources section so that you
+
+240
+1320.86 --> 1324.14
+can copy paste it or you can take it as
+
+241
+1324.14 --> 1327.18
+a reference. Resume template link will be
+
+242
+1327.18 --> 1330.22
+available in the description. So this is
+
+243
+1330.22 --> 1333.58
+about fresher resume as well as experienced
+
+244
+1333.62 --> 1337.10
+DevOps engineer resume. I hope you enjoyed
+
+245
+1337.10 --> 1339.86
+this section. See you all in the next
+
+246
+1339.86 --> 1340.34
+section.
+

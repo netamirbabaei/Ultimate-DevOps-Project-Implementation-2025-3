@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00.520 --> 00:08.280
+So in the last lecture we pushed the container images of recommendation service, ad service and product
+
+00:08.280 --> 00:12.520
+catalog to Docker Hub, but in real time.
+
+00:13.120 --> 00:18.840
+So what we have done is we pushed to the username called Abhishek F5.
+
+00:18.880 --> 00:28.440
+Whereas in real time for your organization, let's say you're working for a startup called Stargate.
+
+00:29.080 --> 00:38.240
+Okay, so for Stargate, if Stargate, Stargate or, you know, as a DevOps engineer, if you decide
+
+00:38.240 --> 00:40.640
+that you are going to use Docker Hub.
+
+00:41.760 --> 00:49.040
+So what you will do is you will create a organization just like how we have created a user, right?
+
+00:49.080 --> 00:55.280
+Similarly, you can use a email address for Stargate, and you can create a user first target within
+
+00:55.800 --> 01:00.480
+Docker Hub or a organization for Stargate within Docker Hub.
+
+01:01.200 --> 01:06.110
+Now, just like how we pushed images to our user names.
+
+01:06.390 --> 01:08.070
+When you're working in real time.
+
+01:08.750 --> 01:16.630
+So if you assume there are three development teams, the first development team is, let's say, payments
+
+01:17.630 --> 01:21.270
+and you are the DevOps engineer for payments team.
+
+01:22.670 --> 01:29.150
+And similarly, there is UI where there is a DevOps engineer called Ram.
+
+01:29.910 --> 01:41.270
+And then there is another development team let's say shipping where or notifications development team
+
+01:41.270 --> 01:45.230
+where Tom is the DevOps engineer.
+
+01:46.470 --> 01:53.350
+So whenever you create the container images for your payments related microservices, what you do is
+
+01:53.350 --> 01:58.070
+you just build the same way, but you will tag the images.
+
+01:58.710 --> 02:00.910
+Docker tag.
+
+02:03.430 --> 02:04.310
+Stargate.
+
+02:06.510 --> 02:13.510
+Right slash uh, if we talk about product catalog.
+
+02:15.110 --> 02:16.190
+Product catalog.
+
+02:16.710 --> 02:19.150
+Colon B 16, let's say.
+
+02:19.710 --> 02:20.110
+Okay.
+
+02:20.310 --> 02:25.870
+And then you run Docker push the same thing.
+
+02:26.470 --> 02:33.070
+So what happens just like how we have a user here called Abhishek F5 which is my user.
+
+02:33.390 --> 02:42.190
+Similarly you will have one for your organization called Stargate and you will be pushing to that repositories.
+
+02:42.230 --> 02:42.630
+Right.
+
+02:42.750 --> 02:49.230
+So within Stargate you will have repositories for payment service, just like how I have here.
+
+02:50.630 --> 02:58.590
+If I search for product catalog, right, I have a repository for product catalog within Abhishek F5.
+
+02:58.630 --> 03:04.590
+But when you are working in an organization instead of Abhishek F5, you will actually be pushing to
+
+03:04.630 --> 03:05.390
+Stargate.
+
+03:05.790 --> 03:09.780
+So the image name will be Stargate slash product catalog.
+
+03:10.540 --> 03:13.860
+You can find a lot of companies if you search for nginx, let's say.
+
+03:15.140 --> 03:15.500
+Okay.
+
+03:16.020 --> 03:19.860
+And what is the image name here for nginx.
+
+03:20.220 --> 03:23.420
+Nginx slash nginx ingress.
+
+03:24.140 --> 03:27.460
+Even if you go to the tag you can clearly see right.
+
+03:27.580 --> 03:29.300
+The image is nginx.
+
+03:29.620 --> 03:34.500
+This is the tag and this is the image nginx slash nginx ingress.
+
+03:34.900 --> 03:38.780
+That means this is a organization user or org.
+
+03:38.820 --> 03:40.700
+And this is the repository.
+
+03:41.620 --> 03:42.220
+Perfect.
+
+03:42.540 --> 03:53.620
+So you will push the images if we just go back here as DevOps engineer of payments to the Stargate.
+
+03:54.180 --> 03:55.500
+Org in Docker Hub.
+
+03:57.780 --> 04:03.580
+The creation of organization is exactly same, just like how you have created your user, but you will
+
+04:03.580 --> 04:05.660
+create one for your organization.
+
+04:06.260 --> 04:09.060
+So you have created three Docker images.
+
+04:09.060 --> 04:10.610
+One is for product catalog.
+
+04:11.290 --> 04:16.290
+One is for ad service and one is for recommendation service.
+
+04:17.810 --> 04:26.370
+Now, just like you, other DevOps engineer of UI will try to push the UI image and the reverse proxy
+
+04:26.370 --> 04:26.810
+image.
+
+04:28.730 --> 04:37.810
+Then there is a DevOps engineer of shipping microservice who will push the container images for shipping
+
+04:37.810 --> 04:39.450
+and other microservices.
+
+04:39.970 --> 04:48.250
+So all of you together will build the microservices in your organization, where the centralized location
+
+04:48.250 --> 04:57.530
+of these container images is your Docker organization or the organization in your container registry.
+
+04:57.850 --> 05:01.770
+It can be Docker Hub, it can be ECR, it can be ECR anything.
+
+05:02.690 --> 05:10.610
+So this is how in real time images of all the microservices are stored in a centralized location.
+
+05:11.450 --> 05:12.970
+If you are a very small startup.
+
+05:13.250 --> 05:20.290
+Maybe you are building all the microservices and pushing them to the container registry, but when you
+
+05:20.290 --> 05:26.450
+join MNC or even a mid scale organization, this is how the workflow works.
+
+05:27.610 --> 05:36.320
+A DevOps engineer will be responsible for containerization of certain number of microservices or 1 or
+
+05:36.320 --> 05:37.810
+2 development teams.
+
+05:38.890 --> 05:42.530
+Other DevOps engineers will again be responsible for other development teams.
+
+05:43.210 --> 05:48.210
+Together they will push the container images to a centralized registry.
+
+05:49.050 --> 05:51.370
+Even in your interviews, you need to explain this.
+
+05:51.650 --> 05:58.730
+Of course I will cover that when we go to the resume preparation and interview questions part.
+
+05:58.770 --> 06:06.210
+I hope this part is clear how container images are created and they are pushed to a centralized registry.
+
+06:07.010 --> 06:14.490
+In the next lecture, we will go ahead and understand how multiple containers are run together using
+
+06:14.810 --> 06:15.730
+Docker Compose.

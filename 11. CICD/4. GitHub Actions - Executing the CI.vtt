@@ -1,0 +1,469 @@
+WEBVTT
+
+00:00.440 --> 00:01.360
+Hello everyone.
+
+00:01.600 --> 00:02.360
+Welcome back.
+
+00:03.080 --> 00:13.160
+Now it's time to execute our GitHub workflow and check if all the stages run, and also to verify if
+
+00:13.160 --> 00:18.160
+the new image tag is updated in the Kubernetes deployment file.
+
+00:19.200 --> 00:25.240
+Before we start, I made a very simple change after the previous lecture.
+
+00:25.600 --> 00:35.320
+That is, I forgot to add Go.mod download to download the dependencies, so I just changed this particular
+
+00:35.320 --> 00:35.880
+fields.
+
+00:36.120 --> 00:41.600
+Previously it was, you know we were just running this command directly right?
+
+00:41.800 --> 00:47.280
+Go mod product go mod sorry go build hyphen o followed by.
+
+00:47.720 --> 00:53.600
+We provided the path here src product catalog slash main.go.
+
+00:53.640 --> 00:57.760
+But then I realized we should also download the dependencies.
+
+00:57.840 --> 01:05.390
+So now I just switch the directory, downloaded the dependencies, and here I am running the go build
+
+01:05.390 --> 01:05.990
+command.
+
+01:06.430 --> 01:09.390
+I did the same thing with go test as well.
+
+01:09.670 --> 01:10.110
+That's it.
+
+01:10.110 --> 01:13.270
+That's the change that I have done after the last lecture.
+
+01:13.670 --> 01:15.230
+Now let's.
+
+01:17.670 --> 01:18.710
+Go to our terminal.
+
+01:19.030 --> 01:23.710
+Or you can also use the terminal here to create a pull request.
+
+01:24.350 --> 01:26.910
+We will do what we'll do.
+
+01:26.910 --> 01:29.030
+First is we will create a branch.
+
+01:29.550 --> 01:33.590
+Let's call this branch as GitHub CI check.
+
+01:35.110 --> 01:38.390
+And let's push a dummy change.
+
+01:38.670 --> 01:40.830
+We can also push from here right.
+
+01:41.430 --> 01:42.830
+I mean let's create a dummy change.
+
+01:42.910 --> 01:48.150
+We will go to product catalog and let's go to the main dot.
+
+01:48.190 --> 01:51.150
+Go and add some lines here.
+
+01:52.110 --> 01:52.630
+Right.
+
+01:52.670 --> 01:54.630
+Let's say I add few lines.
+
+01:58.550 --> 01:58.990
+Cool.
+
+01:59.230 --> 02:03.430
+Now we should see when we run git status.
+
+02:05.070 --> 02:05.510
+Yes.
+
+02:05.750 --> 02:12.670
+So assume I'm a developer and I'm making some vague changes just to verify if the check passes.
+
+02:13.470 --> 02:20.110
+So git add and let's run git commit hyphen a m chore.
+
+02:22.350 --> 02:26.870
+Verify GitHub actions.
+
+02:29.310 --> 02:33.390
+Git push origin GitHub ci check.
+
+02:35.550 --> 02:38.590
+Okay, so you will get your URL for pull request here.
+
+02:39.150 --> 02:40.830
+You can just take this.
+
+02:41.350 --> 02:45.950
+Go back to your browser paste it.
+
+02:49.310 --> 02:54.110
+So it is asking should I create a pull request on Opentelemetry official repo?
+
+02:54.190 --> 02:56.590
+No, I just want it on my repo.
+
+02:57.060 --> 03:02.740
+So let's also validate the file which it updated.
+
+03:03.740 --> 03:04.380
+Correct.
+
+03:04.660 --> 03:08.340
+So a dummy change and let's create the pull request.
+
+03:09.220 --> 03:17.820
+So now when I create this you should see four jobs that will run because we created four jobs in our
+
+03:17.860 --> 03:19.020
+CI pipeline right.
+
+03:19.700 --> 03:26.780
+So if we go to CI, YAML we have different jobs the build job, the code quality job, the Docker job
+
+03:26.820 --> 03:29.340
+as well as update job.
+
+03:29.540 --> 03:34.180
+So overall there are four jobs and all four of them should trigger.
+
+03:35.060 --> 03:36.260
+But Abhishek, then why?
+
+03:36.260 --> 03:37.340
+I can see only two.
+
+03:38.340 --> 03:45.660
+That is because we have mentioned dependencies in updates as well as in the docker stage.
+
+03:46.260 --> 03:52.980
+So this will only trigger if the build stage succeeds, and this will only trigger if the Docker stage
+
+03:53.180 --> 03:53.780
+succeeds.
+
+03:54.260 --> 03:57.930
+So that's why they are not even showing up once.
+
+03:57.930 --> 03:58.690
+This will pass.
+
+03:58.850 --> 04:00.090
+The other will show up.
+
+04:01.810 --> 04:03.930
+Okay, the build stage succeeded.
+
+04:04.490 --> 04:06.370
+Now the darker one got triggered.
+
+04:07.690 --> 04:10.610
+There is some issue with code quality, which is good.
+
+04:10.650 --> 04:11.930
+We are identifying.
+
+04:12.370 --> 04:16.010
+I mean, we have identified some issue with the code.
+
+04:16.250 --> 04:19.530
+There is I mean the static code analysis failed.
+
+04:19.890 --> 04:20.970
+Let's see what happened.
+
+04:21.850 --> 04:26.330
+So when Golang lint ran it says.
+
+04:29.850 --> 04:30.170
+Okay.
+
+04:30.170 --> 04:32.370
+They are using some deprecated.
+
+04:32.370 --> 04:38.610
+So in the code they are basically using some deprecated function.
+
+04:38.850 --> 04:43.410
+So dial context is a deprecated function and it is suggesting to use something else.
+
+04:44.130 --> 04:48.490
+Similarly there is a function called create client that is unused.
+
+04:48.930 --> 04:55.000
+So we can see here even if your interviewer asks what kind of static code analysis did you did you deal
+
+04:55.000 --> 04:55.280
+with.
+
+04:55.440 --> 04:56.800
+So you can clearly explain.
+
+04:57.080 --> 05:05.120
+So we dealt with developers not using the functions like created a function, but not invoking the function
+
+05:05.120 --> 05:09.120
+or using the deprecated modules as I've explained during the theory part.
+
+05:09.280 --> 05:10.560
+So the static check failed.
+
+05:11.240 --> 05:12.280
+So this is a good sign.
+
+05:12.400 --> 05:16.360
+We can tell the developers that hey, something failed.
+
+05:16.600 --> 05:17.800
+So you need to fix it.
+
+05:18.240 --> 05:21.280
+Otherwise the docker stage passed where.
+
+05:23.440 --> 05:25.840
+We were able to push the image to Docker Hub.
+
+05:27.320 --> 05:28.400
+So what is the image.
+
+05:28.400 --> 05:28.960
+Let's see.
+
+05:31.680 --> 05:32.520
+Docker push.
+
+05:33.000 --> 05:33.320
+So.
+
+05:36.400 --> 05:37.920
+Generating the build summary.
+
+05:38.040 --> 05:38.520
+Okay.
+
+05:39.560 --> 05:42.320
+And it created a new image.
+
+05:42.320 --> 05:44.440
+And it pushed the new image as well.
+
+05:44.960 --> 05:45.160
+Okay.
+
+05:45.160 --> 05:45.960
+Looks great.
+
+05:47.600 --> 05:52.280
+And that image should also be updated in the Kubernetes manifest file.
+
+05:52.480 --> 05:58.760
+Let's also check that if I take a new window and if I look at Kubernetes.
+
+06:01.040 --> 06:06.440
+And if we go to product catalog because the one only for this we wrote the CI check.
+
+06:08.080 --> 06:11.560
+And if I search for image it should have with my name.
+
+06:11.600 --> 06:12.720
+Perfect, Abhishek.
+
+06:13.000 --> 06:14.680
+Product catalog one three.
+
+06:14.680 --> 06:21.280
+And even if I go to Docker Hub, I should see the latest tag as the same.
+
+06:21.320 --> 06:22.160
+Let me refresh.
+
+06:25.280 --> 06:26.720
+So this is the one.
+
+06:26.800 --> 06:28.720
+Let me copy and check here.
+
+06:30.440 --> 06:31.080
+Not this.
+
+06:31.480 --> 06:33.000
+We should be checking it here.
+
+06:34.680 --> 06:35.120
+Cool.
+
+06:35.120 --> 06:37.600
+So all the four stages actually passed.
+
+06:37.640 --> 06:43.280
+I mean, code quality failed, but as a DevOps engineer, you wrote the pipeline that is working.
+
+06:43.480 --> 06:46.280
+What I mean by all this.
+
+06:46.320 --> 06:47.440
+Four stages passed.
+
+06:47.640 --> 06:53.230
+That is the CI CD pipeline that you wrote, or the CI pipeline that you wrote is working absolutely
+
+06:53.270 --> 06:53.710
+fine.
+
+06:54.030 --> 06:58.310
+Static code analysis is detecting some issues with the developer changes.
+
+06:59.230 --> 07:06.710
+If you look at the pull request, the pull request is closed because, you know the last stage got passed.
+
+07:07.550 --> 07:09.030
+If I view the details.
+
+07:09.030 --> 07:14.510
+So build passed Docker and update k8's which we provided.
+
+07:14.830 --> 07:17.030
+This stage is actually pushing changes.
+
+07:17.190 --> 07:20.070
+It is updating changes to the git repository.
+
+07:20.270 --> 07:27.590
+That's why the CI stage actually close the pull request right.
+
+07:27.710 --> 07:30.910
+So if you go to our CI pipeline.
+
+07:31.110 --> 07:35.670
+So what we are doing is we are pushing the changes to the git repo.
+
+07:36.190 --> 07:41.470
+And we are updating the Kubernetes manifest because of which the branch got closed.
+
+07:41.470 --> 07:44.950
+And that's why CI actually closed the pull request.
+
+07:45.310 --> 07:47.510
+But Abhishek how do I avoid that.
+
+07:47.670 --> 07:56.700
+Like I want this stage to only run I want the docker image to be only updated in the Kubernetes manifest
+
+07:56.860 --> 07:58.580
+if build is passed.
+
+07:58.820 --> 08:03.060
+Code quality is fast and Docker image creation is also fast.
+
+08:03.740 --> 08:07.780
+It's a very simple thing and it's a very good question as well.
+
+08:08.500 --> 08:19.660
+What we should do is we should go to the needs and create a simple array where we say build Docker and
+
+08:20.100 --> 08:20.900
+code quality.
+
+08:21.420 --> 08:22.500
+So now what happens?
+
+08:23.220 --> 08:28.660
+This stage will only get triggered if all the previous stages are successful.
+
+08:29.780 --> 08:36.180
+However, we want this particular thing because for CD to trigger that is continuous delivery.
+
+08:36.580 --> 08:38.900
+We want to update the CD manifest.
+
+08:39.620 --> 08:44.060
+This is just for our ci CD implementation in general.
+
+08:44.180 --> 08:45.580
+This is what you will do.
+
+08:45.580 --> 08:51.250
+And you will tell the developer that hey, with CI CD, we found out some security issues with your
+
+08:51.250 --> 08:54.970
+code and it's your time to fix the code changes.
+
+08:55.650 --> 09:01.770
+Developer will fix the code quality and create another pull request when all the checks will pass.
+
+09:02.930 --> 09:07.370
+However, your job as a DevOps engineer is done perfect.
+
+09:08.010 --> 09:14.330
+Now we will head to the CD part and see continuous integration.
+
+09:14.330 --> 09:20.970
+We learned changes have triggered and you know all of that we learned here.
+
+09:22.090 --> 09:25.930
+Entire thing got triggered which is very good sign.
+
+09:26.450 --> 09:34.130
+Now let's see because CD manifest is also updated, can our CD pick up that new version and deploy the
+
+09:34.130 --> 09:36.690
+new version to our Kubernetes cluster?
+
+09:37.090 --> 09:39.890
+Now this will make our ci CD complete.
+
+09:40.290 --> 09:41.370
+Why?
+
+09:41.410 --> 09:43.610
+Till now CI is successful.
+
+09:43.930 --> 09:53.210
+But if we go to our Kubernetes cluster and if I just do kubectl get deploy.
+
+09:55.050 --> 10:01.050
+So in our product catalog deployment this one right.
+
+10:01.490 --> 10:14.170
+So if I just do kubectl describe product catalog service kubectl describe deploy product catalog service.
+
+10:16.570 --> 10:20.170
+Now the only thing that is pending is CI triggered all the stages.
+
+10:20.170 --> 10:25.650
+But still in CD the image is the older one, right?
+
+10:25.690 --> 10:34.410
+If I just search for image here, it is still from the ECR and the one that is provided by Opentelemetry
+
+10:34.450 --> 10:36.490
+developers.
+
+10:36.490 --> 10:43.250
+If the ci CD is successful here, you should see Abhishek F5 followed by product catalog followed by
+
+10:43.250 --> 10:44.130
+the tag.
+
+10:44.610 --> 10:47.850
+In the next lecture, let's see how to implement that.

@@ -1,0 +1,460 @@
+1
+0.00 --> 2.96
+Hello everyone, welcome back.
+
+2
+2.96 --> 6.52
+So in the previous lecture, we used this backend code
+
+3
+6.52 --> 11.20
+to create S3 bucket and DynamoDB.
+
+4
+11.20 --> 16.56
+Now, can we go ahead and just create a new file called
+
+5
+16.56 --> 22.72
+main.tf and start writing the Terraform code
+
+6
+22.72 --> 27.16
+for EKS cluster creation as well as VPC creation,
+
+7
+27.32 --> 33.64
+that is, just write the provider block again and this time in the provider block,
+
+8
+33.64 --> 38.04
+we will also define the backend configuration, whatever we created
+
+9
+38.60 --> 45.16
+and we will proceed with resource creation for EKS and VPC.
+
+10
+46.12 --> 49.32
+Absolutely, we can definitely do that.
+
+11
+49.32 --> 52.60
+However, that is not a best practice
+
+12
+53.56 --> 59.32
+because whenever you are dealing with Terraform in your organization,
+
+13
+60.04 --> 66.84
+one thing that you have to remember is you should always go for modular approach.
+
+14
+71.16 --> 73.40
+So what is modular approach?
+
+15
+74.76 --> 81.56
+So modular approach, it is basically common for all the programming languages and scripting
+
+16
+81.56 --> 86.84
+languages where you write your code in modules.
+
+17
+87.96 --> 93.24
+Modules are basically reusable items.
+
+18
+95.72 --> 100.52
+So if you take our project as example, using Terraform,
+
+19
+100.52 --> 105.72
+we are trying to create VPC and within VPC, we are creating EKS.
+
+20
+105.72 --> 111.72
+Both VPC and EKS are very commonly used resources.
+
+21
+113.16 --> 115.72
+As DevOps engineer of this project,
+
+22
+115.72 --> 121.08
+let's say Abhi writes this code for creating VPC on AWS.
+
+23
+122.28 --> 128.20
+Parallelly, there can be another DevOps engineer or even after 10 days,
+
+24
+128.84 --> 133.32
+Abhi might be asked to create same VPC
+
+25
+133.72 --> 135.96
+for a different development team.
+
+26
+136.68 --> 141.88
+So now if Abhi writes the same Terraform code again,
+
+27
+141.88 --> 144.36
+so here Abhi has written the Terraform code
+
+28
+144.36 --> 147.64
+and if Abhi writes the Terraform code one more time here,
+
+29
+147.64 --> 150.28
+now this becomes duplicate code.
+
+30
+152.36 --> 155.72
+Imagine number of DevOps engineers in organization
+
+31
+155.72 --> 158.84
+and everybody writing the same repetitive code.
+
+32
+158.84 --> 162.60
+It is waste of time.
+
+33
+163.64 --> 169.08
+To avoid this, every programming language has this concept of modules
+
+34
+169.08 --> 172.12
+or functions or reusable code.
+
+35
+172.84 --> 177.16
+In Terraform, the reusable code, we call it as modules.
+
+36
+178.84 --> 183.08
+So what we will do is as DevOps engineers,
+
+37
+183.08 --> 186.92
+first we will check if there is any module.
+
+38
+186.92 --> 189.88
+So now we want to write VPC and EKS, right?
+
+39
+189.88 --> 195.08
+So first, I will check in the organizational Terraform code.
+
+40
+195.08 --> 198.20
+As DevOps engineer, you will have a common place
+
+41
+198.20 --> 202.12
+or you will have a sync up with other DevOps engineers.
+
+42
+202.12 --> 203.88
+So you will try to check with them
+
+43
+203.88 --> 210.92
+if they have a module for VPC and if they have a module for EKS.
+
+44
+211.88 --> 214.84
+If they already have, all that you will do is
+
+45
+215.80 --> 217.80
+you will invoke the module.
+
+46
+219.24 --> 220.68
+If they already have VPC,
+
+47
+220.68 --> 223.32
+all that you will do is you will invoke the VPC.
+
+48
+225.16 --> 229.08
+The same thing in shell script or any programming language as well, right?
+
+49
+229.08 --> 231.96
+Let's say there is a calculator function already
+
+50
+231.96 --> 235.72
+and calculator program and as part of that,
+
+51
+235.72 --> 239.40
+let's say someone already wrote the code for addition.
+
+52
+240.20 --> 243.72
+In a new program, if you need addition, what you will do?
+
+53
+243.72 --> 249.40
+You will invoke that code in your program that you are writing, right?
+
+54
+249.40 --> 251.24
+You will invoke the addition function.
+
+55
+251.88 --> 255.32
+Similarly, even in Terraform, what we will do is
+
+56
+255.32 --> 258.20
+first we will not start writing the code,
+
+57
+258.20 --> 261.96
+but we will check if someone has the modules for it.
+
+58
+263.24 --> 269.16
+The common way is that DevOps engineers maintain a Git repository, right?
+
+59
+269.16 --> 272.76
+And in that Git repository, they will have all the modules.
+
+60
+273.88 --> 276.52
+So they have the module for EKS, VPC,
+
+61
+276.52 --> 280.28
+so that any other DevOps engineer within the organization
+
+62
+280.28 --> 283.88
+or somebody joins new, they will first check the Git repository.
+
+63
+284.92 --> 289.08
+If it exists, they will invoke that module.
+
+64
+289.08 --> 290.68
+I'll show you how to invoke as well.
+
+65
+290.68 --> 291.88
+It's very simple.
+
+66
+292.84 --> 296.04
+If it does not exist, they will write the module
+
+67
+296.04 --> 298.20
+and push that to the Git repository.
+
+68
+298.84 --> 300.92
+So they will help other DevOps engineers.
+
+69
+301.88 --> 306.52
+In our case, let's assume that module does not exist.
+
+70
+307.00 --> 310.92
+You know, it's easy to show me if the module already exists.
+
+71
+311.64 --> 313.32
+It's easy for me to write the code,
+
+72
+313.32 --> 317.00
+but we will assume that module does not exist
+
+73
+317.00 --> 319.80
+and we will actually create the modules.
+
+74
+320.92 --> 322.20
+It's very simple.
+
+75
+322.20 --> 326.36
+Like I told you, either create a new GitHub repository
+
+76
+326.36 --> 328.92
+and create a folder called modules
+
+77
+329.40 --> 331.40
+and start writing your module code in there.
+
+78
+332.20 --> 335.32
+Or in your existing project itself,
+
+79
+335.32 --> 338.20
+create a folder called modules.
+
+80
+340.76 --> 343.88
+And within that folder, whatever you are writing,
+
+81
+343.88 --> 346.92
+in our case, we are writing VPC
+
+82
+347.48 --> 352.28
+and we are writing code for EKS, right?
+
+83
+352.28 --> 354.20
+So we will create folders like this.
+
+84
+354.84 --> 357.96
+And what we will do, the VPC-related code,
+
+85
+357.96 --> 360.20
+we will write in the VPC folder.
+
+86
+360.20 --> 363.48
+EKS-related code, we will write in EKS folder.
+
+87
+364.28 --> 368.12
+Now, anybody who wants to invoke these modules,
+
+88
+368.12 --> 369.32
+once you push this code,
+
+89
+369.32 --> 371.72
+like I push the code to this Git repo, right?
+
+90
+373.00 --> 375.08
+So I have the code in this Git repo.
+
+91
+375.72 --> 379.24
+Now, anybody who has access to this Git repo,
+
+92
+379.80 --> 382.76
+they can go to the directory of the modules.
+
+93
+383.40 --> 386.44
+They can go to the directory of this EKS module
+
+94
+386.44 --> 389.80
+and they can just source this location.
+
+95
+390.84 --> 392.84
+If this GitHub repository is public,
+
+96
+392.84 --> 396.92
+anybody in the world, they can invoke my EKS module.
+
+97
+397.88 --> 399.72
+Very simple, just the source command,
+
+98
+399.72 --> 402.60
+which I am going to show you in the next lecture.
+
+99
+405.56 --> 407.56
+For our demo purpose, what we will do
+
+100
+407.56 --> 410.04
+is we will create this folder called modules
+
+101
+410.04 --> 411.72
+and we will write the module code
+
+102
+412.28 --> 416.20
+and we will invoke it from the same project itself.
+
+103
+416.28 --> 420.04
+That is, we will write a main.tf
+
+104
+420.04 --> 425.24
+and we will invoke the module from the main.tf, right?
+
+105
+426.04 --> 428.60
+Basically, to make things simple,
+
+106
+429.16 --> 431.96
+I can put this in a GitHub directory
+
+107
+431.96 --> 433.56
+and invoke it from there
+
+108
+433.56 --> 436.52
+or I can invoke it from the directory
+
+109
+436.52 --> 439.00
+that I showed you here from my repo.
+
+110
+439.00 --> 440.84
+But I want to write the code
+
+111
+440.84 --> 443.32
+and show you how it actually works.
+
+112
+443.32 --> 445.96
+So I hope you understood about Terraform modules.
+
+113
+445.96 --> 448.44
+In next lecture, we will write the code
+
+114
+448.44 --> 451.96
+for VPC module and EKS module
+
+115
+451.96 --> 454.36
+and we will learn how to invoke it.
+

@@ -1,0 +1,388 @@
+1
+0.00 --> 7.06
+So, in the last lecture we understood deployment resource structure and we also looked at some
+
+2
+7.06 --> 11.54
+of our microservices deployment manifest.
+
+3
+11.54 --> 18.18
+In this lecture let's try to understand the service resource structure and let's also
+
+4
+18.18 --> 22.22
+look at some of our service manifest.
+
+5
+22.22 --> 27.94
+The microservices service manifest of our project.
+
+6
+27.94 --> 36.22
+Just like last time or any resource in kubernetes, you should always start with API version and
+
+7
+36.22 --> 47.66
+the API version for services is v1 and the kind for services is service.
+
+8
+47.66 --> 51.30
+Now you will get this exact information in documentation as well.
+
+9
+51.30 --> 55.08
+If you are wondering Abhishek how do you know these things, everybody has to look
+
+10
+55.08 --> 60.96
+at kubernetes documentation and as you keep doing these things day in day out you will
+
+11
+60.96 --> 64.96
+know what is the API version for service.
+
+12
+64.96 --> 68.98
+It is something that you will get used to.
+
+13
+68.98 --> 75.48
+Then again like every resource in kubernetes you will provide the metadata for identification
+
+14
+75.48 --> 83.56
+of the services where you will provide the name, you can provide any name and you will
+
+15
+83.56 --> 88.18
+provide the labels.
+
+16
+88.18 --> 92.56
+So provide as many labels as possible so that while debugging while troubleshooting
+
+17
+92.56 --> 97.28
+you know which project or you know who owns this service.
+
+18
+97.28 --> 101.60
+Till now all of this is common information.
+
+19
+101.60 --> 108.24
+Whenever you find spec inside a kubernetes resource, understand that within the spec
+
+20
+109.24 --> 113.60
+it is the important part of the resource.
+
+21
+113.60 --> 124.10
+In service you have something called type where type defines the type of the service.
+
+22
+124.10 --> 127.20
+In general there are three types of services.
+
+23
+127.20 --> 136.16
+One is cluster IP, one is node port and one is load balancer service type.
+
+24
+136.68 --> 142.44
+I will explain what are these service types in the next lectures but for now as I explained
+
+25
+142.44 --> 148.18
+in one of the previous lectures as well, a service can be used by another microservice
+
+26
+148.18 --> 155.08
+to connect which is within the internal network and a service can also be used directly
+
+27
+155.08 --> 158.52
+by the users for external access.
+
+28
+158.52 --> 163.84
+So that's why you have three different services, we will understand their differences
+
+29
+163.84 --> 166.28
+very clear.
+
+30
+166.28 --> 170.58
+Then you provide port for the service.
+
+31
+170.58 --> 174.80
+This is not the container port, here you can define any port.
+
+32
+174.80 --> 178.72
+So this port is not the container port.
+
+33
+178.72 --> 184.00
+You can provide any port for the service where you know let's say I will provide
+
+34
+184.00 --> 191.52
+the port 8080 so that if a port wants to talk to the service like I said it
+
+35
+191.52 --> 193.66
+has to talk with the service name.
+
+36
+193.66 --> 200.54
+So it should be the name of the service colon port of the service.
+
+37
+200.54 --> 206.30
+So just like how you connect to an IP address with name colon port.
+
+38
+206.30 --> 211.92
+Even if one microservice or a port wants to talk to service or some external user
+
+39
+211.92 --> 218.86
+wants to talk to service, they have to talk with service FQDN name colon port.
+
+40
+219.42 --> 224.36
+FQDN is nothing but fully qualified domain name.
+
+41
+224.36 --> 229.82
+When you create a Kubernetes service you get FQDN fully qualified domain name colon
+
+42
+229.82 --> 233.54
+port.
+
+43
+233.54 --> 242.10
+So you have this where you also provide something called target port which is the
+
+44
+242.10 --> 245.20
+port of the container.
+
+45
+245.20 --> 249.76
+So this is the same port that you mentioned in your pod.
+
+46
+249.76 --> 255.88
+For which pod you are creating service make sure you provide the correct target port.
+
+47
+255.88 --> 263.72
+And final and the most important one which goes into the spec is selector.
+
+48
+263.72 --> 272.08
+I told multiple times in the previous lectures that a service identifies pods using labels
+
+49
+272.08 --> 274.40
+but how will service know?
+
+50
+274.40 --> 283.28
+Like I said a service will look at the pod using a particular label.
+
+51
+283.28 --> 288.68
+So that even if the pod goes down and if the IP changes because of this label the
+
+52
+288.68 --> 293.00
+service know what is the new IP of the pod.
+
+53
+293.00 --> 299.04
+But the big question is how will service know which label it has to look at.
+
+54
+299.04 --> 303.84
+For that whenever you are writing the service you will write something called selector
+
+55
+304.08 --> 310.00
+and within the selector you will provide the label.
+
+56
+310.00 --> 316.92
+So this label is the same one that you have in your pod or that you have in your
+
+57
+316.92 --> 320.80
+pod resource or in your deployment template.
+
+58
+320.80 --> 327.40
+I will show you one microservice so that you understand this particular section much
+
+59
+327.40 --> 330.32
+better.
+
+60
+330.32 --> 333.24
+So if we go back to our demo project.
+
+61
+333.24 --> 339.92
+If we look at the currency service itself so in currency service within the container
+
+62
+339.92 --> 345.96
+what we said is the port we said the port is 8080 and what we mentioned the labels
+
+63
+345.96 --> 348.28
+so we mentioned these labels.
+
+64
+348.28 --> 355.72
+Now these labels or one of these labels will be used by the selector and within
+
+65
+355.72 --> 361.08
+the service this container port will be used as the target port.
+
+66
+361.08 --> 362.08
+You can verify that.
+
+67
+362.24 --> 368.68
+We will go to the service of currency.
+
+68
+368.68 --> 371.12
+And we will go to the selector.
+
+69
+371.12 --> 377.16
+See open telemetry dot io slash name this one.
+
+70
+377.16 --> 383.20
+If I take this deployment in a new file or if I open it one more time you will
+
+71
+383.20 --> 389.64
+find the same thing in the label of the deployment open telemetry dot io slash
+
+72
+389.80 --> 394.88
+name this one open telemetry slash demo dot currency service.
+
+73
+394.88 --> 398.84
+Same thing is mentioned in the selector of the service.
+
+74
+398.84 --> 408.04
+So this service using the selector knows which pod with which label it has to identify.
+
+75
+408.04 --> 411.96
+In fact it does not know which port it will only look at all the ports with this
+
+76
+411.96 --> 413.68
+label and understand.
+
+77
+413.68 --> 414.68
+Oh, okay.
+
+78
+414.68 --> 417.64
+This is my new port.
+
+79
+417.64 --> 424.68
+And this target port meets the container port of your deployment resource port is 8080.
+
+80
+424.68 --> 430.04
+If you go to deployment resource and if you look at the container port it is 8080.
+
+81
+430.04 --> 436.60
+So if you know how to write a deployment resource the service resource is this small
+
+82
+436.60 --> 441.00
+where selector you will copy from deployment port.
+
+83
+441.00 --> 445.08
+You will copy the target port from the deployment only thing that you have to mention
+
+84
+445.08 --> 448.04
+is what should be the type of the service.
+
+85
+448.04 --> 449.76
+That's all.
+
+86
+449.76 --> 456.24
+Now your assignment here is to go to all the services that are present in this Kubernetes
+
+87
+456.24 --> 464.40
+folder and try to go through each deployment and service and try to establish the connection.
+
+88
+464.40 --> 471.20
+Spend good amount of time here because if you understand what are the key resources
+
+89
+472.04 --> 478.16
+the deployment manifest and how it is linked to the service manifest half of your Kubernetes
+
+90
+478.16 --> 480.12
+is an easy job.
+
+91
+480.12 --> 483.16
+I mean as a DevOps engineer.
+
+92
+483.16 --> 488.52
+So take this as an assignment before you move to the next lecture where we actually
+
+93
+488.52 --> 492.56
+deploy the project onto the EKS cluster.
+
+94
+492.56 --> 499.30
+I will run kubectl apply-f on this manifest and then we will see if they are getting
+
+95
+499.30 --> 502.14
+created or is there any issue.
+
+96
+502.14 --> 505.86
+If there is issue we will try to debug.
+
+97
+505.86 --> 510.02
+See you all in the next lecture but please don't forget about the assignment.
+

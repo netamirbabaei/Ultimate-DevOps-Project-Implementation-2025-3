@@ -1,0 +1,452 @@
+1
+0.00 --> 9.04
+hello everyone welcome back in this lecture let's access our front-end proxy using ingress and let's
+
+2
+9.04 --> 17.76
+try to access our project as external user okay so for that what we will do first is
+
+3
+18.48 --> 27.12
+let's quickly verify the load balancer that we created using type service type load balancer
+
+4
+27.20 --> 42.08
+is removed how can you remove that you can just run the command cubectl edit svc open telemetry
+
+5
+44.08 --> 52.40
+demo front end proxy we changed this service type to load balancer service type because of which
+
+6
+53.04 --> 60.64
+a load balancer is created what i did is i just changed the type back to node port i did this
+
+7
+60.64 --> 67.12
+couple of lectures back because load balancer usually cost you so change that as soon as you
+
+8
+67.12 --> 75.68
+don't need it okay so when i change the type to node port or even cluster ip that gets deleted
+
+9
+75.68 --> 83.20
+automatically okay so once you make sure that the load balancer is not no longer available
+
+10
+83.92 --> 91.12
+let's proceed with creating the ingress resource we learned how to create ingress resource in the
+
+11
+91.12 --> 99.52
+previous lectures first let's go to ultimate devops project demo folder let's go to kubernetes
+
+12
+100.16 --> 106.32
+and front-end proxy because we are creating ingress for front-end proxy
+
+13
+108.24 --> 116.80
+it already has deployment and service.yml let's create ingress.yml and let's start creating the
+
+14
+116.80 --> 132.88
+resource first api version quite commonly it is networking.k8s.io v1 kind is ingress
+
+15
+134.96 --> 142.80
+and when you create any resource you should put metadata at least the name of the resource
+
+16
+142.80 --> 149.12
+so let's call it you can put anything i'll call it front-end hyphen proxy
+
+17
+151.12 --> 160.96
+okay now we can proceed with spec and start defining the rules where we can define the
+
+18
+160.96 --> 168.72
+host we want to do host-based routing right so we can just say host followed by
+
+19
+169.44 --> 177.20
+sorry host followed by the name of the host in our case let's use a dummy domain called
+
+20
+177.20 --> 184.00
+example.com so we don't have example.com that is we did not buy this domain
+
+21
+184.96 --> 193.60
+but we will do a simple hack where we will update the dns records of our local machine
+
+22
+193.68 --> 200.80
+so that it will fool or it will get fooled that you know you own that example.com what we will do
+
+23
+200.80 --> 208.08
+is we will bind the load balancer ip with the example.com in real time you will not do this
+
+24
+208.08 --> 214.48
+what you will do is you will go to the domain or the domain provider and update the dns
+
+25
+214.48 --> 220.48
+records if you bought the domain in let's say godaddy you will go to godaddy you will
+
+26
+220.48 --> 226.24
+go to the domain that you bought and within the dns records you will update the ip address
+
+27
+226.24 --> 233.92
+of load balancer that got created because we did not buy example.com in your laptop also
+
+28
+233.92 --> 239.68
+you have dns records so we will just update that dns records so that it will assume
+
+29
+239.68 --> 246.64
+example.com is your ip address of the load balancer i will show you for now
+
+30
+246.64 --> 256.88
+host as example.com and we will define further rules we will define a path based route as well
+
+31
+256.88 --> 268.48
+so where i'll say http paths we just need one path so i will mention the path as slash
+
+32
+269.04 --> 269.52
+slash
+
+33
+272.64 --> 277.76
+you should set up a path type as well i will use the path type as prefix
+
+34
+279.84 --> 286.40
+and most importantly a backend right as we learned when i explained the structure of
+
+35
+286.40 --> 292.24
+ingress this ingress has to forward the request to some service right in our case
+
+36
+292.24 --> 306.64
+the service name is open telemetry hyphen demo hyphen front end proxy and we should
+
+37
+306.64 --> 315.84
+also provide the port so i'll say port number 8080 which is the port of front end proxy
+
+38
+315.84 --> 322.48
+the service port right additionally if you want to configure any rules you know this is the
+
+39
+322.48 --> 328.48
+common thing that you put in ingress for host based and path based routing let's say you
+
+40
+328.48 --> 333.76
+want to configure more things for load balancer abhishek within a load balancer there are so
+
+41
+333.76 --> 339.52
+many things but in ingress you said we are configuring host based routing path based routing
+
+42
+339.52 --> 344.80
+it is good but what if i want to do more i want to configure my load balancer as much
+
+43
+344.80 --> 352.96
+as possible in that case you can go to the load balancer sorry the ingress controller documentation
+
+44
+353.76 --> 359.52
+aws load balancer controller which is our ingress controller within this documentation
+
+45
+359.52 --> 368.32
+just look out for annotations okay so this annotations explains you how you can configure
+
+46
+368.80 --> 375.60
+load balancer for example i want my load balancer to be internet facing so if you search for
+
+47
+375.60 --> 382.56
+internet facing it says okay abhishek just go to the ingress file create annotations
+
+48
+383.52 --> 391.92
+and within the annotation just put this and place the value which is internet facing
+
+49
+391.92 --> 400.72
+okay and similarly you can add more annotations one of the annotations that is used for
+
+50
+400.72 --> 408.32
+accessing the target type is alb ingress dot kubernetes dot io target type is ip
+
+51
+410.56 --> 417.52
+i copied this from documentation itself so you can choose instance or ip and i choose the ip
+
+52
+418.24 --> 426.16
+okay so now this is done one final thing that you have to configure in your ingress resource
+
+53
+426.16 --> 437.36
+is ingress class name what is this ingress class name so basically in kubernetes you can have
+
+54
+437.36 --> 443.84
+multiple ingress controllers because your kubernetes controller is used by multiple
+
+55
+444.80 --> 452.88
+development teams so it's quite possible that you can have multiple ingress controllers one
+
+56
+452.88 --> 458.32
+devops team might say we will use alb other devops team might say we will use
+
+57
+458.88 --> 465.60
+nginx ingress controller so how will you define which ingress is read by which ingress controller
+
+58
+466.48 --> 473.44
+so simply when you create the ingress file just provide ingress class name
+
+59
+474.88 --> 482.64
+as alb now this means this ingress file should be read only by the alb controller
+
+60
+482.64 --> 487.04
+if there is any other ingress controller just ignore this ingress file
+
+61
+487.36 --> 496.80
+okay we are all set now it's time to run kubectl apply hyphen f ingress dot yaml
+
+62
+498.24 --> 504.08
+once you apply who is going to read this file or read this resource it will be read by
+
+63
+504.08 --> 508.48
+ingress controller okay it says unknown field host
+
+64
+508.48 --> 518.16
+host i think i just did a simple mistake where this has to be host not host
+
+65
+521.20 --> 523.60
+okay let's reapply the configuration
+
+66
+525.92 --> 532.48
+it said ingress is created if you quickly do kubectl get ingress shortcut for ingress
+
+67
+533.04 --> 539.44
+so you can see that seven seconds ago as soon as you created your ingress controller
+
+68
+540.00 --> 546.00
+read the ingress resource within seven seconds and it created the load balancer
+
+69
+546.88 --> 550.40
+let's see if it created if you go to load balancers and refresh
+
+70
+552.48 --> 557.12
+yes it did create the load balancer but it is still in the provisioning state
+
+71
+558.08 --> 564.48
+till the time it is in provisioning state we can't use it but i want to show you one important thing
+
+72
+566.32 --> 572.32
+in case you don't see this address for any reason you need to troubleshoot how will
+
+73
+572.32 --> 581.12
+you troubleshoot just do kubectl get pods hyphen n kubectl system you will find both of the
+
+74
+581.20 --> 585.84
+ingress controller pods just go to let's say i'll go to this port
+
+75
+586.88 --> 596.48
+okay and if you do the logs kubectl logs hyphen n kubectl system you know one of these pods
+
+76
+597.12 --> 603.36
+should actually process your ingress resource and when it process you can see in the logs
+
+77
+603.92 --> 607.84
+see here it processed or it created the load balancer
+
+78
+609.60 --> 614.16
+here you can see in the logs that it created the load balancer registering the target groups
+
+79
+614.16 --> 620.88
+so if you don't see something like this and if you see some error in the ingress
+
+80
+620.88 --> 625.60
+controller pod logs that means your installation is wrong or there is some
+
+81
+625.60 --> 630.16
+issue with your ingress resource according to the error you should start fixing it
+
+82
+630.16 --> 643.68
+it is still provisioning once it is provisioned we will try to access on this dns name and
+
+83
+645.44 --> 650.08
+from what we have learned in previous lectures what should happen when you
+
+84
+650.08 --> 658.80
+access this dns name because in the ingress dot yaml file we said only allow access on
+
+85
+658.80 --> 666.32
+example.com so if you try this dns name it will fail just like you can access amazon on
+
+86
+666.32 --> 678.80
+amazon.com not any on random dns name or even if you perform ns lookup on this dns name
+
+87
+680.24 --> 685.20
+and if you try any of these ip addresses still it should not work
+
+88
+685.20 --> 697.60
+let's see if it got perfect so the status is changed to active now let's try this ip address first
+
+89
+701.52 --> 707.92
+it did not work exactly what we saw with amazon.com when we try to access amazon.com
+
+90
+707.92 --> 715.36
+with ip it did not work okay let's try with the dns name random dns name
+
+91
+717.76 --> 726.48
+again it did not work okay perfect now what we will do is we will take this ip address
+
+92
+726.48 --> 733.28
+and within our local dns records there is a file called let's go to our local machine
+
+93
+733.28 --> 739.12
+not the ec2 instance because we have to update dns records on our laptop
+
+94
+741.04 --> 748.08
+if you are using windows the path is different i provided the path in the documentation just
+
+95
+748.08 --> 756.72
+it will be in system32 driver slash etc slash host or you can also get that path from the
+
+96
+756.72 --> 764.64
+internet because i am using mac so this is the etc host file where you can write your own dns
+
+97
+764.64 --> 770.32
+records these are not public dns records these are your local machines dns records
+
+98
+771.36 --> 782.08
+so here i will mention ip address example.com so now when you hit example.com request goes to
+
+99
+782.08 --> 787.68
+the same ip address but this time ingress allows you because you are trying to access
+
+100
+787.68 --> 792.72
+example.com not the ip directly host-based routing
+
+101
+794.80 --> 801.12
+so this sometimes takes time and also what i have seen most of the times is that
+
+102
+801.92 --> 808.88
+this also does not work with specific browser types in my case i am using firefox
+
+103
+809.60 --> 815.44
+i can get it work if i update the firefox settings instead i can simply take
+
+104
+816.56 --> 827.04
+a chrome and here if i try to access example.com see i was able to access example.com
+
+105
+827.60 --> 835.20
+you can see the url here and when i access example.com it actually sent request to my
+
+106
+835.52 --> 845.12
+open telemetry demo project perfect so cheer up for yourself take a pack because you have
+
+107
+845.12 --> 852.32
+actually learned how to use ingress ingress controller to set up your project so i hope
+
+108
+852.32 --> 858.80
+this lecture was super exciting and in the next lectures instead of using this example.com
+
+109
+859.68 --> 866.40
+we will also use a real domain but this is something that is great
+
+110
+866.40 --> 873.84
+we were able to access this entire project on the front end proxy so as per this architecture
+
+111
+873.84 --> 880.32
+we were able to deploy all the micro services and we were able to access the front end proxy
+
+112
+880.32 --> 887.28
+from internet for which we tried both service type load balancer as well as ingress resource
+
+113
+888.80 --> 892.48
+see you in the next lecture where we learn more things
+

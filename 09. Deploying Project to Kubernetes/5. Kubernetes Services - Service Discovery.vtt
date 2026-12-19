@@ -1,0 +1,463 @@
+WEBVTT
+
+00:00.360 --> 00:04.200
+So in the previous lecture we learned about deployment resource.
+
+00:04.400 --> 00:06.560
+And the problem that it is solving.
+
+00:07.120 --> 00:14.760
+In this lecture let's learn about another important resource in Kubernetes which is service.
+
+00:16.040 --> 00:22.800
+So service solves a very critical problem in the world of containers.
+
+00:22.800 --> 00:25.560
+That is service discovery.
+
+00:26.800 --> 00:35.280
+Probably this is one of the most important reasons why container orchestration solutions like Kubernetes
+
+00:35.280 --> 00:36.960
+have become very popular.
+
+00:38.040 --> 00:46.760
+Let's take example to understand better in the world of containers, just using Docker or something.
+
+00:47.080 --> 00:48.920
+Let's say there are two containers.
+
+00:49.560 --> 00:55.520
+One is the front end container and one is the back end container.
+
+00:56.760 --> 01:03.060
+And assume in your staging environment Moment you deployed your front end and back end and the front
+
+01:03.060 --> 01:06.260
+end container as you deployed it using Docker.
+
+01:06.540 --> 01:13.380
+Let's assume it got the IP address ten dot ten .2.3.
+
+01:14.500 --> 01:17.060
+And your back end got the IP address.
+
+01:17.140 --> 01:21.980
+Let's assume ten .1.4.6.
+
+01:24.300 --> 01:29.380
+And in your front end configuration you mentioned the IP address of the back end.
+
+01:29.940 --> 01:34.260
+It can be through environment variable or it can be through command line argument.
+
+01:34.300 --> 01:35.900
+Whatever it is right.
+
+01:36.020 --> 01:39.100
+You mentioned and it was able to connect to the back end.
+
+01:39.700 --> 01:42.300
+Now this was going absolutely fine.
+
+01:42.300 --> 01:49.980
+But after 24 hours for some reason your back end went down.
+
+01:51.380 --> 01:54.940
+And you mentioned the restart policy as true in containers.
+
+01:55.140 --> 02:03.450
+Or one of your DevOps DevOps engineers has realized that backend has gone down and they instantly restarted
+
+02:03.450 --> 02:03.770
+it.
+
+02:06.570 --> 02:13.130
+You will assume that your front end will connect to the backend again, but the problem with service
+
+02:13.130 --> 02:23.210
+discovery of containers is that next time when this comes up, the IP address might change to ten .1.5.4.
+
+02:25.050 --> 02:27.490
+You can try this on your local machine as well.
+
+02:27.850 --> 02:29.290
+First, create a container.
+
+02:29.530 --> 02:30.930
+Look at the IP address of it.
+
+02:31.010 --> 02:31.850
+Then restart.
+
+02:31.970 --> 02:35.730
+You will notice that the IP address may or may not be the same.
+
+02:36.370 --> 02:40.370
+You cannot guarantee that the IP address will be the same again.
+
+02:42.050 --> 02:43.890
+Now what problem does it create?
+
+02:44.090 --> 02:49.970
+Although the backend is up because the frontend environment variable tells that this is the backend
+
+02:50.010 --> 02:57.670
+IP address, it will continuously keep looking for the backend at this IP address This and user who
+
+02:57.710 --> 02:59.590
+tries to access the front end.
+
+02:59.750 --> 03:03.870
+It was working fine for them yesterday, but today it's not working fine.
+
+03:05.430 --> 03:10.710
+Now the only solution is that you will have to go to the front end container, update the environment
+
+03:10.710 --> 03:13.390
+variable and also restart the front end container.
+
+03:14.510 --> 03:19.390
+This will be fine until and unless the backend is restarted one more time.
+
+03:19.990 --> 03:26.390
+So this problem is called as service discovery problem right.
+
+03:26.390 --> 03:32.310
+Because this is about discovery of microservices or monoliths right?
+
+03:32.350 --> 03:37.470
+The discovery will fail if you are just using containers.
+
+03:37.510 --> 03:43.750
+Now how Kubernetes address this problem is using services.
+
+03:46.070 --> 03:48.590
+Which is the topic that we are going to learn.
+
+03:49.710 --> 03:50.190
+Abhishek.
+
+03:50.230 --> 03:51.270
+How does that happen?
+
+03:52.070 --> 03:53.630
+In last lecture I told you.
+
+03:53.630 --> 03:53.780
+Value.
+
+03:55.700 --> 04:00.740
+In Kubernetes, you deploy your microservices using a resource called Deployment Resource.
+
+04:01.620 --> 04:06.420
+And what it does is it will create an intermediate resource called replica set.
+
+04:07.340 --> 04:08.220
+So let's assume.
+
+04:08.340 --> 04:11.820
+For front end you created a deployment.
+
+04:11.820 --> 04:14.220
+And that deployment created replica set.
+
+04:14.580 --> 04:16.180
+And the replica set controller.
+
+04:16.580 --> 04:20.940
+Let's assume it created one copy of front end.
+
+04:23.060 --> 04:30.420
+Similarly for back end also you will create a deployment which will in turn create.
+
+04:30.460 --> 04:36.540
+A replica set and which in turns creates a back end service.
+
+04:36.700 --> 04:38.180
+One copy of the back end.
+
+04:38.220 --> 04:38.780
+Service.
+
+04:39.260 --> 04:44.260
+Now this might look too many for you, but what you are only writing or deploying.
+
+04:44.300 --> 04:47.580
+Is just one resource that is a deployment file, right?
+
+04:47.620 --> 04:48.580
+Nothing more than that.
+
+04:48.580 --> 04:49.060
+All of these.
+
+04:49.100 --> 04:50.820
+Are created as by products.
+
+04:52.840 --> 04:55.840
+Now, how does discovery problem is solved in this case?
+
+04:55.960 --> 05:03.880
+Because Abhishek, if you are using deployment and you are creating a front end and a back end now in
+
+05:03.880 --> 05:09.720
+front end, if you, let's say hard code the back end IP address just like the container case.
+
+05:09.760 --> 05:11.880
+Again the problem is same, right?
+
+05:12.120 --> 05:13.320
+A back end goes down.
+
+05:14.200 --> 05:21.160
+Probably in this case, DevOps engineer might not have to involve because replica set automatically
+
+05:21.280 --> 05:23.200
+creates one more copy of the back end.
+
+05:23.200 --> 05:28.000
+But like you mentioned, even in this case the IP address will change, right?
+
+05:28.160 --> 05:35.120
+So it might have changed to 1.1.5.4, but front end is trying to connect to some other IP address.
+
+05:36.000 --> 05:44.040
+Yes, this would have been a problem if Kubernetes just had the deployment resources, because deployment
+
+05:44.040 --> 05:47.800
+is only solving the problem of scaling and healing.
+
+05:48.720 --> 05:58.430
+So what Kubernetes has done Is Kubernetes goes a level beyond and says that, hey, we will implement
+
+05:58.510 --> 06:06.950
+or we have something called as a service resource where now the front end pod.
+
+06:06.990 --> 06:07.470
+Right.
+
+06:10.110 --> 06:12.950
+Will not directly communicate to the back end.
+
+06:13.710 --> 06:14.150
+Okay.
+
+06:14.190 --> 06:19.630
+So back end will have some IP address, let's say ten .1.5.4.
+
+06:20.510 --> 06:27.790
+Instead of front end talking to the back end, it will talk to a proxy or a simple load balancer.
+
+06:27.870 --> 06:31.950
+You can assume it as a proxy, which is service.
+
+06:33.150 --> 06:35.710
+And this service will talk to the back end.
+
+06:37.510 --> 06:43.390
+But Abhishek, if the IP address changes, how service will know what is the new IP address of the backend?
+
+06:44.910 --> 06:50.290
+So the magic of the service is that it does not operate with the IP addresses at all.
+
+06:51.170 --> 06:57.250
+So what a service operates with is a concept called as labels and selectors.
+
+06:58.690 --> 06:59.130
+Right.
+
+06:59.530 --> 07:05.010
+So a service looks at a particular label on the backend.
+
+07:05.770 --> 07:08.770
+So it doesn't matter if the IP address is changed.
+
+07:09.170 --> 07:14.770
+So this label has to be unique across your different services of organization.
+
+07:14.770 --> 07:21.410
+So that when this backend goes down it might come up, come up with a new IP address, but still the
+
+07:21.410 --> 07:23.770
+label will be the same, right?
+
+07:23.970 --> 07:26.850
+Let's say you have a it's like a tattoo let's say.
+
+07:26.890 --> 07:27.330
+Right.
+
+07:27.530 --> 07:34.130
+So it does not recognize the person using the IP address, but it recognizes using that label.
+
+07:34.970 --> 07:42.050
+So no matter if the pod is going down one time, two times, ten times, or even 100 times, every time
+
+07:42.050 --> 07:45.210
+the service will be able to identify the backend.
+
+07:46.850 --> 07:50.880
+So you will you will give unique label names for be you.
+
+07:50.920 --> 07:57.120
+You might be giving something like Amazon dot be and for a you might be giving something like Amazon
+
+07:57.160 --> 08:02.880
+dot a just for example, when we deploy the project you will see the real labels and selectors.
+
+08:02.880 --> 08:06.360
+So for now just understand.
+
+08:06.360 --> 08:12.240
+So the problem of service discovery in Kubernetes is solved by the back ends.
+
+08:12.240 --> 08:19.760
+Because the back end pod and the front end pod which are created by the deployment, they don't communicate
+
+08:19.760 --> 08:21.280
+with each other directly.
+
+08:21.840 --> 08:28.840
+If front end has to talk to back end in Kubernetes, the ideal behavior is that the front end developer
+
+08:29.560 --> 08:36.400
+will have an environment variable for back end, but that environment variable will be the name of the
+
+08:36.400 --> 08:38.480
+service, right?
+
+08:38.520 --> 08:45.270
+It is not even IP address of the service, it is the name of the service because this is just a just
+
+08:45.270 --> 08:47.550
+a proxy, right?
+
+08:47.910 --> 08:53.430
+Or you can assume it is just like a file resource which updates your IP tables.
+
+08:53.750 --> 08:56.710
+So it will not go down.
+
+08:56.790 --> 08:59.270
+It is not a resource or it is not a microservice.
+
+08:59.310 --> 08:59.430
+Right.
+
+08:59.430 --> 09:03.150
+It's just a proxy and frontend will talk to the service.
+
+09:03.470 --> 09:05.870
+Service will constantly keep looking.
+
+09:06.390 --> 09:06.750
+Okay.
+
+09:06.790 --> 09:07.950
+Did we go down?
+
+09:07.990 --> 09:12.430
+If it went down what is the new location of B.
+
+09:12.470 --> 09:15.150
+It will identify using the label.
+
+09:15.390 --> 09:22.310
+And then when front end connects to service it will help front end to connect to the new IP address
+
+09:22.310 --> 09:24.710
+of the service B.
+
+09:25.350 --> 09:30.590
+So this is how the problem of service discovery is solved in Kubernetes.
+
+09:31.590 --> 09:37.990
+So both deployment and resource services are two important concepts of Kubernetes.
+
+09:38.030 --> 09:42.830
+Their deployment is solving the problem of scaling and healing.
+
+09:43.150 --> 09:47.250
+And service is solving the problem of service discovery.
+
+09:48.490 --> 09:50.130
+Now, how do you create a service?
+
+09:50.490 --> 09:54.610
+All that we will see when we go to the practical implementation.
+
+09:55.210 --> 09:55.690
+Right.
+
+09:56.650 --> 09:57.730
+And using service.
+
+09:57.730 --> 10:00.690
+Just one more point before I conclude this lecture.
+
+10:01.570 --> 10:05.730
+A service is not only for internal communication.
+
+10:05.730 --> 10:12.890
+That is not only if your front end wants to talk to back end using service, you can also allow your
+
+10:12.930 --> 10:14.410
+external users.
+
+10:15.050 --> 10:23.570
+Let's assume there is a case where you have a port called B, and this port is something that the users
+
+10:23.570 --> 10:25.090
+have to access.
+
+10:25.130 --> 10:28.850
+Assume something like a front end port, right?
+
+10:28.970 --> 10:35.930
+If it has to be accessed by the users, even for that, you can create a service, right?
+
+10:35.970 --> 10:43.280
+And this service provides an external URL or a public URL so users will talk to the service.
+
+10:44.040 --> 10:50.480
+The FQDN or the domain name of the service and this service, using the same concept of service discovery,
+
+10:50.720 --> 10:52.960
+will help the users to connect to be.
+
+10:53.600 --> 10:55.160
+So this is one type of service.
+
+10:55.320 --> 10:57.680
+This is another type of service.
+
+10:58.840 --> 11:03.200
+There are three different types which we will learn in the next lectures.
+
+11:04.120 --> 11:06.560
+I hope you found this lecture useful.
+
+11:07.120 --> 11:11.160
+If you want to understand more about deployments and services.
+
+11:11.200 --> 11:17.000
+Abhishek, I want to also try some simple practicals not on the project that we are going to do.
+
+11:17.560 --> 11:18.280
+Don't worry.
+
+11:18.520 --> 11:26.240
+In our Kubernetes Zero to Hero series, I have explained about pods for 35 minutes, deployment for
+
+11:26.240 --> 11:34.320
+30 minutes, services for more than 2 to 3 lectures where everything is explained from the scratch so
+
+11:34.320 --> 11:35.880
+you can take a look at that.
+
+11:35.920 --> 11:38.480
+Zero to hero series specific lectures.
+
+11:39.640 --> 11:41.440
+See you all in the next lecture.

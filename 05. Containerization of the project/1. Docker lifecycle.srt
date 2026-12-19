@@ -1,0 +1,404 @@
+1
+0.00 --> 4.56
+In this lecture, let's try to understand Docker lifecycle
+
+2
+4.56 --> 9.20
+and how Docker lifecycle affects the microservices.
+
+3
+9.20 --> 11.72
+That is, as DevOps engineer,
+
+4
+11.72 --> 14.52
+how do you implement Docker lifecycle
+
+5
+14.52 --> 16.00
+on the microservices?
+
+6
+18.20 --> 20.64
+In the project that we are dealing right now,
+
+7
+20.64 --> 24.28
+the OpenTelemetry demo application,
+
+8
+24.28 --> 28.00
+there are more than 20 microservices.
+
+9
+29.00 --> 32.80
+In real time, when you join organization,
+
+10
+32.80 --> 36.60
+similarly, you will have a lot of microservices.
+
+11
+36.60 --> 38.24
+As a DevOps engineer,
+
+12
+38.24 --> 42.64
+you will not be working on all the microservices.
+
+13
+42.64 --> 46.80
+Typically, these microservices will be categorized
+
+14
+46.80 --> 51.80
+and split into multiple development teams.
+
+15
+51.88 --> 55.28
+For example, if you consider Amazon,
+
+16
+55.28 --> 58.88
+at Amazon, you will have multiple development teams,
+
+17
+58.88 --> 63.72
+where one team might be taking care of payments
+
+18
+63.72 --> 65.96
+and transactions.
+
+19
+66.88 --> 68.08
+What does that mean?
+
+20
+68.08 --> 71.36
+They will take care of all the microservices
+
+21
+71.36 --> 75.20
+that are related to payments and transactions.
+
+22
+75.20 --> 78.16
+Even if you look at the hotel demo application,
+
+23
+78.16 --> 81.08
+or if you look at the architecture,
+
+24
+82.08 --> 85.28
+right, related to the payment service,
+
+25
+85.28 --> 87.48
+there is checkout service,
+
+26
+87.48 --> 89.40
+which is dependent on payments,
+
+27
+89.40 --> 90.68
+and there is flag team.
+
+28
+91.76 --> 95.36
+So, there is a possibility that your organization
+
+29
+95.36 --> 97.48
+assigns this development team
+
+30
+97.48 --> 101.52
+to take care of all of those three microservices.
+
+31
+101.52 --> 104.36
+Similarly, there will be another development team.
+
+32
+104.36 --> 108.44
+Maybe this development team will only take care of UI,
+
+33
+109.36 --> 112.92
+that is the reverse proxy, as well as UI.
+
+34
+112.92 --> 115.28
+There can be another development team,
+
+35
+115.28 --> 119.60
+which will take care of maybe the checkout service
+
+36
+119.60 --> 121.76
+and few other services.
+
+37
+121.76 --> 125.44
+So this way, microservices are split
+
+38
+125.44 --> 127.32
+within your organization,
+
+39
+127.32 --> 132.32
+and they are divided amongst the development teams.
+
+40
+132.44 --> 134.52
+Now, as a DevOps engineer,
+
+41
+134.52 --> 137.16
+it is most likely you will work with
+
+42
+137.20 --> 140.76
+one or two development teams.
+
+43
+140.76 --> 143.48
+At times, if you're working for startup,
+
+44
+143.48 --> 146.08
+this number might also go high.
+
+45
+146.08 --> 149.60
+But in any case, you will not work with
+
+46
+149.60 --> 152.64
+all the microservices in your organization,
+
+47
+152.64 --> 155.32
+unless your application is very simple.
+
+48
+156.80 --> 159.12
+Now, what does the DevOps engineer
+
+49
+159.12 --> 161.28
+do with these microservices?
+
+50
+161.28 --> 166.28
+The very first thing is to containerize, right?
+
+51
+166.76 --> 170.00
+So to containerize these microservices,
+
+52
+170.00 --> 171.40
+as a DevOps engineer,
+
+53
+171.40 --> 174.72
+you should understand the Docker lifecycle.
+
+54
+176.04 --> 180.60
+So typical Docker lifecycle happens in three stages.
+
+55
+180.60 --> 185.60
+Let's say you are given a payments microservice, right?
+
+56
+185.68 --> 187.96
+Your first assignment is to containerize
+
+57
+187.96 --> 190.32
+the payments microservice.
+
+58
+190.32 --> 194.24
+So what you will do is you would implement this
+
+59
+194.24 --> 198.48
+in three stages, the typical Docker lifecycle,
+
+60
+198.48 --> 202.28
+where the first stage is to set up Dockerfile,
+
+61
+204.92 --> 209.92
+the second stage is to create a Docker image,
+
+62
+210.48 --> 213.36
+and the third stage is to create
+
+63
+213.36 --> 215.72
+and run the Docker container.
+
+64
+216.76 --> 218.60
+This is where development team
+
+65
+218.60 --> 221.44
+and developers also collaborate, right?
+
+66
+221.52 --> 224.60
+For DevOps engineers to create the Dockerfile,
+
+67
+226.16 --> 227.92
+some information is required,
+
+68
+227.92 --> 231.00
+like how to build the application,
+
+69
+231.00 --> 234.60
+how developer builds the application in the local machine,
+
+70
+234.60 --> 238.76
+and this information is shared to the DevOps engineer,
+
+71
+238.76 --> 241.20
+either through some documentation
+
+72
+241.20 --> 244.88
+or if you look at our application today,
+
+73
+244.88 --> 247.96
+and let's say we go to the SRC
+
+74
+247.96 --> 250.76
+and we go to one of the services.
+
+75
+250.80 --> 255.68
+So there will be a README file or a Confluence document
+
+76
+255.68 --> 258.12
+or some document in your organization,
+
+77
+258.12 --> 259.68
+which clearly explains
+
+78
+259.68 --> 262.56
+that this is how you build the application,
+
+79
+262.56 --> 266.12
+and these are some environment variables that are required,
+
+80
+266.12 --> 269.20
+and these are some additional steps.
+
+81
+270.24 --> 274.28
+So this information is shared by the developers.
+
+82
+274.28 --> 276.12
+If the developers don't share this,
+
+83
+276.12 --> 279.36
+you can work along with the developers,
+
+84
+279.36 --> 283.32
+tell them that I'm writing the Dockerfile list,
+
+85
+283.32 --> 287.96
+I need some information to set up the Dockerfile, right?
+
+86
+287.96 --> 290.56
+So these are the three stages.
+
+87
+290.56 --> 293.76
+Stage one is to set up the Dockerfile,
+
+88
+293.76 --> 297.24
+stage two is to create the Docker image,
+
+89
+297.24 --> 300.56
+and stage three is to create the Docker container.
+
+90
+301.84 --> 304.72
+This happens using the Docker build command,
+
+91
+304.72 --> 307.96
+and this happens using the Docker run command.
+
+92
+308.96 --> 310.20
+In the next lectures,
+
+93
+310.20 --> 314.60
+what we will do is we will pick up some of the microservices,
+
+94
+314.60 --> 317.44
+just like how a DevOps engineer
+
+95
+317.44 --> 321.12
+would do in the real-time organization, right?
+
+96
+321.12 --> 323.44
+We will pick up some microservices
+
+97
+323.44 --> 326.96
+and we will start creating the Dockerfiles.
+
+98
+326.96 --> 328.76
+We will build those images
+
+99
+328.76 --> 332.56
+and we will execute them locally as containers.
+
+100
+334.44 --> 336.24
+Excited about the next lecture?
+
+101
+336.24 --> 337.08
+See you there.
+

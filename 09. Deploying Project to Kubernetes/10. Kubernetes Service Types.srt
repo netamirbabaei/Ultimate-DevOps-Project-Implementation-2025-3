@@ -1,0 +1,592 @@
+1
+0.00 --> 8.60
+Hello everyone welcome back in the last lecture. We deployed the project in Kubernetes and when we try to
+
+2
+9.36 --> 11.36
+access the front-end
+
+3
+11.48 --> 16.72
+Using the service IP address call and port. We were not able to do it
+
+4
+17.44 --> 25.70
+But to access the project you need people from external world to access the front-end or front-end proxy
+
+5
+26.12 --> 28.36
+Right without that it's not possible
+
+6
+29.28 --> 33.72
+So how will we solve this problem using Kubernetes services?
+
+7
+34.56 --> 41.36
+For that you need to understand that there are three different service types in Kubernetes
+
+8
+41.36 --> 46.16
+And you need to understand what each service type is used for
+
+9
+47.68 --> 54.96
+So Kubernetes services are typically of three types one is
+
+10
+56.00 --> 58.00
+cluster IP
+
+11
+59.36 --> 62.32
+Second is node port and
+
+12
+64.68 --> 66.68
+Third is
+
+13
+66.96 --> 69.20
+load balancer service type
+
+14
+70.16 --> 72.16
+if you look at our
+
+15
+72.24 --> 75.72
+EKS cluster and if you run kubectl get
+
+16
+76.60 --> 81.16
+svc all of the services are of type cluster IP
+
+17
+81.92 --> 87.32
+So what does this cluster IP mean and why did it block our external access?
+
+18
+88.56 --> 94.28
+if we go back to our architecture what we did we created a VPC and
+
+19
+95.92 --> 103.04
+Within that VPC we created Kubernetes cluster with multiple nodes typically using the node group
+
+20
+103.40 --> 108.52
+Let's assume. This is my node 1. This is my node 2 and this is my node 3
+
+21
+109.72 --> 111.72
+now this port
+
+22
+112.20 --> 118.28
+Whatever we are trying to access front-end. Let's assume the port is here and for that port we created a service
+
+23
+119.36 --> 127.08
+Within Kubernetes whenever you create a Kubernetes cluster you all know it creates internal network
+
+24
+127.72 --> 129.72
+Right, which is the cluster network
+
+25
+130.48 --> 134.12
+using CNI container network interface within Kubernetes an
+
+26
+134.72 --> 141.04
+Internal network is created and this internal network is not accessed by anyone
+
+27
+141.60 --> 145.12
+Until and unless they are in the Kubernetes cluster
+
+28
+145.88 --> 153.12
+For example, there are two services within the Kubernetes cluster. Yes, they can access each other because they are already in the same network
+
+29
+153.64 --> 155.64
+but if there is a
+
+30
+156.24 --> 158.24
+Lambda function within the VPC
+
+31
+158.60 --> 163.08
+Right or if there is a EC2 instance within this VPC itself
+
+32
+164.12 --> 172.64
+But because they are not inside the Kubernetes cluster by default. They cannot access or they cannot get
+
+33
+173.32 --> 179.28
+Into the Kubernetes cluster network if they try to ping they will receive not reachable
+
+34
+180.28 --> 184.40
+Right. This is because internal Kubernetes has its own network
+
+35
+185.40 --> 192.32
+Of course within the VPC there is a network and that network is only connected to the nodes of Kubernetes
+
+36
+193.04 --> 199.00
+Whatever we created the private network or you know, whatever is assigned to these nodes
+
+37
+199.96 --> 202.36
+Lambda function can connect to the node IP address
+
+38
+202.96 --> 209.40
+EC2 can connect to the node IP address, but it cannot connect to the service which is within the Kubernetes cluster
+
+39
+209.84 --> 214.68
+That is because by default the service type is cluster IP
+
+40
+215.68 --> 223.90
+So cluster IP only allows service to service communication within the cluster or port to port communication within the cluster. It is
+
+41
+224.60 --> 226.28
+extremely
+
+42
+226.28 --> 228.28
+secure and
+
+43
+228.36 --> 233.76
+It can be used in cases where a service should not be explored outside
+
+44
+234.48 --> 239.96
+Right. It should not be exposed outside or the scope of the service is only within the cluster
+
+45
+240.04 --> 244.44
+It has some sensitive information in such cases. You can go for it
+
+46
+245.40 --> 248.64
+Maybe your databases something like that now
+
+47
+250.24 --> 252.24
+But Abhishek, you know
+
+48
+252.76 --> 258.20
+My EC2 instance should connect to the service in such case
+
+49
+258.20 --> 264.28
+What should I do my EC2 instance is in the VPC Kubernetes nodes are also in the VPC
+
+50
+264.28 --> 271.56
+So can I connect to this node IP and somehow my request goes to the service which is within the node
+
+51
+272.28 --> 276.68
+Yes, there is something called as node port service type
+
+52
+277.18 --> 281.84
+So when you change the service type in your service.yml file
+
+53
+282.32 --> 288.56
+If you go to service.yml and if you change this type to node port, what happens is that
+
+54
+289.44 --> 295.08
+internally the Kubernetes IP tables are updated if you want to understand in deep but
+
+55
+295.48 --> 299.68
+Overall what happens is that when you change a service type node port
+
+56
+300.36 --> 304.64
+Kubernetes API server what it does is it will create a
+
+57
+305.72 --> 307.92
+Like EC2 instance can connect to this node
+
+58
+308.72 --> 310.72
+especially for this service
+
+59
+312.24 --> 316.60
+There is a node port that gets created for example, 33,000
+
+60
+318.40 --> 326.48
+Okay, so now if the EC2 instance tries to connect on this node IP call on the port
+
+61
+327.40 --> 332.60
+If you have 10 microservices and if you want to expose 10 microservices in node port
+
+62
+332.92 --> 335.56
+Kubernetes says it's totally fine. You can do it
+
+63
+336.20 --> 341.16
+Tell me which services change the service type to node port and for each service
+
+64
+341.20 --> 347.12
+As soon as you change the type to node port, I will assign you with a unique port
+
+65
+347.64 --> 353.92
+So for front end if you change the service type to node port Kubernetes will say access that on
+
+66
+355.20 --> 357.20
+node IP colon
+
+67
+358.20 --> 360.20
+33,000 for example
+
+68
+360.40 --> 366.48
+Again, if you change product catalog, let's say so Kubernetes says, okay EC2 instance you can connect
+
+69
+366.48 --> 369.72
+But this time to connect to product catalog
+
+70
+370.12 --> 372.12
+node IP
+
+71
+372.24 --> 374.00
+colon
+
+72
+374.00 --> 376.00
+34,000
+
+73
+376.08 --> 381.88
+If it wants to connect to cart microservice again change the service type to node IP
+
+74
+382.32 --> 388.88
+Kubernetes will understand your intention. That is oh, okay. Maybe within a private network or
+
+75
+390.04 --> 393.44
+They want to allow access on the node IP address
+
+76
+393.44 --> 399.36
+So what I should do is I should allow access on node IP colon
+
+77
+400.20 --> 402.20
+36,000
+
+78
+402.28 --> 406.24
+Internally, this is done using route tables. Sorry IP tables
+
+79
+407.08 --> 413.72
+Okay, so this is how Q proxy updates the IP tables and then the internal routing actually works
+
+80
+414.52 --> 421.16
+But overall what node ports allows is it will go a step beyond cluster IP
+
+81
+421.68 --> 427.38
+Cluster IP only allows within cluster configuration node port takes this a step
+
+82
+427.86 --> 435.90
+Beyond and says I will allow access within the VPC or I will allow access on the
+
+83
+436.22 --> 438.22
+node IP address
+
+84
+438.78 --> 440.78
+Now within your organization
+
+85
+441.22 --> 447.86
+Anybody who can access this node they can access the pod which is in the Kubernetes cluster or service
+
+86
+447.86 --> 452.50
+Which is in the Kubernetes cluster. That's why it's called as node port
+
+87
+453.50 --> 456.14
+End of the day node is also an easy to instance, right?
+
+88
+456.14 --> 459.70
+So anybody who can access the IP address of this easy to instance
+
+89
+459.74 --> 465.86
+They can access the port or IP address of this they can access the port IP address of this they can access the port
+
+90
+466.78 --> 468.78
+So now you have to decide
+
+91
+468.90 --> 473.58
+Within the VPC what components you should have if you are exposing
+
+92
+474.22 --> 477.18
+Service with type node port. It's totally up to you
+
+93
+478.18 --> 483.66
+Now Abhishek that is all fine, but I want access from internet
+
+94
+484.98 --> 492.44
+You said from within the cluster you said if somebody can access the node that is typically within your organization
+
+95
+492.70 --> 498.94
+But mostly in your organization you will be able to access or at least ping any node
+
+96
+499.46 --> 505.10
+Unless the access is restricted. So Abhishek I don't want within the cluster
+
+97
+505.14 --> 512.66
+I don't want within my organization, but I want somebody from external world to access this part
+
+98
+512.78 --> 514.78
+Which is within the K8 cluster
+
+99
+515.42 --> 521.06
+In such case what you can do is you can change the service type to load balancer
+
+100
+521.78 --> 527.14
+Okay, again, you will go here and you will change the service type to load balancer
+
+101
+527.58 --> 529.58
+Then what happens is that?
+
+102
+529.62 --> 531.62
+Okay, so this is
+
+103
+532.14 --> 536.02
+Very important when you change the service type to load balancer
+
+104
+536.54 --> 543.22
+Now who burn it is cluster or the API server. It will understand that oh, okay
+
+105
+543.22 --> 546.62
+Now you want external access so API server will say
+
+106
+547.50 --> 550.10
+Okay, I have a friend called
+
+107
+553.34 --> 555.34
+Cloud
+
+108
+558.46 --> 560.82
+Control or cloud controller manager
+
+109
+562.58 --> 568.06
+Okay CCM basically, so API server will say I have a friend called CCM and
+
+110
+569.02 --> 571.52
+Let me ask CCM if it can create
+
+111
+572.46 --> 574.66
+external IP address for you
+
+112
+575.54 --> 582.42
+Okay, so as soon as you change the service type to load balancer. What happens is that?
+
+113
+582.98 --> 589.70
+API server will talk to another component which is in the control plane, which is called as CCM and
+
+114
+590.18 --> 592.02
+This CCM
+
+115
+592.02 --> 594.02
+Will talk to AWS
+
+116
+596.10 --> 598.02
+If your cloud provider is AWS
+
+117
+598.02 --> 603.46
+It will talk to AWS if your cloud provider is Azure it will talk to Azure and it will tell Azure
+
+118
+603.62 --> 605.62
+can you create a
+
+119
+605.62 --> 607.62
+load balancer for me and
+
+120
+607.70 --> 613.26
+I will share this load balancer with the service name so that anybody on internet can access
+
+121
+614.30 --> 617.06
+If your cloud provider does not support CCM
+
+122
+617.62 --> 620.18
+For example, minikube does not support CCM or
+
+123
+620.94 --> 622.94
+Kind does not support CCM
+
+124
+623.18 --> 630.70
+K3s on your laptop will not support CCM in such cases if you change your service type to load balancer nothing will happen
+
+125
+631.70 --> 633.14
+because
+
+126
+633.14 --> 638.50
+API server will read your instruction that you change the service type to load balancer and
+
+127
+639.22 --> 645.66
+This is a API server will talk to CCM if it exists and it will tell CCM
+
+128
+645.82 --> 651.74
+Talk to the cloud provider it can be Azure and ask it if it can create a load balancer
+
+129
+652.98 --> 661.08
+So that I can put this load balancer IP address on the service, which is changed by the user so that
+
+130
+662.02 --> 664.02
+that user can share the
+
+131
+664.54 --> 669.26
+service external IP or service external FQDN with
+
+132
+669.86 --> 674.80
+External users that is people outside the organization and they can access it
+
+133
+675.66 --> 682.66
+So overall there are three types of services just a brief overview one is cluster type
+
+134
+683.26 --> 685.26
+That is cluster IP
+
+135
+685.26 --> 687.26
+only within cluster access
+
+136
+687.62 --> 689.14
+second
+
+137
+689.14 --> 692.22
+node port which is typically a
+
+138
+693.70 --> 695.86
+Network within your company or network within
+
+139
+696.58 --> 697.94
+VPC
+
+140
+697.94 --> 703.22
+Only people who are inside that VPC or only people who can access the nodes
+
+141
+703.70 --> 710.98
+They can get access to the service with node port and finally load balancer service type which is
+
+142
+712.30 --> 719.62
+Your API server will talk to the cloud control manager CCM and CCM will talk to the underlying cloud provider
+
+143
+719.90 --> 721.34
+AWS and
+
+144
+721.34 --> 728.58
+It will get a load balancer or external IP address so that anybody can from world can talk to it
+
+145
+729.42 --> 734.02
+In our next lecture we will change the front-end proxy
+
+146
+734.94 --> 741.86
+IP address to load balancer service type or service type to load balancer and see if we can access the
+
+147
+742.30 --> 743.90
+deployed project
+
+148
+743.90 --> 745.90
+See you all in the next lecture
+

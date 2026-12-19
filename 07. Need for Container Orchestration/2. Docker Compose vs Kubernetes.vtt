@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00.400 --> 00:05.160
+So in the last lecture we understood Docker versus Kubernetes.
+
+00:05.360 --> 00:11.160
+Or what are the drawbacks with Docker which Kubernetes try to address?
+
+00:12.240 --> 00:20.680
+In this lecture, let's focus on another important thing where a lot of people have this question that
+
+00:20.680 --> 00:26.200
+is Docker compose versus Kubernetes.
+
+00:26.240 --> 00:32.280
+A lot of people have asked this question personally in the comment section of the YouTube channel.
+
+00:33.560 --> 00:40.280
+So let me tell you, Docker compose and Kubernetes are two completely different things.
+
+00:41.680 --> 00:49.920
+Docker compose is basically used to run multiple containers along with the configuration.
+
+00:50.320 --> 01:00.120
+So you can assume it as a runtime configuration platform or a runtime execution platform for the containers,
+
+01:01.960 --> 01:09.480
+or basically a automation that is provided by Docker where you define the runtime environment of your
+
+01:09.480 --> 01:14.000
+multiple microservices in a single YAML file.
+
+01:15.480 --> 01:19.480
+In layman terminology, let's say you have three containers.
+
+01:20.640 --> 01:31.160
+In our case, like the product catalog, add microservice and recommendation microservice to run all
+
+01:31.160 --> 01:34.360
+of these microservices in same network.
+
+01:34.520 --> 01:40.080
+And if there is a volume, a developer has to execute 5 to 6 commands.
+
+01:40.680 --> 01:49.520
+Whereas as DevOps engineer, if you write a Docker compose dot YAML file and you define all the configuration
+
+01:49.520 --> 01:55.200
+in the YAML file just like we did before, running the containers becomes simple.
+
+01:55.400 --> 02:05.760
+It is just one command docker compose up, and you can also tear down the Container Network's volumes
+
+02:05.960 --> 02:08.800
+just by running docker compose down.
+
+02:09.680 --> 02:16.760
+So compose in a nutshell, is used to run multiple containers or to tear down multiple containers in
+
+02:16.760 --> 02:18.120
+a single step.
+
+02:19.000 --> 02:26.630
+Whereas Kubernetes, as I told you, is a container orchestration platform.
+
+02:27.550 --> 02:36.190
+So the advantage that you get with container orchestration platform it address the critical problems
+
+02:36.510 --> 02:38.390
+like service discovery.
+
+02:40.110 --> 02:44.710
+And it comes with a clustering.
+
+02:47.310 --> 02:56.950
+And container orchestration solution like Kubernetes also comes with support for high availability allows
+
+02:57.270 --> 03:00.750
+load balancing and multiple other things.
+
+03:01.670 --> 03:06.150
+So this is the difference between container orchestration and docker compose.
+
+03:06.590 --> 03:13.710
+Container orchestration lets you run your containers in production by providing a solution.
+
+03:14.430 --> 03:22.910
+Whereas Docker compose is used to run multiple containers when you have three, four, five using a
+
+03:22.950 --> 03:23.830
+single command.
+
+03:25.070 --> 03:26.990
+I hope you understood this.
+
+03:26.990 --> 03:27.430
+Clear.
+
+03:28.270 --> 03:29.950
+See you all in the next lecture.

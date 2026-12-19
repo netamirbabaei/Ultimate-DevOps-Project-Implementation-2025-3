@@ -1,0 +1,472 @@
+1
+0.00 --> 5.00
+So in the previous lecture, we learned about state file.
+
+2
+5.00 --> 9.48
+Now, let's try to understand why state file management
+
+3
+9.48 --> 12.60
+is very important.
+
+4
+12.60 --> 14.64
+So if you take a simple example,
+
+5
+14.64 --> 18.68
+let's say there is a DevOps engineer called Abhi.
+
+6
+18.68 --> 25.72
+And Abhi wrote a Terraform file called main.tf.
+
+7
+25.72 --> 31.36
+And within the main.tf, Abhi wrote the HCL code
+
+8
+31.36 --> 38.00
+or the HCL script to create EC2 instance and H3 bucket,
+
+9
+38.00 --> 39.92
+let's say.
+
+10
+39.92 --> 41.72
+So the code is perfect.
+
+11
+41.72 --> 44.32
+Abhi ran Terraform in it.
+
+12
+44.32 --> 46.68
+The provider initialization is done.
+
+13
+46.68 --> 49.68
+That is connected to the AWS.
+
+14
+49.68 --> 50.68
+Syntax is right.
+
+15
+50.68 --> 52.20
+Everything is cool.
+
+16
+52.20 --> 55.32
+And then Abhi also ran Terraform plan
+
+17
+55.32 --> 57.84
+to verify what is getting created.
+
+18
+57.84 --> 62.88
+Once Abhi is convinced, Abhi also ran Terraform apply.
+
+19
+62.88 --> 68.48
+And because of this, on the AWS account,
+
+20
+68.48 --> 70.32
+Terraform created API calls.
+
+21
+70.32 --> 75.04
+And it created one EC2 instance and H3 bucket
+
+22
+75.04 --> 78.80
+on the AWS account of organization.
+
+23
+79.68 --> 81.16
+Right?
+
+24
+81.16 --> 82.24
+Perfect.
+
+25
+82.24 --> 85.72
+This is very good what Abhi has done as a DevOps engineer.
+
+26
+85.72 --> 89.24
+And once this got executed, Terraform
+
+27
+89.24 --> 93.72
+also updated the state file, as we
+
+28
+93.72 --> 95.76
+learned in the last video.
+
+29
+95.76 --> 97.88
+So Terraform updated the state file
+
+30
+97.88 --> 103.36
+to remember that it created EC2 instance and H3 bucket.
+
+31
+103.36 --> 107.20
+Now after two days, another DevOps engineer
+
+32
+107.20 --> 110.20
+of the same project, OK?
+
+33
+110.20 --> 115.04
+So this DevOps engineer, let's say Dave.
+
+34
+115.04 --> 121.00
+Now this DevOps engineer goes to the main.tf, right?
+
+35
+121.00 --> 124.36
+Which is written by Abhi.
+
+36
+124.36 --> 127.56
+So Abhi puts this main.tf to a Git repository.
+
+37
+127.56 --> 133.20
+So Dave downloaded the code from the Git repository.
+
+38
+133.24 --> 139.32
+And what Dave did is Dave updated the main.tf.
+
+39
+139.32 --> 142.52
+So there is a requirement to update the main.tf.
+
+40
+142.52 --> 148.08
+So within the EC2 instance, Dave updated some lines.
+
+41
+148.08 --> 151.72
+And within H3 bucket, Dave updated some lines.
+
+42
+151.72 --> 156.60
+Let's say added H3 lifecycle management.
+
+43
+156.60 --> 162.64
+Now when Dave tries to run Terraform apply, OK?
+
+44
+162.64 --> 168.12
+Assume init is successful, plan is successful.
+
+45
+168.12 --> 170.80
+And when Dave tries to run Terraform
+
+46
+170.80 --> 175.96
+apply, or even Terraform plan, what Dave sees,
+
+47
+175.96 --> 179.20
+it is again trying to create EC2 instance.
+
+48
+179.20 --> 183.92
+And it is again trying to create a H3 bucket.
+
+49
+183.92 --> 186.40
+Now Dave is surprised, because if Dave
+
+50
+186.40 --> 189.24
+looks at the AWS account, right?
+
+51
+189.24 --> 192.52
+EC2 instance and H3 bucket is already created.
+
+52
+192.52 --> 194.60
+So why Terraform is again trying
+
+53
+194.60 --> 198.96
+to create this EC2 instance and H3 bucket?
+
+54
+198.96 --> 202.72
+If you think loud, or if you try to think,
+
+55
+202.72 --> 204.96
+what I told you in the previous lecture,
+
+56
+204.96 --> 209.20
+Terraform's memory is the state file.
+
+57
+209.20 --> 212.12
+And where is this state file?
+
+58
+212.12 --> 217.64
+This state file is on Abhi's local machine.
+
+59
+217.64 --> 221.80
+Now Dave took the main.tf from the Git repository.
+
+60
+221.80 --> 225.32
+And when Dave tries to run the main.tf,
+
+61
+225.32 --> 230.44
+there is no state file on Dave's machine,
+
+62
+230.44 --> 232.04
+because there is no state file.
+
+63
+232.04 --> 234.40
+Terraform's memory is completely blank.
+
+64
+234.40 --> 236.44
+So Terraform thinks that, OK, I
+
+65
+236.44 --> 239.56
+should create EC2 instance and H3 bucket,
+
+66
+239.56 --> 242.68
+although it created that previously.
+
+67
+242.68 --> 244.92
+So now this creates a discrepancy
+
+68
+244.92 --> 246.60
+in the configuration.
+
+69
+246.60 --> 247.76
+Why did this happen?
+
+70
+247.76 --> 250.84
+Because state file was local to the machine
+
+71
+250.84 --> 253.76
+of Abhi.
+
+72
+253.76 --> 255.28
+Now you might ask, but Abhishek,
+
+73
+255.28 --> 256.84
+this is a very simple problem.
+
+74
+256.84 --> 259.76
+Why can't Abhi push the state file,
+
+75
+259.76 --> 263.16
+just like how Abhi pushed the source code?
+
+76
+263.16 --> 265.56
+So Dave can also take this state file
+
+77
+265.56 --> 269.44
+from Git repository, and then the problem is solved.
+
+78
+269.44 --> 274.08
+No, it is not solved, because state file
+
+79
+274.08 --> 279.12
+has sensitive information.
+
+80
+279.12 --> 280.44
+What does that mean?
+
+81
+280.44 --> 286.12
+So state file has information like it
+
+82
+286.12 --> 288.72
+might have your load balancer configuration,
+
+83
+288.72 --> 295.12
+or it might have information like your NAT gateway
+
+84
+295.12 --> 299.68
+information, or it can have the IP addresses of your subnet.
+
+85
+299.68 --> 302.96
+It can have information without mask.
+
+86
+302.96 --> 306.80
+That means it will not hide any information.
+
+87
+306.80 --> 309.24
+Now, if you put this sensitive information
+
+88
+309.24 --> 312.24
+to a Git repository, it becomes public,
+
+89
+312.24 --> 315.48
+or it becomes public to your organization.
+
+90
+315.48 --> 319.00
+Now, if everybody in your organization sees the secrets,
+
+91
+319.00 --> 321.28
+or if you push to a public repository,
+
+92
+321.28 --> 323.68
+if everyone sees the secrets, now that
+
+93
+323.68 --> 326.64
+becomes a security concern.
+
+94
+326.64 --> 330.92
+So because of these two problems, the first problem,
+
+95
+330.92 --> 333.48
+state file is local to the machine.
+
+96
+333.48 --> 335.76
+Whoever runs the state file, it
+
+97
+335.76 --> 338.16
+becomes local to the machine.
+
+98
+338.16 --> 340.60
+And if they try to push that to the Git repository,
+
+99
+340.60 --> 342.84
+it becomes sensitive.
+
+100
+342.84 --> 347.04
+So for both of these reasons, state file management
+
+101
+347.04 --> 350.36
+has become a very important thing.
+
+102
+350.36 --> 357.24
+That is, how do you manage the state file?
+
+103
+357.24 --> 362.60
+So to manage the state file, there are two concepts.
+
+104
+362.64 --> 369.88
+One concept is backend, that is, remote backend
+
+105
+369.88 --> 371.60
+configuration.
+
+106
+371.60 --> 375.84
+And second is state locking.
+
+107
+379.24 --> 381.52
+So in the next lectures, we will
+
+108
+381.52 --> 384.24
+learn what is the concept of remote backend,
+
+109
+384.24 --> 389.12
+and we will learn what is the concept of state locking.
+
+110
+389.12 --> 391.36
+Now, these things are best practices,
+
+111
+391.36 --> 393.56
+even without doing this, we can actually
+
+112
+393.56 --> 397.36
+write the VPC and EKS cluster creation,
+
+113
+397.36 --> 400.24
+but I want to make sure you understand the things
+
+114
+400.24 --> 402.32
+with best practices.
+
+115
+402.32 --> 404.40
+That's why in next lectures, we
+
+116
+404.40 --> 407.96
+will learn how to set up this remote backend
+
+117
+407.96 --> 409.76
+and how to set up the state locking
+
+118
+409.76 --> 411.36
+and what exactly it is.
+

@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00.320 --> 00:07.640
+So, Abhishek, when we were doing Docker Practical implementation, we first learned about Docker lifecycle,
+
+00:07.960 --> 00:12.600
+which made writing Docker files or creating containers easier.
+
+00:13.040 --> 00:17.000
+In the same way, can we also learn about Terraform lifecycle?
+
+00:17.560 --> 00:18.560
+Definitely yes.
+
+00:19.280 --> 00:27.760
+So just like Docker, Terraform also has a life cycle where the Terraform lifecycle is categorized into
+
+00:27.800 --> 00:35.480
+three stages, where the first one is called as terraform init.
+
+00:38.120 --> 00:45.280
+And the second stage of the lifecycle is Terraform plan.
+
+00:48.160 --> 00:54.200
+The final stage of the terraform lifecycle is terraform apply.
+
+00:57.960 --> 01:05.360
+Of course, all this will kick in once you write the terraform code, which is written in CL.
+
+01:05.400 --> 01:07.960
+This is HashiCorp language.
+
+01:09.320 --> 01:15.700
+So once you write the Terraform files let's say in a folder called Terraform, or we create a folder
+
+01:15.700 --> 01:21.020
+called X in our local machine or on our laptop.
+
+01:21.340 --> 01:25.500
+And within that x, assume you wrote our Terraform files.
+
+01:25.620 --> 01:27.700
+Let's call it as Main.tf.
+
+01:28.220 --> 01:34.380
+Once you write this, you will first use Terraform init, right?
+
+01:34.580 --> 01:40.540
+So we already downloaded and installed Terraform on our EC2 instance.
+
+01:40.780 --> 01:43.740
+Similarly we will also do it on our local machine.
+
+01:44.380 --> 01:54.220
+And then we will run terraform init where terraform init will initialize the project.
+
+01:54.220 --> 01:59.020
+The name init says initialization of your Terraform project.
+
+01:59.020 --> 02:03.340
+That will include uh, let's say you're connecting to AWS.
+
+02:03.340 --> 02:09.660
+So the AWS provider related information or the connection related initialization.
+
+02:10.380 --> 02:13.980
+And let's say there is something called back end which you will learn.
+
+02:14.700 --> 02:18.700
+There is any back end uh related configuration that will be initialized.
+
+02:18.940 --> 02:26.130
+So typically just verifying all the initialization things are correct is done in Terraform init.
+
+02:27.410 --> 02:29.370
+Then the next stage.
+
+02:29.930 --> 02:37.290
+Once you find the initialization is successful and there are no syntax related errors, or there are
+
+02:37.290 --> 02:42.010
+no semantics related errors, or there is no linting issues.
+
+02:42.170 --> 02:51.610
+Once all of this is done in the terraform init, then you will run terraform plan, which is somewhat
+
+02:51.610 --> 02:59.650
+can be understood as dry run, because when you run terraform plan, it will tell you whatever the code
+
+02:59.650 --> 03:01.410
+that you have written in HCL.
+
+03:01.450 --> 03:07.770
+The Terraform plan command says okay, if you are going to apply this configuration as part of the next
+
+03:07.770 --> 03:14.370
+step or next stage plan will tell you that, okay, this is something that is going to happen.
+
+03:14.970 --> 03:19.490
+So if you run Terraform apply it will create a VPC.
+
+03:19.530 --> 03:21.530
+It will create components of VPC.
+
+03:21.570 --> 03:23.530
+It will create ECS.
+
+03:23.530 --> 03:31.170
+So you can use plan as just a dry run to understand if your if you have written the right or the expected
+
+03:31.170 --> 03:31.610
+code.
+
+03:32.130 --> 03:34.650
+So that's why it is similar to dry run.
+
+03:36.390 --> 03:38.630
+And finally terraform apply.
+
+03:39.230 --> 03:48.070
+Where apply means, as the name suggests, it will unlike plan, where plan will just inform you that
+
+03:48.070 --> 03:51.350
+okay, these resources will be created when you run apply.
+
+03:51.390 --> 04:00.350
+They will be actually created or Terraform will make API calls with AWS in this case and start creating
+
+04:00.350 --> 04:01.670
+the resources.
+
+04:02.750 --> 04:05.790
+End of the day, Terraform uses API calls with the cloud provider.
+
+04:05.950 --> 04:11.030
+So when you run Terraform apply, it actually creates the resources.
+
+04:11.670 --> 04:13.630
+Plan is to understand.
+
+04:13.630 --> 04:16.270
+That's why it's like a dry run here.
+
+04:16.350 --> 04:22.790
+It will only inform you that this resources will be created, but apply will actually apply the configuration.
+
+04:23.390 --> 04:29.350
+So these are the different stages or lifecycle of Terraform.
+
+04:30.110 --> 04:37.790
+When we write the HCL files and when we start creating infrastructure on AWS for this project, we will
+
+04:37.790 --> 04:39.270
+also follow the same things.
+
+04:39.790 --> 04:42.990
+First stage, second stage and third stage.
+
+04:44.230 --> 04:45.470
+So this is for this lecture.
+
+04:45.550 --> 04:47.630
+Let's meet in the next one.

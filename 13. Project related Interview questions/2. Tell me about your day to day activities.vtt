@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00.160 --> 00:01.040
+Hello, everyone.
+
+00:01.360 --> 00:02.120
+Welcome back.
+
+00:02.760 --> 00:06.560
+In the last lecture, we learned how to explain the project.
+
+00:06.960 --> 00:10.880
+In this lecture, let's focus on day to day activities.
+
+00:12.000 --> 00:16.400
+Honestly, this is one of the favorite questions of interviewers.
+
+00:16.800 --> 00:23.040
+And I guess no interview actually goes without talking about this part.
+
+00:23.840 --> 00:30.480
+So in this lecture I will explain how to tell about your day to day activities according to the real
+
+00:30.520 --> 00:32.880
+time project that we have learned.
+
+00:34.360 --> 00:38.280
+Assuming I am in that situation, this is how I would answer.
+
+00:39.720 --> 00:45.920
+So, talking about my day to day activities, as I explained you before, I work for two development
+
+00:45.960 --> 00:54.840
+teams where I closely attend their meetings and I work with them in agile methodology, where these
+
+00:54.840 --> 01:02.040
+development teams plan activities during the sprints, or they plan activities for the entire quarter,
+
+01:02.320 --> 01:10.420
+and I closely involved with them during that meetings, so that I understand the roadmap of those development
+
+01:10.460 --> 01:12.500
+teams for the coming quarter.
+
+01:13.180 --> 01:20.060
+And with that, I can also estimate the amount of work that is going to come to me, and I would plan
+
+01:20.100 --> 01:22.820
+my activities accordingly.
+
+01:22.860 --> 01:26.540
+Let me explain some of the tasks that I get from those teams.
+
+01:27.060 --> 01:35.500
+For example, the team requests me to create some infrastructure because I am the one who developed
+
+01:35.500 --> 01:40.020
+and manage infrastructure as code for those development teams.
+
+01:40.940 --> 01:48.940
+One of the recent activity that I worked on was to set up ECS cluster within VPC, and I set that up
+
+01:48.940 --> 01:56.660
+in the module structure so that going ahead, either other DevOps teams or someone who is joining my
+
+01:56.660 --> 02:03.220
+team or someone who is going to work along with me, can also use those Terraform modules.
+
+02:04.060 --> 02:08.840
+Along with that, I get a lot of requests related to Kubernetes deployments.
+
+02:09.000 --> 02:16.640
+I have requests to set up GitOps practices for the development teams, or it can be even activities
+
+02:16.640 --> 02:18.120
+related to AWS.
+
+02:19.160 --> 02:26.840
+And there are some frequent activities like git management where we have multiple get repositories.
+
+02:27.160 --> 02:29.320
+So I set up webhooks for that.
+
+02:29.400 --> 02:32.560
+I manage the git repositories with respect to branching.
+
+02:33.000 --> 02:36.160
+I make sure the branching strategy is up to date.
+
+02:36.560 --> 02:40.440
+So these are some of the day to day activities that I work on.
+
+02:42.000 --> 02:44.800
+So this is how you explain your day to day activities.
+
+02:45.160 --> 02:52.480
+On top of this, if you have any strong zones like in this project, we learned about containerization.
+
+02:52.800 --> 02:55.800
+So you can also talk about containerization.
+
+02:55.800 --> 03:00.400
+You can say I help the developers to containerize their microservices.
+
+03:00.920 --> 03:03.520
+Some of the developers are very new.
+
+03:03.560 --> 03:08.520
+There are junior developers, so I also help them with writing Docker files.
+
+03:09.480 --> 03:16.020
+If you want to add one more point, which puts a lot of weightage, talk about documentation.
+
+03:16.900 --> 03:24.820
+So you can say as a DevOps engineer, I also document the best practices, for example, how to containerize
+
+03:24.820 --> 03:28.100
+with the best practices like Distroless images.
+
+03:28.500 --> 03:35.100
+And I share this documentation across the teams so that any team which does not have the DevOps engineer,
+
+03:35.140 --> 03:36.940
+they can follow the documents.
+
+03:37.900 --> 03:44.100
+So this is how you explain the day to day activities, and you convince the interviewer you are the
+
+03:44.260 --> 03:46.380
+right person for the interview.
+
+03:47.100 --> 03:53.380
+And make sure you read the job description, because by reading the job description, you can understand
+
+03:53.380 --> 03:55.420
+what interviewer might ask you.
+
+03:56.100 --> 03:59.900
+Also, you can add those things as your day to day tasks.
+
+04:00.900 --> 04:02.780
+So this is about day to day task.
+
+04:03.300 --> 04:09.140
+In the next lecture, let's try to understand what are the challenges that you face.
+
+04:09.940 --> 04:11.420
+Again this is an important question.
+
+04:11.500 --> 04:14.140
+I will cover that in the next lecture.

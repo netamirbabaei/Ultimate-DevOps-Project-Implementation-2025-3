@@ -1,0 +1,592 @@
+WEBVTT
+
+00:02.160 --> 00:03.080
+Hello everyone.
+
+00:03.400 --> 00:04.160
+Welcome back.
+
+00:04.760 --> 00:12.200
+With this lecture we will kickstart our journey with section four that is run the project locally.
+
+00:12.960 --> 00:20.480
+When I say locally, that is either the personal machine that you are using or an EC2 instance that
+
+00:20.480 --> 00:24.080
+you are using as your local machine for this project.
+
+00:25.200 --> 00:28.880
+So we will run the project locally using Docker compose.
+
+00:29.200 --> 00:30.640
+I will explain the steps.
+
+00:30.640 --> 00:35.280
+You don't have to worry about it, but a big question is.
+
+00:35.440 --> 00:39.320
+But Abhishek, we learned about the project in section two as well.
+
+00:39.840 --> 00:41.840
+Why do we need to run it locally?
+
+00:42.480 --> 00:50.040
+That is because in section two, when I explain the complete overview of the project, I ran this project
+
+00:50.040 --> 00:51.200
+on my machine.
+
+00:52.160 --> 00:59.120
+So you also need to gain understanding of how to run this project, how to access this project on your
+
+00:59.280 --> 01:02.840
+browser and you need to get a very good hands on.
+
+01:02.920 --> 01:09.200
+Or at least you should play with the project to understand the project workflow by your own.
+
+01:09.960 --> 01:16.280
+It is important for any project that you are dealing with, whether project in your organization or
+
+01:16.320 --> 01:23.200
+a demo project, it is always important to understand how to set that project in a demo environment
+
+01:23.200 --> 01:24.960
+or your local environment.
+
+01:27.040 --> 01:31.640
+So we will go back to our EC2 instance, right?
+
+01:31.800 --> 01:33.280
+So this is the instance.
+
+01:33.440 --> 01:38.600
+I am already connected to the instance through my terminal.
+
+01:39.360 --> 01:43.160
+And in one of the previous lectures we installed docker compose.
+
+01:43.840 --> 01:44.720
+Just a quick check.
+
+01:45.360 --> 01:49.760
+Docker compose hyphen h.
+
+01:50.600 --> 01:51.280
+Perfect.
+
+01:51.400 --> 01:55.520
+So we have docker compose available on this machine.
+
+01:56.040 --> 01:59.440
+You might ask but Abhishek why docker compose right?
+
+01:59.640 --> 02:03.960
+So it's important to understand why docker compose as well.
+
+02:04.680 --> 02:07.240
+When you are dealing with multiple services.
+
+02:14.560 --> 02:19.320
+So in this project, this is a e-commerce project.
+
+02:19.600 --> 02:31.560
+And you know we have front end, back end and database where within front end we can have couple of
+
+02:31.560 --> 02:32.160
+services.
+
+02:32.160 --> 02:34.400
+Back end we might have few services.
+
+02:34.400 --> 02:37.480
+And there can be couple of databases as well.
+
+02:38.240 --> 02:45.360
+Now when you want to run such huge projects locally, you know the preferred approach in the market
+
+02:45.360 --> 02:49.640
+or followed by organizations is to use Docker compose.
+
+02:50.920 --> 02:57.690
+Of course, we did not understand how to containerize this project yet, but to run it locally, at
+
+02:57.730 --> 03:02.290
+least at this point, even if you don't know Docker compose, it's okay.
+
+03:02.690 --> 03:09.530
+You just need to run one command, which I'm going to explain, but what I'm trying to explain you at
+
+03:09.530 --> 03:17.610
+this point is Docker compose is the preferred approach to run the projects locally, even in the organizations,
+
+03:17.610 --> 03:28.450
+because Docker compose can run multiple containers at once, and it can also establish the dependencies
+
+03:28.450 --> 03:29.650
+between the containers.
+
+03:30.090 --> 03:38.650
+That is, you can say that my database containers should start first, and then my back end container
+
+03:38.690 --> 03:45.010
+should start, and then my front end container should start using Docker compose.
+
+03:45.290 --> 03:48.930
+You can build these images.
+
+03:48.930 --> 03:51.130
+You can run the containers.
+
+03:51.330 --> 03:53.370
+You can create the network.
+
+03:53.810 --> 03:59.970
+You can create the volumes, everything that you need in a typical Docker lifecycle.
+
+04:00.610 --> 04:03.730
+So that's why when you're dealing with such huge projects.
+
+04:03.970 --> 04:08.450
+Docker compose is the preferred approach to run the project locally.
+
+04:09.130 --> 04:13.770
+Sometimes it is also extensively used in the dev ci CD pipelines.
+
+04:14.810 --> 04:18.330
+It's okay if you don't understand docker compose at this point.
+
+04:18.530 --> 04:25.210
+Once we containerize this entire project, you will find docker compose much simple, right?
+
+04:25.330 --> 04:31.050
+So for now you can just learn how to execute the Docker compose.
+
+04:31.450 --> 04:35.970
+Later I will come back and explain you about the docker compose file.
+
+04:37.330 --> 04:42.450
+So going back to our terminal we have docker compose already.
+
+04:42.930 --> 04:49.410
+Let's see if we have git on this machine because we need to download the source code.
+
+04:51.650 --> 04:55.890
+This is our project ultimate DevOps project demo.
+
+04:56.730 --> 04:59.450
+I am the ultimate DevOps project demo.
+
+04:59.930 --> 05:02.250
+You will find the link in description as well.
+
+05:03.570 --> 05:04.770
+Click on the green button.
+
+05:05.690 --> 05:12.890
+Copy the https URL and just run git clone project URL.
+
+05:15.290 --> 05:23.250
+Once it is cloned, just change the directory to ultimate DevOps project demo and run ls.
+
+05:26.050 --> 05:33.810
+You will see a file called Docker-compose.yaml which is doing the complete magic again at this point.
+
+05:33.850 --> 05:37.130
+If you don't understand, you don't have to worry at all.
+
+05:38.410 --> 05:41.130
+So this this file defines the networking.
+
+05:41.290 --> 05:43.570
+This file defines the services.
+
+05:43.570 --> 05:49.890
+How to build the services, that is the containers and how to run those containers in the proper order.
+
+05:50.970 --> 05:57.650
+We have a detailed lecture of Docker compose as well on our YouTube channel.
+
+05:57.890 --> 06:00.610
+If you're interested, you can search for Docker Compose.
+
+06:00.650 --> 06:05.330
+Abhishek Verma and you will find end to end docker compose lecture.
+
+06:06.850 --> 06:15.050
+Okay, so going back to our terminal we just need to run docker compose up.
+
+06:17.530 --> 06:21.730
+So what it does is it will start pulling the images right.
+
+06:21.770 --> 06:29.890
+If the images are available because this project is, you know, a demo project that is used by Opentelemetry.
+
+06:30.690 --> 06:33.010
+The container images are already available.
+
+06:33.650 --> 06:35.410
+So they are already pushed to Docker Hub.
+
+06:35.450 --> 06:37.010
+That's why it is trying to pull.
+
+06:37.450 --> 06:45.050
+Otherwise, we can also provide our images like we can build the image and ask the docker docker compose
+
+06:45.210 --> 06:50.860
+to use the images that we have built just to run this project locally.
+
+06:50.860 --> 06:52.140
+I'm totally fine.
+
+06:52.660 --> 06:54.700
+Uh, whatever images it pulls.
+
+06:57.980 --> 06:58.380
+Okay.
+
+06:58.620 --> 07:03.140
+So these are the different containers as you see.
+
+07:03.180 --> 07:13.140
+Checkout, accounting, currency cart, product catalog, recommendation code, front end proxy shipping
+
+07:13.180 --> 07:13.700
+payment.
+
+07:13.820 --> 07:17.180
+So we are dealing with multiple microservices.
+
+07:17.700 --> 07:20.860
+And the workflow of the multiple microservices.
+
+07:28.180 --> 07:28.580
+Okay.
+
+07:28.820 --> 07:31.740
+It says right var lib Docker.
+
+07:31.940 --> 07:39.260
+So basically Docker is trying to pull the images but there is no space left on the device.
+
+07:40.460 --> 07:46.620
+To be honest, I know we will run into this issue because I already ran this project and you know,
+
+07:46.660 --> 07:49.620
+I explained the Explain the complete project overview.
+
+07:50.180 --> 07:53.500
+Back then I ran into this issue and I addressed it.
+
+07:54.220 --> 07:55.740
+The reason why I have it.
+
+07:55.780 --> 08:05.060
+I have this error here because even when you are working in real time, you will face issues such as
+
+08:05.100 --> 08:07.060
+no disk left on device.
+
+08:07.260 --> 08:15.420
+When you're dealing with EC2 instances, the EC2 instance that we created, if you look at it.
+
+08:15.420 --> 08:23.580
+So this is the EC2 instance and the storage is only of size eight GB.
+
+08:25.140 --> 08:31.580
+But when you are working with real time applications or real applications, sometimes there can be databases,
+
+08:31.580 --> 08:37.260
+there can be volumes, and you need volume of larger sizes.
+
+08:37.620 --> 08:39.340
+So eight GB is not enough.
+
+08:39.740 --> 08:41.100
+So we ran into the same issue.
+
+08:41.380 --> 08:47.060
+No space left on the device when you know Docker is trying to pull the Pull the images.
+
+08:48.020 --> 08:49.220
+How do we deal with this?
+
+08:50.140 --> 08:57.900
+So what we need to do is we need to resize the volume, and we need to resize the file system as well.
+
+08:58.380 --> 09:01.980
+That is if you look at df hyphen h.
+
+09:03.540 --> 09:03.700
+Okay.
+
+09:03.700 --> 09:10.100
+We are running into this error because slash dev slash root which is mounted on the slash.
+
+09:10.860 --> 09:20.580
+So this is our uh mount point where the images are getting downloaded and 92% is already used, so there
+
+09:20.580 --> 09:21.980
+is no space left.
+
+09:21.980 --> 09:23.100
+More on this disk.
+
+09:23.180 --> 09:25.100
+That's why we are running into error.
+
+09:26.460 --> 09:30.860
+So step one is to go back to the instance right.
+
+09:30.900 --> 09:32.020
+This is our instance.
+
+09:32.900 --> 09:34.220
+We will go to the volume.
+
+09:38.740 --> 09:39.700
+Uh it's here.
+
+09:39.740 --> 09:40.500
+Yeah.
+
+09:40.500 --> 09:42.740
+So we will go to this volume that is attached.
+
+09:43.020 --> 09:46.580
+And step one we will increase the size of the volume.
+
+09:47.500 --> 09:53.100
+Step two we will come back and we will resize this file system.
+
+09:53.940 --> 09:56.140
+So let's start with step one.
+
+09:56.580 --> 10:02.980
+Select the volume and click on the actions or you directly have here.
+
+10:03.180 --> 10:04.260
+Modify the volume.
+
+10:05.580 --> 10:10.460
+Change the size to 30 GB and click on modify.
+
+10:12.700 --> 10:16.660
+Now just modifying it here does not mean anything.
+
+10:16.980 --> 10:19.500
+You have only modified the volume.
+
+10:19.540 --> 10:21.940
+The instance is already in use.
+
+10:22.740 --> 10:28.540
+So once the volume state also become in use, right now it's grayed out, right.
+
+10:28.580 --> 10:31.620
+This will turn into green in ten 15 minutes.
+
+10:32.180 --> 10:41.460
+Once this turns green, we will run few commands on the EC2 instance to basically resize this file system
+
+10:41.460 --> 10:42.100
+as well.
+
+10:48.430 --> 10:54.670
+So after some time we will see the volume state is changed to in use, right.
+
+10:54.710 --> 10:58.710
+So the step one is done where we updated the volume size.
+
+10:58.710 --> 11:03.110
+But still if we go back and look at df hyphen h.
+
+11:03.990 --> 11:14.230
+Still the file system slash dev slash root mounted on slash is 91% used, and there is no change in
+
+11:14.230 --> 11:17.870
+the available disk space.
+
+11:17.910 --> 11:26.590
+If I run Lsblk to take a look at, you know, what are the different blocks available on this machine?
+
+11:26.590 --> 11:29.950
+We can see this one here SDA.
+
+11:30.270 --> 11:36.830
+This typically is used when uh, the virtualization of type Xen is used.
+
+11:37.150 --> 11:38.670
+Uh AWS uses that.
+
+11:39.190 --> 11:48.110
+So xv de A is 30 GB, which is good like the volume that we have increased to.
+
+11:48.590 --> 11:58.270
+But this one here, Sda1 which is mounted on slash, the one that we are using is not updated.
+
+11:58.390 --> 12:00.750
+It is still seven GB, right?
+
+12:00.790 --> 12:01.830
+6.8 GB.
+
+12:02.390 --> 12:03.350
+It's still the same.
+
+12:03.790 --> 12:13.470
+So what we need to do is we need to grow this partition of the file system to as much as 30 GB.
+
+12:14.230 --> 12:16.630
+For that we will run few commands.
+
+12:17.150 --> 12:21.990
+First is we need to install cloud guest utils.
+
+12:22.030 --> 12:22.550
+Right.
+
+12:22.590 --> 12:23.150
+Don't worry.
+
+12:23.470 --> 12:29.750
+Three simple steps and you will learn how to resize your file system.
+
+12:29.790 --> 12:31.870
+Okay, cloud guest utils is already there.
+
+12:31.870 --> 12:35.150
+So even if you don't run this command, it's totally fine.
+
+12:35.990 --> 12:37.670
+Then you run sudo.
+
+12:39.670 --> 12:42.110
+Grow partition, right?
+
+12:42.150 --> 12:43.710
+We want to grow this partition.
+
+12:43.990 --> 12:50.870
+So grow partition slash dev xv d a space one.
+
+12:52.670 --> 12:57.910
+Okay, now that it is done, if you run lsblk again.
+
+13:00.190 --> 13:07.710
+You can see SDA one, which is the first partition of this particular thing which is mounted on slash
+
+13:08.070 --> 13:09.950
+is changed to 29 GB.
+
+13:11.390 --> 13:17.350
+However, we are yet to run one more command because the file system is not updated.
+
+13:17.630 --> 13:31.190
+For that you can just run sudo resize two file system slash dev slash sda1.
+
+13:31.590 --> 13:32.230
+That's it.
+
+13:32.550 --> 13:39.470
+Once you run this and df hyphen h, you will see available disk is changed to changed to 22 GB.
+
+13:39.870 --> 13:48.510
+This is how, even in real time, you will update the volume of your EC2 instance and update the file
+
+13:48.550 --> 13:53.310
+system so that the size of the volume is used.
+
+13:53.390 --> 13:54.510
+DF hyphen h.
+
+13:54.710 --> 14:04.830
+You can see that now if I run docker compose up hyphen d, so I'll just run it in background so that
+
+14:04.950 --> 14:11.790
+I don't see the logs of the containers that are started, because I just want to make sure the project
+
+14:11.790 --> 14:17.430
+is running and I can access the project on my browser, right.
+
+14:18.590 --> 14:21.510
+So docker compose up hyphen d.
+
+14:23.230 --> 14:27.870
+Let's see now if all the containers are running.
+
+14:32.030 --> 14:36.840
+So the total number of tasks this docker compose is performing Eight.
+
+14:37.280 --> 14:41.600
+I think it was more than that because we stopped docker compose in between.
+
+14:41.880 --> 14:48.800
+Now the leftover tasks are 118, so you can imagine the advantage that it brings to run the project
+
+14:48.800 --> 14:50.840
+locally every time.
+
+14:50.840 --> 14:56.360
+If you want to run each and every container, let's say you containerize this entire project as well
+
+14:57.200 --> 14:58.040
+as DevOps engineer.
+
+14:58.040 --> 15:00.720
+You have containerized all the containers in the project.
+
+15:00.960 --> 15:08.080
+But still, if you want to run each and every container, if you want to build each and every container
+
+15:08.480 --> 15:14.640
+and you want to define the dependencies, that is order of running containers, it will still take a
+
+15:14.640 --> 15:15.360
+lot of time.
+
+15:15.560 --> 15:20.440
+So that's why Docker compose is used in real time.
+
+15:20.480 --> 15:25.280
+As I told you, it is also used at times in CI, CD where you know, you just need to quickly start
+
+15:25.280 --> 15:28.160
+the containers and perform a simple test.
+
+15:28.320 --> 15:29.320
+It's very useful.
+
+15:30.960 --> 15:39.720
+Okay, looks like we are good now running 118 and all of the images seems to be pulled except for this
+
+15:39.720 --> 15:43.240
+container OpenSearch, which is still in the waiting stage.
+
+15:45.200 --> 15:50.720
+Once that is done, I think we will be good to access the project locally.
+
+15:50.960 --> 15:54.920
+That is again when I say locally it is the EC2 instance.
+
+15:58.240 --> 16:04.760
+Okay, so all the containers 26 out of 26 are in the running state.
+
+16:04.920 --> 16:10.480
+So we successfully ran this project locally on our machine.
+
+16:10.480 --> 16:12.760
+Or if you are using EC2 instance.
+
+16:13.400 --> 16:16.960
+Now it's time to access the project on the browser.
+
+16:17.480 --> 16:22.720
+Because we are using EC2 instance by default, the ports are not open.
+
+16:23.200 --> 16:30.680
+So in the next lecture, we will learn how to modify the security group and access the project on the
+
+16:30.680 --> 16:31.240
+browser.

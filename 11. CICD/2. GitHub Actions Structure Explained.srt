@@ -1,0 +1,392 @@
+1
+0.00 --> 7.96
+Hello everyone, welcome back. In the previous lecture, we learned the overview of CI CD.
+
+2
+7.96 --> 13.96
+In this lecture, let's focus on how to write the CI files.
+
+3
+13.96 --> 20.80
+One thing that you need to remember as a DevOps engineer, you will not work on CI
+
+4
+20.80 --> 27.98
+and CD of all the microservices in your organization, but you will focus on those
+
+5
+27.98 --> 34.70
+microservices that belong to your development team. In the previous sections, we
+
+6
+34.70 --> 39.98
+assumed we are working for two development teams which is responsible
+
+7
+39.98 --> 46.06
+for three microservices of this entire organization. That is recommendation
+
+8
+46.06 --> 51.90
+microservice, product catalog microservice and ads microservice. Now
+
+9
+51.90 --> 57.02
+what we will do, we will pick up one of these microservices and we will
+
+10
+57.02 --> 64.22
+write CI CD end to end. Let's take the Go-based microservice which is product
+
+11
+64.22 --> 72.30
+catalog microservice. But Abhishek, what do I write in this GitHub workflows
+
+12
+72.30 --> 78.74
+and what exactly is this GitHub actions? So GitHub actions is basically
+
+13
+78.74 --> 87.46
+the CI orchestrator that is provided by GitHub. So if you have your source
+
+14
+87.46 --> 93.98
+code in a GitHub repository, which we have right, we have the source code in
+
+15
+93.98 --> 99.82
+the Git repo. In real time, you will not have the source code for all of
+
+16
+99.82 --> 105.42
+your microservices within single repository. It's very rare, people have
+
+17
+105.42 --> 111.46
+that in mono repo style, but it's a rare thing. Usually you have the source
+
+18
+111.46 --> 117.66
+code of microservices in different repositories because as the product
+
+19
+117.66 --> 124.02
+gets better, if you look at Amazon, it will be right tens or hundred times
+
+20
+124.02 --> 129.18
+more code than what we have in this repo. Now as the code increases, as
+
+21
+129.18 --> 134.58
+developers want to collaborate, they create different repositories. So when
+
+22
+134.58 --> 141.06
+you have your repo in GitHub, what you need to do is you will create a folder
+
+23
+141.06 --> 150.54
+called .github and workflows within this folder. You need to place a
+
+24
+150.54 --> 156.74
+YAML file. Let's call it as CI.yaml. The name doesn't matter. So you
+
+25
+156.74 --> 163.50
+need to place a YAML file which will instruct GitHub actions what to run.
+
+26
+164.26 --> 170.14
+Right, so the GitHub actions CI orchestrator is very simple. If your
+
+27
+170.14 --> 177.34
+repo is in GitHub, you will just place a YAML file within .github and
+
+28
+177.34 --> 184.14
+workflows folder. So this YAML file will provide all the instructions what
+
+29
+184.14 --> 189.90
+needs to be run. Does that mean we have to write a lot of code?
+
+30
+190.46 --> 197.58
+Actually no because GitHub already provides something called as actions
+
+31
+198.86 --> 205.98
+and these actions are like plugins or the modules where GitHub has an
+
+32
+205.98 --> 211.18
+action called checkout for example. So this checkout, if you use this
+
+33
+211.18 --> 216.38
+action in the YAML file, this checkout is responsible for cloning
+
+34
+216.38 --> 221.82
+the repository. So that means you don't have to know the git clone
+
+35
+221.82 --> 227.58
+command or you don't have to write that git clone command. Similarly
+
+36
+227.58 --> 236.86
+actions also has things like docker login where you don't have to
+
+37
+236.86 --> 240.54
+actually write the docker login command or docker push command. For
+
+38
+240.54 --> 244.38
+any docker commands they already have the actions. Similarly for
+
+39
+244.38 --> 249.18
+downloading Go, for downloading Java, there are thousands of actions
+
+40
+249.18 --> 254.46
+that GitHub provides. So all that we write in these YAML files is
+
+41
+254.46 --> 260.30
+the GitHub actions. That's why it is called as GitHub actions CI.
+
+42
+261.50 --> 265.26
+Because GitHub provides these plugins or modules which you place
+
+43
+265.26 --> 269.34
+in your YAML file, it goes by the name GitHub actions. But
+
+44
+269.34 --> 275.34
+otherwise what we are writing is a workflow. Within these workflow
+
+45
+275.34 --> 280.06
+we are using actions. Let's understand the structure so that
+
+46
+280.06 --> 284.22
+in the next lecture when I write that in my visual studio code,
+
+47
+284.22 --> 290.14
+you will feel more confident. So you will always start with a
+
+48
+290.14 --> 294.14
+name. Just like Kubernetes YAML files, this is also very
+
+49
+294.14 --> 299.58
+simple. You just need to get used to it or write the CI two to
+
+50
+299.58 --> 304.94
+three times. So first we will provide a name. Let's call it as
+
+51
+304.94 --> 312.06
+product catalog service or something. And then important part of
+
+52
+312.06 --> 317.50
+the GitHub workflow is that you should provide the build
+
+53
+317.50 --> 323.02
+trigger. That is when this GitHub workflow should actually
+
+54
+323.02 --> 327.58
+trigger. Should it trigger when developer creates a pull request
+
+55
+327.58 --> 332.94
+or should it create trigger when developer creates a push or
+
+56
+332.94 --> 338.70
+developer pushes a commit? It can be both as well, but you
+
+57
+338.70 --> 342.54
+need to have this section. Without this, it will be difficult
+
+58
+342.54 --> 346.30
+for GitHub actions to understand when to trigger this
+
+59
+346.30 --> 352.46
+workflow. Then you will proceed with a section called
+
+60
+352.46 --> 360.38
+jobs. Where jobs is nothing but in previous explanation,
+
+61
+360.38 --> 364.22
+there are multiple steps in this CI. If you
+
+62
+364.22 --> 367.98
+put all of these steps in one cluster or
+
+63
+367.98 --> 373.26
+like at one place, then it will be very difficult to read. It will be
+
+64
+373.26 --> 377.18
+very difficult to troubleshoot and you cannot even do parallel
+
+65
+377.18 --> 381.66
+executions. To avoid that, what GitHub action says
+
+66
+381.66 --> 386.62
+is that in the workflow you can categorize the steps into
+
+67
+386.62 --> 390.30
+multiple jobs where one of your jobs can be
+
+68
+390.30 --> 396.78
+named as build and it can run on the runners that is provided by
+
+69
+396.78 --> 400.54
+GitHub itself. So the good thing is that you don't
+
+70
+400.54 --> 404.62
+have to set up any runners unless you need. If you want
+
+71
+404.62 --> 408.70
+GitHub allows you to set up your runners or the
+
+72
+408.78 --> 413.58
+nodes, but if you are a public or open source project, it will also
+
+73
+413.58 --> 418.06
+provide these runners for free. You can just say what is the
+
+74
+418.06 --> 423.10
+distribution you want. If you say runs on Ubuntu latest,
+
+75
+423.10 --> 426.62
+it will actually spin up a VM for you and provide
+
+76
+426.62 --> 432.94
+Ubuntu latest virtual machine. And within build, you can say
+
+77
+432.94 --> 438.06
+that I want to add these steps. One is the checkout step,
+
+78
+438.06 --> 443.10
+one is let's say install Golang, let's say to build the
+
+79
+443.10 --> 447.18
+project and two,
+
+80
+447.82 --> 454.78
+run unit test. Similarly, you can create another job.
+
+81
+454.78 --> 458.46
+Let's call it as static code analysis
+
+82
+458.46 --> 463.10
+and within this again you can write the steps.
+
+83
+463.10 --> 466.38
+You can write all the steps inside one job as well,
+
+84
+466.38 --> 469.42
+but to make it easy for debugging, troubleshooting
+
+85
+469.42 --> 472.62
+and also for parallel execution, you will create
+
+86
+472.62 --> 477.10
+this kind of thing where all the steps are categorized into
+
+87
+477.10 --> 481.50
+multiple jobs. So this is one job which has three steps.
+
+88
+481.50 --> 484.70
+Then in another job, you can put two steps
+
+89
+484.70 --> 489.02
+like checkout the code and run static code analysis.
+
+90
+489.02 --> 492.38
+You can write another job called Docker
+
+91
+492.38 --> 495.42
+and you can categorize all the Docker steps
+
+92
+495.42 --> 499.98
+into this job. So this way we are making
+
+93
+499.98 --> 503.02
+it simple for user to read, for other DevOps
+
+94
+503.02 --> 507.82
+engineers to read and also during the execution.
+
+95
+508.46 --> 511.90
+Just to repeat, you can put all of these steps into
+
+96
+511.90 --> 516.38
+one particular job as well. Now with this understanding,
+
+97
+516.38 --> 521.58
+let's go ahead and let's write the CI file for
+
+98
+521.58 --> 525.10
+product catalog microservice in the next lecture.
+

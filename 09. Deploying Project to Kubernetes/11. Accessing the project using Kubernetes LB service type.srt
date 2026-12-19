@@ -1,0 +1,144 @@
+1
+0.00 --> 16.56
+Okay, so let's go to the terminal and let's do kubectl get svc pipe grep frontend proxy
+
+2
+16.56 --> 28.48
+and we will take this service name kubectl edit svc and let's go to the last of the
+
+3
+28.48 --> 42.64
+file and just change the type from cluster ip to load balancer save it and wait for five minutes
+
+4
+42.64 --> 49.84
+at least because as soon as you do it as i told you api server should send the instructor
+
+5
+49.92 --> 61.60
+instruction to ccm if i do kubectl get svc and this okay you might see this particular address
+
+6
+61.60 --> 69.28
+immediately but so it talked to ccm ccm generated a fqdn public one but still
+
+7
+69.84 --> 75.12
+but this fqdn to be available it will take at least five minutes because
+
+8
+76.08 --> 84.80
+in aws if you go to ec2 what it did is ccm created a load balancer for us
+
+9
+86.80 --> 89.84
+it's here right so if you look at the
+
+10
+91.76 --> 96.96
+region i think we should go to v2 that is the one that we are using
+
+11
+99.44 --> 103.84
+at least that's the one i am using in your case make sure you are at the right one
+
+12
+103.84 --> 110.00
+one and if we go to load balancers yeah see this is just created
+
+13
+111.76 --> 118.96
+if i have the time here somewhere yeah it got created at like right now it's 138 am at the
+
+14
+118.96 --> 125.12
+time of recording it that is like yeah i know it's too late but yeah so it got created at
+
+15
+125.12 --> 129.92
+138 am and right now it's 140 am that means it just got created two minutes ago
+
+16
+130.40 --> 135.60
+okay perfect so i'll copy this
+
+17
+137.36 --> 145.76
+or i can actually copy it from here and make sure we also know the port support is 8080
+
+18
+147.04 --> 159.12
+let's get it here colon 8080 perfect we have our application deployed on kubernetes
+
+19
+159.12 --> 166.72
+so we deployed the complete project on kubernetes make sure you like you know verify it like
+
+20
+166.72 --> 173.20
+probably you can click on shopping get add some items add that to the cart
+
+21
+174.16 --> 180.24
+change the currency right so instantly that got reflected maybe add your shipping address
+
+22
+180.96 --> 187.76
+and just try place order and it says the order placement is complete if you go to the cart
+
+23
+187.76 --> 194.56
+you should see empty because you already placed it next time just place an item add to the cart
+
+24
+195.12 --> 202.08
+go to the cart verify you see the product in the shopping cart right so this is how you can play
+
+25
+202.08 --> 208.64
+with the application and whenever you are doing something that means one microservice is actually
+
+26
+208.64 --> 214.56
+connecting to the other one that means the complete architecture is implemented cart is
+
+27
+214.64 --> 220.72
+talking to sorry front end is talking to cart checkout is called talking to shipping then it
+
+28
+220.72 --> 226.64
+is talking to the court because we are able to see the information like the shipping delivery
+
+29
+227.68 --> 234.24
+so from checkout i am able to change the currency so overall everything is working perfectly
+
+30
+234.24 --> 241.76
+fine and we deployed the project on kubernetes cluster using load balancer service type
+
+31
+242.72 --> 249.92
+in next lecture we will understand what are the better ways of doing it like we will learn
+
+32
+250.88 --> 257.68
+why ingress is better than load balancer service type and in next couple of lectures we will
+
+33
+257.68 --> 265.20
+also learn deploying this project using ingress and not load balancer so that will be our next
+
+34
+265.20 --> 270.88
+two to three lectures where load balancer service type versus ingress how ingress is better
+
+35
+271.76 --> 278.72
+we will deploy ingress and ingress controller on our eks cluster and finally access the project
+
+36
+278.72 --> 284.72
+using ingress ip address as well see you all in the next lectures
+

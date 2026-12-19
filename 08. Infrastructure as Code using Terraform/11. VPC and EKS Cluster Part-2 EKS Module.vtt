@@ -1,0 +1,463 @@
+WEBVTT
+
+00:00.440 --> 00:01.280
+Hello everyone.
+
+00:01.480 --> 00:02.240
+Welcome back.
+
+00:02.680 --> 00:08.760
+In this lecture we will learn how to write ECS module using Terraform.
+
+00:10.160 --> 00:18.040
+To be honest, it is much more simpler when you compare with VPC module because in VPC module you have
+
+00:18.240 --> 00:25.360
+a lot of components, whereas in ECS module you will have less components to deal with.
+
+00:26.000 --> 00:33.040
+The first thing is, if you have created ECS through the console or through CloudFormation templates,
+
+00:33.040 --> 00:33.960
+you would know this.
+
+00:34.720 --> 00:41.360
+So to create a ECS cluster, what are the things that you need?
+
+00:42.040 --> 00:48.440
+First is you would need two IAM roles, right?
+
+00:48.440 --> 00:59.440
+Where one IAM role is for cluster and one IAM node is for the nodes or control plane, and one for the
+
+00:59.640 --> 01:01.440
+data plane, right.
+
+01:01.480 --> 01:04.570
+One is for master components and components and one is for the node components.
+
+01:04.930 --> 01:08.930
+So you would need two roles just by creating a role in AWS.
+
+01:09.170 --> 01:16.250
+It means nothing unless you associate a policy to it, right?
+
+01:16.450 --> 01:19.730
+If I just create a role in AWS, it doesn't mean anything.
+
+01:20.050 --> 01:25.770
+Only when you create a policy and attach the policy to it, the role will get the permissions.
+
+01:26.490 --> 01:30.090
+So step one we will create IAM role.
+
+01:30.650 --> 01:38.290
+Then we will create a policy for this role which will have the permissions.
+
+01:38.490 --> 01:41.850
+So we will attach the policy to the IAM role.
+
+01:41.850 --> 01:47.810
+And then we will create ECS cluster which will complete the control plane.
+
+01:49.010 --> 01:51.330
+Now Kubernetes also has the data plane right.
+
+01:51.370 --> 01:53.450
+Kubernetes master and Kubernetes nodes.
+
+01:53.770 --> 01:56.450
+So this is for Kubernetes master component.
+
+01:57.690 --> 01:59.250
+Now we will do the similar things.
+
+01:59.850 --> 02:03.530
+IAM role for node.
+
+02:06.140 --> 02:09.020
+Create a policy which has the permissions.
+
+02:09.460 --> 02:17.500
+Attach that to the IAM role that you have created for the nodes, and just create the node group and
+
+02:17.620 --> 02:20.060
+attach the node group to the EKS cluster.
+
+02:20.340 --> 02:20.980
+That's it.
+
+02:21.740 --> 02:26.460
+123456.
+
+02:26.980 --> 02:34.300
+If you just write these six resource blocks in your Terraform module file for EKS, that's it.
+
+02:34.420 --> 02:36.540
+You have your code done and dusted.
+
+02:37.420 --> 02:44.540
+People who have created EKS cluster from the scratch on their AWS environment or using CloudFormation
+
+02:44.540 --> 02:46.740
+templates already know these steps.
+
+02:49.780 --> 02:53.140
+You can also go to the AWS documentation.
+
+02:53.140 --> 02:58.220
+Uh, like you know, if you want to read more about it.
+
+02:58.220 --> 03:07.430
+And if you just search for AWS, EKS, right, or Elastic Kubernetes Service, let's search for.
+
+03:09.470 --> 03:10.190
+Kubernetes.
+
+03:10.990 --> 03:12.670
+Right click on it.
+
+03:15.190 --> 03:16.070
+EKS cluster.
+
+03:17.070 --> 03:18.830
+So you also have examples here.
+
+03:19.030 --> 03:21.190
+How to write the EKS cluster.
+
+03:21.270 --> 03:25.510
+You can see resource IAM role which I mentioned policy attachment.
+
+03:25.670 --> 03:28.590
+And similarly you have for the node as well.
+
+03:28.950 --> 03:34.590
+So here only for the EKS cluster master component is provided where they have created a role.
+
+03:34.950 --> 03:44.510
+They have created a policy and attached the policy to the role and created EKS cluster which was our
+
+03:44.670 --> 03:46.550
+step one, step two and step three.
+
+03:46.830 --> 03:54.710
+Similarly, step 456 without a data plane or without worker nodes, typically your Kubernetes cluster
+
+03:54.870 --> 03:58.630
+cannot have the pods or you cannot deploy the applications.
+
+03:58.950 --> 04:05.190
+That's why we have step four and five and six, where we create another IAM role for the node.
+
+04:05.590 --> 04:08.470
+Attach the policy and create the node groups.
+
+04:10.880 --> 04:17.400
+Let's go to the modules and within ECS let me create Main.tf.
+
+04:18.480 --> 04:26.000
+Let me create Variables.tf and outputs.tf.
+
+04:30.640 --> 04:36.680
+So in Main.tf I'll firstly start with the IAM role for cluster.
+
+04:38.360 --> 04:42.800
+So the IAM role code basically you start with resource block.
+
+04:42.840 --> 04:44.120
+Then you say IAM role.
+
+04:45.040 --> 04:50.280
+What is the name of this resource and what should be the name of the IAM role itself?
+
+04:51.120 --> 04:56.200
+So it's better to keep the name of the IAM role with Kubernetes cluster.
+
+04:56.200 --> 05:05.680
+So we can call one IAM role as EKS cluster role and another one as EKS node role or EKS worker group
+
+05:05.680 --> 05:07.560
+role, whatever you would like to.
+
+05:09.000 --> 05:13.490
+Let's also declare the Declare the variables first so that you know we are not.
+
+05:14.370 --> 05:19.490
+We don't see that red lines, which becomes difficult for me to explain.
+
+05:21.290 --> 05:27.970
+Declaring variable, as I mentioned, is basically writing three lines for every variable.
+
+05:28.290 --> 05:30.530
+First, start with variable block.
+
+05:30.890 --> 05:32.250
+What is the name of your variable?
+
+05:32.810 --> 05:33.610
+Description.
+
+05:34.050 --> 05:35.010
+The type of variable.
+
+05:35.010 --> 05:37.130
+Is it a string or a list or anything?
+
+05:37.610 --> 05:41.570
+And if you want, you can also provide the default value.
+
+05:43.730 --> 05:45.330
+What are the variables that I'm declaring?
+
+05:45.570 --> 05:46.330
+Cluster name.
+
+05:46.530 --> 05:51.130
+Cluster version, VPC id, subnet IDs and node groups.
+
+05:53.850 --> 05:54.250
+Okay.
+
+05:55.010 --> 06:04.130
+Step one is then let's go to step two where I want to create a policy and attach the policy to this
+
+06:04.170 --> 06:05.450
+IAM role.
+
+06:07.090 --> 06:10.970
+The resource block for that is IAM role policy attachment.
+
+06:12.370 --> 06:14.380
+You will find all of it in documentation.
+
+06:14.380 --> 06:18.940
+Let's say you don't know the resource name, just search for IAM role attachment and you will find this
+
+06:18.940 --> 06:19.500
+resource.
+
+06:22.420 --> 06:22.780
+Okay.
+
+06:22.780 --> 06:24.980
+So this is the permission that I am providing.
+
+06:25.140 --> 06:34.860
+And I am assigning that to the IAM role which is this one dot cluster dot name of the cluster.
+
+06:36.060 --> 06:42.860
+So using this line I am attaching this policy or this permission to the AWS cluster role.
+
+06:44.860 --> 06:54.900
+And finally let's install the cluster itself or run the code for cluster where resource is AWS cluster.
+
+06:55.380 --> 06:56.740
+This is the name of the resource.
+
+06:57.220 --> 07:01.180
+Provide a name for the cluster which version of Kubernetes you want to install.
+
+07:02.740 --> 07:10.740
+Assign the cluster role that you just created to the EKS cluster and depends on is basically just like
+
+07:11.020 --> 07:18.310
+docker compose depends on which says okay, first execute this one and only then create the x cluster.
+
+07:18.990 --> 07:21.830
+Otherwise x cluster creation will fail.
+
+07:25.030 --> 07:26.870
+Now we are done with master components.
+
+07:26.990 --> 07:28.070
+123 steps.
+
+07:28.270 --> 07:30.830
+Now let's proceed with IAM role creation.
+
+07:31.390 --> 07:33.630
+This time for worker node.
+
+07:35.870 --> 07:41.510
+And do you want to have your nodes as Fargate instances or EC2 instances?
+
+07:41.870 --> 07:44.030
+I would like to have EC2 instances.
+
+07:44.230 --> 07:46.750
+That's why I am assuming this role.
+
+07:47.510 --> 07:52.350
+If you have knowledge of AWS, you will understand that what exactly we are trying to do here.
+
+07:52.670 --> 07:58.510
+We are assuming a role using STS which is the EC2 service.
+
+07:58.990 --> 08:05.270
+Okay, we are saying EC2 service should assume this role, which is our Kubernetes worker nodes.
+
+08:08.270 --> 08:13.470
+And just like the above step, we will also attach the role policy.
+
+08:14.710 --> 08:17.520
+Here we are granting more permissions to the to the worker node.
+
+08:17.800 --> 08:20.360
+One is to the EC2 Container Registry.
+
+08:21.160 --> 08:27.960
+Second to the CNI container network interface and ECS worker node policy.
+
+08:29.360 --> 08:34.760
+Okay, just like ECS cluster policy, we are assigning ECS worker node policy.
+
+08:37.880 --> 08:38.240
+Okay.
+
+08:38.400 --> 08:44.160
+And the final step is to create the node group which is EC2 instance group.
+
+08:46.560 --> 08:49.280
+So resource AWS ecs node group.
+
+08:49.640 --> 08:55.920
+And I have written a simple loop because there will be multiple worker nodes right.
+
+08:55.960 --> 09:01.960
+If it's a single worker node you don't need the for each loop because worker nodes are going to be more
+
+09:01.960 --> 09:02.520
+in number.
+
+09:02.720 --> 09:09.480
+Where I have provided in the variables how many number of worker nodes we need to have right?
+
+09:09.520 --> 09:10.880
+What is the current capacity?
+
+09:11.400 --> 09:13.840
+What is the maximum and what is the minimum?
+
+09:14.080 --> 09:16.640
+Because this also comes with auto scaling group.
+
+09:19.290 --> 09:22.890
+And we will provide the cluster name which cluster it belongs to.
+
+09:23.050 --> 09:24.490
+What should be the node group name?
+
+09:25.010 --> 09:25.890
+Subnet IDs.
+
+09:26.690 --> 09:29.530
+And this is the auto scaling group configuration.
+
+09:30.850 --> 09:38.810
+Just like AWS master component or the control plane, which depends on the role that we created for
+
+09:38.810 --> 09:39.810
+control plane.
+
+09:39.850 --> 09:45.730
+The worker node also creates depends on the role that we created for worker node.
+
+09:47.290 --> 09:47.690
+Okay.
+
+09:49.290 --> 09:55.610
+Now let's go and define what do we want to see in the outputs in VPC.
+
+09:55.650 --> 10:03.290
+We said we want to have the VPC ID, public subnet ID and private subnet ID in terms of x.
+
+10:03.330 --> 10:08.410
+Let's say I just want to see the EKS cluster endpoint.
+
+10:08.890 --> 10:11.210
+That is the master component.
+
+10:11.250 --> 10:12.530
+Control plane endpoint.
+
+10:12.770 --> 10:16.570
+And I want to just see the name of EKS cluster.
+
+10:17.890 --> 10:22.420
+If you don't mention this you can go to the AWS console and get that information.
+
+10:24.140 --> 10:27.260
+So now we are done with the module configuration.
+
+10:27.940 --> 10:33.220
+If you try to execute this, this cannot be executed because this is a module.
+
+10:33.740 --> 10:37.940
+Module is just a reusable code like a function in your shell script.
+
+10:38.700 --> 10:44.540
+Unless someone invokes the function, you take shell script or you take Python.
+
+10:45.340 --> 10:49.220
+If you just write a function and nobody is invoking it, it becomes a waste code.
+
+10:49.460 --> 10:53.700
+Or you are just waiting for someone to invoke that function.
+
+10:54.260 --> 11:00.180
+So right now we just wrote the code which someone in your organization, if you put push this to git
+
+11:01.020 --> 11:06.980
+or you invoke the module using the main.tf.
+
+11:07.020 --> 11:09.820
+Again here also you can define just like main.tf.
+
+11:09.980 --> 11:16.860
+You can write Variables.tf and you can write the outputs.tf.
+
+11:18.300 --> 11:20.540
+This is the main program that you are writing.
+
+11:21.100 --> 11:21.500
+Okay.
+
+11:21.820 --> 11:26.310
+I could have actually just written this instead of writing the modules.
+
+11:26.390 --> 11:33.310
+What I can do is in Main.tf I can use a publicly available module for X in Terraform.
+
+11:33.310 --> 11:35.950
+You will get a lot of modules right?
+
+11:35.950 --> 11:39.510
+If you search on GitHub you will find n number of modules.
+
+11:39.910 --> 11:45.230
+But the reason why I did not go for it is in your organization.
+
+11:45.230 --> 11:53.630
+You might be asked to write this module the code for installing X reusable code and during the interviews.
+
+11:53.630 --> 11:56.990
+Also they might ask you did you develop any modules in Terraform?
+
+11:57.110 --> 11:58.270
+What kind of modules.
+
+11:59.030 --> 12:02.270
+So during that time you can explain it.
+
+12:02.270 --> 12:07.510
+In the next lecture we will write the Main.tf where we will invoke this x module.
+
+12:08.110 --> 12:15.870
+Pass some variables, the values to the variables that we are using here, and similarly VPC as well.
+
+12:16.350 --> 12:22.510
+Now that will conclude our x as well as VPC creation on AWS.
+
+12:23.350 --> 12:25.590
+So let's wait for the next lecture.

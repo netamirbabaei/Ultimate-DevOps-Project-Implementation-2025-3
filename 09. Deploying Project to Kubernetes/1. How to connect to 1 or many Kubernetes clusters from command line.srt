@@ -1,0 +1,212 @@
+1
+0.00 --> 6.80
+Hello everyone, welcome back. In previous lecture, we created EKS cluster using Terraform.
+
+2
+7.36 --> 14.32
+Now the big question is, how can you access this EKS cluster from your EC2?
+
+3
+16.32 --> 21.20
+Going ahead, we will not be using our local machine. We will be using this EC2 instance
+
+4
+21.20 --> 28.80
+we created in the initial lectures. If you are using your local machine right from the first
+
+5
+28.80 --> 35.20
+lectures, yeah you can proceed with using your local machine. Only reason why we used our local
+
+6
+35.20 --> 44.16
+machine in Terraform lectures is that Terraform HCL files can be written better if you use visual
+
+7
+44.16 --> 53.44
+studio code or any IDE and this EC2 instance does not support that. Okay, now Abhishek we
+
+8
+53.44 --> 60.00
+used or we installed kubectl in the first lectures. So if I do kubectl get nodes,
+
+9
+61.68 --> 68.88
+no it does not show the EKS cluster that I created. Why? Because by default kubectl
+
+10
+68.88 --> 77.60
+will not know what is your cluster. So kubectl actually depends on a file called kube-config.
+
+11
+78.48 --> 85.92
+As the name suggests, it is the kube-config file where you can provide list of clusters in your
+
+12
+85.92 --> 93.76
+organization or list of clusters that you want to connect to. And in this kube-config file,
+
+13
+93.76 --> 100.32
+because there are multiple clusters, there is something called context which will tell kubectl
+
+14
+100.40 --> 107.92
+tell kubectl which cluster it is connected at this point of time because in the kube-config
+
+15
+107.92 --> 112.32
+you can have multiple clusters. In your organization there can be 10 kubernetes clusters,
+
+16
+112.32 --> 116.72
+20 kubernetes clusters and everything is updated in the kube-config file.
+
+17
+117.68 --> 122.72
+Using the context kubectl will understand okay right now this is the cluster that I am
+
+18
+122.72 --> 129.76
+connected to and you can change the context using kubectl itself and tell that now let's
+
+19
+129.76 --> 137.52
+connect to this context or let's connect to this cluster right so you can actually see that if you
+
+20
+137.52 --> 146.80
+run kubectl config view right now kubectl says that hey the list of clusters information that
+
+21
+146.80 --> 153.44
+I have is null that means I don't have any information of the context if you give me
+
+22
+153.44 --> 163.68
+the kubernetes clusters then I can connect to it you can also do kubectl config current context
+
+23
+164.56 --> 169.68
+which will say out of the clusters of course we have null cluster but let's say you have
+
+24
+169.68 --> 175.84
+10 clusters if you run this command it will tell you out of these 10 clusters which one
+
+25
+175.84 --> 181.84
+is kubectl currently connected to and if you want to switch between the clusters you can
+
+26
+181.84 --> 190.56
+just use kubectl config use context and you should say the name of the context for example
+
+27
+190.56 --> 196.32
+if this context name or if this cluster's context name is abhishek you should just say
+
+28
+196.32 --> 203.76
+kubectl config use context abhishek it says no context is available at this point okay
+
+29
+204.32 --> 210.00
+so now the big question is but abhishek how can I update this kube-config file with my
+
+30
+210.00 --> 218.00
+eks cluster information very simple all that you need to have is aws cli installed
+
+31
+219.44 --> 226.72
+in the initial lectures we did not install aws cli we actually missed it so we will just go
+
+32
+226.72 --> 234.16
+to the aws cli which we did same during the terraform classes so we will search for linux
+
+33
+234.16 --> 241.44
+and we will just run these commands okay so a prerequisite is to run
+
+34
+241.44 --> 248.56
+sudo apt install unzip because unzip is not available out of the box and this command
+
+35
+248.56 --> 257.44
+is using unzip hyphen while so once you have unzip installed again just run sudo copy paste
+
+36
+257.44 --> 270.24
+okay aws cli is installed but that does not end here you also need to run aws configure
+
+37
+271.60 --> 277.36
+we already learned how to run aws configure right just go to your aws account with your
+
+38
+277.36 --> 285.44
+im user take the security credentials you also will have the security credentials on your
+
+39
+285.44 --> 289.68
+local machine because previously when we were running the terraform thing
+
+40
+290.88 --> 297.68
+we already did aws configure so even you can go to your local machine and look for this path
+
+41
+297.68 --> 307.12
+dot aws slash credentials okay so i will get my credentials and let me pause the video when
+
+42
+307.12 --> 321.84
+i run aws configure so i went to dollar dot aws slash credentials file on my machine that
+
+43
+321.84 --> 328.32
+is on my laptop where i executed you can either run cat or wim and i got the credentials i
+
+44
+328.32 --> 336.00
+passed the credentials to aws configure command now we will run just one command
+
+45
+336.64 --> 346.88
+aws eks update kube config with the name of your cluster the name of our eks cluster is
+
+46
+346.88 --> 359.60
+basically my eks cluster and the region is us west 2 so let's choose us west 2
+
+47
+361.20 --> 368.16
+and now when i run this it says added new context context is nothing but
+
+48
+368.16 --> 373.68
+a complete kubernetes related information and it said it created the kube config file
+
+49
+374.56 --> 385.04
+now if i run kubectl config view see you can see everything about my eks cluster and if i run
+
+50
+385.04 --> 397.60
+kubectl config show or sorry current context see it said this is your current context my eks
+
+51
+397.60 --> 405.60
+cluster in the us west 2 region and this is the arn so i can just do kubectl get
+
+52
+405.60 --> 412.88
+nodes and you will see that i am connected to the eks cluster so this is how you connect
+
+53
+412.88 --> 416.16
+your kubectl with the eks cluster
+

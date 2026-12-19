@@ -1,0 +1,236 @@
+1
+0.00 --> 9.40
+So, in the previous lecture we learnt about Ingress where one point that I mentioned is
+
+2
+9.40 --> 19.44
+Ingress resource which defines the rules is read by Ingress controller and this Ingress
+
+3
+19.44 --> 26.72
+controller creates the load balancer.
+
+4
+26.72 --> 32.76
+Now the big question is what is this Ingress controller, is it available by default on
+
+5
+32.76 --> 35.84
+the cluster, no.
+
+6
+35.84 --> 44.56
+You need to understand Kubernetes is not opinionated about the Ingress controller that means Kubernetes
+
+7
+44.56 --> 50.84
+does not say that this is the Ingress controller or this is the code for the Ingress controller
+
+8
+50.84 --> 58.24
+that you have to deploy because Kubernetes want to provide you the flexibility of using
+
+9
+58.24 --> 62.12
+any load balancer that you want.
+
+10
+62.12 --> 69.36
+If you want the load balancer something like Amazon load balancer, application load balancer
+
+11
+69.36 --> 76.30
+from Amazon or you might want to use a nginx load balancer or you might want to
+
+12
+76.30 --> 85.34
+use nlb of Amazon or let's say you want to use fi load balancer, Kubernetes is not opinionated
+
+13
+85.34 --> 86.34
+about it.
+
+14
+86.34 --> 91.68
+In fact Kubernetes says you can use any load balancer that you want because different
+
+15
+91.68 --> 95.16
+load balancer has different capabilities.
+
+16
+95.16 --> 99.50
+Some load balancers might not even support the host based routing that we were talking
+
+17
+99.50 --> 100.50
+about.
+
+18
+101.50 --> 106.86
+are super advanced where they might be able to do blacklisting, whitelisting and much
+
+19
+106.86 --> 108.58
+more.
+
+20
+108.58 --> 114.90
+So what Kubernetes says is the Ingress controller should be deployed by you.
+
+21
+114.90 --> 118.42
+Now you will say but Abhishek how can I deploy the Ingress controller?
+
+22
+118.42 --> 125.34
+It's very simple, first you need to identify which load balancer you want to use.
+
+23
+125.34 --> 132.22
+Let's say you want to use nginx load balancer then what you need to do is you need to
+
+24
+132.22 --> 136.54
+deploy nginx ingress controller.
+
+25
+136.54 --> 140.06
+Let's say you want to use kong.
+
+26
+140.06 --> 143.66
+So then you have to use kong ingress controller.
+
+27
+143.66 --> 146.30
+Let's say you want to use traffic load balancer.
+
+28
+146.30 --> 150.74
+Then you have to use traffic load balancer.
+
+29
+150.74 --> 154.16
+So depending on which load balancer you want to use.
+
+30
+154.16 --> 161.28
+If you want to use ALB application load balancer of Amazon, then you need to use ALB ingress
+
+31
+161.28 --> 162.28
+controller.
+
+32
+162.28 --> 165.88
+Now who provides this thing?
+
+33
+165.88 --> 170.56
+Every load balancer company, I should say most of the load balancer companies they
+
+34
+170.56 --> 177.40
+write this ingress controller code which is basically a go program or a kubernetes
+
+35
+177.40 --> 179.92
+go based controller.
+
+36
+179.92 --> 184.16
+So you can go to the docs, you can go to internet and search for those ingress controllers
+
+37
+184.16 --> 188.00
+and you can deploy the ingress controller.
+
+38
+188.00 --> 191.20
+So again I am repeating a very important thing.
+
+39
+191.20 --> 198.60
+If you just deploy ingress resource for your service nothing happens until and unless
+
+40
+198.60 --> 206.16
+you have ingress controller deployed and this ingress controller should be I mean
+
+41
+206.16 --> 208.96
+by default it will watch the ingress resource.
+
+42
+209.00 --> 210.92
+It will read the yaml file.
+
+43
+210.92 --> 214.44
+It will understand the rules you want to configure.
+
+44
+214.44 --> 220.28
+According to that it will create the load balancer for you.
+
+45
+220.28 --> 229.16
+For this particular project what we will do is we will deploy ALB controller first
+
+46
+229.16 --> 237.04
+which is Amazon based ingress controller application load balancer ingress controller.
+
+47
+237.12 --> 243.12
+Then we already have the resources deployed all the microservices.
+
+48
+243.12 --> 253.52
+What we will do is we will create ingress resource for front end service.
+
+49
+253.52 --> 260.12
+Once the ALB controller reads the ingress resource ALB controller creates the load
+
+50
+260.12 --> 264.76
+balancer just like what it did here.
+
+51
+265.48 --> 274.92
+Similarly ALB controller will create the load balancer and we will try to see if we can
+
+52
+274.92 --> 280.04
+access on this random domain name or we can access on the IP address that is created
+
+53
+280.04 --> 281.72
+by the domain name.
+
+54
+281.72 --> 286.64
+Of course it will not because we are using ingress resource whatever domain name that
+
+55
+286.64 --> 293.12
+we provide in the ingress resource ALB controller will tell the load balancer hey only allow
+
+56
+293.24 --> 295.64
+that particular domain name.
+
+57
+295.64 --> 303.60
+So immediate next lecture we will learn how to create ALB controller then the next lecture
+
+58
+303.60 --> 312.12
+after that we will learn how to create ingress resource and access the project.
+
+59
+312.12 --> 314.16
+See you all in the next lecture.
+

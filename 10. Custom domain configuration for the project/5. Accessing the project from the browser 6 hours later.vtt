@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00.480 --> 00:02.960
+So after 6 to 7 hours.
+
+00:03.240 --> 00:12.560
+Now when I try to check my laptop or the local machine, not easy to instance, I can see that the DNS
+
+00:12.560 --> 00:13.720
+records are updated.
+
+00:13.840 --> 00:15.760
+So it took almost 6 to 7 hours.
+
+00:16.200 --> 00:24.200
+Now if I run nslookup w-w-w dot Abhishek dot shop.
+
+00:24.760 --> 00:32.640
+So you should actually access W-w-w dot because we updated route 53 alias in the same way.
+
+00:33.120 --> 00:36.720
+So I can see the IP addresses.
+
+00:37.440 --> 00:42.200
+It's still not updated in EC2 instance, but I can see it on my laptop.
+
+00:43.560 --> 00:45.480
+We did one simple mistake.
+
+00:45.720 --> 00:55.640
+That is, if we go to the EC2 instance where we have the Kubernetes manifest, what we need to do was
+
+00:56.280 --> 00:59.840
+in the ultimate DevOps project followed by.
+
+01:02.320 --> 01:03.120
+Kubernetes.
+
+01:05.160 --> 01:06.280
+Front end proxy.
+
+01:08.960 --> 01:10.040
+Ingress dot YAML.
+
+01:10.600 --> 01:11.080
+Right.
+
+01:11.360 --> 01:21.000
+In this file we should actually update the host name, right?
+
+01:21.080 --> 01:30.210
+The host name should actually be updated as w w w dot Abhishek dot Shop because we use the same alias
+
+01:30.250 --> 01:31.850
+name in the route 53.
+
+01:32.290 --> 01:37.850
+So I missed this part when I explained the previous lecture, but that's okay.
+
+01:38.170 --> 01:45.770
+We will save this ingress file and we will just run kubectl apply hyphen f ingress dot YAML.
+
+01:46.650 --> 01:54.970
+And once you do this, just wait for a couple of minutes for ingress controller to pick up this configuration.
+
+01:54.970 --> 01:57.570
+And you can go to the browser.
+
+01:58.890 --> 02:06.770
+And this time when you run W-w-w dot Abhishek Veera malla dot shop.
+
+02:07.730 --> 02:13.250
+In your case, whatever is your domain, if you just run that command, you should be able to access
+
+02:13.250 --> 02:15.890
+the hotel demo project.
+
+02:16.890 --> 02:20.930
+So make sure you understand it's going to take time.
+
+02:21.250 --> 02:24.730
+In my case, it almost took 6 to 7 hours.
+
+02:24.730 --> 02:30.370
+In your case, it might take 2 to 3 hours as well, or it might take a complete day also.
+
+02:30.370 --> 02:35.050
+And also make sure you correct the ingress dot YAML file accordingly.
+
+02:35.250 --> 02:39.130
+I missed while I was explaining the previous lecture.
+
+02:39.130 --> 02:45.490
+It should have been w w w because we updated the route 53 alias in the same way.
+
+02:46.970 --> 02:47.570
+That's it.
+
+02:47.570 --> 02:52.410
+So we were able to finally check the project on the custom domain.
+
+02:52.930 --> 02:54.890
+See you all in the next section.

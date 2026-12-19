@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00.480 --> 00:04.320
+So in the previous lectures we learned containerization.
+
+00:04.440 --> 00:06.640
+Of multiple microservices.
+
+00:07.200 --> 00:11.640
+Especially we saw how to containerize the products catalog.
+
+00:12.360 --> 00:20.600
+We learned about add microservice and we also learned about recommendation microservice.
+
+00:21.840 --> 00:28.200
+We assumed that these three microservices are developed by a single development team.
+
+00:28.560 --> 00:35.560
+And we assumed that we are the DevOps engineers or you are the DevOps engineer for that particular.
+
+00:35.880 --> 00:37.760
+Project or the development team.
+
+00:38.800 --> 00:39.800
+Now this is all fine.
+
+00:40.080 --> 00:46.760
+The development team is very happy that you have containerized the microservices, and even it's good
+
+00:46.760 --> 00:50.760
+for the organization because you can just share these images.
+
+00:51.280 --> 00:58.520
+That is, you push these images to a registry and anybody in the organization, it can be.
+
+00:58.880 --> 01:05.580
+This development team or it or it can be another development team if they have access or it can be few
+
+01:05.620 --> 01:10.020
+engineers, they can pull these container images.
+
+01:10.300 --> 01:18.460
+They can run them using Docker run, and they can verify if the changes made by the developers are valid
+
+01:18.460 --> 01:19.220
+or not.
+
+01:19.260 --> 01:21.460
+I mean, are the tests passing or not?
+
+01:22.460 --> 01:24.420
+So this is absolutely perfect.
+
+01:25.100 --> 01:34.340
+But one of the developer came to you and raised a concern that maybe instead of three microservices,
+
+01:34.340 --> 01:36.100
+let's say there are five microservices.
+
+01:37.380 --> 01:43.940
+So this developer came to you and said there is one DB, and let's say there is one UI or any other
+
+01:43.940 --> 01:44.700
+component.
+
+01:45.980 --> 01:52.860
+So this developer said, hey, uh, DevOps engineer, I'm glad that you containerized the services,
+
+01:52.860 --> 01:55.020
+but I have a problem.
+
+01:55.020 --> 02:04.240
+That is, even though you created the container images, I still have to execute 10 to 15 commands to
+
+02:04.280 --> 02:06.800
+just have all of these services running.
+
+02:07.560 --> 02:12.280
+You know, even my QE member has to run all this 1015 commands.
+
+02:12.480 --> 02:19.160
+Only then they are able to test these microservices together or individually, these microservices.
+
+02:19.760 --> 02:28.200
+Now you asked why developers said, see, first I need to create a Docker network, right?
+
+02:28.840 --> 02:32.360
+Because I want to put all these microservices in the same network.
+
+02:32.360 --> 02:35.440
+Only then one container can talk to the other container.
+
+02:35.800 --> 02:37.120
+You said yes okay.
+
+02:37.120 --> 02:40.800
+And then I also need to create some volumes.
+
+02:41.360 --> 02:42.400
+Let's say there is a database.
+
+02:42.400 --> 02:45.280
+So you need to create a volume okay.
+
+02:45.560 --> 02:50.800
+And then you have to run or pull the container images first.
+
+02:51.000 --> 02:54.600
+And then run the containers using Docker run.
+
+02:54.600 --> 03:01.350
+And even while running the containers we need to make sure that first we run the DB container only then
+
+03:01.350 --> 03:02.670
+we run the product catalog.
+
+03:03.110 --> 03:07.470
+Because without DB container, uh, maybe product catalog won't work.
+
+03:07.950 --> 03:08.870
+Just a use case.
+
+03:09.870 --> 03:11.590
+So to get all of these.
+
+03:11.710 --> 03:14.830
+First, to create Docker network I need to run the Docker network command.
+
+03:14.990 --> 03:18.270
+Then to create volumes I need to run the Docker volumes command.
+
+03:18.310 --> 03:19.630
+Then I need to pull the images.
+
+03:19.630 --> 03:21.430
+Then I need to run the images.
+
+03:22.110 --> 03:31.830
+Is there something that you can do where I just run one command, and this one command does all of it
+
+03:31.830 --> 03:32.310
+for me.
+
+03:33.310 --> 03:39.430
+So that is where as a DevOps engineer, you started exploring Docker compose.
+
+03:41.030 --> 03:47.510
+There is a very good video tutorial on Docker Compose, in case you did not understand the reason or
+
+03:47.550 --> 03:49.630
+why Docker compose is important.
+
+03:49.630 --> 03:56.270
+If you just go to our Docker zero to hero, I have a one hour video on docker compose using one stack.
+
+03:57.110 --> 04:01.410
+However, I believe this explanation is good enough for you to move forward.
+
+04:02.410 --> 04:11.130
+So now you said, okay, I have a solution where I will create a docker compose file with something
+
+04:11.130 --> 04:15.490
+like docker compose dot YAML.
+
+04:16.010 --> 04:20.330
+That means you will write a YAML file as a DevOps engineer.
+
+04:20.690 --> 04:31.450
+And this YAML file will have all the steps to run the containers right or to run the environment.
+
+04:33.730 --> 04:37.570
+Now the big question is but how do we write this docker compose file?
+
+04:37.810 --> 04:39.010
+It's very simple.
+
+04:39.170 --> 04:44.890
+It's a YAML file and you only need to remember three things, right?
+
+04:44.930 --> 04:50.450
+If you remember the three things that I'm going to mention, you can write docker compose file like
+
+04:50.450 --> 04:51.810
+a pro.
+
+04:51.850 --> 04:57.850
+Let's see what are the three things and how to write docker compose file for this entire project in
+
+04:57.890 --> 04:59.130
+the next step.

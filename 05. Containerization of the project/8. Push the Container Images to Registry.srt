@@ -1,0 +1,544 @@
+1
+0.00 --> 7.72
+So, in the previous lectures, we learned how to containerize microservices where we first
+
+2
+7.72 --> 16.12
+learned how to write the Docker files and we learned how to build the Docker images
+
+3
+16.12 --> 21.72
+or container images to be exact out of these files.
+
+4
+21.72 --> 29.00
+Then we learned how to run the containers from the images that we created and we verified
+
+5
+29.00 --> 32.68
+the processes running inside the container.
+
+6
+32.68 --> 41.24
+Now, the images that we created are local to our EC2 instance.
+
+7
+41.24 --> 47.48
+I'm able to spin the container out of the image because the Docker image is local to
+
+8
+47.48 --> 48.48
+my machine.
+
+9
+48.48 --> 55.08
+Let's say as DevOps engineer, you build this Docker image and now you want to share
+
+10
+55.08 --> 57.60
+with other people.
+
+11
+57.60 --> 65.52
+If a QE engineer wants to execute this Docker container or a developer wants to execute the
+
+12
+65.52 --> 73.16
+shipping microservice as a container, right, they don't have the Docker image, either
+
+13
+73.16 --> 77.28
+they have to go to the Docker file again and build the image or you should share
+
+14
+77.28 --> 80.80
+that with your QE engineers and dev engineers.
+
+15
+80.80 --> 85.64
+Typically, it's better if you can share with everyone in your organization saying
+
+16
+85.68 --> 92.36
+that, hey, I built V1 tag of the shipping service.
+
+17
+92.36 --> 93.68
+How do you do that?
+
+18
+93.68 --> 101.36
+So to push the image from your local to a centralized location, these centralized
+
+19
+101.36 --> 113.72
+locations are called as registries or artefactories, typically container artefactories.
+
+20
+113.80 --> 118.80
+There are popular examples of these registries so that you might understand better.
+
+21
+118.80 --> 128.16
+For example, Docker Hub, which is very popular container registry where a lot of
+
+22
+128.16 --> 131.92
+images are stored, container images are stored.
+
+23
+131.92 --> 138.16
+But just like Docker Hub, you also have play.io, which is again open.
+
+24
+138.16 --> 141.24
+You can push your images for free.
+
+25
+141.24 --> 146.44
+Then you have Elastic Container Registry of AWS or ACR.
+
+26
+146.44 --> 148.40
+You have GHCR.
+
+27
+148.40 --> 154.12
+So there are multiple container registries.
+
+28
+154.12 --> 160.48
+But the big question is, how do we push the images to these container registries?
+
+29
+160.48 --> 164.20
+First thing is you have to decide upon a container registry.
+
+30
+164.20 --> 168.40
+Let's say as a DevOps engineer, you join a company and they don't have a container
+
+31
+168.40 --> 170.84
+registry, for example.
+
+32
+170.84 --> 173.72
+So you can evaluate these options.
+
+33
+173.72 --> 176.04
+Let's say your company is already in AWS.
+
+34
+176.04 --> 182.08
+Maybe you go for ECR or let's say your company is quite open with the images.
+
+35
+182.08 --> 186.32
+So you can go to Docker Hub or any open source images of your company.
+
+36
+186.32 --> 189.72
+You can push to Docker Hub or play.io.
+
+37
+189.72 --> 198.48
+Now let's say your organization decides to push the images to play.io, for example.
+
+38
+198.48 --> 203.16
+Or Docker Hub.io.
+
+39
+203.16 --> 205.24
+How do we do this?
+
+40
+205.24 --> 211.80
+So to do it, there is a command called Docker push.
+
+41
+211.80 --> 215.82
+A lot of times people get confused with Docker push.
+
+42
+215.82 --> 223.64
+They assume because we are running Docker push using the Docker CLI by default.
+
+43
+223.64 --> 233.28
+That means it only goes to Docker Hub.
+
+44
+233.28 --> 234.28
+No.
+
+45
+234.28 --> 237.20
+Of course, the default option is Docker Hub.
+
+46
+237.20 --> 243.04
+But using the Docker CLI and using the Docker push command, you can also push your images
+
+47
+243.04 --> 245.00
+to play.io.
+
+48
+245.00 --> 248.22
+You can also push to ECR or any place.
+
+49
+248.22 --> 249.56
+How do you do that?
+
+50
+249.56 --> 256.20
+The very first thing that you have to do is login to the Container Registry.
+
+51
+256.20 --> 258.56
+Let's say you are using Docker Hub.
+
+52
+258.56 --> 262.40
+So you say Docker login, Docker.io.
+
+53
+262.40 --> 267.80
+Now this tells Docker login that okay, you want to push to the Docker Container
+
+54
+267.80 --> 268.80
+Registry.
+
+55
+268.80 --> 272.56
+Similarly, let's say you want to push to Quay.io.
+
+56
+272.56 --> 275.88
+You say Docker login, Quay.io.
+
+57
+275.88 --> 282.00
+Or your organization has Elastic Container Registry or you are creating one by going
+
+58
+282.00 --> 283.00
+to AWS.
+
+59
+283.00 --> 294.60
+Take that URL and just put Docker login followed by your ECR location or the ARN.
+
+60
+294.60 --> 298.50
+In AWS you have ARNs, resource numbers.
+
+61
+298.50 --> 304.52
+So you can take that and you can put it in the Docker login command.
+
+62
+304.52 --> 309.68
+This is how you first authenticate with the Container Registry.
+
+63
+309.68 --> 313.24
+Then you can just push the images.
+
+64
+313.24 --> 318.88
+Once you are authenticated, you can just use the Docker push command.
+
+65
+318.88 --> 321.32
+Let's try to do it with Docker Hub.
+
+66
+321.32 --> 324.84
+So Docker login.
+
+67
+324.84 --> 331.36
+If I just do Docker login, by default, the option would be you can see it is trying
+
+68
+331.36 --> 335.32
+to go to Docker Hub.
+
+69
+335.32 --> 341.68
+So it says press enter to open your browser.
+
+70
+341.68 --> 343.48
+What is the activation token?
+
+71
+343.48 --> 347.08
+So the activation token is this.
+
+72
+347.08 --> 350.88
+So let's type this out.
+
+73
+350.88 --> 351.88
+Confirm.
+
+74
+351.88 --> 352.88
+Right?
+
+75
+352.88 --> 353.88
+Why is this?
+
+76
+353.88 --> 358.56
+Because I want to use the Docker Hub.
+
+77
+358.56 --> 361.68
+Perfect.
+
+78
+361.68 --> 366.72
+It says login succeeded because I already logged into Docker Hub from my browser.
+
+79
+366.72 --> 368.64
+If you haven't, you should do that.
+
+80
+368.64 --> 369.64
+Right?
+
+81
+369.64 --> 374.24
+Go to Docker Hub and authenticate in your browser so that you run this command
+
+82
+374.24 --> 375.96
+Docker login Docker.io.
+
+83
+375.96 --> 378.96
+You are authenticated.
+
+84
+378.96 --> 380.88
+Now it's very straightforward.
+
+85
+381.88 --> 385.56
+Let me take the image again.
+
+86
+385.56 --> 389.32
+So I will pick this product catalog.
+
+87
+389.32 --> 396.40
+So Docker push Abhishek fi product catalog colon.
+
+88
+396.40 --> 399.10
+Let's push the V2.
+
+89
+399.10 --> 411.02
+Now this command is exactly same as Docker push Docker.io slash Abhishek fi product
+
+90
+411.02 --> 413.10
+hyphen catalog.
+
+91
+413.10 --> 415.30
+Now why am I saying this?
+
+92
+415.30 --> 422.18
+This is because lot of people fail to understand what exactly are these three
+
+93
+422.18 --> 425.34
+things which is very important.
+
+94
+425.34 --> 431.90
+So the first part here, whatever you see, Docker.io is the container registry where
+
+95
+431.90 --> 433.80
+you are trying to push.
+
+96
+433.80 --> 437.02
+The second part is your username.
+
+97
+437.02 --> 440.90
+Third part is the repository within your Docker Hub.
+
+98
+440.90 --> 445.06
+For example, if you go to Docker Hub.
+
+99
+445.06 --> 452.28
+So within your Docker Hub, what you are saying is you are pushing or you are creating
+
+100
+452.28 --> 454.70
+a new repository called product catalog.
+
+101
+454.70 --> 460.50
+If it is already there, an image with version V2 is pushed.
+
+102
+460.50 --> 466.46
+So here are all the images that I have and if I search for repository with name product
+
+103
+466.46 --> 473.14
+hyphen catalog, you will not find anything.
+
+104
+473.14 --> 481.54
+Now this command is telling that within Docker.io that is within Docker Hub, within
+
+105
+481.54 --> 487.14
+the username called Abhishek fi, which is my user, create a repository called product
+
+106
+487.14 --> 494.30
+catalog, which I am going to create and keep the tag of the image as V2.
+
+107
+494.30 --> 498.34
+Let's see if that happens.
+
+108
+498.34 --> 505.02
+Okay it says an image does not exist locally with tag Abhishek fi product catalog.
+
+109
+505.02 --> 508.42
+So there is a typo catalog.
+
+110
+509.02 --> 513.62
+So it is saying let me try to push the image.
+
+111
+513.62 --> 519.66
+This part should be clear because if you want to push to any other container registries,
+
+112
+519.66 --> 524.38
+you might change this first particular thing.
+
+113
+524.38 --> 528.42
+Because we just ignore Docker.io when we are running Docker push command, because
+
+114
+528.42 --> 535.12
+out of the box or the default one is already Docker.io, people get confused.
+
+115
+535.12 --> 546.72
+If I refresh, I can see Abhishek fi product catalog and the tag version V2.
+
+116
+546.72 --> 552.32
+Just understand these three things and your concept with Docker push will be clear.
+
+117
+552.32 --> 555.76
+First one is the registry where you are trying to push.
+
+118
+555.76 --> 561.80
+Second one is the username, third one is the repository name and the column is
+
+119
+561.80 --> 565.88
+basically the tag of the image.
+
+120
+565.88 --> 569.08
+So that's why we have V2.
+
+121
+569.08 --> 575.08
+So similarly, we can also push just like product catalog.
+
+122
+575.08 --> 584.36
+Let's also push add service and we will also push recommendation service.
+
+123
+584.36 --> 587.00
+I'll tell you why am I doing this.
+
+124
+587.00 --> 593.80
+Once we push all the images, we will also try to understand how other microservices
+
+125
+593.80 --> 598.60
+because in this project, there are 20 plus microservices.
+
+126
+598.60 --> 604.68
+As a DevOps engineer, you are only creating three microservices because I said you,
+
+127
+604.68 --> 607.28
+we are working for one development team.
+
+128
+607.28 --> 609.48
+So we have created three container images.
+
+129
+609.48 --> 613.28
+Now, what is the workflow of other images?
+
+130
+613.28 --> 614.64
+We will talk about it.
+
+131
+614.68 --> 619.28
+So Docker push recommendation service column V1.
+
+132
+619.28 --> 624.76
+Now, if I refresh, I have all the three container images, product catalog,
+
+133
+624.76 --> 627.48
+add service, recommendation service.
+
+134
+627.48 --> 629.96
+So this is how you push your images.
+
+135
+629.96 --> 637.32
+In the next lecture, I will tell you how images of all the microservices are
+
+136
+637.32 --> 640.80
+put in a one common registry and what happens next.
+

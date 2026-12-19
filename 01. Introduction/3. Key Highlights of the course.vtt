@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00.640 --> 00:09.080
+Before we start with the actual course, it's important to understand what are some of the key highlights
+
+00:09.080 --> 00:13.840
+of this course as explained in the previous lecture?
+
+00:14.640 --> 00:21.240
+In this course, you are going to work along with me on a real time project.
+
+00:22.120 --> 00:26.840
+And this real time project is an e-commerce project.
+
+00:27.560 --> 00:35.320
+And most importantly, this e-commerce project is multi microservice architecture.
+
+00:36.320 --> 00:45.360
+That means throughout this project you will learn how to deal with lifecycle of various microservices.
+
+00:46.200 --> 00:54.240
+Typically DevOps Ifying the microservices that is building of microservices, deploying of microservices
+
+00:54.240 --> 01:00.680
+and managing their entire life cycle to make it even more interesting.
+
+01:01.320 --> 01:05.960
+These microservices are written in various programming languages.
+
+01:06.520 --> 01:10.200
+That means one microservice is written in Java.
+
+01:10.680 --> 01:15.960
+Other is written in Python, other is written in Node.js and etc..
+
+01:16.920 --> 01:26.800
+Why this will help learners to gain experience on DevOps Ifying different programming language applications.
+
+01:27.640 --> 01:35.320
+This is truly important because when you attend the interviews, you might be asked how to containerize
+
+01:35.480 --> 01:44.800
+a Java application, or how to deploy a Python application, or how to manage a Node.js application.
+
+01:45.600 --> 01:50.400
+With this project, you will be prepared for all of it.
+
+01:50.520 --> 01:54.840
+Also, I don't want to miss other highlights of this project.
+
+01:55.360 --> 02:03.680
+Apart from learning how to DevOps ify, we will also focus on resume and interview preparation.
+
+02:05.000 --> 02:08.360
+A lot of learners they learn from various sources.
+
+02:08.720 --> 02:17.600
+It can be from my YouTube channel or from other Udemy courses or even other paid sources.
+
+02:18.040 --> 02:26.000
+But when it comes to updating their learnings in the resume, people find it really difficult.
+
+02:26.800 --> 02:33.320
+This is because lack of understanding of how to update that project in the resume.
+
+02:34.120 --> 02:42.280
+Lack of understanding of how to write day to day activities with that project, and what kind of interview
+
+02:42.280 --> 02:46.920
+questions they are going to get if they update a specific point.
+
+02:47.760 --> 02:56.600
+So in this course, you will also learn that we will cover a detailed resume updation according to the
+
+02:56.600 --> 02:57.320
+project.
+
+02:57.680 --> 03:05.320
+How to add day to day activities for that project and what are different interview questions, for example
+
+03:05.320 --> 03:08.680
+related to Docker or related to Kubernetes?
+
+03:09.040 --> 03:13.890
+What kind of scenario based questions they can expect, and much more.
+
+03:15.090 --> 03:23.330
+Finally, if you are stuck at any point, we also have a GitHub documentation, which is a major USP
+
+03:23.770 --> 03:26.130
+because you are stuck.
+
+03:26.490 --> 03:33.370
+Maybe I'm executing a particular task and you don't really understand that command, or you don't really
+
+03:33.370 --> 03:35.370
+get a proper workflow.
+
+03:36.450 --> 03:41.250
+Using the GitHub documentation you can overcome that particular point.
+
+03:41.370 --> 03:46.370
+You can go there, copy the command and execute it on your machine.
+
+03:47.450 --> 03:54.930
+We'll also cover the complete workflow, how one microservice is connected to the other, how traffic
+
+03:55.050 --> 03:59.850
+actually flows, the user workflow as well as the application workflow.
+
+04:01.010 --> 04:04.970
+So these are some of the key highlights of the course.
+
+04:04.970 --> 04:12.450
+After this lecture, we will directly jump onto the complete project overview where you will learn the
+
+04:12.450 --> 04:15.570
+user workflow as well as the application workflow.

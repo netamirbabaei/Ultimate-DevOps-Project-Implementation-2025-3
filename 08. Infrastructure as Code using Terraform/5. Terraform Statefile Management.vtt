@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00.360 --> 00:04.280
+So in the previous lecture we learned about state file.
+
+00:05.080 --> 00:10.680
+Now let's try to understand why state file management is very important.
+
+00:12.440 --> 00:17.400
+So if you take a simple example let's say there is a DevOps engineer called Abhi.
+
+00:18.640 --> 00:24.640
+And Abhi wrote a terraform file called main.tf.
+
+00:25.640 --> 00:37.960
+And within the Main.tf we wrote the HCL code or the HCL script to create EC2 instance and S3 bucket
+
+00:37.960 --> 00:38.560
+let's say.
+
+00:39.840 --> 00:41.120
+So the code is perfect.
+
+00:41.680 --> 00:43.360
+Abhi ran terraform init.
+
+00:44.280 --> 00:50.520
+The provider initialization is done that is connected to the AWS syntax is right.
+
+00:50.560 --> 00:51.560
+Everything is cool.
+
+00:52.080 --> 00:57.560
+And then Abhi also ran terraform plan to verify what is getting created.
+
+00:57.800 --> 01:08.370
+Once Abhi is Convinced Abby also ran Terraform apply and because of this on the AWS account, right?
+
+01:08.410 --> 01:17.690
+Terraform created API calls and it created one EC2 instance and S3 bucket on the AWS account of.
+
+01:17.930 --> 01:18.890
+Organization.
+
+01:19.970 --> 01:21.130
+Right.
+
+01:21.170 --> 01:21.570
+Perfect.
+
+01:21.610 --> 01:23.170
+Like this is very good.
+
+01:23.290 --> 01:25.450
+What Abby has done as a DevOps engineer.
+
+01:25.730 --> 01:35.290
+And once this got executed, Terraform also updated the state file as we learned in the last video.
+
+01:35.770 --> 01:43.290
+So Terraform updated the state file to remember that it created EC2 instance and S3 bucket.
+
+01:43.330 --> 01:48.730
+Now, after two days, another DevOps engineer of the same project.
+
+01:49.450 --> 01:52.930
+Okay, so this DevOps engineer let's say dev.
+
+01:55.010 --> 01:59.470
+Now this DevOps engineer goes to the Main.tf.
+
+01:59.510 --> 01:59.950
+Right.
+
+02:01.030 --> 02:02.510
+Which is written by Abhi.
+
+02:04.390 --> 02:07.350
+So Abhi pushed this main.tf to a git repository.
+
+02:07.630 --> 02:11.710
+So they've downloaded the code from the git repository.
+
+02:13.190 --> 02:19.030
+And what they did is they've updated the main.tf.
+
+02:19.230 --> 02:21.750
+So there is a requirement to update the main.tf.
+
+02:22.550 --> 02:27.950
+So within the EC2 instance they've updated some lines.
+
+02:28.030 --> 02:31.550
+And within S3 bucket they've updated some lines.
+
+02:31.670 --> 02:35.070
+Let's say added S3 lifecycle management.
+
+02:36.590 --> 02:42.030
+Now when Dave tries to run terraform apply.
+
+02:42.070 --> 02:42.590
+Okay.
+
+02:42.630 --> 02:46.310
+Assume init is successful.
+
+02:46.470 --> 02:47.510
+Plan is successful.
+
+02:48.030 --> 02:52.750
+And when Dave tries to run Terraform apply or even terraform plan.
+
+02:53.670 --> 03:02.160
+What Dave sees it is again trying to create EC2 instance and it is again trying to create a S3 bucket.
+
+03:03.920 --> 03:11.240
+Now Dave is surprised because if Dave looks at the AWS account, write EC2 instance and S3 bucket is
+
+03:11.240 --> 03:12.320
+already created.
+
+03:12.520 --> 03:13.120
+So why?
+
+03:13.160 --> 03:17.920
+Terraform is again trying to create this EC2 instance and S3 bucket.
+
+03:18.880 --> 03:26.440
+If you think loud, or if you try to think what I told you in the previous lecture, Terraform's memory
+
+03:26.600 --> 03:31.520
+is the state file and where is the state file?
+
+03:32.120 --> 03:35.760
+This state file is on a local machine.
+
+03:37.560 --> 03:45.760
+Now Dave took the main.tf from the git repository and when Dave tries to run the main.tf, there is
+
+03:45.760 --> 03:54.040
+no state file on Dave's machine because there is no state file Terraform's memory is completely blank.
+
+03:54.320 --> 04:01.220
+So Terraform thinks that okay, I should create EC2 instance and S3 bucket, although it created that
+
+04:01.220 --> 04:01.980
+previously.
+
+04:02.660 --> 04:06.060
+So now this creates a discrepancy in the configuration.
+
+04:06.580 --> 04:07.620
+Why did this happen?
+
+04:07.700 --> 04:13.660
+Because state file was local to the machine of Abbey.
+
+04:13.700 --> 04:16.580
+Now you might ask, but Abhishek, this is a very simple problem.
+
+04:16.820 --> 04:19.580
+Why can't Abbey push the state file?
+
+04:19.740 --> 04:22.860
+Just like how Abbey pushed the source code.
+
+04:23.140 --> 04:28.260
+So they can also take this state file from git repository and then the problem is solved.
+
+04:29.460 --> 04:37.140
+No, it is not solved because state file has sensitive information.
+
+04:39.060 --> 04:39.900
+What does that mean?
+
+04:40.500 --> 04:49.900
+So state file has information like you know, it might have your load balancer configuration or it might
+
+04:49.900 --> 04:54.270
+have information like your Nat gain gay information.
+
+04:54.550 --> 04:55.870
+Nat gateway information.
+
+04:56.150 --> 04:58.950
+Or it can have the IP addresses of your subnet.
+
+04:59.630 --> 05:02.350
+It can have information without mask.
+
+05:02.870 --> 05:06.150
+That means it will not hide any information.
+
+05:06.750 --> 05:13.470
+Now if you put this sensitive information to a git repository, it becomes public or it becomes public
+
+05:13.470 --> 05:14.670
+to your organization.
+
+05:15.390 --> 05:21.470
+Now, if everybody in your organization sees the secrets or if you push to a public repository, if
+
+05:21.630 --> 05:25.590
+everyone sees the secrets, now that becomes a security concern.
+
+05:26.590 --> 05:33.390
+So because of this, two problems, the first problem state file is local to the machine.
+
+05:33.430 --> 05:37.110
+Whoever runs the state file, it becomes local to the machine.
+
+05:37.990 --> 05:42.150
+And if they try to push that to the git repository, it becomes sensitive.
+
+05:42.790 --> 05:49.350
+So for both of these reasons, state file management has become a very important thing.
+
+05:50.350 --> 05:54.890
+That is how do you manage the state file?
+
+05:57.210 --> 05:58.690
+So to manage the state file.
+
+05:58.930 --> 06:02.330
+There are two concepts, right.
+
+06:02.570 --> 06:06.370
+One concept is backend.
+
+06:06.370 --> 06:10.810
+That is remote backend configuration.
+
+06:11.530 --> 06:16.170
+And second is state locking.
+
+06:19.250 --> 06:23.930
+So in the next lectures we will learn what is the concept of remote backend.
+
+06:24.130 --> 06:27.690
+And we will learn what is the concept of state locking.
+
+06:29.050 --> 06:31.010
+Now these things are best practices.
+
+06:31.290 --> 06:37.210
+Even without doing this we can actually write the VPC and EKS cluster creation.
+
+06:37.330 --> 06:41.850
+But I want to make sure you understand the things with best practices.
+
+06:42.290 --> 06:49.050
+That's why in next lectures, we will learn how to set up this remote backend and how to set up the
+
+06:49.050 --> 06:51.370
+state locking and what exactly it is.
